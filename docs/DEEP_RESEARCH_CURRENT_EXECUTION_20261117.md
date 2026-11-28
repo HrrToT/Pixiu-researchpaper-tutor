@@ -1,6 +1,17 @@
 # 当前执行状态与剩余交付
 
-更新：2026-11-27。完整目标仍为《DEEP_RESEARCH_DESIGN_20261012.md》的 DR0—DR5 及第 19 节验收。整体尚未完成，PR #1 保持草稿。
+更新：2026-11-29。完整目标仍为《DEEP_RESEARCH_DESIGN_20261012.md》的 DR0—DR5 及第 19 节验收。整体尚未完成，PR #1 保持草稿。
+
+## 2026-11-29 发布门槛核对
+
+| 项目 | 已核对的证据 | 仍需完成 |
+| --- | --- | --- |
+| D2 双论文比较 | 保存回执回放中，11 条论断通过本地检查，其中 5 条与已核验文本一致。 | 其余 6 条独立核验，随后确认完整审核请求可在既有预算内发送，并核对最终报告。 [比较回放](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) |
+| D3 四组实验 | 原冻结题考查剪枝与 SH 降阶的交互。新增的原始 3DGS 克隆与分裂开发题验证了共享训练配方的预检和局部修订。 | 原冻结题仍需验收可执行干预、划分和效应定义。新增开发题的手写夹具通过本地检查，真实草稿还需完成科学审核。 [冻结题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [历史失败](deep-research-evidence/D3-config-v11-failure-20261013.json) · [共享配方回放](deep-research-evidence/d3-shared-training-recipe-admission-20261129.json) |
+| DR4 外部研究 | 同一次空材料开发运行从主题词发现三篇公开论文，实际下载一篇并取出 9 段可定位的全文，另两篇保留摘要。相同全文在隔离服务中完成加入任务和重启后读取。 | 部署容器和正式独立报告的发现、取证、生成与人工核对。 [真实取证](deep-research-evidence/dr4-topic-fulltext-live-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
+| DR5 交付与恢复 | 隔离浏览器实测编辑冲突、显式复核、版本保留与重启找回。当前候选从本地历史备份核对 103 个任务、365 个运行和 15 个暂停请求。 | 完整部署切换及回退，以及第 19 节规定的内容与独立验收。 [编辑冲突](deep-research-evidence/dr5-browser-concurrent-edits-20261129.json) · [恢复演练](deep-research-evidence/backup-restore-local-current-20261129.json) |
+
+保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
 ## 2026-11-27 外部全文解释复测
 
