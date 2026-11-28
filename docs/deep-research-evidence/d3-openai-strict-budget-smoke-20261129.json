@@ -1,0 +1,34 @@
+{
+  "case": "OpenAI strict schema synthetic transport smoke test",
+  "model": "gpt-6.1-terra",
+  "outputCap": 4096,
+  "schemaName": "shared_binary_factorial_strict_v2",
+  "schemaSha256": "e7614049f1c630765cb829b7e7e8a9fab5aa3367d6dbbf27a73b0cf267c3b176",
+  "sourceCommit": "0d0a0a8ada8ef19b60f8ec4b5d3049b87d65a734",
+  "sourceMaterials": [],
+  "automaticRetry": false,
+  "scientificApproval": false,
+  "providerAcceptedSchema": true,
+  "finishReason": "stop",
+  "inputTokens": 1568,
+  "outputTokens": 634,
+  "totalTokens": 2202,
+  "responseSchemaErrors": [],
+  "complete": true,
+  "validatedBudget": {
+    "allocation": "shared_preparation_total",
+    "id": "prep_budget",
+    "unit": "wall_seconds",
+    "cap": 60,
+    "scope": "shared",
+    "groups": [],
+    "matching": "native",
+    "stopRule": "Stop shared preparation at the cap."
+  },
+  "artifacts": {
+    "tmp/openai-d3-strict-budget-smoke-20261129/intent.json": "3331a306f10b2bb06794ba041fe83962486ead7f14fb6d72eb4ff3d46db8e7d1",
+    "tmp/openai-d3-strict-budget-smoke-20261129/response.json": "0c3c4dad70d0386a03a97cb11ab5b253594f3e2ab93ce1986eb7cb909f7ec5b6",
+    "tmp/openai-d3-strict-budget-smoke-20261129/result.json": "bb427e7adaa3b095690565022940352947f77ecb9e683c0d98e0c041b81b99be"
+  },
+  "boundary": "Real Responses transport verified with a synthetic instance of the shared clock budget branch. No scientific material was sent or evaluated."
+}
