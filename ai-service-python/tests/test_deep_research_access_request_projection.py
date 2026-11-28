@@ -64,7 +64,7 @@ def test_projection_runs_in_plan_graph_only_for_new_contract(version):
     invoke.assert_called_once()
 
 
-@pytest.mark.parametrize('replacement',[None,True,0,2,'1'])
+@pytest.mark.parametrize('replacement',[None,True,0,3,'1',2])
 def test_projection_contract_is_server_owned_and_immutable(tmp_path,replacement):
     from services.deep_research.repository import DeepResearchRepository
     from services.deep_research.facade import ResearchFacade
@@ -73,8 +73,9 @@ def test_projection_contract_is_server_owned_and_immutable(tmp_path,replacement)
         run,_=facade.create({'workspaceTaskId':'t','operationKey':'op','question':EXCERPT,'deferStart':True,
             'accessRequestProjectionContractVersion':replacement},start_async=False)
         assert run['accessRequestProjectionContractVersion']==3
+        incompatible = 2 if replacement == 3 else replacement
         with pytest.raises(ValueError,match='Immutable'):
-            repo.update_run(run['runId'],lambda r:{**r,'accessRequestProjectionContractVersion':replacement})
+            repo.update_run(run['runId'],lambda r:{**r,'accessRequestProjectionContractVersion':incompatible})
     finally:facade.shutdown()
 
 
