@@ -198,6 +198,7 @@ def generate(snapshot, *, current, checkpoint, invoke, recover=None, before_disp
         if entry['status'] == 'invalid_response':
             raise DeepResearchError('invalid_comparison_stage_response', '比较阶段响应无效，原结果已保留。')
         isolated = []
+        stage_abstained = False
         try:
             if (not isinstance(response,dict)
                     or response.get('finishReason',response.get('finish_reason')) != 'stop'
@@ -209,6 +210,7 @@ def generate(snapshot, *, current, checkpoint, invoke, recover=None, before_disp
                 # A settled null response contains no claims. Preserve every
                 # frozen target as unresolved without changing the raw reply.
                 isolated = [{'targetId': target, 'reason': 'stage_returned_null'} for target in stage['targetIds']]
+                stage_abstained = True
                 payload = {'answers': [{'targetId': target, 'goalRefs': [], 'point': None} for target in stage['targetIds']]}
             if not isinstance(payload,dict) or set(payload) != {'answers'} or not isinstance(payload['answers'],list):
                 raise ValueError('Invalid comparison stage envelope')
@@ -224,7 +226,16 @@ def generate(snapshot, *, current, checkpoint, invoke, recover=None, before_disp
         admitted = []
         gloss_errors = []
         choice_errors = []
+        fallback_ids = []
         for row in payload['answers']:
+            if (row.get('point') is None and set(row) in ({'targetId', 'goalRefs', 'point'},
+                    {'targetId', 'goalRefs', 'point', 'unresolved'})
+                    and row['goalRefs'] == [] and row.get('unresolved', True) is True
+                    and not stage_abstained):
+                fallback = stage.get('qualitativeFallbacks', {}).get(row['targetId'])
+                if fallback:
+                    row = fallback
+                    fallback_ids.append(row['targetId'])
             point = row.get('point')
             reason = None
             if isinstance(point,dict):
@@ -282,9 +293,11 @@ def generate(snapshot, *, current, checkpoint, invoke, recover=None, before_disp
                 admitted.append({'targetId':row['targetId'],'goalRefs':[],'point':None})
             else:
                 admitted.append(deepcopy({**row, 'point':point} if isinstance(point,dict) else row))
-        # Negative isolation mirrors the ordinary wire compiler. The exact raw
-        # response stays journaled; no guessed citation or positive fact is added.
+        # Raw provider replies remain intact. The separately journaled fallback
+        # only drafts a literal table observation for independent review.
         entry['isolatedTargets'] = isolated
+        if fallback_ids:
+            entry['qualitativeFallbackTargets'] = fallback_ids
         if gloss_errors:
             entry['beginnerGlossErrors'] = gloss_errors
         if choice_errors:

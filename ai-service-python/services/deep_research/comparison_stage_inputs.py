@@ -279,6 +279,11 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
         supplied = [r['evidenceId'] for r in selected]
         selected_plan = plan_cells(requirements, sources, selected, **plan_options)
         visible_cells, catalog = table_catalog(selected_plan, tables)
+        qualitative = {}
+        if (record.get('comparisonQualitativeTableFallbackContractVersion') == 1
+                and example_owner and not include_joint):
+            from services.deep_research.comparison_qualitative_table import candidates
+            qualitative = candidates(selected_plan, catalog, members)
         if version in (9, 10, 11, 12, 13, 14, 15, 16):
             projected = stage_table_catalog(catalog, joint=include_joint,
                 reserved_benchmark=example_owner is not None, known_protocols=visible_protocols)
@@ -313,6 +318,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                                                     or not benchmark_metric(value['binding']['metric']))]
                                           for key, allowed in permissions.items()},
                  **({'examplePairsByTarget': {example_owner: pairs}} if pairs else {}),
+                 **({'qualitativeFallbacks': qualitative} if qualitative else {}),
                  **({'paperSubjectsByTarget': stage_papers} if stage_papers else {}),
                  **({'paperSettingStatements': True} if setting_statements else {}),
                  **({'speedExplanationProse': True} if prose_explanation else {}),

@@ -435,7 +435,7 @@ class DeepResearchRepository:
                                      'namedTablePdfFallbackVersion',
                                      'namedTableIndexedPageVersion',
                                      'comparisonLiteralAxisGoalVersion', 'comparisonPdfPassageBoundaryVersion',
-                                     'comparisonPaperWordingContractVersion'):
+                                     'comparisonPaperWordingContractVersion', 'comparisonQualitativeTableFallbackContractVersion'):
                     if (updated.get(batch_policy) != current.get(batch_policy)
                             or type(updated.get(batch_policy)) is not type(current.get(batch_policy))
                             or (batch_policy in updated) != (batch_policy in current)):

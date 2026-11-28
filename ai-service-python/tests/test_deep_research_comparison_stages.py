@@ -1549,6 +1549,39 @@ def graph_response(prompt):
     return {'content':json.dumps({'answers':answers}),'finishReason':'stop'}
 
 
+@pytest.mark.parametrize('mode', ['target_null', 'stage_null', 'authored'])
+def test_qualitative_fallback_only_fills_a_settled_target_abstention(mode):
+    run, snapshot = prepared()
+    run['comparisonStageAbstentionContractVersion'] = 1
+    stage = snapshot['stages'][0]
+    target = stage['targetIds'][0]
+    evidence, *_ = stage['allowedEvidenceByTarget'][target]
+    fallback = {'targetId': target, 'goalRefs': ['G1'], 'point': {
+        'kind': 'reported', 'body': {'prose': {'text': 'FPS 较高。', 'conditions': {}}},
+        'cellRefs': [], 'evidenceRefs': [evidence], 'detailLevel': 'fulltext'}}
+    stage['qualitativeFallbacks'] = {target: fallback}
+    stage['inputDigest'] = digest({k:v for k,v in stage.items() if k != 'inputDigest'})
+    snapshot['inputDigest'] = digest({k:v for k,v in snapshot.items() if k not in {'admission','inputDigest'}})
+    raw = ({'answers': [fallback]} if mode == 'authored' else
+           {'answers': [{'targetId': target, 'goalRefs': [], 'point': None}]} if mode == 'target_null' else None)
+
+    def checkpoint(saved):
+        run['state']['comparisonStageGeneration'] = saved
+
+    def invoke(_, prompt, options):
+        data = raw if prompt == stage['prompt'] else {'answers': []}
+        return {'content': json.dumps(data), 'finishReason': 'stop'}
+
+    response = generate(snapshot, current=lambda: run, checkpoint=checkpoint, invoke=invoke)
+    output = json.loads(response['content'])['answers']
+    selected = next(row for row in output if row['targetId'] == target)
+    journal = run['state']['comparisonStageGeneration']['stages'][stage['stageId']]
+    assert json.loads(journal['response']['content']) == raw
+    assert journal.get('qualitativeFallbackTargets', []) == ([target] if mode == 'target_null' else [])
+    assert selected['point'] == (None if mode == 'stage_null' else fallback['point'])
+    assert run['state']['comparisonStageGeneration']['scientificApproval'] is False
+
+
 def test_settled_null_stage_leaves_its_cells_unresolved_and_keeps_verified_path(tmp_path):
     from services.deep_research.graph import make_synthesize_node, make_verify_node, make_publish_node
     from services.deep_research.verification import verify_claims
