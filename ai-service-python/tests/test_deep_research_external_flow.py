@@ -72,7 +72,7 @@ def test_unavailable_fulltext_remains_abstract_without_fabricated_page(repo):
     ('Gaussian Splatting geometric radiance', '2403.17888v3'),
     ('ti:"Gaussian Splatting"', '2407.09510v5'),
 ])
-def test_plain_topic_uses_title_relevance_for_limited_fulltext_budget(repo, query, expected):
+def test_plain_topic_uses_title_relevance_for_limited_fulltext_budget(repo, query, expected, caplog):
     from services.deep_research_academic import AcademicPolicy, AcademicSourceClient
 
     atom = b'''<feed xmlns="http://www.w3.org/2005/Atom">
@@ -113,6 +113,7 @@ def test_plain_topic_uses_title_relevance_for_limited_fulltext_budget(repo, quer
     assert all('page' not in r['location'] for r in rows if r['accessLevel'] == 'abstract')
     assert acquire('limited', target) == rows
     assert fetches == [expected] and len(searches) == 1
+    assert 'Failed to reserve external fulltext call' not in caplog.text
     budget = repo.require_run('limited')['budget']
     assert budget['externalSearches'] == budget['fulltextFetches'] == 1
 

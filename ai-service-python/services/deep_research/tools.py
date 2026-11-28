@@ -871,6 +871,9 @@ class ExternalAcademicAdapter:
             if reused:
                 return call_record.get("result") or {}
             
+        except BudgetExhaustedError:
+            # The acquisition keeps the metadata as abstract-only evidence.
+            return {}
         except Exception as exc:
             logger.exception("Failed to reserve external fulltext call")
             return {}
