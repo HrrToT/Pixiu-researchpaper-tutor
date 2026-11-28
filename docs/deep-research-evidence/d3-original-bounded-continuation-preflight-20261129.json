@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "4cd13bd9709b2804e211e11bbc456b5a26f922cd",
+  "boundary": "Old science responses were used as test fixtures after rebinding by check ID. No findings were accepted for the changed proposal and no historical execution resumed.",
+  "sourceRunId": "dr_run_26bc5b90fbd45851a64bd110974faf38",
+  "sourceRunSha256": "0cdfedffa026ddef52102b8b727cfc70077d7e67d03f673d4a4a3715019d320b",
+  "reuseBoundary": "Isolated offline replay from before the recorded repair. No original rows modified.",
+  "settledGenerationsBeforeRepair": 8,
+  "spentTokensBeforeRepair": 46244,
+  "remainingGenerationsAtCheckpoint": 10,
+  "remainingTokensAtCheckpoint": 53756,
+  "originalRunSpentTokens": 74431,
+  "requiredNewGenerationsInReplay": 4,
+  "repairInputBytes": 31552,
+  "reviewBatchSizes": [
+    12754,
+    30820,
+    30094
+  ],
+  "reusableFactBatches": 1,
+  "newScienceReviewBatches": 2,
+  "wholeAnswerAudit": {
+    "bytes": 29212,
+    "maxOutputTokens": 2500
+  },
+  "freshScienceFixtureOnly": true,
+  "requiresRealInputCounting": true,
+  "budgetFitEstablished": false,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false
+}
