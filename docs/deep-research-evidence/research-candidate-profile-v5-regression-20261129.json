@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "2c6ac508b54e2364bb4c7cc97e9b5d0a43f54623",
+  "runId": "research-dr4-restore-candidate-full-native-20261129",
+  "tests": 10825,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "modules": 514,
+  "baselineCases": 10747,
+  "retainedBaselineCases": 10747,
+  "sourceUnchanged": true,
+  "elapsedSeconds": 449.73,
+  "verified": false,
+  "failedCase": "test_deep_research_workflow_lifecycle_profile::test_new_profile_is_consistent_and_does_not_rewrite_legacy_run",
+  "observedNewRunEnvelopeVersion": 5,
+  "staleExpectedVersion": 4,
+  "targetedTestsPassedAfterUpdatingAssertion": 72,
+  "rawFailureReceipt": "tmp/research-offline-research-dr4-restore-candidate-full-native-20261129/original-verification.json",
+  "rawFailureReceiptSha256": "049830a090733b691a07ed2d092ab15d71fef96663d77a7f2f7f5b1462f6ae00",
+  "artifacts": {
+    "tmp/research-offline-research-dr4-restore-candidate-full-native-20261129/junit.xml": "d97f3ac27a683a688b57abfa8024c27ee8eb5ff9263d2e10fd1b99dea81d0053",
+    "tmp/research-offline-research-dr4-restore-candidate-full-native-20261129/pytest.log": "0927d067e2c5c12eb442d64ead6a9ee9c160486bd02451c990a2f99f9a9ece1d"
+  }
+}
