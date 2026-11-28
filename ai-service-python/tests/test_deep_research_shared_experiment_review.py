@@ -909,6 +909,35 @@ def test_group_review_binding_expands_only_the_two_declared_binary_levels():
         _resolved_plan_bindings(['/groups/0'], value, True, group_levels=True)
 
 
+@pytest.mark.parametrize('groups',[[], ['10','10'], ['unknown'], [0]])
+def test_budget_group_review_binding_rejects_invalid_membership(groups):
+    from services.deep_research.shared_experiment_review import _resolved_plan_bindings
+
+    plan = {'budgets':[{'scope':'arm','groups':groups}]}
+    with pytest.raises(ValueError, match='distinct experimental arms'):
+        _resolved_plan_bindings(['/budgets/0/groups'], plan, True, group_levels=2)
+
+
+def test_budget_membership_supports_review_but_cannot_pass_a_check_by_itself():
+    from services.deep_research.shared_experiment_review import _binding_findings, _resolved_plan_bindings
+
+    path = '/budgets/0/groups'
+    plan = {'budgets':[{'scope':'arm','groups':['00','10','01','11'],'cap':5000}]}
+    with pytest.raises(ValueError, match='scalar'):
+        _resolved_plan_bindings([path], plan, True, group_levels=1)
+    assert _resolved_plan_bindings([path], plan, True, group_levels=2) == [
+        {'path': f'{path}/{index}', 'text': arm} for index, arm in enumerate(('00','10','01','11'))
+    ]
+    check = {'checkId':'budget','status':'passed','planBindings':[path],'evidenceBindings':[]}
+    expected = {'budget':{'kind':'section','pathPrefixes':['/budgets']}}
+    response = {'checks':[check],'issues':[]}
+    assert _binding_findings(response, plan, expected, {}, {'budget':[]}, references=True,
+                             group_levels=2)[0] == ['missing_target_binding']
+    check['planBindings'].append('/budgets/0/cap')
+    assert _binding_findings(response, plan, expected, {}, {'budget':[]}, references=True,
+                             group_levels=2)[0] == []
+
+
 def test_seed_review_binding_expands_only_unique_declared_integer_seeds():
     from services.deep_research.shared_experiment_review import _resolved_plan_bindings
 

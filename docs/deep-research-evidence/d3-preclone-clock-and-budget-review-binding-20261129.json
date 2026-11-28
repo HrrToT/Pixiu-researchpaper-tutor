@@ -1,0 +1,44 @@
+{
+  "case": "D3 original frozen four-arm experiment",
+  "realRun": {
+    "sourceCommit": "92f5d993666cdd40267dbfa84ef83e4a7d72645e",
+    "runId": "dr_run_862f1a99722755ffa404697d7504d4ca",
+    "freshTaskOnly": true,
+    "modelGenerations": 8,
+    "providerTokens": 46256,
+    "serviceElapsedSeconds": 126,
+    "externalAcademicRequests": 0,
+    "productionWrites": 0,
+    "automaticRetry": false,
+    "structurePassed": true,
+    "precloneClockIncludedSharedTraining": true,
+    "status": "completed",
+    "outcome": "inconclusive",
+    "reviewStatus": "invalid_response",
+    "failedResponseBatchIndex": 1,
+    "invalidPointer": {
+      "asSent": "/budgets/@recovery/groups",
+      "afterIdResolution": "/budgets/2/groups",
+      "cause": "The exact arm membership list was passed to the scalar-only validator."
+    },
+    "retainedScientificFinding": "The initialization and training recipe does not specify the opacity parameterization, the mapping from scale to covariance, or a sufficiently concrete renderer and compositing implementation.",
+    "fullReportPublished": false,
+    "scientificApproval": false
+  },
+  "offlineFollowUp": {
+    "historicalReviewStatus": "invalid_response",
+    "newProjectionOfSameTwoResponses": "stopped_design_failure",
+    "validatedMembershipRequiresDeclaredDistinctArms": true,
+    "groupMembershipAloneCannotPassAScientificCheck": true,
+    "designFailurePreserved": "section_2",
+    "focusedRegressionPassed": 278,
+    "modelCalls": 0,
+    "scientificApproval": false
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-preclone-clock-20261129/run.json": "a01becbbb9ac5aa849c21ea1e9936b7834c9b24d24dcd4f72c559a6af114786c",
+    "tmp/openai-original-d3-preclone-clock-20261129/result.json": "3faf316e6dd01b7fde157f1bc643ebede4a37d9cc8e54eccfd9611167e29b245",
+    "tmp/openai-original-d3-preclone-clock-20261129/provider.jsonl": "5bd44e65fafc29d5e2252eb71a4665b9c7cdfd89a838e7b65c18d729a802dcb5",
+    "tmp/replay-d3-budget-group-review-20261129.py": "023b2e3bc88891d881039110820cd32ab0ba3f7fa4e00f8b701caadcd9340091"
+  }
+}

@@ -179,6 +179,8 @@ def _scoped_packet_policy(record, view):
         if _group_bindings(record) and key != 'factChecks':
             bounds = bounds.replace(' and /analysis/contrasts/INDEX/weights.',
                                     ', /analysis/contrasts/INDEX/weights or /groups/INDEX/levels.')
+            if _group_bindings(record) == 2:
+                bounds += 'An arm budget may bind its exact /budgets/INDEX/groups list. '
         if key == 'factChecks':
             bounds += 'This packet intentionally omits the design. Check coherence among sourceFacts only. '
             if record.get(FACT_CONTEXT_MARKER) == 5:
@@ -217,7 +219,7 @@ def _fact_context_enabled(record):
 
 def _group_bindings(record):
     version = record.get(GROUP_BINDINGS_MARKER)
-    return type(version) is int and version == 1 and record.get(REFERENCE_MARKER) == 4
+    return version if type(version) is int and version in (1, 2) and record.get(REFERENCE_MARKER) == 4 else 0
 
 
 def counted_window_limit(record):
@@ -751,7 +753,7 @@ def build(record, input_data, aliases, *, required_domains=()):
                    if record.get(FACT_CONTEXT_MARKER) in (2, 3, 4, 5) else {})
     pointer_policy = ({INDEXED_STATES_MARKER: record[INDEXED_STATES_MARKER]}
                       if record.get(INDEXED_STATES_MARKER) in (6, 7) else {})
-    group_policy = {GROUP_BINDINGS_MARKER: 1} if _group_bindings(record) else {}
+    group_policy = {GROUP_BINDINGS_MARKER: record[GROUP_BINDINGS_MARKER]} if _group_bindings(record) else {}
     fit_capture_policy = ({FIT_CAPTURE_BINDINGS_MARKER: 1}
                           if record.get(FIT_CAPTURE_BINDINGS_MARKER) == 1 else {})
     reused = _reviewed_fact_batch(record, batches, bound, input_data, aliases)
@@ -1010,6 +1012,14 @@ def _resolved_plan_bindings(paths, proposal, contrast_arrays, state_arrays=False
                     or len(set(seeds)) != len(seeds)):
                 raise ValueError('Review seeds pointer must name the declared integer seeds')
             bindings.extend(_resolved_plan_binding(f'{path}/{index}', proposal) for index in range(len(seeds)))
+        elif group_levels == 2 and re.fullmatch(r'/budgets/(?:0|[1-9][0-9]*)/groups', path):
+            budget = _pointer(proposal, path.rsplit('/', 1)[0])
+            groups = budget['groups']
+            if (budget.get('scope') != 'arm' or not isinstance(groups, list) or not groups
+                    or any(not isinstance(group, str) or group not in GROUPS for group in groups)
+                    or len(groups) != len(set(groups))):
+                raise ValueError('Review budget pointer must name distinct experimental arms')
+            bindings.extend(_resolved_plan_binding(f'{path}/{index}', proposal) for index in range(len(groups)))
         elif fit_capture_array and re.fullmatch(r'/metrics/(?:0|[1-9][0-9]*)/fitMemoryCaptures', path):
             captures = _pointer(proposal, path)
             fields = ('stepId', 'recordStateId')
@@ -1053,6 +1063,7 @@ def _binding_findings(value, proposal, expected, rows, evidence_by_check, *, ref
         if check['status'] == 'passed':
             if not bindings or not any(_substantive(b) and not (state_arrays and _state_array_path(b['path'], pairing_arrays))
                                       and not (fit_capture_array and '/fitMemoryCaptures/' in b['path'])
+                                      and not (group_levels == 2 and b['path'].startswith('/budgets/') and '/groups/' in b['path'])
                                       and any(prefix == '/' or b['path'] == prefix or b['path'].startswith(prefix+'/')
                                           for prefix in target['pathPrefixes']) for b in bindings):
                 problems.append('missing_target_binding')
