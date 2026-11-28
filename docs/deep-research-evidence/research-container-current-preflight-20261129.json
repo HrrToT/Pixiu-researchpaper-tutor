@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "02c9a1303858c99e72a5d85b45445c909d9a87fd",
+  "runner": {
+    "dockerEngine": "29.1.3",
+    "baseImage": "pixiu-research-pdf-proof:20261120",
+    "baseImageId": "sha256:db9a6032bed0ba758353d9e29d2a83a091d2080b701f899329a6a7f207ba945a",
+    "sourceArchiveSha256": "1110c0b07c0d81445baec34d7e22fd55d7d1c9fae3bfd39f7dd653e75a941f21",
+    "probeSha256": "a61447a4912d54db5ea82cec81b348486d54bf12ed5f6c6f65df6cfb605e5542",
+    "localProbe": "tmp/research-container-preflight-20261129/full-probe.py",
+    "entrypoint": "main:app with the real FastAPI lifespan and in-process HTTP via ASGI",
+    "networkDisabled": true,
+    "readOnlySource": true,
+    "isolatedSqliteAndCache": true,
+    "packagedReleaseImageBuilt": false
+  },
+  "packages": {
+    "pypdf": "6.21.4",
+    "fastapi": "0.109.2",
+    "langgraph": "1.2.14"
+  },
+  "capabilities": {
+    "httpStatus": 200,
+    "engineVersion": "deep-research-v2",
+    "enabled": true,
+    "externalAcademic": true,
+    "fulltext": true,
+    "budgetProfiles": [
+      "standard",
+      "extended"
+    ]
+  },
+  "deferredCreate": {
+    "httpStatus": 200,
+    "operationReplayReturnsSameRun": true,
+    "statusBeforeRestart": "queued",
+    "statusAfterRestart": "queued",
+    "experimentSharedPlanContractVersion": 8,
+    "sharedExperimentPrerequisitePlacementVersion": 4,
+    "confirmedThroughGetAfterRestart": true
+  },
+  "externalOff": {
+    "externalAcademic": false,
+    "fulltext": false,
+    "externalCreateStatus": 503
+  },
+  "isolatedMonitorStoreInitialized": true,
+  "cachedPublicPdf": {
+    "arxivVersion": "2403.17888v3",
+    "sha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7",
+    "pages": 13,
+    "extractedCharacters": 62436
+  },
+  "health": {
+    "status": "degraded",
+    "grobid": "unavailable on the isolated network",
+    "rag": "degraded with no embedding weights in the empty offline cache"
+  },
+  "modelCalls": 0,
+  "holdoutRequests": 0,
+  "liveDeploymentChanged": false,
+  "boundary": "This validates the application entrypoint, isolated SQLite reopen and the parser on cached bytes. Fresh external discovery, release-container integration, real model content and independent scientific acceptance require separate evidence."
+}
