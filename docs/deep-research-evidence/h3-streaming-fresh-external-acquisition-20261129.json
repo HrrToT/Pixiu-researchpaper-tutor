@@ -1,0 +1,66 @@
+{
+  "case": "H3-STREAMING",
+  "attempt": 2,
+  "caseDefinitionSha256": "390b96959cae53a75d473a9a88494d28e4a95436c6977244e306168d41ea2234",
+  "sourceCommit": "a7a14b5fa03f64e2ef656b5d40cf0588af2a1bac",
+  "runId": "dr_run_7670de216e9357998a028c5d7f01f109",
+  "priorAttempt": {
+    "runId": "dr_run_b1fde53e3c7e5611929c3f9abf70a0cf",
+    "status": "failed",
+    "errorCode": "external_discovery_unavailable",
+    "fulltextFetches": 0
+  },
+  "execution": {
+    "initialApplicationMaterials": [],
+    "initialSourceCacheEntries": 0,
+    "usedEvaluatorFileAsInput": false,
+    "systemProxy": true,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "automaticRetry": false,
+    "modelGenerations": 12,
+    "providerTokens": 47952,
+    "serviceElapsedSeconds": 71,
+    "productionWrites": 0
+  },
+  "acquisition": {
+    "status": "passed",
+    "metadataHost": "export.arxiv.org",
+    "resolvedVersion": "arxiv:2309.17453v1",
+    "pdfHost": "arxiv.org",
+    "accessLevel": "fulltext",
+    "cacheHit": false,
+    "physicalPages": 12,
+    "bytes": 12386355,
+    "sha256": "90aab1280f93ca3b0fa7b8fb295a0e4b1e81593f0315746c0399387c2a8abba8",
+    "bothCallsSettled": true
+  },
+  "content": {
+    "outcome": "partial",
+    "visibleAnswerCharactersWithoutWhitespaceAndCitationLinks": 164,
+    "limit": 300,
+    "literalCitationsVerified": 3,
+    "physicalCitationPages": [
+      2,
+      5
+    ],
+    "supportedMechanism": [
+      "Initial-token KV stabilizes attention",
+      "Rolling cache holds recent KV and drops intervening history"
+    ],
+    "defects": [
+      "The generated prose incorrectly says it could not verify whether full text was obtained online, despite the durable acquisition receipt.",
+      "The answer leaves key technical terms unexplained for a beginner."
+    ],
+    "scientificAcceptance": false,
+    "independentCredit": 0
+  },
+  "artifacts": {
+    "tmp/openai-h3-streaming-fresh-20261129/intent.json": "03752d8b8cfeb0f3088e1266f688803b43bb58b32b41ae6ae620e5aec55e77b3",
+    "tmp/openai-h3-streaming-fresh-20261129/run.json": "c0d8599fea370e7bf84ddafa9f9597ab181ac38b46a3294d6ecfde7bf3320998",
+    "tmp/openai-h3-streaming-fresh-20261129/result.json": "22b023f39db45af4fa34d9f915c8a88460ecd27f5171d10cef0dfbd57d60dba0",
+    "tmp/openai-h3-streaming-fresh-20261129/external.json": "5bb0de999534a62927bd5719d841d03f55415c7bdd7fdf8df3d4d6ad139b0970",
+    "tmp/openai-h3-streaming-fresh-20261129/calls.json": "860cc67422df71deef553c963bc85aeea40f2cb02876e4753b941a629ec9915a",
+    "tmp/openai-h3-streaming-fresh-20261129/provider.jsonl": "9c852ab31a6d418de8722d1c3be2195460a82f654541cb945b60f25b8b303e13"
+  }
+}
