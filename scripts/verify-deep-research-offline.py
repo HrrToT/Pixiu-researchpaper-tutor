@@ -104,12 +104,14 @@ class ResearchOnly:
   if collection_path.suffix=='.py' and collection_path.name.startswith('test_') and collection_path.name not in expected:return True
  def pytest_collection_finish(self,session):
   actual={item.path.name for item in session.items}
-  if actual!=expected:raise pytest.UsageError('Frozen module collection changed: '+str(actual^expected))
   cases=set()
   for item in session.items:
    classes=[node.name for node in item.listchain() if isinstance(node,pytest.Class)]
    cases.add('.'.join([item.path.stem,*classes])+'::'+item.name)
   missing=set(v['baselineCaseIds'])-cases
+  with Path(sys.argv[1]).with_name('collection.json').open('x',encoding='utf8') as out:
+   json.dump({'modules':sorted(actual),'caseIds':sorted(cases)},out)
+  if actual!=expected:raise pytest.UsageError('Frozen module collection changed: '+str(actual^expected))
   if missing:raise pytest.UsageError('Baseline test identities removed: '+str(sorted(missing)))
   print('Verified all '+str(len(actual))+' frozen research modules',flush=True)
 sys.exit(pytest.main(v['args'],plugins=[ResearchOnly()]))
@@ -123,17 +125,21 @@ sys.exit(pytest.main(v['args'],plugins=[ResearchOnly()]))
     counts = {k: sum(int(s.get(k, '0')) for s in suites) for k in ('tests', 'failures', 'errors', 'skipped')}
     collected = junit_modules(work / 'junit.xml') if suites else set()
     collected_cases = junit_case_ids(work / 'junit.xml') if suites else set()
-    missing_cases = sorted(prior_cases-collected_cases)
+    collection_path = work / 'collection.json'
+    observed_cases = collected_cases if collected_cases else (
+        set(json.loads(collection_path.read_text(encoding='utf8'))['caseIds']) if collection_path.exists() else None)
+    missing_cases = sorted(prior_cases-observed_cases) if observed_cases is not None else None
     log = (work / 'pytest.log').read_text(encoding='utf8')
     runner_unchanged = sha(Path(__file__)) == inputs['runnerSha256']
     success = (result.returncode == 0 and before == after and runner_unchanged and collected == expected
                and counts['tests'] > 0 and counts['failures'] == counts['errors'] == counts['skipped'] == 0
-               and not missing_cases)
+               and prior_cases.issubset(collected_cases))
     proof = {'sourceCommit': inputs['sourceCommit'], 'runId': args.run_id,
              'exitCode': result.returncode, 'verified': success, **counts,
              'modules': len(expected), 'baselineModules': len(prior),
              'addedModules': sorted(expected - prior), 'removedModules': sorted(prior - expected),
-             'baselineCases': len(prior_cases), 'retainedBaselineCases': len(prior_cases & collected_cases),
+             'baselineCases': len(prior_cases),
+             'retainedBaselineCases': len(prior_cases & observed_cases) if observed_cases is not None else None,
              'missingBaselineCases': missing_cases,
              'sourceUnchanged': before == after, 'sourceSha256': before,
              'elapsedSeconds': round(time.monotonic() - started, 2),
@@ -148,7 +154,11 @@ sys.exit(pytest.main(v['args'],plugins=[ResearchOnly()]))
         proof['changedInputs'] = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     with evidence.open('x', encoding='utf8') as out:
         json.dump(proof, out, ensure_ascii=False, indent=2)
-    print(json.dumps({k: v for k, v in proof.items() if k not in {'sourceSha256', 'artifacts'}}, ensure_ascii=False))
+    summary = {k: v for k, v in proof.items()
+               if k not in {'sourceSha256', 'artifacts', 'missingBaselineCases', 'addedModules', 'removedModules'}}
+    summary.update(addedModuleCount=len(expected-prior), removedModuleCount=len(prior-expected))
+    summary['missingBaselineCaseCount'] = len(missing_cases) if missing_cases is not None else None
+    print(json.dumps(summary, ensure_ascii=False))
     print(log[-4000:])
     return 0 if success else 1
 

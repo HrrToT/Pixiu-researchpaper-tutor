@@ -59,8 +59,16 @@ def populated_factual_record():
 
 
 @pytest.mark.parametrize('defect',['legacy','unresolved_cell','empty_cell','semantic_only','proposal'])
-@pytest.mark.parametrize('reason', ['numeric_mismatch', 'ambiguous_comparison_baseline'])
-def test_initial_audit_deferral_requires_populated_factual_cells_and_an_actionable_hard_error(defect, reason):
+def test_initial_audit_deferral_requires_populated_factual_cells_and_an_actionable_hard_error(defect):
+    _assert_initial_audit_deferral(defect, 'numeric_mismatch')
+
+
+@pytest.mark.parametrize('defect',['legacy','unresolved_cell','empty_cell','semantic_only','proposal'])
+def test_ambiguous_baseline_audit_deferral_requires_populated_factual_cells(defect):
+    _assert_initial_audit_deferral(defect, 'ambiguous_comparison_baseline')
+
+
+def _assert_initial_audit_deferral(defect, reason):
     from services.deep_research.comparison_capacity import defer_initial_audit
     r=populated_factual_record();v={'rejected':[{'claimId':'cmp_0_0','reason':reason}]}
     assert defer_initial_audit(r,v)
@@ -243,8 +251,16 @@ def test_named_condition_repair_keeps_the_previously_checked_comparison():
 
 
 @pytest.mark.parametrize(('input_count', 'permitted'), [(7900, True), (None, True), (7900, False)])
-@pytest.mark.parametrize('already_checked', [False, True])
-def test_tight_comparison_counts_the_required_audit_before_repair(monkeypatch, input_count, permitted, already_checked):
+def test_tight_comparison_counts_only_the_retained_audit_before_repair(monkeypatch, input_count, permitted):
+    _assert_tight_comparison_reservation(monkeypatch, input_count, permitted, already_checked=False)
+
+
+@pytest.mark.parametrize(('input_count', 'permitted'), [(7900, True), (None, True), (7900, False)])
+def test_tight_comparison_counts_the_full_footprint_after_a_partial_audit(monkeypatch, input_count, permitted):
+    _assert_tight_comparison_reservation(monkeypatch, input_count, permitted, already_checked=True)
+
+
+def _assert_tight_comparison_reservation(monkeypatch, input_count, permitted, *, already_checked):
     from unittest.mock import Mock
     from services.deep_research.contracts import DeepResearchError
     from services.deep_research.graph import make_verify_node
