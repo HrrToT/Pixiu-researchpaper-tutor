@@ -55,6 +55,22 @@
     "grobid": "unavailable on the isolated network",
     "rag": "degraded with no embedding weights in the empty offline cache"
   },
+  "offlineRagFollowUp": {
+    "localProbe": "tmp/research-container-preflight-20261129/cache-probe.py",
+    "probeSha256": "4bcf65adf99f175d35f0d1a433e92a283401426e1cd2294783221bafbB63f2cc",
+    "embeddingModel": "intfloat/multilingual-e5-small",
+    "cacheMount": "One existing public model cache subdirectory, mounted read-only",
+    "chromaEnvironment": "CHROMA_DB_PATH=/app/chroma_data",
+    "chromaStorage": "Isolated tmpfs",
+    "initialCacheProbe": "Weights loaded, but Chroma selected a read-only source path because only CHROMA_DB_DIR was set.",
+    "verifiedWithDockerfileDefault": {
+      "rag": "ok",
+      "grobid": "unavailable on the isolated network",
+      "applicationStatus": "degraded",
+      "researchChecksRepassed": true,
+      "modelCalls": 0
+    }
+  },
   "modelCalls": 0,
   "holdoutRequests": 0,
   "liveDeploymentChanged": false,
