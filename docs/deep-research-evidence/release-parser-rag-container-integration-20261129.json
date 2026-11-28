@@ -1,0 +1,63 @@
+{
+  "sourceCommit": "dcdc4c032b7b55959ad6bc1ef453e2605e9fbf0f",
+  "pythonBundle": {
+    "archivedCommit": "02c9a1303858c99e72a5d85b45445c909d9a87fd",
+    "sameRuntimeSourceThroughTestedCommit": true,
+    "archiveSha256": "1110c0b07c0d81445baec34d7e22fd55d7d1c9fae3bfd39f7dd653e75a941f21",
+    "runner": "tmp/research-container-preflight-20261129/grobid-probe.py",
+    "runnerSha256": "7a66f52032c42109c39a6e956518d4600026cb3f1d51f928a9fa237b33578526",
+    "imageId": "sha256:db9a6032bed0ba758353d9e29d2a83a091d2080b701f899329a6a7f207ba945a"
+  },
+  "grobid": {
+    "image": "lfoppiano/grobid:0.7.2",
+    "imageId": "sha256:e791bbe91aa68807f071be76d4855e60d2ac53564baa0ec19a080996c175b049",
+    "fulltextProcessingSeconds": 37.86
+  },
+  "isolation": {
+    "internalDockerNetwork": true,
+    "publishedPorts": false,
+    "embeddingModel": "intfloat/multilingual-e5-small",
+    "embeddingPublicCacheReadOnly": true,
+    "temporaryChromaAndSQLite": true,
+    "removedNetwork": "pixiu-parser-smoke-edcf548888"
+  },
+  "evidence": {
+    "health": {
+      "status": "ok",
+      "grobid": "ok",
+      "rag": "ok"
+    },
+    "publicDevelopmentMaterial": {
+      "arxivVersion": "2403.17888v3",
+      "title": "2D Gaussian Splatting for Geometrically Accurate Radiance Fields",
+      "sha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7"
+    },
+    "upload": {
+      "path": "POST /api/parse-pdf",
+      "httpStatus": 200,
+      "parseStatus": "parsed",
+      "readingReady": true,
+      "questionReady": true,
+      "aiAnalysisStatus": "not_requested",
+      "outlineSections": 43,
+      "indexedChunks": 121
+    },
+    "scopedRetrieval": {
+      "path": "POST /api/rag/retrieve",
+      "query": "Gaussian splatting network",
+      "limitPerChannel": 5,
+      "queryRewritingEnabled": false,
+      "fusedHits": 9,
+      "allHitsHaveRequestedPdfIdAndNonemptyText": true,
+      "unindexedPaperHitsByChannel": {
+        "vector": 0,
+        "bm25": 0,
+        "fused": 0
+      }
+    }
+  },
+  "modelCalls": 0,
+  "holdoutRequests": 0,
+  "liveDeploymentChanged": false,
+  "boundary": "The probe verifies GROBID-to-application ingestion and Chroma/BM25 retrieval on a cached public development paper. Fine-grained page metadata was not validated; the probe looked up camelCase keys while this retrieval API emits snake_case fields. Fresh external discovery, production release, Java/browser integration in this container topology and scientific content acceptance require separate evidence."
+}
