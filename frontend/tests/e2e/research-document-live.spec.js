@@ -100,5 +100,36 @@ test('published research survives browser edit, reload, original restore and sta
   expect(stale.status()).toBe(409);
   expect(writes.length).toBeGreaterThanOrEqual(2);
   expect(writes.every(status => status === 200)).toBe(true);
+
+  await history.getByRole('button', { name: '关闭', exact: true }).click();
+  await page.getByRole('button', { name: '编辑', exact: true }).click();
+  const editor = page.getByRole('textbox', { name: '编辑笔记与成果' });
+  const browserDraft = original + '\n\n我的草稿：先锁定取样计划。';
+  const remoteText = original + '\n\n另一处保存：重新核对显存。';
+  await editor.fill(browserDraft);
+  const remote = await request.put(base + taskPath, {
+    data: { ...saved, artifacts: saved.artifacts.map(item => item.origin === 'latest' ? { ...item, text: remoteText } : item) },
+  });
+  expect(remote.ok()).toBe(true);
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  await expect.poll(() => writes.at(-1)).toBe(409);
+  await expect(page.getByText(/本地草稿已保留，请刷新后核对/).first()).toBeVisible();
+  await expect(editor).toHaveValue(browserDraft);
+  expect(latest(await read()).text).toBe(remoteText);
+
+  await page.reload();
+  await open();
+  await expect(page.getByText('笔记已有新版本，请核对后再保存。当前草稿已保留。')).toBeVisible();
+  await page.getByText('最新已保存正文', { exact: true }).click();
+  await expect(page.getByText('另一处保存：重新核对显存。', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '编辑', exact: true }).click();
+  await expect(editor).toHaveValue(browserDraft);
+  await page.getByRole('button', { name: '已核对，保留我的修改' }).click();
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  await expect.poll(async () => latest(await read()).text).toBe(browserDraft);
+  saved = await read();
+  expect(saved.artifacts.find(item => item.origin === 'latest').versions.at(-1).text).toBe(remoteText);
+  expect(machine(saved).text).toBe(original);
+  expect(writes.slice(-2)).toEqual([409, 200]);
   expect(unexpected).toEqual([]);
 });
