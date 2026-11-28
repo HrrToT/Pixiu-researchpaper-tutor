@@ -13,7 +13,11 @@
 
 保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
-当前后端候选 `32290ac7a` 的全量离线复验覆盖 514 个模块，10,825 项全部通过，与基线用例逐项核对一致。失败、错误和跳过均为零，排除了 `live_llm` 用例。 [全量回归记录](deep-research-evidence/research-candidate-v5-full-native-20261129.json)
+共享训练配方候选 `ff8c599b9` 的全量离线复验覆盖 514 个模块，10,840 项全部通过，保留 10,833 项基线用例。失败、错误和跳过均为零，排除了 `live_llm` 用例。 [全量回归记录](deep-research-evidence/research-gaussian-recipe-full-20261129.json)
+
+原冻结 D3 在 `ff8c599b9` 的真实运行中，模型正常结束但返回的 JSON 缺少 8 个必填部分，结构校验拒绝了草稿。新版 `c46c661bd` 为新建的 OpenAI 共享方案启用严格响应结构，本地仍执行完整结构和语义检查。先用合成数据验证真实接口接受该结构，共用 1,987 Token。 [失败回执](deep-research-evidence/d3-shared-recipe-incomplete-response-20261129.json) · [格式验证](deep-research-evidence/d3-openai-strict-transport-smoke-20261129.json)
+
+新版同一冻结题单次真实运行返回全部 13 个顶层字段及 00、10、01、11 四组，进入科学审核。数字证据预检触发一次局部修订，复审有 16 项通过、1 项未决，问题集中在逐像素高斯权重与裁剪、深度相同时的排序，以及 RGB 到球谐直流系数的映射。应用保存了草稿和未定结果。此轮 10 次生成、2 次输入计数、55,332 Token，约 189 秒。仍需固定可独立核对的渲染约定与测试期望值，并完成人工验收。 [双论文真实运行](deep-research-evidence/d3-openai-strict-original-attempt-20261129.json)
 
 原冻结 D3 在 `4d644910e` 单次实测，完整四组草稿已收到。结构校验拒绝了评估准备步骤提前引用的配准工具，以及该步骤读取的可变训练状态。下一版需明确在共享准备中取得并验收工具，评估准备仅读固定的训练参照。此次消耗 6 次模型调用、29,247 Token、约 92 秒，未进入科学审核，未发布，未自动重试。 [真实运行回执](deep-research-evidence/d3-original-factorial-first-current-20261129.json)
 

@@ -1,0 +1,124 @@
+{
+  "sourceCommit": "c46c661bd1c203724f0a6d22916a8dd3f0202da7",
+  "case": "D3",
+  "runId": "dr_run_729d4c2d7f645f3095871fc77476c885",
+  "materialSha256": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "errorCode": "",
+  "modelRouting": [
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "generationCallsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 5
+  },
+  "providerInputCounts": 2,
+  "automaticRetry": false,
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 10,
+    "maxModelCalls": 18,
+    "tokens": 55332,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 189.0,
+    "cost": null
+  },
+  "generation": {
+    "responseFormat": "shared_binary_factorial_strict_v1",
+    "inputBytes": 31754,
+    "receivedFields": [
+      "version",
+      "hypothesis",
+      "estimand",
+      "sourceFacts",
+      "data",
+      "pairing",
+      "factors",
+      "groups",
+      "budgets",
+      "steps",
+      "metrics",
+      "analysis",
+      "unresolved"
+    ],
+    "groups": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "passedCanonicalCompilation": true
+  },
+  "precheck": {
+    "status": "not_started_precheck",
+    "hardIssues": [
+      {
+        "claimId": "shared_fact_1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1e0"
+        ],
+        "factId": "f2",
+        "evidenceRefs": [
+          "E6"
+        ]
+      }
+    ],
+    "revisionPerformed": true,
+    "revisionInputBytes": 3877,
+    "revisionPassedHardChecks": true
+  },
+  "review": {
+    "status": "checked",
+    "reviewResponseValid": true,
+    "checksByStatus": {
+      "passed": 16,
+      "unresolved": 1
+    },
+    "unresolved": [
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/steps/@trainprep/operation/action",
+          "/steps/@pretrain/operation/action",
+          "/states/@recipe/representation",
+          "/data/inputs/@impl/preparation"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E2",
+            "field": "before"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          }
+        ],
+        "reason": "The point and optimizer representations are substantially specified, but reproducibility still depends on an unspecified implementation: the precise per-pixel Gaussian footprint/alpha evaluation, clipping and depth-tie behavior, and DC color-to-SH mapping are not fixed. Fixtures are required but their expected values are not provided."
+      }
+    ],
+    "scientificApproval": false
+  },
+  "release": {
+    "complete": false,
+    "reportArtifactExists": true,
+    "resultDisplay": "inconclusive with preserved draft and source material",
+    "productionWrites": 0
+  },
+  "artifactSha256": {
+    "tmp/openai-original-d3-strict-20261129/intent.json": "b46690f9ebd395ea254e99055457071a6a1c7b7be505f6929e7ef749e41a3693",
+    "tmp/openai-original-d3-strict-20261129/run.json": "bfa71a918b0e627a5089ea42000a362798ebf1a607c9a780616fc33faa6d33ea",
+    "tmp/openai-original-d3-strict-20261129/calls.json": "64ede07c7d83068e1c35884f6eb6d4dbf68ae55a3fcc9152b916f8c47bc0e5ae",
+    "tmp/openai-original-d3-strict-20261129/result.json": "602faa34b67d7224b70d0ebefa5c1c04433bad95d8948980ac2fc53034c1dd26",
+    "tmp/openai-original-d3-strict-20261129/provider.jsonl": "fcc70e39ad3c53a8442c7f0720c79b7e226f8fb1c07a3acea4160860462101a8"
+  },
+  "boundary": "This is a known development case. The full structure reached canonical compilation, a scoped evidence correction, and scientific review. The reviewer identified one incomplete numerical reproduction specification. The diagnostic result is not an executable approved protocol and supplies no independent scientific acceptance."
+}
