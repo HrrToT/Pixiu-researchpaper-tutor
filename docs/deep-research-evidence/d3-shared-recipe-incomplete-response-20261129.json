@@ -1,0 +1,81 @@
+{
+  "sourceCommit": "ff8c599b9df820d1768ab9e93204b2aec2bc436e",
+  "case": "D3 original frozen four-arm experiment",
+  "runId": "dr_run_efed3b1826df5173af44456c62fc5de7",
+  "status": "failed",
+  "outcome": "none",
+  "errorCode": "invalid_shared_experiment_response",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 6,
+    "maxModelCalls": 18,
+    "tokens": 25520,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 69.0,
+    "cost": null
+  },
+  "automaticRetry": false,
+  "generation": {
+    "model": "gpt-6.1-terra",
+    "finishReason": "stop",
+    "outputTokens": 902,
+    "requiredFields": [
+      "version",
+      "hypothesis",
+      "estimand",
+      "sourceFacts",
+      "data",
+      "pairing",
+      "factors",
+      "groups",
+      "budgets",
+      "steps",
+      "metrics",
+      "analysis",
+      "unresolved"
+    ],
+    "receivedFields": [
+      "version",
+      "hypothesis",
+      "estimand",
+      "sourceFacts",
+      "data"
+    ],
+    "missingFields": [
+      "analysis",
+      "budgets",
+      "factors",
+      "groups",
+      "metrics",
+      "pairing",
+      "steps",
+      "unresolved"
+    ],
+    "acceptedProposal": false,
+    "recipePrecheckReached": false,
+    "scientificReviewReached": false
+  },
+  "offlineTransportPreflight": {
+    "strictFormat": "shared_binary_factorial_strict_v1",
+    "previousInputBytes": 31716,
+    "currentReservedInputBytes": 31707,
+    "inputLimitBytes": 32000,
+    "priorSchemaBytes": 8694,
+    "projectedSchemaBytes": 8129,
+    "requestedEvidenceAndPromptUnchanged": true,
+    "canonicalValidationUnchanged": true,
+    "recordedPartialResponseRejected": true,
+    "modelCalls": 0,
+    "providerAcceptanceVerified": false
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-shared-recipe-20261129/intent.json": "45dfa204addbdb1b7803d015a08e6e5b2e384aa3d57ed5c426be89179bf8a22c",
+    "tmp/openai-original-d3-shared-recipe-20261129/run.json": "e36164e783d9cdce9c9902319d45d65c6974f73578d618d0d889c13aff42f7d3",
+    "tmp/openai-original-d3-shared-recipe-20261129/calls.json": "6d9f225a428236c4016f5cae0b4871ab0ba7f00664cb44c62eac5db9bc98af1c",
+    "tmp/openai-original-d3-shared-recipe-20261129/result.json": "e221c017b3340c7294fbdf7329a3a51dbdfc7c5e778befa9ad96acb7c71fd2d0",
+    "tmp/openai-original-d3-shared-recipe-20261129/provider.jsonl": "80347269aab92a3f738d13f3de371605f57bc9dda012d0499ac1ee138f9862e9"
+  },
+  "boundary": "The real run failed before the recipe precheck and scientific review. The strict projection is verified offline against the returned partial JSON. It does not establish live provider compatibility or scientific approval."
+}

@@ -962,6 +962,46 @@ def test_native_schema_and_actual_input_window_are_counted_before_send():
     invoke.assert_not_called()
 
 
+def test_new_openai_experiment_requires_complete_native_response_and_keeps_local_checks():
+    from jsonschema import Draft202012Validator
+    from llm.openai_research import OpenAIResearchLLM
+    from llm.responses_transport import API_KEY
+    from services.deep_research.planning_transport import descriptor_for
+
+    record, _, _ = context()
+    record.update({MARKER: 8, 'sharedExperimentDerivedPairingVersion': 1,
+                   'sharedExperimentDerivedAnalysisVersion': 1,
+                   'sharedExperimentEvaluationPreparationVersion': 1})
+    legacy = descriptor_for(record, NODE)
+    strict_record = {**record, 'sharedExperimentOpenAIStrictFormatVersion': 1}
+    frozen = descriptor_for(strict_record, NODE)
+    assert frozen['schema'] == legacy['schema']
+    provider = OpenAIResearchLLM(model='fixture', api_key='fixture', timeout_seconds=3)
+
+    def request_format(descriptor):
+        payload = provider.build_responses_payload([{'role': 'user', 'content': 'fixture'}], {
+            API_KEY: 'responses', 'response_format': descriptor, 'max_tokens': 6144,
+        })
+        return provider.adapt_payload(payload, responses_mode=True)['text']['format']
+
+    native = request_format(frozen)
+    assert request_format(legacy) == {**legacy, 'strict': False}
+    assert native['strict'] is True
+    authoritative = frozen['schema']
+    projected = native['schema']
+    Draft202012Validator.check_schema(projected)
+    assert projected['required'] == authoritative['required']
+    received = {'version': 3, 'hypothesis': 'H', 'estimand': 'E', 'sourceFacts': [], 'data': {}}
+    missing = set(projected['required']) - received.keys()
+    assert missing == {'pairing', 'factors', 'groups', 'budgets', 'steps', 'metrics', 'analysis', 'unresolved'}
+    errors = Draft202012Validator(projected).iter_errors(received)
+    assert sum(error.validator == 'required' and not error.path for error in errors) == len(missing)
+    assert projected['properties']['data']['properties']['selectionUses']['enum'] == ['training_only']
+    assert 'if' not in projected['properties']['steps']['items']
+    assert 'if' in authoritative['properties']['steps']['items']
+    assert authoritative['properties']['steps']['items']['properties']['reads']['uniqueItems']
+
+
 def test_call_floor_counts_both_spent_pools_and_stops_without_waiving_reviews():
     r, data, aliases = context(); r['budget'].update(modelCalls=10, reservedModelCalls=3)
     saved = []; invoke = Mock()

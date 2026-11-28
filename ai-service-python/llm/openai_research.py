@@ -12,6 +12,28 @@ from llm.responses_transport import API_KEY
 
 logger = logging.getLogger(__name__)
 
+SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
+
+
+def _shared_experiment_openai_schema(schema):
+    """Project the frozen experiment schema to the OpenAI Responses subset."""
+    projected = {}
+    for keyword, value in schema.items():
+        if keyword in ("if", "then", "else", "uniqueItems"):
+            # The unchanged local schema still enforces these constraints.
+            continue
+        if keyword in ("properties", "$defs"):
+            value = {name: _shared_experiment_openai_schema(child) for name, child in value.items()}
+        elif keyword == "items":
+            value = _shared_experiment_openai_schema(value)
+        elif keyword == "anyOf":
+            value = [_shared_experiment_openai_schema(child) for child in value]
+        elif keyword == "const":
+            projected.update(type={str: "string", int: "integer"}[type(value)], enum=[value])
+            continue
+        projected[keyword] = value
+    return projected
+
 
 class OpenAIResearchLLM(CompletionHTTPClient):
     provider = "openai"
@@ -93,15 +115,19 @@ class OpenAIResearchLLM(CompletionHTTPClient):
         # The graph validates returned objects against its own schema, including
         # optional fields and constraints outside OpenAI's strict subset.
         if responses_mode:
-            if payload["text"]["format"] == {"type": "json_object"}:
+            format_spec = payload["text"]["format"]
+            if format_spec == {"type": "json_object"}:
                 return payload
+            strict = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT
+            if strict:
+                format_spec = {**format_spec, "schema": _shared_experiment_openai_schema(format_spec["schema"])}
             effort = payload["reasoning"]["effort"]
             return {
                 "model": self.model,
                 "input": payload["input"],
                 "max_output_tokens": payload["max_output_tokens"],
                 "reasoning": {"effort": "high" if effort == "max" else effort},
-                "text": {"format": {**payload["text"]["format"], "strict": False}},
+                "text": {"format": {**format_spec, "strict": strict}},
                 "store": False,
             }
 
