@@ -1,5 +1,6 @@
 from copy import deepcopy
 import json
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -819,6 +820,29 @@ def test_server_rollout_only_selects_explicit_binary_factorial_requests(tmp_path
         r,_=facade.create({'workspaceTaskId':'t','operationKey':'op','question':question},start_async=False)
         assert r['experimentSharedPlanContractVersion']==expected
     finally:facade.shutdown()
+
+
+def test_frozen_d3_uses_shared_factorial_profile_without_rewriting_question(tmp_path):
+    from services.deep_research.facade import ResearchFacade
+    from services.deep_research.repository import DeepResearchRepository
+
+    manifest = Path(__file__).resolve().parents[2] / 'docs/DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json'
+    case, = [row for row in json.loads(manifest.read_bytes())['cases'] if row['id'] == 'D3']
+    repo = DeepResearchRepository(tmp_path / 'r.sqlite3')
+    repo.initialize()
+    facade = ResearchFacade(repo, lambda **kw:None, llm_client=object(), shared_experiment_plan_version=8)
+    try:
+        record, _ = facade.create({'workspaceTaskId': 't', 'operationKey': 'original-d3',
+            'question': case['question'], 'outputKind': case['kind'], 'deferStart': True}, start_async=False)
+        assert record['experimentSharedPlanContractVersion'] == 8
+        assert record['question'] == case['question'] and not repo.list_calls(record['runId'])
+
+        other, _ = facade.create({'workspaceTaskId': 't', 'operationKey': 'four-seeds',
+            'question': '设计一个实验，比较四组不同种子下的画质。',
+            'outputKind': 'experiment_design', 'deferStart': True}, start_async=False)
+        assert other['experimentSharedPlanContractVersion'] == 0
+    finally:
+        facade.shutdown()
 
 
 def test_server_freezes_arm_clone_layout_only_for_the_asset_profile(tmp_path):

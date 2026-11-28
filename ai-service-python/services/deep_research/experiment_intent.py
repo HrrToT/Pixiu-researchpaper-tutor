@@ -37,6 +37,19 @@ def single_toggle_request(question):
             and bool(re.search(r'关闭[^、，,；;。\n]{1,24}[与和]启用|single.factor|单因素',question,re.I)))
 
 
+def binary_factorial_request(question, output_kind):
+    if re.search(r'(?<!\d)2\s*[x×*]\s*2(?!\d)', question, re.I):
+        return True
+    if output_kind not in (None, 'experiment_design'):
+        return False
+    return all(re.search(pattern, question, re.I) for pattern in (
+        r'实验|\bexperiment\b',
+        r'四组|4\s*组|\b(?:four|4)[ -]+(?:groups|arms)\b',
+        r'交互(?:作用|效应|影响)?|\binteraction\b',
+        r'各自|分别|主效应|独立影响|两(?:个)?因素|\b(?:main effects?|two factors?|separate effects?)\b',
+    ))
+
+
 def guidance(question, roles=None, *, draft=False, policy_version=1):
     question = question if isinstance(question,str) else ''
     parts=['Judge the proposed experiment at the inference strength actually requested, while retaining source, initialization, pairing, budget and scientific-validity checks. A future hypothesis is not an already established result.']

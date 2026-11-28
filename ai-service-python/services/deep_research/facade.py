@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import re
 import threading
 import time
 import uuid
@@ -295,10 +294,11 @@ class ResearchFacade:
             continuation_context = {'parentRunId': parent_id, 'parentInstructions': parent_instructions,
                                     'artifactContext': deepcopy(context)}
         
-        shared_experiment_profile = self._shared_experiment_plan_version if re.search(
-            r'(?<!\d)2\s*[xX×*]\s*2(?!\d)', str(request.get('question', ''))) else 0
+        from services.deep_research.experiment_intent import binary_factorial_request
         from services.deep_research.named_table_scope import requested_number
         output_kind = request.get('outputKind')
+        shared_experiment_profile = self._shared_experiment_plan_version if binary_factorial_request(
+            str(request.get('question', '')), output_kind) else 0
         source_policy = request.get('sourcePolicy', {'mode': 'task_only'})
         single_task_paper = (len(materials) == 1 and isinstance(source_policy, dict)
                              and source_policy.get('mode', 'task_only') == 'task_only')
