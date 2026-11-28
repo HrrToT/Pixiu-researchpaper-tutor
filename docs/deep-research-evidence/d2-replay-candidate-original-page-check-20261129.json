@@ -77,5 +77,77 @@
   "productionWrites": 0,
   "independentVerificationCompleted": false,
   "published": false,
-  "boundary": "Project-local fact check using the original PDF pages. No report content, excerpts or proposal files were transmitted. Independent semantic verification and whole-answer release audit are still pending."
+  "boundary": "Project-local fact check using the original PDF pages. No report content, excerpts or proposal files were transmitted. Independent semantic verification and whole-answer release audit are still pending.",
+  "additionalSourceAudit": {
+    "scope": "The five cited claims previously carried over from the historical accepted set were also checked against the exact local PDFs. The earlier six-claim audit remains separate.",
+    "runner": "tmp/verify-d2-replay-matched-numeric-example-20261129.py",
+    "runnerSha256": "b656dffa2b0449161afe943561a3f426b2f3bc22de237dffa723bc4ffe446071",
+    "checks": {
+      "cmp_0_0": {
+        "original3dgsPages": [
+          4,
+          11
+        ],
+        "finding": "Gaussian parameters, view-dependent SH and image projection are described in the method. Applying point-cloud compression is proposed future work."
+      },
+      "cmp_4_0": {
+        "original3dgsPages": [
+          11
+        ],
+        "finding": "The stated memory comparison is against previous point-based and NeRF methods. The coarse Gaussian artifact is from the Train example."
+      },
+      "cmp_6_0": {
+        "original3dgsPages": [
+          1,
+          8
+        ],
+        "finding": "Figure 1 supports the specific displayed rendering-speed comparison, subject to the reported A6000 hardware exception."
+      },
+      "cmp_conclusion_1": {
+        "original3dgsPages": [
+          11
+        ],
+        "lightGaussianPages": [
+          7
+        ],
+        "finding": "The recommendation compares new measurements under matched conditions. It distinguishes disk size from peak memory; rasterizer overhead and the latter paper's additional processing are supported."
+      },
+      "cmp_conclusion_2": {
+        "lightGaussianPages": [
+          6
+        ],
+        "finding": "Table 1 matches all ten bound cells within Mip-NeRF 360. The marked 3D-GS row was retrained on the same platform."
+      }
+    },
+    "numericExample": {
+      "dataset": "Mip-NeRF 360",
+      "table": "LightGaussian v6 Table 1, physical PDF page 6",
+      "metrics": [
+        "FPS",
+        "Size",
+        "PSNR",
+        "SSIM",
+        "LPIPS"
+      ],
+      "retrained3dgs": [
+        "144",
+        "782MB",
+        "27.40",
+        "0.813",
+        "0.217"
+      ],
+      "lightGaussian": [
+        "237",
+        "45MB",
+        "27.13",
+        "0.806",
+        "0.237"
+      ],
+      "exactMatchedBindings": 10
+    },
+    "totalCandidateClaimsCheckedLocallyAcrossBothAudits": 11,
+    "independentVerificationCompleted": false,
+    "published": false,
+    "modelCalls": 0
+  }
 }
