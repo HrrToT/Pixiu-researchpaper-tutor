@@ -220,6 +220,8 @@ def _input_digest(base, saved):
             scope['requireRecipeInitialization'] = True
         if saved.get('requireRecipeRenderDetails') is True:
             scope['requireRecipeRenderDetails'] = True
+        if saved.get('requireRecipeAlphaFixture') is True:
+            scope['requireRecipeAlphaFixture'] = True
     if saved.get('preserveSourceFacts') is True:
         scope['preserveSourceFacts'] = True
     if saved.get('omitLockedFactEvidence') is True:
@@ -288,7 +290,8 @@ def _apply_scoped(base, saved):
                 raise ValueError('Recipe repair modified unrelated training parameters')
         if any(issue['reason'] == 'shared_training_recipe_missing'
                for issue in detect(bound['proposal'], require_fit_recipe=True, require_initialization=require_initialization,
-                                   require_render_details=require_render_details)):
+                                   require_render_details=require_render_details,
+                                   require_alpha_fixture=saved.get('requireRecipeAlphaFixture') is True)):
             raise ValueError('Recipe repair did not establish a shared training recipe')
     if 'factRepairEvidenceAliases' in saved:
         scopes = saved['factRepairEvidenceAliases']
@@ -429,12 +432,12 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     fact_only = record.get(PATH_MARKER) in (2, 3, 4) and bool(paths) and all(
         'factId' in issue for issue in hard_issues)
     recipe_slots = []
-    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4)
+    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4, 5)
             and any(issue['reason'] == 'shared_training_recipe_missing' for issue in hard_issues)
             and all(issue['reason'] == 'shared_training_recipe_missing'
                     or record.get(PATH_MARKER) == 4 and issue.get('factId') in paths for issue in hard_issues)):
-        from services.deep_research.shared_experiment_protocol_checks import existing_recipe_slots
-        recipe_slots = existing_recipe_slots(proposal)
+        from services.deep_research import shared_experiment_protocol_checks as protocol
+        recipe_slots = protocol.existing_recipe_slots(proposal, allow_neutral=protocol.alpha_fixture_requested(record))
     scoped_fact_edit = fact_only or bool(recipe_slots and paths)
     if not fact_only and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4, 5):
         instructions = instructions.replace(
@@ -525,14 +528,20 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             'Use explicit proposed rules; do not invent a released implementation or claim paper adoption. '
             'Echo baseDigest and unresolved unchanged. Return only baseDigest, edits and unresolved.\n'
         )
-        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4):
+        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4, 5):
             supply['requireRecipeInitialization'] = True
             recipe_guidance = ('Also supply model_initialization: exact initial values, trainable opacity '
                                'activation, scale/covariance mapping and neighbor selection.\n' + recipe_guidance)
-        from services.deep_research.shared_experiment_protocol_checks import RENDER_GUIDANCE, render_details_requested
-        if render_details_requested(record):
+        if protocol.render_details_requested(record):
             supply['requireRecipeRenderDetails'] = True
-            recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + RENDER_GUIDANCE
+            render_guidance = protocol.RENDER_GUIDANCE
+            if protocol.alpha_fixture_requested(record):
+                supply['requireRecipeAlphaFixture'] = True
+                render_guidance = render_guidance.replace('render_test_vector: numeric inputs and expected outputs.',
+                                                          protocol.ALPHA_FIXTURE_GUIDANCE)
+                recipe_guidance = recipe_guidance.replace('Retain existing parameters verbatim.',
+                                                          'Retain unrelated parameters verbatim.')
+            recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)
         recipe_context = {'question': input_data['question']}
         if scoped_fact_edit:

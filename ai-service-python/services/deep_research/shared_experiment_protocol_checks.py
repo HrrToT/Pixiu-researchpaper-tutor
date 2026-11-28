@@ -1,5 +1,6 @@
 """Reject explicit contradictions before spending a scientific review call."""
 
+from fractions import Fraction
 import re
 
 MARKER = 'sharedExperimentProtocolPrecheckVersion'
@@ -12,6 +13,11 @@ RENDER_GUIDANCE = (
     'pixel_alpha_rule: kernel, clip and depth ties; sh_rgb_mapping: exact DC encode/decode; '
     'render_test_vector: numeric inputs and expected outputs.'
 )
+ALPHA_FIXTURE_GUIDANCE = (
+    'render_test_vector: alpha,fg,bg,out (0..1, up to 8 decimals). Check out=a*fg+(1-a)*bg within 1e-8; '
+    '0<a<1, fg differs from bg.'
+)
+_UNIT_DECIMAL = re.compile(r'[01](?:\.\d{1,8})?', re.ASCII)
 GAUSSIAN_RECIPE_GUIDANCE = (
     'Fits read a fixed persisted shared prep state. Choice params: fit_recipe_state (ID), model_initialization, '
     'training_loss, renderer_convention, sh_convention; or fit_implementation_pin (40/64 hex), fit_entrypoint, fit_config.\n'
@@ -47,7 +53,7 @@ _QUOTED_OR_REJECTED = re.compile(r'\b(?:not|never|incorrect\w*|wrong\w*|mislead\
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4, 5)
 
 
 def _gaussian_pruning_and_sh(record):
@@ -58,13 +64,17 @@ def _gaussian_pruning_and_sh(record):
 
 
 def render_details_requested(record):
-    return type(record.get(MARKER)) is int and record[MARKER] == 4 and _gaussian_pruning_and_sh(record)
+    return type(record.get(MARKER)) is int and record[MARKER] in (4, 5) and _gaussian_pruning_and_sh(record)
+
+
+def alpha_fixture_requested(record):
+    return record.get(MARKER) == 5 and render_details_requested(record)
 
 
 def fit_recipe_requested(record):
-    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4):
+    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4, 5):
         return False
-    if record[MARKER] in (3, 4) and _gaussian_pruning_and_sh(record):
+    if record[MARKER] in (3, 4, 5) and _gaussian_pruning_and_sh(record):
         return True
     from services.deep_research.experiment_protocol_sources import DENSIFICATION, roles
     return any(DENSIFICATION in roles(obligation, densification=True)
@@ -112,11 +122,12 @@ def _choice_parameters(step):
             if row['type'] == 'choice' and isinstance(row['value'], str) and row['value'].strip()}
 
 
-def _recipe_candidates(proposal, fits):
+def _recipe_candidates(proposal, fits, *, allow_neutral=False):
     common_reads = set.intersection(*(set(step['reads']) for step in fits))
     states = {row['id']: row for row in proposal['states']}
+    allowed_data_use = ('training', 'none') if allow_neutral else ('training',)
     for index, step in enumerate(proposal['steps']):
-        if (step['kind'], step['scope'], step['dataUse']) != ('prepare', 'shared', 'training'):
+        if (step['kind'], step['scope']) != ('prepare', 'shared') or step['dataUse'] not in allowed_data_use:
             continue
         candidates = [states[sid] for sid in step['creates'] if sid in common_reads
                       and states[sid]['fixed'] and states[sid]['persisted']
@@ -126,7 +137,7 @@ def _recipe_candidates(proposal, fits):
             yield index, step, candidates
 
 
-def existing_recipe_slots(proposal):
+def existing_recipe_slots(proposal, *, allow_neutral=False):
     """Find shared states which can carry the recipe without rewiring either fit."""
     fits = [step for step in proposal['steps'] if step['kind'] == 'fit' and step['dataUse'] == 'training']
     return [{
@@ -134,36 +145,59 @@ def existing_recipe_slots(proposal):
         'stepId': step['id'],
         'existingOperation': step['operation'],
         'stateChoices': [{k: state[k] for k in ('id', 'meaning', 'representation')} for state in candidates],
-    } for index, step, candidates in _recipe_candidates(proposal, fits)] if fits else []
+    } for index, step, candidates in _recipe_candidates(proposal, fits, allow_neutral=allow_neutral)] if fits else []
 
 
-def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_details=False):
+def _alpha_fixture_issue(raw):
+    terms = [part.strip() for part in raw.split(',')]
+    if len(terms) != 4 or not all(_UNIT_DECIMAL.fullmatch(part) for part in terms):
+        return 'invalid_alpha_fixture'
+    alpha, foreground, background, outcome = (Fraction(part) for part in terms)
+    if max(alpha, foreground, background, outcome) > 1:
+        return 'invalid_alpha_fixture'
+    if abs(outcome - (alpha * foreground + (1 - alpha) * background)) > Fraction(1, 10**8):
+        return 'alpha_fixture_output_mismatch'
+    if alpha in (0, 1) or foreground == background:
+        return 'alpha_fixture_has_no_blend'
+    return None
+
+
+def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_details=False,
+                      require_alpha_fixture=False):
     fits = [step for step in proposal['steps'] if step['kind'] == 'fit' and step['dataUse'] == 'training']
     if not fits:
         return None
     explicit_fields = (*_RECIPE_FIELDS, INITIALIZATION_FIELD) if require_initialization else _RECIPE_FIELDS
     if require_render_details:
         explicit_fields += RENDER_FIELDS
-    for _, step, candidates in _recipe_candidates(proposal, fits):
+    fixture_issue = None
+    for _, step, candidates in _recipe_candidates(proposal, fits, allow_neutral=require_alpha_fixture):
         fields = _choice_parameters(step)
         recipe = fields.get('fit_recipe_state')
         if recipe not in {row['id'] for row in candidates}:
             continue
-        if all(key in fields for key in explicit_fields):
-            return None
         if (all(key in fields for key in _PIN_FIELDS)
                 and _CONTENT_PIN.fullmatch(fields['fit_implementation_pin'])):
             return None
+        if all(key in fields for key in explicit_fields):
+            fixture_issue = _alpha_fixture_issue(fields['render_test_vector']) if require_alpha_fixture else None
+            if fixture_issue is None:
+                return None
     return {
         'path': '/steps', 'reason': 'shared_training_recipe_missing',
         'trainingFitStepIds': [step['id'] for step in fits],
         'explicitChoiceParameters': list(explicit_fields),
         'pinnedImplementationChoiceParameters': list(_PIN_FIELDS),
-        'binding': 'Create a fixed persisted shared state in training prep. Set fit_recipe_state to its ID; every training fit reads it.',
+        **({'renderFixtureIssue': fixture_issue} if fixture_issue else {}),
+        'binding': ('Create a fixed persisted shared state in training or data-free prep. '
+                    'Set fit_recipe_state to its ID; every training fit reads it.' if require_alpha_fixture else
+                    'Create a fixed persisted shared state in training prep. '
+                    'Set fit_recipe_state to its ID; every training fit reads it.'),
     }
 
 
-def detect(proposal, *, require_fit_recipe=False, require_initialization=False, require_render_details=False):
+def detect(proposal, *, require_fit_recipe=False, require_initialization=False, require_render_details=False,
+           require_alpha_fixture=False):
     """Flag explicit contradictions and missing execution bindings before scientific review."""
     data = proposal['data']
     split = _split_issue(data)
@@ -173,7 +207,8 @@ def detect(proposal, *, require_fit_recipe=False, require_initialization=False, 
         issues.append({'path': '/data/independentUnit', 'reason': 'paired_arm_is_not_independent_replicate'})
     if require_fit_recipe:
         recipe = _fit_recipe_issue(proposal, require_initialization=require_initialization,
-                                   require_render_details=require_render_details)
+                                   require_render_details=require_render_details or require_alpha_fixture,
+                                   require_alpha_fixture=require_alpha_fixture)
         if recipe:
             issues.append(recipe)
     return issues

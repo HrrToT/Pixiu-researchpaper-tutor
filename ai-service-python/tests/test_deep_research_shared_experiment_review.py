@@ -1222,6 +1222,27 @@ def test_training_fits_read_one_locked_recipe(variant):
     else:
         assert len(detailed) == 1 and 'render_test_vector' in detailed[0]['explicitChoiceParameters']
 
+    if variant == 'renderer':
+        p['steps'][0]['dataUse'] = 'none'
+        numeric = dict(require_fit_recipe=True, require_initialization=True, require_alpha_fixture=True)
+        assert detect(p, require_fit_recipe=True, require_render_details=True)
+        fixture = next(row for row in parameters if row['name'] == 'render_test_vector')
+        for value, reason in (
+            ('', None),
+            ('0.1,0,0,0.05', 'alpha_fixture_output_mismatch'),
+            ('0.5,0,0,0', 'alpha_fixture_has_no_blend'),
+            ('0.5,1,0,0.4', 'alpha_fixture_output_mismatch'),
+            ('0.5,NaN,0,0', 'invalid_alpha_fixture'),
+            ('0.5,1.1,0,0.55', 'invalid_alpha_fixture'),
+        ):
+            fixture['value'] = value
+            issue, = detect(p, **numeric)
+            assert issue.get('renderFixtureIssue') == reason
+        fixture['value'] = '0.5,1,0,0.5'
+        assert not detect(p, **numeric)
+        p['steps'][0]['dataUse'] = 'evaluation_prepare'
+        assert detect(p, **numeric)
+
 
 def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_affecting_other_fields():
     from services.deep_research import shared_experiment_protocol_checks as protocol
@@ -1240,6 +1261,9 @@ def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_
     assert protocol.RENDER_GUIDANCE not in instructions(current)
     assert protocol.RENDER_GUIDANCE in instructions(detailed)
     assert protocol.RENDER_GUIDANCE not in instructions({**detailed, 'question': 'Gaussian densification clone and split'})
+    numeric = {**detailed, protocol.MARKER: 5}
+    assert protocol.ALPHA_FIXTURE_GUIDANCE not in instructions(detailed)
+    assert protocol.ALPHA_FIXTURE_GUIDANCE in instructions(numeric)
 
 
 def test_densification_recipe_requirement_is_frozen_and_reaches_local_review():

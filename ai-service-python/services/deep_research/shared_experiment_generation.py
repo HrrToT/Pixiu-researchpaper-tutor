@@ -144,7 +144,7 @@ def fact_boundary_enabled(record):
 
 def instructions(record, *, required_domains=()):
     version = record.get(MARKER)
-    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4)
+    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4, 5)
                        and fit_protocol.fit_recipe_requested(record))
     if version in (5, 6, 7, 8):
         prompt = OWNED_STATES_INSTRUCTIONS.replace(
@@ -498,7 +498,11 @@ def instructions(record, *, required_domains=()):
             prompt = EVALUATION_PROTOCOL_GUIDANCE + prompt
         if record.get(EXPLICIT_SEMANTICS_MARKER) == 4:
             if gaussian_recipe and fit_protocol.render_details_requested(record):
-                prompt = fit_protocol.GAUSSIAN_RENDER_RECIPE_GUIDANCE + prompt
+                guidance = fit_protocol.GAUSSIAN_RENDER_RECIPE_GUIDANCE
+                if fit_protocol.alpha_fixture_requested(record):
+                    guidance = guidance.replace('render_test_vector: numeric inputs and expected outputs.',
+                                                fit_protocol.ALPHA_FIXTURE_GUIDANCE)
+                prompt = guidance + prompt
             elif gaussian_recipe:
                 prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt
             else:
