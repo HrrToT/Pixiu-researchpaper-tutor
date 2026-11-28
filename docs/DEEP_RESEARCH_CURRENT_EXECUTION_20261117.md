@@ -19,6 +19,8 @@
 
 `8b9712b0b` 在生成及修订请求中明确了评估工具的准备顺序和固定参照要求。原输入仍保留全部 15 条证据，31,550 字节。原草稿仍被两条检查拒绝，只修正相应依赖的离线夹具通过结构校验。真实复验中，这两条问题未重现，第一次科学审核指出渲染与球谐解码实现未充分固定。一次修订后 17 项检查全部通过，但修订把执行前提和证据边界继续列为未解决设计问题，最终仅保存「结论未定」，没有发布完整方案。此轮 11 次生成、1 次输入计数、74,431 Token，约 182 秒。 [离线回放](deep-research-evidence/d3-original-evaluation-preparation-replay-20261129.json) · [真实复验](deep-research-evidence/d3-original-evaluation-ready-real-20261129.json)
 
+截至评估准备修复 `8b9712b0b`，514 个模块的 10,827 项全量离线测试通过，保留 10,825 项基线用例，零失败、错误和跳过。 [全量回归](deep-research-evidence/research-d3-evaluation-preparation-full-20261129.json)
+
 ## 2026-11-27 外部全文解释复测
 
 RetrievalAttention v2 从空任务经系统代理发现并下载 16 页指定版本全文，文件哈希匹配，来源缓存未命中。附录导航修复后，最终答复覆盖 CPU 索引检索、GPU 保留开头和最近窗口、两侧局部结果的重新缩放，以及等价性仅适用于选中集合。逐条核对第 4、5、6、14 页，正文 252 字符，落入隔离发布表。实际消耗为 13 次模型调用、54,695 Token，用时 92 秒。该已知案例的开发复测通过，首次独立验收结论维持原状，应用工作区的下游发布仍待验证。 [联网与内容复查](deep-research-evidence/h3-retrievalattention-cold-complete-20261127.json)
