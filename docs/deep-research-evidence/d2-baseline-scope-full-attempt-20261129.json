@@ -101,6 +101,23 @@
     "modelCalls": 0,
     "scientificApproval": false
   },
+  "offlineAssembledCandidate": {
+    "historicalStageRepliesUsedAsFixtures": 3,
+    "identicalSynthesisInputs": 2,
+    "remainingFixtureUsedWithChangedPrompt": true,
+    "preservedCostAndRenderingProtocol": true,
+    "locallyAdmittedClaims": 11,
+    "claimBodiesMatchingPreviousAcceptedClaims": 5,
+    "newOrChangedClaimsNeedingIndependentReview": 6,
+    "reviewRequestBytes": [21905, 21169, 17095],
+    "wholeAnswerAuditRequestBytesIfAllClaimsPass": 32840,
+    "wholeAnswerAuditRequiresCountedAdmission": true,
+    "availableGenerationCalls": 6,
+    "availableTokens": 35992,
+    "aggregateTokenFitEstablished": false,
+    "modelCalls": 0,
+    "scientificApproval": false
+  },
   "scientificApproval": false,
   "independentHoldoutCredit": false,
   "productionPublicationVerified": false
