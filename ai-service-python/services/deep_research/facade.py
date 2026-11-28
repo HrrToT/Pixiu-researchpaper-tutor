@@ -399,7 +399,7 @@ class ResearchFacade:
                if self._comparison_cells_version == 1 and output_kind == 'paper_comparison' else {}),
             "comparisonStageAbstentionContractVersion": 1 if self._comparison_cells_version == 1 else 0,
             **({'comparisonPaperWordingContractVersion': 6, 'comparisonQualitativeTableFallbackContractVersion': 1,
-                'comparisonIterationTimingContractVersion': 1}
+                'comparisonIterationTimingContractVersion': 2}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             "comparisonExplorationContractVersion": 1 if self._comparison_cells_version == 1
@@ -1686,7 +1686,7 @@ class ResearchFacade:
                 **({'comparison_context':context} if context is not None else {}),
                 **({'comparison_baseline_scope':True} if record.get('comparisonPaperWordingContractVersion') == 6
                    and record.get('state', {}).get('outputKind') == 'paper_comparison' else {}),
-                **({'wrapped_iteration_units':True} if record.get('comparisonIterationTimingContractVersion') == 1 else {}),
+                **({'wrapped_iteration_units':True} if record.get('comparisonIterationTimingContractVersion') in (1, 2) else {}),
                 **({'bound_duration_spelling':True} if type(record.get('comparisonPlanningContractVersion')) is int
                    and record['comparisonPlanningContractVersion'] in (4,5,6)
                    and type(record.get('comparisonReviewBatchContractVersion')) is int

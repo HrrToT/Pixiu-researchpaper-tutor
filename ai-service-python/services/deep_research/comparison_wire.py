@@ -715,7 +715,7 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                     if wording_version in (4, 5, 6):
                         policy += ('For spherical harmonics, keep the number of bands separate from the highest degree. '
                                    'A band schedule is not a timing or cost measurement.\n')
-                    if record.get('comparisonIterationTimingContractVersion') == 1:
+                    if record.get('comparisonIterationTimingContractVersion') in (1, 2):
                         from services.deep_research.processing_cost_sources import iteration_timing_assignments
                         timing_ids = iteration_timing_assignments(plan)
                         for target in (target for paper in data['papers'] for target in paper['targets']):

@@ -254,6 +254,24 @@ def test_optional_speed_premise_requires_a_source_local_comparison_sentence():
     assert not preferred_speed_result(rows, [{**targets[0], 'question': '压缩机制'}], 'P2')
 
 
+def test_paper_speed_result_can_keep_its_permitted_evaluation_protocol():
+    from services.deep_research.comparison_joint_reports import preferred_speed_result
+
+    paper = {'source': 'P1', 'accessLevel': 'fulltext'}
+    rows = [
+        {**paper, 'evidenceId': 'result', 'quote': 'The method outperforms other approaches in rendering speed.'},
+        {**paper, 'evidenceId': 'sibling', 'quote': 'All evaluations are conducted on an A6000 GPU, except Method B.'},
+        {**paper, 'evidenceId': 'unassigned', 'quote': 'Results are measured on a GPU.'},
+        {**paper, 'source': 'P2', 'evidenceId': 'foreign', 'quote': 'Results are measured on a fast GPU.'},
+    ]
+    target = {'role': 'paper_cell', 'source': 'P1', 'question': '渲染速度',
+              'evidenceIds': ['result', 'sibling', 'foreign']}
+    assert preferred_speed_result(rows, [target], 'P1') == ('result',)
+    assert preferred_speed_result(rows, [target], 'P1', keep_reported_protocol=True) == ('result', 'sibling')
+    denied = {**target, 'evidenceIds': ['result', 'foreign']}
+    assert preferred_speed_result(rows, [denied], 'P1', keep_reported_protocol=True) == ('result',)
+
+
 def test_deployment_memory_context_stays_in_the_active_source_and_target_scope():
     from services.deep_research.comparison_joint_reports import deployment_memory_priority, preferred_deployment_memory_reads
     from services.deep_research.general_advice import has_device_memory_measurement

@@ -153,7 +153,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
     full_plan = plan_cells(requirements, sources, rows, **plan_options)
     all_targets = targets(full_plan)
     timing_ids = {}
-    if record.get('comparisonIterationTimingContractVersion') == 1:
+    if record.get('comparisonIterationTimingContractVersion') in (1, 2):
         from services.deep_research.processing_cost_sources import iteration_timing_assignments
         timing_ids = iteration_timing_assignments(full_plan)
     paper_subjects = paper_scopes(record, full_plan, all_targets, question=question)
@@ -245,10 +245,15 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                               *optional_pairs]
         if not include_joint and record.get('comparisonPdfPassageBoundaryVersion') == 2:
             from services.deep_research.comparison_joint_reports import preferred_speed_result
+            needs_timing = (record.get('comparisonIterationTimingContractVersion') == 2
+                            and any(target_id in timing_ids for target_id in target_ids))
             speed_result = preferred_speed_result(own, all_targets, scope,
-                direct_results=record.get('comparisonEvaluationProtocolVersion') in (10, 11))
+                direct_results=record.get('comparisonEvaluationProtocolVersion') in (10, 11),
+                keep_reported_protocol=needs_timing)
             if speed_result:
                 optional_pairs.append(speed_result)
+                if len(speed_result) > 1:
+                    optional_pairs.append(speed_result[:1])
         if not include_joint and original_evidence:
             local_targets = [target for target in all_targets if target['targetId'] in target_ids]
             definition = representation_definition(own, local_targets, original_evidence)

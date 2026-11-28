@@ -892,16 +892,26 @@ def retain_owned_speed_result(rows, candidates, record, query, pdf_id, content_h
     return [*rows[:replace], best, *rows[replace+1:]] if replace is not None else rows
 
 
-def preferred_speed_result(rows, targets, source, *, direct_results=False):
+def preferred_speed_result(rows, targets, source, *, direct_results=False, keep_reported_protocol=False):
     """Prefer a literal contrast before optional prose for a paper's speed row."""
-    if not any(target['role'] == 'paper_cell' and target['source'] == source
-               and _SPEED.search(target['question']) for target in targets):
+    speed_targets = [target for target in targets if target['role'] == 'paper_cell'
+                     and target['source'] == source and _SPEED.search(target['question'])]
+    if not speed_targets:
         return ()
     matching = [row for row in rows if row['source'] == source and row.get('accessLevel') == 'fulltext'
                 and not (row.get('tableData') or row.get('tableDataRef'))]
     best = max(matching, key=lambda r: rendered_speed_rank(r['quote'], direct_results=direct_results), default=None)
     if best and rendered_speed_rank(best['quote'], direct_results=direct_results):
-        return (best['evidenceId'],)
+        result = (best['evidenceId'],)
+        if keep_reported_protocol:
+            allowed = {eid for target in speed_targets if best['evidenceId'] in target['evidenceIds']
+                       for eid in target['evidenceIds']}
+            protocols = [row for row in matching if row['evidenceId'] in allowed
+                         and _evaluation_protocol_score(row['quote']) == 2]
+            if protocols:
+                protocol = min(protocols, key=lambda row: len(row['quote']))
+                return tuple(dict.fromkeys((*result, protocol['evidenceId'])))
+        return result
     return ()
 
 
