@@ -66,6 +66,7 @@ def compile_candidate(record, input_data, aliases):
     if assessment.get('complete') is not True or assessment.get('scientificApproval') is not True:
         raise DeepResearchError('shared_experiment_incomplete','方案尚有未通过或未解决的科学问题。')
     p = generation['boundProposal']['proposal']
+    current_report = record.get(PROVENANCE_REPORT_MARKER) == 2
     states = {s['id']:s for s in p['states']}
     factors = {f['id']:f for f in p['factors']}
     step_numbers = {s['id']:i+1 for i,s in enumerate(p['steps'])}
@@ -109,6 +110,9 @@ def compile_candidate(record, input_data, aliases):
                  'none':'不读取新数据'}
     asset_names = {row['id']: row['description'] for row in data['inputs']}
     shared_budget_starts = {}
+    shared_fit_positions = [i for i, step in enumerate(p['steps'], 1)
+                            if step['scope'] == 'shared' and step['kind'] == 'fit']
+    first_clone = min(step_numbers[step_id] for step_id in p['pairing']['cloneStepIds'])
     for i,step in enumerate(p['steps'],1):
         if step['factor'] is not None:
             factor = step['factor']; action = ('开启' if factor['level'] else '关闭')+factors[factor['id']]['label']+'，按上表操作'
@@ -127,6 +131,9 @@ def compile_candidate(record, input_data, aliases):
                 start = shared_budget_starts.setdefault(b['id'], i)
                 if start == i:
                     end = max(step_numbers[s['id']] for s in p['steps'] if s['budgetId'] == b['id'])
+                    if current_report:
+                        end = max([end, *(position for position in shared_fit_positions
+                                         if start <= position < first_clone)])
                     lines.append(f'   步骤 {start}–{end} 共用 {b["cap"]} 秒准备预算，连续计时。{b["stopRule"]}')
                 else:
                     lines.append(f'   沿用步骤 {start} 开始的准备计时。')
@@ -151,6 +158,13 @@ def compile_candidate(record, input_data, aliases):
     labels = {'A':'因素 A 平均主效应','B':'因素 B 平均主效应','interaction':'交互效应'}
     for contrast in p['analysis']['contrasts']:
         lines += ['- '+labels[contrast['kind']]+'：'+str(contrast['weights'])]
+    if current_report:
+        lines += [
+            '',
+            '用 L00、L10、L01、L11 表示四组损失。分别固定另一因素时，A 的效应为 L10 − L00 和 L11 − L01，'
+            'B 的效应为 L01 − L00 和 L11 − L10。每个因素的平均主效应是其两个条件效应的平均，'
+            '交互效应是两个条件效应之差（开启另一因素时减去关闭时）。',
+        ]
     lines += ['', p['analysis']['uncertainty'], '', p['analysis']['decisionRule'], '', '**解释边界：** '+p['analysis']['limitations']]
     if p['sourceFacts']:
         lines += ['', '## 论文依据', '']
@@ -158,7 +172,7 @@ def compile_candidate(record, input_data, aliases):
             refs=' '.join('['+str(citations[e]['number'])+'](#research-evidence-'+citations[e]['evidenceId']+')'
                           for e in fact['evidenceRefs'])
             lines += ['- '+fact['text']+' '+refs]
-        if record.get(PROVENANCE_REPORT_MARKER) == 1:
+        if record.get(PROVENANCE_REPORT_MARKER) in (1, 2):
             from services.deep_research.request_context import effective_question
             if note := optimizer_provenance(effective_question(record), p):
                 lines += ['', note]
