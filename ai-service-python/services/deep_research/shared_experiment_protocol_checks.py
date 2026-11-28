@@ -6,6 +6,16 @@ MARKER = 'sharedExperimentProtocolPrecheckVersion'
 _RECIPE_FIELDS = ('training_loss', 'renderer_convention', 'sh_convention')
 _PIN_FIELDS = ('fit_implementation_pin', 'fit_entrypoint', 'fit_config')
 RECIPE_PARAMETER_NAMES = frozenset(('fit_recipe_state', *_RECIPE_FIELDS, *_PIN_FIELDS))
+INITIALIZATION_FIELD = 'model_initialization'
+GAUSSIAN_RECIPE_GUIDANCE = (
+    'Fits read a fixed persisted shared prep state. Choice params: fit_recipe_state (ID), model_initialization, '
+    'training_loss, renderer_convention, sh_convention; or fit_implementation_pin (40/64 hex), fit_entrypoint, fit_config.\n'
+)
+_GAUSSIAN_PRUNING = re.compile(
+    r'高斯.{0,5}剪枝|剪枝.{0,5}高斯|\bgaussians?\b.{0,25}\bprun\w*\b|\bprun\w*\b.{0,25}\bgaussians?\b',
+    re.I,
+)
+_SPHERICAL_HARMONICS = re.compile(r'球谐|(?<![A-Za-z0-9])SH(?![A-Za-z0-9])|\bspherical harmonics\b', re.I)
 _CONTENT_PIN = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', re.I)
 
 _MODULO = re.compile(r'\bi\s*(?:mod\s*|%\s*)(\d{1,3})\s*={1,2}\s*(\d{1,3})\b', re.I)
@@ -27,12 +37,17 @@ _QUOTED_OR_REJECTED = re.compile(r'\b(?:not|never|incorrect\w*|wrong\w*|mislead\
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3)
 
 
 def fit_recipe_requested(record):
-    if type(record.get(MARKER)) is not int or record[MARKER] != 2:
+    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3):
         return False
+    if record[MARKER] == 3:
+        from services.deep_research.request_context import effective_question
+        question = effective_question(record)
+        if _GAUSSIAN_PRUNING.search(question) and _SPHERICAL_HARMONICS.search(question):
+            return True
     from services.deep_research.experiment_protocol_sources import DENSIFICATION, roles
     return any(DENSIFICATION in roles(obligation, densification=True)
                for item in record.get('state', {}).get('plan', [])
@@ -104,16 +119,17 @@ def existing_recipe_slots(proposal):
     } for index, step, candidates in _recipe_candidates(proposal, fits)] if fits else []
 
 
-def _fit_recipe_issue(proposal):
+def _fit_recipe_issue(proposal, *, require_initialization=False):
     fits = [step for step in proposal['steps'] if step['kind'] == 'fit' and step['dataUse'] == 'training']
     if not fits:
         return None
+    explicit_fields = (*_RECIPE_FIELDS, INITIALIZATION_FIELD) if require_initialization else _RECIPE_FIELDS
     for _, step, candidates in _recipe_candidates(proposal, fits):
         fields = _choice_parameters(step)
         recipe = fields.get('fit_recipe_state')
         if recipe not in {row['id'] for row in candidates}:
             continue
-        if all(key in fields for key in _RECIPE_FIELDS):
+        if all(key in fields for key in explicit_fields):
             return None
         if (all(key in fields for key in _PIN_FIELDS)
                 and _CONTENT_PIN.fullmatch(fields['fit_implementation_pin'])):
@@ -121,13 +137,13 @@ def _fit_recipe_issue(proposal):
     return {
         'path': '/steps', 'reason': 'shared_training_recipe_missing',
         'trainingFitStepIds': [step['id'] for step in fits],
-        'explicitChoiceParameters': list(_RECIPE_FIELDS),
+        'explicitChoiceParameters': list(explicit_fields),
         'pinnedImplementationChoiceParameters': list(_PIN_FIELDS),
         'binding': 'Create a fixed persisted shared state in training prep. Set fit_recipe_state to its ID; every training fit reads it.',
     }
 
 
-def detect(proposal, *, require_fit_recipe=False):
+def detect(proposal, *, require_fit_recipe=False, require_initialization=False):
     """Flag explicit contradictions and missing execution bindings before scientific review."""
     data = proposal['data']
     split = _split_issue(data)
@@ -136,7 +152,7 @@ def detect(proposal, *, require_fit_recipe=False):
     if _ARM_UNIT.search(unit) and not _QUOTED_OR_REJECTED.search(unit):
         issues.append({'path': '/data/independentUnit', 'reason': 'paired_arm_is_not_independent_replicate'})
     if require_fit_recipe:
-        recipe = _fit_recipe_issue(proposal)
+        recipe = _fit_recipe_issue(proposal, require_initialization=require_initialization)
         if recipe:
             issues.append(recipe)
     return issues

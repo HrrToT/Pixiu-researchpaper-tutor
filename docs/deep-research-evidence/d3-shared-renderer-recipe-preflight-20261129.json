@@ -1,0 +1,29 @@
+{
+  "case": "D3 original frozen four-arm experiment",
+  "archivedRunId": "dr_run_862f1a99722755ffa404697d7504d4ca",
+  "sourceRunSha256": "a01becbbb9ac5aa849c21ea1e9936b7834c9b24d24dcd4f72c559a6af114786c",
+  "change": "Apply the shared fit recipe precheck to Gaussian pruning and SH ablations. Explicit training recipes define initialization, renderer, SH and training loss. An immutable implementation pin remains an alternate path and requires independent review.",
+  "preflight": {
+    "protocolVersion": 3,
+    "archivedProtocolVersion": 2,
+    "oldInputBytes": 31673,
+    "newInputBytes": 31765,
+    "limitBytes": 32000,
+    "missingRecipeDetectedBeforeAnyScientificReview": true,
+    "scopedRevisionInputBytes": 3040,
+    "revisionPath": "/steps/1/operation/parameters",
+    "proposalOtherwiseIdentical": true,
+    "unrelatedArchitectureExcluded": true,
+    "oldRunUnchanged": true,
+    "newModelCalls": 0,
+    "scientificApproval": false
+  },
+  "regression": {
+    "focusedTestsPassed": 280
+  },
+  "artifact": {
+    "runner": "tmp/replay-d3-shared-renderer-recipe-20261129.py",
+    "sha256": "dc33138a54c2d069097765803ebc7b8936630b951feF2bab1fa9a69a72693304"
+  },
+  "boundary": "The archived generation is an offline fixture and the replacement fields are synthetic. The precheck proves the presence and shared binding of recipe fields, not that an experiment was executed or a recipe was scientifically approved."
+}

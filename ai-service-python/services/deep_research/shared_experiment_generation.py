@@ -9,6 +9,7 @@ import re
 
 from services.deep_research.contracts import DeepResearchError, digest
 from services.deep_research.metric_scope import SHARED_SCOPE_MARKER
+from services.deep_research import shared_experiment_protocol_checks as fit_protocol
 from services.deep_research.shared_experiment_plan import (
     EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
     NORMALIZATION_GUIDANCE, OPERATION_CAPACITY_MARKER, SHARED_PREFIT_WINDOW_MARKER, TRAINING_PROTOCOL_GUIDANCE,
@@ -143,6 +144,7 @@ def fact_boundary_enabled(record):
 
 def instructions(record, *, required_domains=()):
     version = record.get(MARKER)
+    gaussian_recipe = version == 8 and record.get(fit_protocol.MARKER) == 3 and fit_protocol.fit_recipe_requested(record)
     if version in (5, 6, 7, 8):
         prompt = OWNED_STATES_INSTRUCTIONS.replace(
             'Return one ordinary JSON object, no Markdown. No scientific approval or results.',
@@ -376,8 +378,7 @@ def instructions(record, *, required_domains=()):
                         'RGB-to-SH offsets/signs, position derivatives, zero-grad each backward and numerical tests. '
                         'Set numeric LR per trainable group and schedule. For Adam specify betas and epsilon. ',
                     )
-                from services.deep_research.shared_experiment_protocol_checks import fit_recipe_requested
-                if fit_recipe_requested(record):
+                if record.get(fit_protocol.MARKER) == 2 and fit_protocol.fit_recipe_requested(record):
                     execution = execution.replace(
                         'Share projection/support/blend, SH basis/view/bands, RGB-to-SH offsets/signs, position derivatives, '
                         'zero-grad each backward and numerical tests. Set numeric LR per trainable group and schedule. '
@@ -495,12 +496,20 @@ def instructions(record, *, required_domains=()):
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (2, 3):
             prompt = EVALUATION_PROTOCOL_GUIDANCE + prompt
         if record.get(EXPLICIT_SEMANTICS_MARKER) == 4:
-            prompt = TRAINING_PROTOCOL_GUIDANCE + prompt
+            if gaussian_recipe:
+                prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt
+            else:
+                prompt = TRAINING_PROTOCOL_GUIDANCE + prompt
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (3, 4):
             prompt = prompt.replace(
                 'Specify layout, shapes, axes, initial values, computations, controls and open prerequisites.',
                 'Map stored and math layouts both ways. Give shapes, axes, initial values, controls and prerequisites.',
             )
+            if gaussian_recipe:
+                prompt = prompt.replace(
+                    'Map stored and math layouts both ways. Give shapes, axes, initial values, controls and prerequisites.',
+                    'Map layouts, activation, covariance, projection/blend and SH basis. Fix initial values and controls.',
+                )
         if version == 8 and record.get('sharedExperimentDensificationExecutionVersion') in (14, 15):
             clock_rule = ('Shared prepare steps reference one "shared_preparation_total" wall cap, no reset. '
                           'Between those steps, shared training fit keeps its own optimizer-step cap. Null if unbudgeted.')

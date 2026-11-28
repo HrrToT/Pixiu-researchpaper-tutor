@@ -1166,7 +1166,7 @@ def test_protocol_checks_recognize_direct_chinese_assertions():
         'split_holdout_count_mismatch', 'paired_arm_is_not_independent_replicate']
 
 
-@pytest.mark.parametrize('variant', ['missing', 'explicit', 'pinned', 'floating', 'unread', 'mutable', 'duplicate'])
+@pytest.mark.parametrize('variant', ['missing', 'explicit', 'pinned', 'floating', 'unread', 'mutable', 'duplicate', 'initialized'])
 def test_training_fits_read_one_locked_recipe(variant):
     from services.deep_research.shared_experiment_protocol_checks import detect
 
@@ -1183,6 +1183,8 @@ def test_training_fits_read_one_locked_recipe(variant):
                            choice('sh_convention', 'Fixed real basis and viewing-direction convention')])
     if variant == 'duplicate':
         parameters.append(choice('training_loss', 'Mean squared RGB error'))
+    if variant == 'initialized':
+        parameters.append(choice('model_initialization', 'Fixed scales, covariance and opacity activation'))
     p = proposal()
     p['states'] = [{'id': 'recipe', 'fixed': variant != 'mutable', 'persisted': True, 'scope': 'shared',
                     'source': {'kind': 'step', 'id': 'prep'}}]
@@ -1195,12 +1197,32 @@ def test_training_fits_read_one_locked_recipe(variant):
     ]
     assert detect(p) == []
     issues = detect(p, require_fit_recipe=True)
-    if variant in ('explicit', 'pinned'):
+    if variant in ('explicit', 'pinned', 'initialized'):
         assert issues == []
     else:
         issue, = issues
         assert issue['reason'] == 'shared_training_recipe_missing'
         assert issue['trainingFitStepIds'] == ['prefit', 'arm_fit']
+    strict = detect(p, require_fit_recipe=True, require_initialization=True)
+    if variant in ('pinned', 'initialized'):
+        assert strict == []
+    else:
+        assert len(strict) == 1 and 'model_initialization' in strict[0]['explicitChoiceParameters']
+
+
+def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_affecting_other_fields():
+    from services.deep_research import shared_experiment_protocol_checks as protocol
+    from services.deep_research.shared_experiment_generation import MARKER, instructions
+    from services.deep_research.shared_experiment_plan import EXPLICIT_SEMANTICS_MARKER
+
+    question = '如何分别估计高斯剪枝与SH降阶造成的质量变化？'
+    before = {'question': question, MARKER: 8, EXPLICIT_SEMANTICS_MARKER: 4, protocol.MARKER: 2}
+    current = {**before, protocol.MARKER: 3}
+    assert not protocol.fit_recipe_requested(before)
+    assert protocol.fit_recipe_requested(current)
+    assert protocol.GAUSSIAN_RECIPE_GUIDANCE in instructions(current)
+    assert protocol.GAUSSIAN_RECIPE_GUIDANCE not in instructions(before)
+    assert not protocol.fit_recipe_requested({**current, 'question': '比较语言模型的两种低秩微调策略。'})
 
 
 def test_densification_recipe_requirement_is_frozen_and_reaches_local_review():
