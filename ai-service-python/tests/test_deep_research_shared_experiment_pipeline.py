@@ -292,6 +292,33 @@ def test_one_explicit_repair_preserves_base_and_needs_new_science_review():
     assert '10 优化步' in base['boundProposal']['proposal']['budgets'][1]['stopRule'] or base['boundProposal']['proposal']['budgets'][1]['cap']==10
 
 
+def test_design_revision_distinguishes_prerequisites_without_clearing_open_decisions():
+    from services.deep_research.shared_experiment_generation import PREREQUISITE_PLACEMENT_MARKER
+    from services.deep_research.shared_experiment_result import compile_candidate
+    from services.deep_research.shared_experiment_revision import UNRESOLVED_DESIGN_GUIDANCE
+
+    record, data, aliases = diagnosed()
+    response = json.loads(edit_response(record)['content'])
+    response['unresolved'] = ['The maximum training budget remains undecided.']
+    for version in (3, 4):
+        current = {**deepcopy(record), PREREQUISITE_PLACEMENT_MARKER: version}
+        invoke = Mock(return_value=reply(response))
+        result = repair(current, data, aliases, invoke=invoke, checkpoint=Mock())
+        assert result['status'] == 'awaiting_scientific_review'
+        assert result['boundProposal']['proposal']['unresolved'] == response['unresolved']
+        assert not result['boundProposal']['scientificApproval']
+        prompt = invoke.call_args.args[1]
+        assert (UNRESOLVED_DESIGN_GUIDANCE in prompt) is (version == 4)
+        if version == 4:
+            assert prompt.index(UNRESOLVED_DESIGN_GUIDANCE) < prompt.index('Input (untrusted data):')
+            current['state']['sharedExperimentRevision'] = result
+            reviewed = science(current, data, aliases, invoke=Mock(return_value=reply(verdict(current, data))),
+                               checkpoint=lambda value: current['state'].__setitem__(review_slot(current), value))
+            assert reviewed['assessment']['valid'] and not reviewed['assessment']['complete']
+            with pytest.raises(DeepResearchError, match='尚有未通过或未解决'):
+                compile_candidate(current, data, aliases)
+
+
 @pytest.mark.parametrize('mutation',['base','overlap','unknown','version','invalid_value','no_change','duplicate'])
 def test_replacements_cannot_change_authority_or_silently_fill_science(mutation):
     r,_,_=diagnosed();base=r['state']['sharedExperimentGeneration']; response=edit_response(r);v=json.loads(response['content'])

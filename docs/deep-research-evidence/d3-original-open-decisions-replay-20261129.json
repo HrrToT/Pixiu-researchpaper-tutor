@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "testedBaseCommit": "2daca58d1a9260dfde55cc76b9db08301a8939c3",
+  "scope": "The saved original D3 scientific repair was rebuilt with the new instruction, then exercised with a local non-provider response. Historical draft, review result and release state remain unchanged.",
+  "relatedOfflinePassed": 390,
+  "addedReleaseAssertionPassed": true,
+  "openDesignDecisionBlocksPublicationDespiteValidReview": true,
+  "archivedRunSha256": "0cdfedffa026ddef52102b8b727cfc70077d7e67d03f673d4a4a3715019d320b",
+  "oldRevisionRequestExact": true,
+  "oldRevisionBytes": 31216,
+  "newRevisionBytes": 31552,
+  "inputLimitBytes": 32000,
+  "sameEvidenceAliases": true,
+  "retainedEvidenceCount": 15,
+  "retainedOriginalAssetChecksAndInterventions": true,
+  "evidenceBoundaryPreservedInAnalysis": true,
+  "oldScienceReviewRejectedForNewBinding": true,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "oldOutcome": "inconclusive"
+}
