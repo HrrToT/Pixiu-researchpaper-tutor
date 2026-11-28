@@ -50,15 +50,15 @@ def descriptor_for(record, node, initialization_target='component', *, metadata_
     if node == SHARED_NODE and shared_enabled(record):
         if metadata_edits or revision_source_refs is not None or fit_edits:
             raise ValueError('Invalid shared proposal transport mode')
-        descriptor = shared_descriptor(record['experimentSharedPlanContractVersion'],
-                                       derive_pairing=record.get('sharedExperimentDerivedPairingVersion') == 1,
-                                       derive_analysis=record.get(DERIVED_ANALYSIS_MARKER) == 1,
-                                       evaluation_prepare=record.get(EVALUATION_PREPARATION_MARKER) == 1)
+        shared_format = shared_descriptor(record['experimentSharedPlanContractVersion'],
+                                          derive_pairing=record.get('sharedExperimentDerivedPairingVersion') == 1,
+                                          derive_analysis=record.get(DERIVED_ANALYSIS_MARKER) == 1,
+                                          evaluation_prepare=record.get(EVALUATION_PREPARATION_MARKER) == 1)
         if (record['experimentSharedPlanContractVersion'] == 8
                 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 1):
             from llm.openai_research import SHARED_EXPERIMENT_STRICT_FORMAT
-            descriptor['name'] = SHARED_EXPERIMENT_STRICT_FORMAT
-        return descriptor
+            shared_format['name'] = SHARED_EXPERIMENT_STRICT_FORMAT
+        return shared_format
     if node == 'review_experiment_shared' and shared_enabled(record):
         if metadata_edits or revision_source_refs is not None or fit_edits:
             raise ValueError('Invalid shared review transport mode')
