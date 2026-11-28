@@ -75,6 +75,11 @@ class AcademicAcquisition:
             # Editing the question cannot turn a pinned paper into topic search.
             candidates = (adapter.lookup(run_id, identities, limit=max(3, len(identities)))
                           if identities else adapter.discover(run_id, query, limit=3))
+            if not identities and len(candidates) > 1 and client.policy.allow_fulltext and isinstance(client, AcademicSourceClient):
+                request = client.discovery_request(query, limit=3)
+                search_query = request.get('search_query')
+                if search_query and search_query != query:
+                    candidates = _prioritize_topic_fulltext(candidates, search_query)
             if allow_fallback and adapter.discovery_outcomes[-1] != 'not_dispatched':
                 request_ids = identities or client.discovery_request(query, 3).get('id_list', '').split(',')
                 request_ids = [identity for identity in request_ids if identity]
@@ -234,6 +239,18 @@ def _reading_terms(query):
             'the', 'and', 'for', 'with', 'from', 'this', 'that', 'what',
             'which', 'how', 'does', 'are', 'its', 'all'}
     return set(re.findall(r'[a-z]{3,}', topic)) - stop
+
+
+def _prioritize_topic_fulltext(candidates, search_query):
+    """Spend PDF calls on direct title matches first, keeping provider order on ties."""
+    terms = _reading_terms(search_query)
+    patterns = [re.compile(r'\b' + term + r'(?:s|al|ally)?\b') for term in terms]
+
+    def title_coverage(candidate):
+        title = (candidate.get('title') or '').lower()
+        return sum(pattern.search(title) is not None for pattern in patterns)
+
+    return sorted(candidates, key=title_coverage, reverse=True)
 
 
 def _select_pages(pages, query, *, title=''):

@@ -68,6 +68,55 @@ def test_unavailable_fulltext_remains_abstract_without_fabricated_page(repo):
     assert again == sources and len(fixture.fetches) == 1
 
 
+@pytest.mark.parametrize(('query', 'expected'), [
+    ('Gaussian Splatting geometric radiance', '2403.17888v3'),
+    ('ti:"Gaussian Splatting"', '2407.09510v5'),
+])
+def test_plain_topic_uses_title_relevance_for_limited_fulltext_budget(repo, query, expected):
+    from services.deep_research_academic import AcademicPolicy, AcademicSourceClient
+
+    atom = b'''<feed xmlns="http://www.w3.org/2005/Atom">
+      <entry><id>https://arxiv.org/abs/2407.09510v5</id>
+        <title>3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods</title>
+        <summary>Survey of compression for geometric radiance fields.</summary></entry>
+      <entry><id>https://arxiv.org/abs/2403.17888v3</id>
+        <title>2D Gaussian Splatting for Geometrically Accurate Radiance Fields</title>
+        <summary>Geometry reconstruction with Gaussian splatting.</summary></entry>
+      <entry><id>https://arxiv.org/abs/2506.13508v1</id>
+        <title>Multiview Geometric Regularization of Gaussian Splatting for Accurate Radiance Fields</title>
+        <summary>Multiview Gaussian geometry regularization.</summary></entry>
+    </feed>'''
+    searches, fetches = [], []
+
+    def metadata(host, path, limit):
+        searches.append(path)
+        assert host == 'export.arxiv.org'
+        return 'application/atom+xml', atom
+
+    def fulltext(revision):
+        fetches.append(revision)
+        return {'accessLevel': 'fulltext', 'arxivId': revision, 'versionId': 'arxiv:' + revision,
+                'workId': 'arxiv:' + revision.rsplit('v', 1)[0], 'contentHash': 'b' * 64,
+                'pages': [{'page': 4, 'text': 'The geometry comes from multiple views.'}]}
+
+    client = AcademicSourceClient(AcademicPolicy(enabled=True, mode='external_only', allow_fulltext=True), metadata)
+    client.fetch_fulltext = fulltext
+    repo.create_run({'runId': 'limited', 'taskId': 't', 'question': 'public geometry topic',
+                     'sourcePolicy': {'mode': 'external_only'}, 'exactDiscoveryContractVersion': 2,
+                     'budget': {'maxFulltextFetches': 1}})
+    repo.begin_execution('limited')
+    acquire = AcademicAcquisition(repo, repo.complete_call, client_factory=lambda _: client)
+    target = [{'obligationId': 'geometry', 'query': query}]
+    rows = acquire('limited', target)
+    assert {r['versionId'] for r in rows if r['accessLevel'] == 'fulltext'} == {'arxiv:' + expected}
+    assert len({r['versionId'] for r in rows if r['accessLevel'] == 'abstract'}) == 2
+    assert all('page' not in r['location'] for r in rows if r['accessLevel'] == 'abstract')
+    assert acquire('limited', target) == rows
+    assert fetches == [expected] and len(searches) == 1
+    budget = repo.require_run('limited')['budget']
+    assert budget['externalSearches'] == budget['fulltextFetches'] == 1
+
+
 def test_one_external_work_can_support_multiple_obligations_without_refetch(repo):
     fixture = AcademicFixture()
     original_discover = fixture.discover
