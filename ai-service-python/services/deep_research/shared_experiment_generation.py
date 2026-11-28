@@ -144,7 +144,7 @@ def fact_boundary_enabled(record):
 
 def instructions(record, *, required_domains=()):
     version = record.get(MARKER)
-    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4, 5)
+    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4, 5, 6)
                        and fit_protocol.fit_recipe_requested(record))
     if version in (5, 6, 7, 8):
         prompt = OWNED_STATES_INSTRUCTIONS.replace(
@@ -502,6 +502,9 @@ def instructions(record, *, required_domains=()):
                 if fit_protocol.alpha_fixture_requested(record):
                     guidance = guidance.replace('render_test_vector: numeric inputs and expected outputs.',
                                                 fit_protocol.ALPHA_FIXTURE_GUIDANCE)
+                if fit_protocol.sparse_recipe_requested(record):
+                    prompt = prompt.replace('No proposed groups in sourceFacts.',
+                                            'No proposed groups or P/E aliases in sourceFacts.text.')
                 prompt = guidance + prompt
             elif gaussian_recipe:
                 prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt

@@ -1240,8 +1240,31 @@ def test_training_fits_read_one_locked_recipe(variant):
             assert issue.get('renderFixtureIssue') == reason
         fixture['value'] = '0.5,1,0,0.5'
         assert not detect(p, **numeric)
+        fixture['value'] = 'alpha=0.25,fg=0.8,bg=0.2,out=0.35'
+        assert detect(p, **numeric)
+        assert not detect(p, allow_labeled_alpha=True, **numeric)
+        fixture['value'] = 'alpha=0.25,fg=0.8,bg=0.2,out=0.3'
+        issue, = detect(p, allow_labeled_alpha=True, **numeric)
+        assert issue['renderFixtureIssue'] == 'alpha_fixture_output_mismatch'
+        fixture['value'] = 'alpha=0.25,fg=0.8,bg=0.2,out=0.35; extra prose'
+        issue, = detect(p, allow_labeled_alpha=True, **numeric)
+        assert issue['renderFixtureIssue'] == 'invalid_alpha_fixture'
         p['steps'][0]['dataUse'] = 'evaluation_prepare'
         assert detect(p, **numeric)
+
+
+def test_sparse_recipe_patch_preserves_original_settings_and_rejects_unrelated_parameters():
+    from services.deep_research.shared_experiment_revision import _apply_recipe_parameter_patch
+
+    original = [{'name': 'learning_rate', 'type': 'number', 'value': 0.01},
+                {'name': 'render_test_vector', 'type': 'choice', 'value': 'wrong'}]
+    new = {'name': 'render_test_vector', 'type': 'choice', 'value': '0.5,1,0,0.5'}
+    allowed = {'render_test_vector'}
+    assert _apply_recipe_parameter_patch(original, [new], allowed) == [original[0], new]
+    assert original[1]['value'] == 'wrong'
+    for patch in ([], [new, new], [original[0]], [{'name': 'fixed_controls', 'type': 'choice', 'value': 'new'}]):
+        with pytest.raises(ValueError):
+            _apply_recipe_parameter_patch(original, patch, allowed)
 
 
 def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_affecting_other_fields():

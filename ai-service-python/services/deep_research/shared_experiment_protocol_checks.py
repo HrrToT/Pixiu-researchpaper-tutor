@@ -53,7 +53,7 @@ _QUOTED_OR_REJECTED = re.compile(r'\b(?:not|never|incorrect\w*|wrong\w*|mislead\
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4, 5)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4, 5, 6)
 
 
 def _gaussian_pruning_and_sh(record):
@@ -64,17 +64,21 @@ def _gaussian_pruning_and_sh(record):
 
 
 def render_details_requested(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (4, 5) and _gaussian_pruning_and_sh(record)
+    return type(record.get(MARKER)) is int and record[MARKER] in (4, 5, 6) and _gaussian_pruning_and_sh(record)
 
 
 def alpha_fixture_requested(record):
-    return record.get(MARKER) == 5 and render_details_requested(record)
+    return record.get(MARKER) in (5, 6) and render_details_requested(record)
+
+
+def sparse_recipe_requested(record):
+    return record.get(MARKER) == 6 and alpha_fixture_requested(record)
 
 
 def fit_recipe_requested(record):
-    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4, 5):
+    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4, 5, 6):
         return False
-    if record[MARKER] in (3, 4, 5) and _gaussian_pruning_and_sh(record):
+    if record[MARKER] in (3, 4, 5, 6) and _gaussian_pruning_and_sh(record):
         return True
     from services.deep_research.experiment_protocol_sources import DENSIFICATION, roles
     return any(DENSIFICATION in roles(obligation, densification=True)
@@ -148,8 +152,13 @@ def existing_recipe_slots(proposal, *, allow_neutral=False):
     } for index, step, candidates in _recipe_candidates(proposal, fits, allow_neutral=allow_neutral)] if fits else []
 
 
-def _alpha_fixture_issue(raw):
+def _alpha_fixture_issue(raw, *, allow_labeled=False):
     terms = [part.strip() for part in raw.split(',')]
+    if allow_labeled and len(terms) == 4 and all('=' in term for term in terms):
+        pairs = [term.split('=', 1) for term in terms]
+        if [name.strip() for name, _ in pairs] != ['alpha', 'fg', 'bg', 'out']:
+            return 'invalid_alpha_fixture'
+        terms = [value.strip() for _, value in pairs]
     if len(terms) != 4 or not all(_UNIT_DECIMAL.fullmatch(part) for part in terms):
         return 'invalid_alpha_fixture'
     alpha, foreground, background, outcome = (Fraction(part) for part in terms)
@@ -163,7 +172,7 @@ def _alpha_fixture_issue(raw):
 
 
 def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_details=False,
-                      require_alpha_fixture=False):
+                      require_alpha_fixture=False, allow_labeled_alpha=False):
     fits = [step for step in proposal['steps'] if step['kind'] == 'fit' and step['dataUse'] == 'training']
     if not fits:
         return None
@@ -180,7 +189,8 @@ def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_
                 and _CONTENT_PIN.fullmatch(fields['fit_implementation_pin'])):
             return None
         if all(key in fields for key in explicit_fields):
-            fixture_issue = _alpha_fixture_issue(fields['render_test_vector']) if require_alpha_fixture else None
+            fixture_issue = (_alpha_fixture_issue(fields['render_test_vector'], allow_labeled=allow_labeled_alpha)
+                             if require_alpha_fixture else None)
             if fixture_issue is None:
                 return None
     return {
@@ -197,7 +207,7 @@ def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_
 
 
 def detect(proposal, *, require_fit_recipe=False, require_initialization=False, require_render_details=False,
-           require_alpha_fixture=False):
+           require_alpha_fixture=False, allow_labeled_alpha=False):
     """Flag explicit contradictions and missing execution bindings before scientific review."""
     data = proposal['data']
     split = _split_issue(data)
@@ -208,7 +218,7 @@ def detect(proposal, *, require_fit_recipe=False, require_initialization=False, 
     if require_fit_recipe:
         recipe = _fit_recipe_issue(proposal, require_initialization=require_initialization,
                                    require_render_details=require_render_details or require_alpha_fixture,
-                                   require_alpha_fixture=require_alpha_fixture)
+                                   require_alpha_fixture=require_alpha_fixture, allow_labeled_alpha=allow_labeled_alpha)
         if recipe:
             issues.append(recipe)
     return issues

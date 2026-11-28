@@ -152,8 +152,22 @@ def descriptor(record=None):
         'unresolved':_array(text,maximum=16)})}
 
 
+def _apply_recipe_parameter_patch(original, replacement, allowed_names):
+    if not isinstance(replacement, list) or not replacement:
+        raise ValueError('Recipe parameter patch must be a nonempty list')
+    updates = {}
+    for row in replacement:
+        if (not isinstance(row, dict) or row.keys() != {'name', 'type', 'value'}
+                or not isinstance(row['name'], str) or row['name'] not in allowed_names
+                or row['name'] in updates):
+            raise ValueError('Recipe parameter patch contains a duplicate or unrelated field')
+        updates[row['name']] = row
+    merged = [updates.pop(row['name'], row) for row in original]
+    return [*merged, *updates.values()]
+
+
 def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, identical_unresolved_echo=False,
-          empty_action_parameters=False):
+          empty_action_parameters=False, recipe_parameter_patches=None):
     from jsonschema import Draft202012Validator
     from services.deep_research.shared_experiment_review import _pointer
     if (not isinstance(response,dict) or response.get('finishReason',response.get('finish_reason'))!='stop'):
@@ -191,7 +205,11 @@ def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, ident
         parent_path,_,last=edit['path'].rpartition('/')
         parent=_pointer(result,parent_path) if parent_path else result
         key=int(last) if isinstance(parent,list) else last.replace('~1','/').replace('~0','~')
-        parent[key]=deepcopy(edit['value'])
+        replacement = edit['value']
+        if recipe_parameter_patches and edit['path'] in recipe_parameter_patches:
+            replacement = _apply_recipe_parameter_patch(
+                parent[key], replacement, recipe_parameter_patches[edit['path']])
+        parent[key]=deepcopy(replacement)
     # The root unresolved list is an explicit author choice, never silently cleared.
     result['unresolved']=deepcopy(edits['unresolved'])
     bound=base['boundProposal']
@@ -222,6 +240,8 @@ def _input_digest(base, saved):
             scope['requireRecipeRenderDetails'] = True
         if saved.get('requireRecipeAlphaFixture') is True:
             scope['requireRecipeAlphaFixture'] = True
+        if saved.get('sparseRecipeParameterEdits') is True:
+            scope['sparseRecipeParameterEdits'] = True
     if saved.get('preserveSourceFacts') is True:
         scope['preserveSourceFacts'] = True
     if saved.get('omitLockedFactEvidence') is True:
@@ -257,12 +277,27 @@ def _apply_scoped(base, saved):
     if omit_fact_evidence and saved.get('preserveSourceFacts') is not True:
         raise ValueError('Omitted fact quotations require locked source facts')
     allowed_paths = saved.get('allowedFactEditPaths')
+    recipe_paths = saved.get('allowedRecipePaths', [])
+    require_initialization = saved.get('requireRecipeInitialization') is True
+    require_render_details = saved.get('requireRecipeRenderDetails') is True
+    sparse_recipe = saved.get('sparseRecipeParameterEdits') is True
+    parameter_patches = None
     if 'allowedRecipePaths' in saved:
-        allowed_paths = [*(allowed_paths or []), *saved['allowedRecipePaths']]
+        from services.deep_research.shared_experiment_protocol_checks import (
+            INITIALIZATION_FIELD, RECIPE_PARAMETER_NAMES, RENDER_FIELDS, detect,
+        )
+        from services.deep_research.shared_experiment_review import _pointer
+        recipe_names = RECIPE_PARAMETER_NAMES | {INITIALIZATION_FIELD} if require_initialization else RECIPE_PARAMETER_NAMES
+        if require_render_details:
+            recipe_names |= set(RENDER_FIELDS)
+        allowed_paths = [*(allowed_paths or []), *recipe_paths]
+        if sparse_recipe:
+            parameter_patches = dict.fromkeys(recipe_paths, recipe_names)
     bound = apply(base, saved['response'], allowed_paths=allowed_paths,
                   evaluation_prepare=saved.get(EVALUATION_PREPARATION_MARKER) == 1,
                   identical_unresolved_echo=saved.get(BOUND_DIGEST_MARKER) in (2, 3),
-                  empty_action_parameters=saved.get(BOUND_DIGEST_MARKER) == 3)
+                  empty_action_parameters=saved.get(BOUND_DIGEST_MARKER) == 3,
+                  recipe_parameter_patches=parameter_patches)
     if (saved.get('preserveSourceFacts') is True
             and bound['proposal']['sourceFacts'] != base['boundProposal']['proposal']['sourceFacts']):
         raise ValueError('A design-only repair cannot change checked source facts')
@@ -271,19 +306,10 @@ def _apply_scoped(base, saved):
             for key, original in base['boundProposal']['proposal'].items() if key != 'unresolved'):
         raise UnchangedDesign('The revision only restates unresolved prerequisites')
     if 'allowedRecipePaths' in saved:
-        from services.deep_research.shared_experiment_protocol_checks import (
-            INITIALIZATION_FIELD, RECIPE_PARAMETER_NAMES, RENDER_FIELDS, detect,
-        )
-        from services.deep_research.shared_experiment_review import _pointer
-        require_initialization = saved.get('requireRecipeInitialization') is True
-        require_render_details = saved.get('requireRecipeRenderDetails') is True
-        recipe_names = RECIPE_PARAMETER_NAMES | {INITIALIZATION_FIELD} if require_initialization else RECIPE_PARAMETER_NAMES
-        if require_render_details:
-            recipe_names |= set(RENDER_FIELDS)
         def other_parameters(rows):
             return [row for row in rows if row['name'] not in recipe_names]
 
-        for path in saved['allowedRecipePaths']:
+        for path in recipe_paths:
             before = _pointer(base['boundProposal']['proposal'], path)
             after = _pointer(bound['proposal'], path)
             if other_parameters(before) != other_parameters(after):
@@ -291,7 +317,8 @@ def _apply_scoped(base, saved):
         if any(issue['reason'] == 'shared_training_recipe_missing'
                for issue in detect(bound['proposal'], require_fit_recipe=True, require_initialization=require_initialization,
                                    require_render_details=require_render_details,
-                                   require_alpha_fixture=saved.get('requireRecipeAlphaFixture') is True)):
+                                   require_alpha_fixture=saved.get('requireRecipeAlphaFixture') is True,
+                                   allow_labeled_alpha=sparse_recipe)):
             raise ValueError('Recipe repair did not establish a shared training recipe')
     if 'factRepairEvidenceAliases' in saved:
         scopes = saved['factRepairEvidenceAliases']
@@ -432,7 +459,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     fact_only = record.get(PATH_MARKER) in (2, 3, 4) and bool(paths) and all(
         'factId' in issue for issue in hard_issues)
     recipe_slots = []
-    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4, 5)
+    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4, 5, 6)
             and any(issue['reason'] == 'shared_training_recipe_missing' for issue in hard_issues)
             and all(issue['reason'] == 'shared_training_recipe_missing'
                     or record.get(PATH_MARKER) == 4 and issue.get('factId') in paths for issue in hard_issues)):
@@ -528,7 +555,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             'Use explicit proposed rules; do not invent a released implementation or claim paper adoption. '
             'Echo baseDigest and unresolved unchanged. Return only baseDigest, edits and unresolved.\n'
         )
-        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4, 5):
+        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4, 5, 6):
             supply['requireRecipeInitialization'] = True
             recipe_guidance = ('Also supply model_initialization: exact initial values, trainable opacity '
                                'activation, scale/covariance mapping and neighbor selection.\n' + recipe_guidance)
@@ -541,6 +568,11 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                                                           protocol.ALPHA_FIXTURE_GUIDANCE)
                 recipe_guidance = recipe_guidance.replace('Retain existing parameters verbatim.',
                                                           'Retain unrelated parameters verbatim.')
+            if protocol.sparse_recipe_requested(record):
+                supply['sparseRecipeParameterEdits'] = True
+                recipe_guidance = recipe_guidance.replace('Retain unrelated parameters verbatim. ', '').replace(
+                    'Replace one parameterPath with its full parameter array.',
+                    'At one parameterPath, send only changed named recipe parameters; the server keeps the rest.')
             recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)
         recipe_context = {'question': input_data['question']}
