@@ -6,7 +6,7 @@
 
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
-| D2 双论文比较 | 保存回执回放中，11 条论断通过本地检查，其中 5 条与已核验文本一致。 | 其余 6 条独立核验，随后确认完整审核请求可在既有预算内发送，并核对最终报告。 [比较回放](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) |
+| D2 双论文比较 | 保存回执回放中，11 条论断通过本地检查，其中 5 条与已核验文本一致。其余 6 条已本地回查两篇固定版本的 PDF 原页，核对表 1 的两个数据组及训练、额外处理与渲染各自的口径。 | 完成 6 条论断的独立核验，随后确认完整审核请求可在既有预算内发送，并核对最终报告。 [比较回放](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) · [原页核对](deep-research-evidence/d2-replay-candidate-original-page-check-20261129.json) |
 | D3 四组实验 | 原冻结题考查剪枝与 SH 降阶的交互。新增的原始 3DGS 克隆与分裂开发题验证了共享训练配方的预检和局部修订。 | 原冻结题仍需验收可执行干预、划分和效应定义。新增开发题的手写夹具通过本地检查，真实草稿还需完成科学审核。 [冻结题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [历史失败](deep-research-evidence/D3-config-v11-failure-20261013.json) · [共享配方回放](deep-research-evidence/d3-shared-training-recipe-admission-20261129.json) |
 | DR4 外部研究 | 同一次空材料开发运行从主题词发现三篇公开论文，实际下载一篇并取出 9 段可定位的全文，另两篇保留摘要。相同全文在隔离服务中完成加入任务和重启后读取。 | 部署容器和正式独立报告的发现、取证、生成与人工核对。 [真实取证](deep-research-evidence/dr4-topic-fulltext-live-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
 | DR5 交付与恢复 | 隔离浏览器实测编辑冲突、显式复核、版本保留与重启找回。当前候选从本地历史备份核对 103 个任务、365 个运行和 15 个暂停请求。 | 完整部署切换及回退，以及第 19 节规定的内容与独立验收。 [编辑冲突](deep-research-evidence/dr5-browser-concurrent-edits-20261129.json) · [恢复演练](deep-research-evidence/backup-restore-local-current-20261129.json) |
