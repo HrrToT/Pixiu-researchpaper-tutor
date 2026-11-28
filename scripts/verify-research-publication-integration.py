@@ -68,12 +68,12 @@ app.include_router(research_router, prefix='/api')
 @app.get('/probe')
 def probe():
     return {'isolated': True}
-server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=8193, log_level='error', access_log=False))
-thread = threading.Thread(target=server.run, daemon=True)
 session = requests.Session()
 base = 'http://127.0.0.1:8189/api'
-process = log = facade = None
+process = log = facade = server = thread = None
 proof = {'modelCalls': 0, 'productionWrites': 0, 'jarSha256': hashlib.sha256(jar.read_bytes()).hexdigest(),
+    'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
+    'verifierSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     'workerBoundary': 'Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future',
     'contentBoundary': 'Synthetic stored report, not a generated or scientifically accepted research answer'}
 
@@ -107,18 +107,37 @@ def prevent_graph(facade):
         return future
     facade._executor.submit = submit
 
-code = 1
-try:
-    facade = runtime.initialize_runtime(); prevent_graph(facade)
+
+def start_python():
+    global server, thread
+    server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=8193, log_level='error', access_log=False))
+    thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
     for _ in range(100):
         try:
             if session.get('http://127.0.0.1:8193/probe', timeout=1).status_code == 200:
-                break
+                return
         except requests.RequestException:
             time.sleep(.1)
-    else:
-        raise RuntimeError('Isolated Python HTTP server startup timeout')
+    raise RuntimeError('Isolated Python HTTP server startup timeout')
+
+
+def restart_python(*, enabled):
+    server.should_exit = True
+    thread.join(timeout=15)
+    assert not thread.is_alive(), 'Previous isolated Python listener did not stop'
+    runtime.shutdown_runtime()
+    os.environ['DEEP_RESEARCH_V2_ENABLED'] = 'true' if enabled else 'false'
+    facade = runtime.initialize_runtime()
+    prevent_graph(facade)
+    start_python()
+    return facade
+
+
+code = 1
+try:
+    facade = runtime.initialize_runtime(); prevent_graph(facade)
+    start_python()
     process, log = start_java(1)
     assert request('GET', '/task-workspaces') == []
     task = request('POST', '/task-workspaces', {'id': 'publication-integration', 'title': '合成发布验收任务',
@@ -126,6 +145,7 @@ try:
     start = {'requestId': 'synthetic-start', 'expectedTaskRevision': task['revision'], 'question': '合成发布测试，不执行研究生成',
         'sourcePolicy': {'mode': 'external_only'}, 'materialSelection': {'mode': 'external_only'},
         'budgetProfile': 'standard', 'outputKind': 'general'}
+    assert request('GET', '/task-workspaces/publication-integration/research/capabilities')['enabled'] is True
     started = request('POST', '/task-workspaces/publication-integration/research/start', start)
     rid = started['task']['runId']; record = facade._repo.require_run(rid)
     assert record['status'] == 'running'
@@ -173,24 +193,39 @@ try:
     proof.update(lostAckPersistedInJava=True,duplicateDeliveryDidNotChangeTask=True,publicationReplayedWithoutNewOutbox=True,
         userEditBetweenDeliveriesPreserved=True,originalAndProvenanceProtectedThroughHttp=True,
         taskRevision=saved['revision'],artifactCount=2,messageCount=1,runId=rid)
-    # Restart the production factory on the same isolated SQLite, keeping Java
-    # and the HTTP router running; the dispatcher continues by stored engine.
-    runtime.shutdown_runtime(); os.environ['DEEP_RESEARCH_V2_ENABLED'] = 'false'
-    facade = runtime.initialize_runtime(); prevent_graph(facade)
+    facade = restart_python(enabled=False)
     result = request('GET', f'/task-workspaces/publication-integration/research/{rid}')
     assert result['task']['report']['body'] == body
     assert result['task']['report']['versionId'] == 'synthetic-v1'
     assert 'continue' not in result['task']['allowedActions']
+    assert request('GET', '/task-workspaces/publication-integration/research/capabilities')['enabled'] is False
     current = request('GET', '/task-workspaces/publication-integration')
-    request('POST', '/task-workspaces/publication-integration/research/start',
-        {**start, 'requestId':'disabled-new', 'expectedTaskRevision':current['revision']}, status=503)
+    deferred = {**start, 'requestId':'disabled-new', 'expectedTaskRevision':current['revision']}
+    request('POST', '/task-workspaces/publication-integration/research/start', deferred, status=503)
+    assert request('GET', '/task-workspaces/publication-integration') == current
     assert len(facade._repo.list_runs()) == 1 and facade._repo.list_calls(rid) == []
     process.terminate(); process.wait(timeout=25); log.close(); process = log = None
     process, log = start_java(2)
     assert request('GET', '/task-workspaces/publication-integration') == current
     assert request('GET', f'/task-workspaces/publication-integration/research/{rid}')['task']['report']['body'] == body
+
+    facade = restart_python(enabled=True)
+    assert request('GET', '/task-workspaces/publication-integration/research/capabilities')['enabled'] is True
+    assert request('GET', '/task-workspaces/publication-integration') == current
+    start_path = '/task-workspaces/publication-integration/research/start'
+    child = request('POST', start_path, deferred)
+    child_id = child['task']['runId']
+    assert child_id != rid and request('POST', start_path, deferred)['task']['runId'] == child_id
+    assert len(facade._repo.list_runs()) == 2 and len(scheduled) == 2
+    assert all(not facade._repo.list_calls(run_id) for run_id in (rid, child_id))
+    assert not facade._repo.pending_publications()
+    assert request('GET', '/task-workspaces/publication-integration')['artifacts'] == current['artifacts']
+    assert request('GET', f'/task-workspaces/publication-integration/research/{rid}')['task']['report']['body'] == body
     assert blocked == []
     proof.update(pythonRollbackRestartReadVerified=True,newEntryDisabledThroughJava=True,javaRestartPersistenceVerified=True,
+        deniedStartPreservedWorkspace=True,reenabledStartReusedPreviouslyDeniedIntent=True,
+        duplicateReenabledStartDidNotCreateSecondRun=True,originalReportAndEditedArtifactPreservedAfterReenable=True,
+        reenabledRunId=child_id,
         persistedModelCalls=0,suppressedWorkerCount=len(scheduled))
     code = 0
 except Exception as error:
@@ -201,11 +236,12 @@ finally:
     if log is not None:
         log.close()
     runtime.shutdown_runtime()
-    server.should_exit = True
-    if thread.is_alive():
+    if server is not None:
+        server.should_exit = True
+    if thread is not None and thread.is_alive():
         thread.join(timeout=15)
     requests.Session.send, requests.Session.__init__ = original_send, original_init
-    proof.update(exitCode=code,pythonHttpStopped=not thread.is_alive(),javaStopped=process is None or process.poll() is not None,
+    proof.update(exitCode=code,pythonHttpStopped=thread is None or not thread.is_alive(),javaStopped=process is None or process.poll() is not None,
         blockedRequests=blocked,httpRequests=http_log)
     with (root/'docs/deep-research-evidence'/('publication-integration-'+args.run_id+'.json')).open('x',encoding='utf8') as out:
         json.dump(proof,out,ensure_ascii=False,indent=2)
