@@ -13,6 +13,7 @@ from llm.responses_transport import API_KEY
 logger = logging.getLogger(__name__)
 
 SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
+SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT = "shared_binary_factorial_strict_v2"
 
 
 def _shared_experiment_openai_schema(schema):
@@ -33,6 +34,26 @@ def _shared_experiment_openai_schema(schema):
             continue
         projected[keyword] = value
     return projected
+
+
+def _constrain_shared_preparation_budget(schema):
+    """Expose the existing cumulative preparation budget rule to constrained decoding."""
+    budgets = schema["properties"]["budgets"]
+    row = budgets["items"]
+    # Decode allocation before scope and matching, which depend on that choice.
+    properties = {name: value for name, value in row["properties"].items() if name != "allocation"}
+    budgets["items"] = {"anyOf": [
+        {**row, "properties": {"allocation": {"type": "string", "enum": ["single"]}, **properties}},
+        {**row, "properties": {
+            "allocation": {"type": "string", "enum": ["shared_preparation_total"]},
+            **properties,
+            "scope": {"type": "string", "enum": ["shared"]},
+            "unit": {"type": "string", "enum": ["wall_seconds"]},
+            "matching": {"type": "string", "enum": ["native"]},
+            "groups": {**properties["groups"], "maxItems": 0},
+            "cap": {"type": "number", "exclusiveMinimum": 0},
+        }},
+    ]}
 
 
 class OpenAIResearchLLM(CompletionHTTPClient):
@@ -118,9 +139,13 @@ class OpenAIResearchLLM(CompletionHTTPClient):
             format_spec = payload["text"]["format"]
             if format_spec == {"type": "json_object"}:
                 return payload
-            strict = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT
+            strict_budgets = format_spec["name"] == SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT
+            strict = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT or strict_budgets
             if strict:
-                format_spec = {**format_spec, "schema": _shared_experiment_openai_schema(format_spec["schema"])}
+                schema = _shared_experiment_openai_schema(format_spec["schema"])
+                if strict_budgets:
+                    _constrain_shared_preparation_budget(schema)
+                format_spec = {**format_spec, "schema": schema}
             effort = payload["reasoning"]["effort"]
             return {
                 "model": self.model,

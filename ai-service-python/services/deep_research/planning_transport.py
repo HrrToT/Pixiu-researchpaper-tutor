@@ -54,10 +54,11 @@ def descriptor_for(record, node, initialization_target='component', *, metadata_
                                           derive_pairing=record.get('sharedExperimentDerivedPairingVersion') == 1,
                                           derive_analysis=record.get(DERIVED_ANALYSIS_MARKER) == 1,
                                           evaluation_prepare=record.get(EVALUATION_PREPARATION_MARKER) == 1)
-        if (record['experimentSharedPlanContractVersion'] == 8
-                and record.get('sharedExperimentOpenAIStrictFormatVersion') == 1):
-            from llm.openai_research import SHARED_EXPERIMENT_STRICT_FORMAT
-            shared_format['name'] = SHARED_EXPERIMENT_STRICT_FORMAT
+        strict_version = record.get('sharedExperimentOpenAIStrictFormatVersion')
+        if record['experimentSharedPlanContractVersion'] == 8 and strict_version in (1, 2):
+            from llm.openai_research import SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT, SHARED_EXPERIMENT_STRICT_FORMAT
+            shared_format['name'] = (SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT if strict_version == 2
+                                     else SHARED_EXPERIMENT_STRICT_FORMAT)
         return shared_format
     if node == 'review_experiment_shared' and shared_enabled(record):
         if metadata_edits or revision_source_refs is not None or fit_edits:

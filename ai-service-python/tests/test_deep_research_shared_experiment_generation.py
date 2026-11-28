@@ -1001,6 +1001,30 @@ def test_new_openai_experiment_requires_complete_native_response_and_keeps_local
     assert 'if' in authoritative['properties']['steps']['items']
     assert authoritative['properties']['steps']['items']['properties']['reads']['uniqueItems']
 
+    next_descriptor = descriptor_for({**strict_record, 'sharedExperimentOpenAIStrictFormatVersion': 2}, NODE)
+    next_format = request_format(next_descriptor)
+    assert next_format['strict'] and next_descriptor['schema'] == authoritative
+    native_schema = next_format['schema']
+    Draft202012Validator.check_schema(native_schema)
+    assert len(json.dumps(native_schema, separators=(',', ':'))) <= len(json.dumps(
+        authoritative, separators=(',', ':')))
+    row = {'id': 'prep', 'unit': 'wall_seconds', 'cap': 2, 'scope': 'shared',
+           'groups': [], 'matching': 'native', 'stopRule': 'Stop on timeout',
+           'allocation': 'shared_preparation_total'}
+    previous_row = Draft202012Validator(projected).evolve(
+        schema=projected['properties']['budgets']['items'])
+    new_row = Draft202012Validator(native_schema).evolve(schema=native_schema['properties']['budgets']['items'])
+    assert previous_row.is_valid({**row, 'matching': 'equal'})
+    assert new_row.is_valid(row)
+    assert not new_row.is_valid({**row, 'matching': 'equal'})
+    assert not new_row.is_valid({**row, 'groups': ['00']})
+    assert not new_row.is_valid({**row, 'cap': 0})
+    assert not new_row.is_valid({**row, 'scope': 'arm'})
+    assert not new_row.is_valid({**row, 'unit': 'optimizer_steps'})
+    assert new_row.is_valid({**row, 'allocation': 'single', 'unit': 'optimizer_steps',
+                             'scope': 'arm', 'groups': ['00', '10', '01', '11'], 'matching': 'equal'})
+    assert request_format(frozen) == native
+
 
 def test_call_floor_counts_both_spent_pools_and_stops_without_waiving_reviews():
     r, data, aliases = context(); r['budget'].update(modelCalls=10, reservedModelCalls=3)
