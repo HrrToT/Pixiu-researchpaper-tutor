@@ -75,6 +75,21 @@
     "historicalAttemptUnchanged": true,
     "scientificApproval": false
   },
+  "offlineQualitativeFallbackReplay": {
+    "unchangedSynthesisInputs": 3,
+    "historicalResponsesReplayed": 3,
+    "recoveredPaperTargets": [
+      "table_2_1",
+      "table_3_1"
+    ],
+    "candidateClaims": 11,
+    "fallbackClaimsPassingLocalPrecheck": [
+      "cmp_5_0",
+      "cmp_7_0"
+    ],
+    "modelCalls": 0,
+    "scientificApproval": false
+  },
   "scientificApproval": false,
   "independentHoldoutCredit": false,
   "productionPublicationVerified": false
