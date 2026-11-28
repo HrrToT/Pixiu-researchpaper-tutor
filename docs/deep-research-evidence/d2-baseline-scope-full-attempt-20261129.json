@@ -90,6 +90,17 @@
     "modelCalls": 0,
     "scientificApproval": false
   },
+  "offlineIterationTimingReplay": {
+    "recoveredTarget": "table_1_0",
+    "figureEvidence": "ev_d8bb5417ddff6f831c4212ccb25712f60c24c4bb54d3a026db1282dc644f304c",
+    "previousHardFailure": "numeric_mismatch on 30,000 after PDF split iterations across lines",
+    "newCandidatePassedLocalPrecheck": true,
+    "paperStageInputBytes": 23988,
+    "paperStageInputByteLimit": 24000,
+    "otherPaperAndJointPromptsUnchanged": true,
+    "modelCalls": 0,
+    "scientificApproval": false
+  },
   "scientificApproval": false,
   "independentHoldoutCredit": false,
   "productionPublicationVerified": false
