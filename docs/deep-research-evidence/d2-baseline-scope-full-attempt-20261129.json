@@ -65,6 +65,16 @@
     "liveCountDispatched": false,
     "repairGenerationDispatched": false
   },
+  "offlineCrossPaperPublicationIdentityReplay": {
+    "target": "joint_ob3",
+    "previousAdmission": "stage_cross_paper_setting_owner",
+    "newAdmission": "compiled_unverified",
+    "retainedObservedSettings": 4,
+    "retainedCitations": 4,
+    "modelCalls": 0,
+    "historicalAttemptUnchanged": true,
+    "scientificApproval": false
+  },
   "scientificApproval": false,
   "independentHoldoutCredit": false,
   "productionPublicationVerified": false
