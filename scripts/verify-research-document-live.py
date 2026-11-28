@@ -13,11 +13,14 @@ TASK='isolated-shared-report';RUN='dr_run_synthetic_shared_report'
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run-id',required=True);args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-id', required=True)
+    parser.add_argument('--java', type=Path, default=ROOT/'tmp/jdk21-dr153/jdk-21.0.12.1+1/bin/java.exe')
+    parser.add_argument('--jar', type=Path, default=ROOT/'backend-java/target/backend-java-0.0.1-SNAPSHOT.jar')
+    args = parser.parse_args()
     if not args.run_id.replace('-','').isalnum():parser.error('Use a plain unique run id')
+    java, jar = args.java.resolve(strict=True), args.jar.resolve(strict=True)
     work=ROOT/'tmp'/args.run_id;work.mkdir(exist_ok=False)
-    java=ROOT/'tmp/jdk21-dr153/jdk-21.0.12.1+1/bin/java.exe'
-    jar=ROOT/'backend-java/target/backend-java-0.0.1-SNAPSHOT.jar'
     fixture=json.loads((ROOT/'frontend/src/components/__fixtures__/sharedExperimentReport.json').read_text(encoding='utf-8'))
     java_port,vite_port,upstream_port=8188,4275,8769
     for port in (java_port,vite_port,upstream_port):
