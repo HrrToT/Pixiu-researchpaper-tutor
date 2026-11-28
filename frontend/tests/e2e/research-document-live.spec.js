@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
 
 // Actual Java/H2 storage, synthetic loopback upstream, no research/model calls.
 test('published research survives browser edit, reload, original restore and stale write', async ({ page, request }, testInfo) => {
@@ -6,12 +7,21 @@ test('published research survives browser edit, reload, original restore and sta
   const base = process.env.PIXIU_ISOLATED_RESEARCH_URL;
   expect(base).toBe('http://127.0.0.1:8188');
   const taskPath = '/api/task-workspaces/isolated-shared-report';
+  const pdfId = process.env.PIXIU_ISOLATED_CITATION_PDF_ID;
+  const filePath = pdfId && `${taskPath}/materials/${pdfId}/file`;
   const read = async () => (await request.get(base + taskPath)).json();
   const initial = await read();
   const latest = task => task.artifacts.find(item => item.origin === 'latest');
   const machine = task => task.artifacts.find(item => item.origin === 'machine');
   const original = latest(initial).text;
   expect(machine(initial).text).toBe(original);
+  if (pdfId) {
+    expect(initial.paperIds).toContain(pdfId);
+    expect(latest(initial).sources[0].pdfId).toBe(pdfId);
+    const file = await request.get(base + filePath);
+    expect(file.status()).toBe(200);
+    expect(createHash('sha256').update(await file.body()).digest('hex') + '.pdf').toBe(pdfId);
+  }
   const unexpected = [], writes = [];
   await page.setViewportSize({ width: 1366, height: 768 });
   page.setDefaultTimeout(15000);
@@ -42,9 +52,21 @@ test('published research survives browser edit, reload, original restore and sta
   await expect(article.getByRole('columnheader', { name: '组别' })).toBeVisible();
   await article.getByRole('button', { name: /查看引用/ }).click();
   const citation = page.getByRole('dialog', { name: '引用依据' });
+  const openCitationPage = async (screenshot) => {
+    await expect(citation).toContainText('第 3 页');
+    await citation.getByRole('button', { name: '跳到引用页' }).click();
+    await expect(citation).toHaveCount(0);
+    await expect(page.getByRole('textbox', { name: '跳转到页码' })).toHaveValue('3');
+    await expect(page.getByText(/引用位于第 3 页.*页级定位/)).toBeVisible();
+    await expect(page.getByText('An exact public source statement.', { exact: true })).toBeVisible();
+    if (screenshot) await page.screenshot({ path: testInfo.outputPath(screenshot) });
+    await page.getByRole('button', { name: '返回成果' }).click();
+    await expect(article.getByRole('button', { name: /查看引用/ })).toBeVisible();
+  };
   await expect(citation).toContainText('An exact public source statement.');
   await page.screenshot({ path: testInfo.outputPath('exact-evidence.png') });
-  await page.keyboard.press('Escape');
+  if (pdfId) await openCitationPage('citation-page.png');
+  else await page.keyboard.press('Escape');
   await page.getByRole('heading', { level: 1, name: '实验方案（尚未执行）' }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('published-document.png') });
   await page.getByRole('button', { name: '编辑', exact: true }).click();
@@ -63,7 +85,8 @@ test('published research survives browser edit, reload, original restore and sta
   await expect(article).toContainText('我的补充：先核对实验资源。');
   await article.getByRole('button', { name: /查看引用/ }).click();
   await expect(citation).toContainText('An exact public source statement.');
-  await page.keyboard.press('Escape');
+  if (pdfId) await openCitationPage('citation-page-after-reload.png');
+  else await page.keyboard.press('Escape');
   await page.getByRole('button', { name: '成果更多操作' }).click();
   await page.getByRole('button', { name: '历史版本（1）' }).click();
   const history = page.getByRole('dialog', { name: '历史版本' });
