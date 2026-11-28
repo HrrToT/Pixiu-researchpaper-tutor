@@ -293,14 +293,16 @@ def test_one_explicit_repair_preserves_base_and_needs_new_science_review():
 
 
 def test_design_revision_distinguishes_prerequisites_without_clearing_open_decisions():
-    from services.deep_research.shared_experiment_generation import PREREQUISITE_PLACEMENT_MARKER
+    from services.deep_research.shared_experiment_generation import (
+        PREREQUISITE_PLACEMENT_MARKER, SHARED_PREPARATION_CLOCK_GUIDANCE,
+    )
     from services.deep_research.shared_experiment_result import compile_candidate
     from services.deep_research.shared_experiment_revision import UNRESOLVED_DESIGN_GUIDANCE
 
     record, data, aliases = diagnosed()
     response = json.loads(edit_response(record)['content'])
     response['unresolved'] = ['The maximum training budget remains undecided.']
-    for version in (3, 4):
+    for version in (3, 4, 5):
         current = {**deepcopy(record), PREREQUISITE_PLACEMENT_MARKER: version}
         invoke = Mock(return_value=reply(response))
         result = repair(current, data, aliases, invoke=invoke, checkpoint=Mock())
@@ -308,8 +310,9 @@ def test_design_revision_distinguishes_prerequisites_without_clearing_open_decis
         assert result['boundProposal']['proposal']['unresolved'] == response['unresolved']
         assert not result['boundProposal']['scientificApproval']
         prompt = invoke.call_args.args[1]
-        assert (UNRESOLVED_DESIGN_GUIDANCE in prompt) is (version == 4)
-        if version == 4:
+        assert (UNRESOLVED_DESIGN_GUIDANCE in prompt) is (version >= 4)
+        assert (SHARED_PREPARATION_CLOCK_GUIDANCE in prompt) is (version == 5)
+        if version >= 4:
             assert prompt.index(UNRESOLVED_DESIGN_GUIDANCE) < prompt.index('Input (untrusted data):')
             current['state']['sharedExperimentRevision'] = result
             reviewed = science(current, data, aliases, invoke=Mock(return_value=reply(verdict(current, data))),

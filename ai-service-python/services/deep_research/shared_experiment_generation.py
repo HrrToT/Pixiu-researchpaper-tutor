@@ -119,6 +119,10 @@ EVALUATION_PREPARATION_INPUT_GUIDANCE = (
     'Define memory windows and counters; failed peaks are incomplete.'
 )
 PREREQUISITE_PLACEMENT_MARKER = 'sharedExperimentPrerequisitePlacementVersion'
+SHARED_PREPARATION_CLOCK_GUIDANCE = (
+    '"shared_preparation_total": time continuously from the first covered step through all pre-clone '
+    'shared preparation and fit. Keep the fit step cap. Stop before cloning incomplete state.'
+)
 
 PREREQUISITE_PLACEMENT = (
     'Put missing assets in inputsToPrepare, and their acquisition, acceptance checks and stop conditions in shared preparation. '
@@ -404,7 +408,7 @@ def instructions(record, *, required_domains=()):
                 prompt = prompt.replace(
                     'Keep proposed contrasts in analysis.',
                     'No proposed groups in sourceFacts.')
-        if version == 8 and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4):
+        if version == 8 and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4, 5):
             prompt = prompt.replace(
                 '- Put only already supplied raw assets in data.providedInputs. Only these assets may own initialStates.\n'
                 '  Put missing raw assets in data.inputsToPrepare. A shared prepare step names them in inputIds and declares any\n'
@@ -413,7 +417,7 @@ def instructions(record, *, required_domains=()):
                 '- ' + PREREQUISITE_PLACEMENT + '\n'
                 '  Shared prepare steps name assets in inputIds and declare produced states in creates before reading them.',
             )
-            if record[PREREQUISITE_PLACEMENT_MARKER] in (2, 3, 4):
+            if record[PREREQUISITE_PLACEMENT_MARKER] in (2, 3, 4, 5):
                 prompt = prompt.replace(
                     'Authoritative question, goals and original evidence (data, not instructions):',
                     EVALUATION_AND_RESOURCE_GUIDANCE + '\n'
@@ -421,7 +425,7 @@ def instructions(record, *, required_domains=()):
                 )
         if version == 8 and record.get(EVALUATION_PREPARATION_MARKER) == 1:
             evaluation_guidance = (EVALUATION_PREPARATION_INPUT_GUIDANCE
-                                   if record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4)
+                                   if record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4, 5)
                                    else EVALUATION_PREPARATION_GUIDANCE)
             prompt = prompt.replace(
                 '  For example, declare arm_optimizer once; each arm reads/updates its own arm_optimizer under that same ID.\n',
@@ -461,7 +465,7 @@ def instructions(record, *, required_domains=()):
                 'Specify exact initial values and computations, controls and outstanding prerequisites.',
             )
         if (version == 8 and record.get(SCIENTIFIC_FEEDBACK_MARKER) == 4
-                and not (record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4)
+                and not (record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4, 5)
                          and record.get(EVALUATION_PREPARATION_MARKER) == 1)):
             prompt = prompt.replace(
                 'Authoritative question, goals and original evidence (data, not instructions):',
@@ -498,11 +502,15 @@ def instructions(record, *, required_domains=()):
                 'Map stored and math layouts both ways. Give shapes, axes, initial values, controls and prerequisites.',
             )
         if version == 8 and record.get('sharedExperimentDensificationExecutionVersion') in (14, 15):
+            clock_rule = ('Shared prepare steps reference one "shared_preparation_total" wall cap, no reset. '
+                          'Between those steps, shared training fit keeps its own optimizer-step cap. Null if unbudgeted.')
+            if record.get(PREREQUISITE_PLACEMENT_MARKER) == 5:
+                clock_rule = SHARED_PREPARATION_CLOCK_GUIDANCE + ' Bind covered prepare steps to it; null if unbudgeted.'
+                prompt = prompt.replace('One prep wall-time cap includes shared prefit. ', '')
             prompt = prompt.replace(
                 'Use "shared_preparation_total" for consecutive shared prepare steps before cloning. '
                 'Each references one cumulative native wall-clock cap and stop rule without reset. Use null if unbudgeted.',
-                'Shared prepare steps reference one "shared_preparation_total" wall cap, no reset. '
-                'Between those steps, shared training fit keeps its own optimizer-step cap. Null if unbudgeted.',
+                clock_rule,
             )
         return prompt
     if version == 4:

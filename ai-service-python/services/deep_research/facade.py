@@ -420,7 +420,7 @@ class ResearchFacade:
             **({"sharedExperimentOperationCapacityVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentEvaluationPreparationVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFinalAuditPacketVersion": 2} if shared_experiment_profile == 8 else {}),
-            **({"sharedExperimentPrerequisitePlacementVersion": 4} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentPrerequisitePlacementVersion": 5} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentScientificRepairVersion": 4} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentStopInvalidReviewBatchVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentEarlyDesignRepairVersion": 1} if shared_experiment_profile == 8 else {}),
