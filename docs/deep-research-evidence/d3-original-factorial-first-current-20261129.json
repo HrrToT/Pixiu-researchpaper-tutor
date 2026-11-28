@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "4d644910e87ec03e53fc60dbb7868c03a93a122a",
+  "scope": "One fresh real generation for the original D3 frozen two-paper development case, with the exact user question and empty starting evidence.",
+  "runId": "dr_run_80978153af2453b5863f5fad5952458d",
+  "sourcePolicy": {
+    "mode": "task_only"
+  },
+  "materialHashes": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11"
+  ],
+  "sharedProfile": 8,
+  "modelCalls": 6,
+  "providerUsageTokens": 29247,
+  "wallSeconds": 92.0,
+  "externalSearches": 0,
+  "status": "failed",
+  "errorCode": "invalid_shared_experiment_response",
+  "generationInputBytes": 31563,
+  "selectedEvidenceCount": 15,
+  "issues": [
+    {
+      "code": "plan.step_input_unavailable",
+      "path": "/steps/3/inputIds"
+    },
+    {
+      "code": "plan.evaluation_preparation_scope",
+      "path": "/steps/3"
+    }
+  ],
+  "diagnosis": "The evaluation preparation step references a registration asset before shared preparation makes it ready, and reads a mutable training state.",
+  "scientificReviewDispatched": false,
+  "automaticRetry": false,
+  "published": false,
+  "productionWrites": 0,
+  "independentAcceptance": false,
+  "artifacts": {
+    "tmp/openai-original-d3-factorial-20261129/intent.json": "9635bf7f172951887b1dc2db9a6b8dcc4d9cc595d3e2ee6ade3ccc959313cdc9",
+    "tmp/openai-original-d3-factorial-20261129/run.json": "ce6371a50952b2475a5b4b547a209036219a8429d9858c40b07a988fa3fd0fdd",
+    "tmp/openai-original-d3-factorial-20261129/calls.json": "cc324349bb8304ceb956f747b90008fb6d882c575846832719a6f4686ee5e018",
+    "tmp/openai-original-d3-factorial-20261129/result.json": "310fcd303a7bbc92feef124d728ee0745c51285a59e722b7a905ccf07ed1ca32",
+    "tmp/openai-original-d3-factorial-20261129/provider.jsonl": "da930fee8597ecad9c6899b4a6be64fbd6cac50f52639d42a63eaa6f8cd0ea33"
+  }
+}
