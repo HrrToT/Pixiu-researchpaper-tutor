@@ -7,9 +7,19 @@ _RECIPE_FIELDS = ('training_loss', 'renderer_convention', 'sh_convention')
 _PIN_FIELDS = ('fit_implementation_pin', 'fit_entrypoint', 'fit_config')
 RECIPE_PARAMETER_NAMES = frozenset(('fit_recipe_state', *_RECIPE_FIELDS, *_PIN_FIELDS))
 INITIALIZATION_FIELD = 'model_initialization'
+RENDER_FIELDS = ('pixel_alpha_rule', 'sh_rgb_mapping', 'render_test_vector')
+RENDER_GUIDANCE = (
+    'pixel_alpha_rule: kernel, clip and depth ties; sh_rgb_mapping: exact DC encode/decode; '
+    'render_test_vector: numeric inputs and expected outputs.'
+)
 GAUSSIAN_RECIPE_GUIDANCE = (
     'Fits read a fixed persisted shared prep state. Choice params: fit_recipe_state (ID), model_initialization, '
     'training_loss, renderer_convention, sh_convention; or fit_implementation_pin (40/64 hex), fit_entrypoint, fit_config.\n'
+)
+GAUSSIAN_RENDER_RECIPE_GUIDANCE = (
+    'All fits read fixed shared prep. Choice params: fit_recipe_state (ID); either model_initialization, '
+    'training_loss, renderer_convention, sh_convention, ' + RENDER_GUIDANCE
+    + ' Or fit_implementation_pin (40/64 hex), fit_entrypoint, fit_config.\n'
 )
 _GAUSSIAN_PRUNING = re.compile(
     r'高斯.{0,5}剪枝|剪枝.{0,5}高斯|\bgaussians?\b.{0,25}\bprun\w*\b|\bprun\w*\b.{0,25}\bgaussians?\b',
@@ -37,17 +47,25 @@ _QUOTED_OR_REJECTED = re.compile(r'\b(?:not|never|incorrect\w*|wrong\w*|mislead\
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4)
+
+
+def _gaussian_pruning_and_sh(record):
+    from services.deep_research.request_context import effective_question
+
+    question = effective_question(record)
+    return bool(_GAUSSIAN_PRUNING.search(question) and _SPHERICAL_HARMONICS.search(question))
+
+
+def render_details_requested(record):
+    return type(record.get(MARKER)) is int and record[MARKER] == 4 and _gaussian_pruning_and_sh(record)
 
 
 def fit_recipe_requested(record):
-    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3):
+    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4):
         return False
-    if record[MARKER] == 3:
-        from services.deep_research.request_context import effective_question
-        question = effective_question(record)
-        if _GAUSSIAN_PRUNING.search(question) and _SPHERICAL_HARMONICS.search(question):
-            return True
+    if record[MARKER] in (3, 4) and _gaussian_pruning_and_sh(record):
+        return True
     from services.deep_research.experiment_protocol_sources import DENSIFICATION, roles
     return any(DENSIFICATION in roles(obligation, densification=True)
                for item in record.get('state', {}).get('plan', [])
@@ -119,11 +137,13 @@ def existing_recipe_slots(proposal):
     } for index, step, candidates in _recipe_candidates(proposal, fits)] if fits else []
 
 
-def _fit_recipe_issue(proposal, *, require_initialization=False):
+def _fit_recipe_issue(proposal, *, require_initialization=False, require_render_details=False):
     fits = [step for step in proposal['steps'] if step['kind'] == 'fit' and step['dataUse'] == 'training']
     if not fits:
         return None
     explicit_fields = (*_RECIPE_FIELDS, INITIALIZATION_FIELD) if require_initialization else _RECIPE_FIELDS
+    if require_render_details:
+        explicit_fields += RENDER_FIELDS
     for _, step, candidates in _recipe_candidates(proposal, fits):
         fields = _choice_parameters(step)
         recipe = fields.get('fit_recipe_state')
@@ -143,7 +163,7 @@ def _fit_recipe_issue(proposal, *, require_initialization=False):
     }
 
 
-def detect(proposal, *, require_fit_recipe=False, require_initialization=False):
+def detect(proposal, *, require_fit_recipe=False, require_initialization=False, require_render_details=False):
     """Flag explicit contradictions and missing execution bindings before scientific review."""
     data = proposal['data']
     split = _split_issue(data)
@@ -152,7 +172,8 @@ def detect(proposal, *, require_fit_recipe=False, require_initialization=False):
     if _ARM_UNIT.search(unit) and not _QUOTED_OR_REJECTED.search(unit):
         issues.append({'path': '/data/independentUnit', 'reason': 'paired_arm_is_not_independent_replicate'})
     if require_fit_recipe:
-        recipe = _fit_recipe_issue(proposal, require_initialization=require_initialization)
+        recipe = _fit_recipe_issue(proposal, require_initialization=require_initialization,
+                                   require_render_details=require_render_details)
         if recipe:
             issues.append(recipe)
     return issues

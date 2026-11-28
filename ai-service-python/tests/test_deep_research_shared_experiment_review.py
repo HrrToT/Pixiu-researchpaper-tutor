@@ -1166,7 +1166,9 @@ def test_protocol_checks_recognize_direct_chinese_assertions():
         'split_holdout_count_mismatch', 'paired_arm_is_not_independent_replicate']
 
 
-@pytest.mark.parametrize('variant', ['missing', 'explicit', 'pinned', 'floating', 'unread', 'mutable', 'duplicate', 'initialized'])
+@pytest.mark.parametrize('variant', [
+    'missing', 'explicit', 'pinned', 'floating', 'unread', 'mutable', 'duplicate', 'initialized', 'renderer',
+])
 def test_training_fits_read_one_locked_recipe(variant):
     from services.deep_research.shared_experiment_protocol_checks import detect
 
@@ -1183,8 +1185,14 @@ def test_training_fits_read_one_locked_recipe(variant):
                            choice('sh_convention', 'Fixed real basis and viewing-direction convention')])
     if variant == 'duplicate':
         parameters.append(choice('training_loss', 'Mean squared RGB error'))
-    if variant == 'initialized':
+    if variant in ('initialized', 'renderer'):
         parameters.append(choice('model_initialization', 'Fixed scales, covariance and opacity activation'))
+    if variant == 'renderer':
+        parameters.extend([
+            choice('pixel_alpha_rule', 'Use the Gaussian kernel at pixel centers and stable ID on equal depth.'),
+            choice('sh_rgb_mapping', 'Encode and decode the DC term with the same coefficient and RGB offset.'),
+            choice('render_test_vector', 'A centered Gaussian of opacity 0.5 gives alpha 0.5 at the pixel center.'),
+        ])
     p = proposal()
     p['states'] = [{'id': 'recipe', 'fixed': variant != 'mutable', 'persisted': True, 'scope': 'shared',
                     'source': {'kind': 'step', 'id': 'prep'}}]
@@ -1197,17 +1205,22 @@ def test_training_fits_read_one_locked_recipe(variant):
     ]
     assert detect(p) == []
     issues = detect(p, require_fit_recipe=True)
-    if variant in ('explicit', 'pinned', 'initialized'):
+    if variant in ('explicit', 'pinned', 'initialized', 'renderer'):
         assert issues == []
     else:
         issue, = issues
         assert issue['reason'] == 'shared_training_recipe_missing'
         assert issue['trainingFitStepIds'] == ['prefit', 'arm_fit']
     strict = detect(p, require_fit_recipe=True, require_initialization=True)
-    if variant in ('pinned', 'initialized'):
+    if variant in ('pinned', 'initialized', 'renderer'):
         assert strict == []
     else:
         assert len(strict) == 1 and 'model_initialization' in strict[0]['explicitChoiceParameters']
+    detailed = detect(p, require_fit_recipe=True, require_initialization=True, require_render_details=True)
+    if variant in ('pinned', 'renderer'):
+        assert detailed == []
+    else:
+        assert len(detailed) == 1 and 'render_test_vector' in detailed[0]['explicitChoiceParameters']
 
 
 def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_affecting_other_fields():
@@ -1223,6 +1236,10 @@ def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_
     assert protocol.GAUSSIAN_RECIPE_GUIDANCE in instructions(current)
     assert protocol.GAUSSIAN_RECIPE_GUIDANCE not in instructions(before)
     assert not protocol.fit_recipe_requested({**current, 'question': '比较语言模型的两种低秩微调策略。'})
+    detailed = {**current, protocol.MARKER: 4}
+    assert protocol.RENDER_GUIDANCE not in instructions(current)
+    assert protocol.RENDER_GUIDANCE in instructions(detailed)
+    assert protocol.RENDER_GUIDANCE not in instructions({**detailed, 'question': 'Gaussian densification clone and split'})
 
 
 def test_densification_recipe_requirement_is_frozen_and_reaches_local_review():
