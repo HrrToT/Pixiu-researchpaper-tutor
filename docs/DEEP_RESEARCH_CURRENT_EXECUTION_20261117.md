@@ -13,6 +13,8 @@
 
 保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
+当前后端候选 `32290ac7a` 的全量离线复验覆盖 514 个模块，10,825 项全部通过，与基线用例逐项核对一致。失败、错误和跳过均为零，排除了 `live_llm` 用例。 [全量回归记录](deep-research-evidence/research-candidate-v5-full-native-20261129.json)
+
 ## 2026-11-27 外部全文解释复测
 
 RetrievalAttention v2 从空任务经系统代理发现并下载 16 页指定版本全文，文件哈希匹配，来源缓存未命中。附录导航修复后，最终答复覆盖 CPU 索引检索、GPU 保留开头和最近窗口、两侧局部结果的重新缩放，以及等价性仅适用于选中集合。逐条核对第 4、5、6、14 页，正文 252 字符，落入隔离发布表。实际消耗为 13 次模型调用、54,695 Token，用时 92 秒。该已知案例的开发复测通过，首次独立验收结论维持原状，应用工作区的下游发布仍待验证。 [联网与内容复查](deep-research-evidence/h3-retrievalattention-cold-complete-20261127.json)
