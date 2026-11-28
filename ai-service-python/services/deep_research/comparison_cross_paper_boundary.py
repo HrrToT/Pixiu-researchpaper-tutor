@@ -49,7 +49,7 @@ def explicitly_requests_cross_paper_speed(question):
 
 def scopes(record, plan, targets, *, question=None):
     version = record.get('comparisonCrossPaperBoundaryContractVersion')
-    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6, 7, 8, 9):
+    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
         return {}
     explicit_request = version >= 2 and explicitly_requests_cross_paper_speed(question)
     requirements = {row['obligationId']: row for row in plan.get('requirements', [])}
@@ -67,7 +67,7 @@ def scopes(record, plan, targets, *, question=None):
         # Role excerpts can be shorter than the user's requirement. Use only
         # this target's frozen question and criteria to recover its meaning.
         frozen_speed = False
-        if version in (3, 4, 5, 6, 7, 8, 9) and explicit_request:
+        if version >= 3 and explicit_request:
             criteria = requirements.get(oid, {}).get('completionCriteria', [])
             question_parts = [target['question'], *(row['requirement'] for row in criteria)]
             frozen_speed = any(explicitly_requests_cross_paper_speed(part) for part in question_parts)
@@ -77,8 +77,8 @@ def scopes(record, plan, targets, *, question=None):
 
 
 def compile_point(point, papers, sources, evidence_owners, *, setting_statements=False, cited_dataset_scope=False,
-                  isolate_method_summaries=False):
-    """Resolve model-selected publication aliases without inferring evidence or settings."""
+                  isolate_method_summaries=False, allow_publication_ids=False):
+    """Resolve a selected subject while requiring the same evidence ownership."""
     refs = point.get('evidenceRefs')
     if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
         raise ValueError('stage_cross_paper_evidence')
@@ -93,6 +93,17 @@ def compile_point(point, papers, sources, evidence_owners, *, setting_statements
     settings, limits = boundary['observedSettings'], boundary['notEstablished']
     if not isinstance(settings, list) or not isinstance(limits, list) or not limits:
         raise ValueError('stage_cross_paper_boundary')
+    aliases = {paper: paper for paper in papers}
+    if allow_publication_ids:
+        from services.deep_research.publication_identity import validated
+        publications = {}
+        for paper in papers:
+            source = sources[paper]
+            identity = validated(source.get('publicationIdentity'), source.get('versionId'))
+            if identity:
+                publications.setdefault(identity['displayId'], []).append(paper)
+        aliases.update({value: owners[0] for value, owners in publications.items()
+                        if len(owners) == 1 and value not in aliases})
     labels = {paper: source_display_title(sources[paper].get('title'), paper) for paper in papers}
     counts = Counter(labels.values())
     for paper, title in list(labels.items()):
@@ -101,9 +112,10 @@ def compile_point(point, papers, sources, evidence_owners, *, setting_statements
             labels[paper] = f'{title} ({publication.get("displayId") or paper})'
     resolved_settings = []
     for setting in settings:
-        paper = setting.get('subject') if isinstance(setting, dict) else None
+        subject = setting.get('subject') if isinstance(setting, dict) else None
+        paper = aliases.get(subject) if isinstance(subject, str) else None
         anchors = setting.get('evidenceRefs') if isinstance(setting, dict) else None
-        if (not isinstance(paper, str) or paper not in labels or not isinstance(anchors, list)
+        if (paper is None or not isinstance(anchors, list)
                 or any(not isinstance(ref, str) or ref not in refs or evidence_owners.get(ref) != paper for ref in anchors)):
             raise ValueError('stage_cross_paper_setting_owner')
         if setting_statements and set(setting) == {'subject', 'setting', 'evidenceRefs'}:
@@ -133,9 +145,10 @@ def compile_point(point, papers, sources, evidence_owners, *, setting_statements
     resolved_limits = []
     for limit in limits:
         subjects = limit.get('subjects') if isinstance(limit, dict) else None
+        resolved = ([aliases.get(subject) for subject in subjects]
+                    if isinstance(subjects, list) and all(isinstance(subject, str) for subject in subjects) else [])
         if (not isinstance(limit, dict) or limit.get('type') != 'comparison_evidence'
-                or not isinstance(subjects, list) or len(subjects) != len(papers)
-                or any(not isinstance(subject, str) for subject in subjects) or set(subjects) != set(papers)):
+                or len(resolved) != len(papers) or set(resolved) != set(papers)):
             raise ValueError('stage_cross_paper_subjects')
-        resolved_limits.append({**limit, 'subjects': [labels[paper] for paper in subjects]})
+        resolved_limits.append({**limit, 'subjects': [labels[paper] for paper in resolved]})
     return {**point, 'body': {'boundary': {'observedSettings': resolved_settings, 'notEstablished': resolved_limits}}}

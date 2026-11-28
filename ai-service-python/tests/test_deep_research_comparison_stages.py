@@ -323,6 +323,52 @@ def test_cross_paper_settings_keep_real_values_and_drop_only_explicit_unknowns(v
     assert compiled['evidenceRefs'] == point['evidenceRefs']
 
 
+@pytest.mark.parametrize(('defect', 'reason'), [
+    (None, None),
+    ('legacy', 'stage_cross_paper_setting_owner'),
+    ('wrong_revision', 'stage_cross_paper_setting_owner'),
+    ('wrong_hash', 'stage_cross_paper_setting_owner'),
+    ('wrong_owner', 'stage_cross_paper_setting_owner'),
+    ('duplicate_publication', 'stage_cross_paper_setting_owner'),
+    ('duplicate_subject', 'stage_cross_paper_subjects'),
+])
+def test_cross_paper_boundary_accepts_verified_publication_ids_without_changing_evidence(defect, reason):
+    from services.deep_research.comparison_cross_paper_boundary import compile_point
+    from services.deep_research.publication_identity import from_verified_pages
+
+    papers = ['P1', 'P2']
+    sources = {paper: {'title': f'Paper {i}', 'versionId': f'hash-{i}'}
+               for i, paper in enumerate(papers, 1)}
+    for i, paper in enumerate(papers, 1):
+        owner = sources[paper]
+        archive_id = '2403.00001' if defect == 'duplicate_publication' else f'2403.0000{i}'
+        owner['publicationIdentity'] = from_verified_pages(
+            {'contentHash': owner['versionId']}, [{'page': 1, 'text': f'arXiv:{archive_id}v1'}])
+    first = sources['P1']['publicationIdentity']['displayId']
+    if defect == 'wrong_revision':
+        first = first[:-1] + '2'
+    if defect == 'wrong_hash':
+        sources['P1']['versionId'] = 'different-copy'
+    owners = {'E1': 'P2', 'E2': 'P1'} if defect == 'wrong_owner' else {'E1': 'P1', 'E2': 'P2'}
+    other = 'P1' if defect == 'duplicate_subject' else 'P2'
+    point = {'evidenceRefs': ['E1', 'E2'], 'body': {'boundary': {
+        'observedSettings': [{'subject': first, 'attribute': 'GPU', 'value': 'A6000', 'evidenceRefs': ['E1']}],
+        'notEstablished': [{'type': 'comparison_evidence', 'subjects': [first, other], 'quantity': 'FPS'}],
+    }}}
+    original = deepcopy(point)
+    if reason:
+        with pytest.raises(ValueError, match=reason):
+            compile_point(point, papers, sources, owners, allow_publication_ids=defect != 'legacy')
+    else:
+        compiled = compile_point(point, papers, sources, owners, allow_publication_ids=True)
+        assert compiled['evidenceRefs'] == ['E1', 'E2']
+        setting, = compiled['body']['boundary']['observedSettings']
+        assert setting == {'subject': 'Paper 1', 'attribute': 'GPU', 'value': 'A6000', 'evidenceRefs': ['E1']}
+        limit, = compiled['body']['boundary']['notEstablished']
+        assert limit['subjects'] == ['Paper 1', 'Paper 2']
+    assert point == original
+
+
 def test_cited_dataset_scope_keeps_values_and_exact_setting_ownership():
     from services.deep_research.comparison_cross_paper_boundary import compile_point
 
