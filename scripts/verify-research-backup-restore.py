@@ -12,6 +12,8 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--java',required=True,type=Path)
 parser.add_argument('--jar',required=True,type=Path)
 parser.add_argument('--h2-backup',required=True,type=Path)
+parser.add_argument('--sqlite-backup',type=Path,
+                    help='Use a local verified SQLite backup without contacting Docker.')
 parser.add_argument('--baseline',required=True,type=Path)
 parser.add_argument('--run-id',required=True)
 args=parser.parse_args()
@@ -22,18 +24,28 @@ java,jar,h2=args.java.resolve(strict=True),args.jar.resolve(strict=True),args.h2
 baseline=json.loads(args.baseline.read_text(encoding='utf8'))
 for port in (8186,8195):
     with socket.socket() as s:assert s.connect_ex(('127.0.0.1',port))!=0,'Isolated port occupied'
-work.mkdir(exist_ok=False);(work/'db').mkdir()
 def sha(path):
     h=hashlib.sha256()
     with path.open('rb') as f:
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+expected=next(v['sha256'] for v in baseline['attestation']['sqliteBackups'] if v['file']=='research.sqlite3')
+sqlite_source=args.sqlite_backup.resolve(strict=True) if args.sqlite_backup else None
+if sqlite_source:
+    wal=sqlite_source.with_name(sqlite_source.name+'-wal')
+    if wal.exists() and wal.stat().st_size:
+        parser.error('Local SQLite backup must be a standalone snapshot without a nonempty WAL.')
+    if sha(sqlite_source)!=expected:
+        parser.error('Local SQLite backup SHA-256 does not match the baseline.')
+work.mkdir(exist_ok=False);(work/'db').mkdir()
 copied_h2=work/'db/academic_db.mv.db';shutil.copy2(h2,copied_h2)
 assert sha(copied_h2)==sha(h2)==baseline['java']['h2BackupSha256'].lower()
 sqlite_copy=work/'research.sqlite3'
-subprocess.run(['docker','cp','academic-dr-runtime:/research_data/backups/service-load-20261112/research.sqlite3',str(sqlite_copy)],check=True,capture_output=True)
-expected=next(v['sha256'] for v in baseline['attestation']['sqliteBackups'] if v['file']=='research.sqlite3')
+if sqlite_source:
+    shutil.copyfile(sqlite_source,sqlite_copy)
+else:
+    subprocess.run(['docker','cp','academic-dr-runtime:/research_data/backups/service-load-20261112/research.sqlite3',str(sqlite_copy)],check=True,capture_output=True)
 assert sha(sqlite_copy)==expected
 def database():
     db=sqlite3.connect('file:'+str(sqlite_copy)+'?mode=ro',uri=True);db.execute('PRAGMA query_only=ON')
@@ -73,6 +85,7 @@ server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8195,log_level='e
 thread=threading.Thread(target=server.run,daemon=True)
 session=requests.Session();process=log=None;code=1
 proof={'liveDatabasesReplaced':False,'productionWrites':0,'modelCalls':0,'h2BackupSha256':sha(h2),'sqliteBackupSha256':expected,
+ 'sqliteBackupInput':'local_verified_snapshot' if sqlite_source else 'container_backup_copy',
  'rollbackJarSha256':sha(jar),'pythonPolicy':'Current durable executor, original run contracts, rollout disabled',
  'boundary':'Backup restoration and isolated read compatibility; not live production rollback or research quality acceptance'}
 try:
@@ -127,6 +140,8 @@ try:
     assert {t['id']:digest(t) for t in final}==baseline['taskSha256']
     assert database()==baseline['research']['tables'] and blocked==[]
     assert sha(h2)==baseline['java']['h2BackupSha256'].lower()
+    if sqlite_source:
+        assert sha(sqlite_source)==expected
     proof.update(taskCount=len(tasks),runCount=len(identities),pausedUnknownCount=len(paused),allTasksPreserved=True,
         allResearchTablesPreserved=True,unknownRunsNotResumed=True,restoredReport=checked,blockedRequests=blocked)
     code=0

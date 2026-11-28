@@ -27,11 +27,15 @@
 
 ## 复现与边界
 
-可复用入口是 `scripts/verify-research-backup-restore.py`。需要运行中的现有Docker容器提供已记录备份、原H2备份文件、匹配的基线证明、Java及项目JAR；每次提供唯一run-id。脚本拒绝已有目录或占用端口，始终复制备份到新目录。
+可复用入口为 `scripts/verify-research-backup-restore.py`。准备原 H2 备份、匹配的基线证明、Java 和项目 JAR，每次使用唯一的 `run-id`。研究 SQLite 备份可从容器复制，也可通过 `--sqlite-backup` 提供已导出的本地文件。脚本验证本地备份的 SHA-256 与基线相同，并检查是否存在尚未合入备份的 WAL。恢复始终在新目录进行，端口已占用时退出。
 
 ```powershell
 .venv-refactor/Scripts/python.exe -X utf8 scripts/verify-research-backup-restore.py --java <java.exe路径> --jar <回退JAR路径> --h2-backup <H2备份路径> --baseline docs/deep-research-evidence/service-fixes-loaded-20261112.json --run-id <唯一标识>
 ```
+
+Docker 未运行时，在上述命令末尾追加 `--sqlite-backup <本地SQLite备份路径>`。
+
+2026-11-29 在 Docker 未运行时复验了本地恢复入口。使用当前候选 Java 及固定 Python 执行器打开同一份历史基线，103 个任务和 365 个研究运行核对一致，15 个待确认运行保持暂停。通过 Java 和 Python 的实际接口读取已发布报告，正文摘要与基线一致。另用哈希不匹配的文件验证，脚本在创建恢复目录前拒绝输入。此次验证覆盖本地备份读取和现有候选兼容性。 [当前候选恢复记录](deep-research-evidence/backup-restore-local-current-20261129.json)
 
 失败及成功证明分别是 `deep-research-evidence/backup-restore-verified-20261112.json`、`deep-research-evidence/backup-restore-streamed-20261112.json`。副本、SQLite与Java日志在对应tmp目录，不纳入Git。
 
