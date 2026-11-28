@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "1bfd8fb36ae5698b6623da9c3b961c0a614f49b2",
+  "javaMainSourceTree": "e799c29aa2b34e6bf9f552977b349712b595cb9f",
+  "javaJarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "pythonSourceArchiveCommit": "02c9a1303858c99e72a5d85b45445c909d9a87fd",
+  "scope": "DR4 external source added to an isolated task and indexed through the real ingestion service.",
+  "arxivVersion": "2403.17888v3",
+  "pdfSha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7",
+  "source": "Stored rows and exact public PDF from the earlier tracked live acquisition in dr4-public-acquisition-and-material-replay-20261129.json.",
+  "testPath": [
+    "Workspace source file route returns the exact PDF",
+    "Java add-source route stores one material and dispatches parsing",
+    "A loopback forwarding route checks filename and hash and forwards the PDF to the ordinary Python POST /api/parse-pdf",
+    "GROBID produces TEI and the real Python RAG indexes material content",
+    "Java persists and exposes the parser response, then reads readiness from the same H2 database after restart"
+  ],
+  "result": {
+    "passed": true,
+    "observedProcessingStates": [
+      "parsing",
+      "ready"
+    ],
+    "indexedChunks": 121,
+    "outlineSections": 43,
+    "parseAiAnalysisStatus": "not_requested",
+    "indexingHandoffs": 1,
+    "duplicateAddReturnedSameMaterial": true,
+    "sourceAndMaterialReturnedSamePdf": true,
+    "unrelatedWorkspacePdfReadsReturned404": true,
+    "javaRestartRecoveredTaskAndPdf": true,
+    "javaRestartRecoveredIndexReadiness": true,
+    "modelCalls": 0,
+    "newExternalCalls": 0,
+    "productionWrites": 0,
+    "holdoutCredit": 0
+  },
+  "artifacts": {
+    "runner": "tmp/verify-dr4-real-material-20261129.py",
+    "runnerSha256": "c1e07321a8f1923928a136295ce82d409d026b0768ad0c70fbdf5e2ffdcaabaa",
+    "receipt": "tmp/publication-integration-dr4-actual-parser-20261129/receipt.json",
+    "receiptSha256": "18acdaf9dc898f434a5c76143771e768a07940c42a7aa4136ffb63b9d5a0b2b4"
+  },
+  "boundaries": [
+    "The external source was replayed from the prior real acquisition instead of being fetched again.",
+    "The forwarding route relayed the actual parse response rather than generating a readiness fixture. The loopback Java restart kept the Python parser and Chroma running.",
+    "The two temporary containers and their internal network were removed. No deployed service was switched."
+  ]
+}
