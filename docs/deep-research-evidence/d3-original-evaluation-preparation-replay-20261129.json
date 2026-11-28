@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "testedBaseCommit": "c2194d739235a6032dfaae9a084e89fc636b05c5",
+  "change": "For new shared experiment runs, prerequisite guidance v3 requires ready evaluation tools and fixed reference states.",
+  "verificationScope": "Two saved development inputs. The original D3 reply was replayed unchanged and then with a local structural fixture. Independent scientific review was not run.",
+  "relatedOfflinePassed": 389,
+  "otherD3InputBytes": 31900,
+  "archivedRunSha256": "ce6371a50952b2475a5b4b547a209036219a8429d9858c40b07a988fa3fd0fdd",
+  "oldRequestByteIdentical": true,
+  "oldInputBytes": 31563,
+  "newInputBytes": 31550,
+  "limitBytes": 32000,
+  "retainedEvidenceCount": 15,
+  "sameEvidence": true,
+  "originalErrors": [
+    "plan.evaluation_preparation_scope",
+    "plan.step_input_unavailable"
+  ],
+  "correctedFixtureStructuralIssues": [],
+  "injectedFaultsIndependentlyRejected": true,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false
+}

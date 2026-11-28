@@ -698,6 +698,20 @@ def test_generation_distinguishes_held_out_list_from_training_state():
     assert 'create them in evaluation_prepare, separate from training outputs' not in previous
 
 
+def test_new_evaluation_guidance_requires_ready_tools_and_fixed_references():
+    from services.deep_research.shared_experiment_generation import (
+        EVALUATION_PREPARATION_MARKER, PREREQUISITE_PLACEMENT_MARKER, instructions,
+    )
+
+    old = {MARKER: 8, EVALUATION_PREPARATION_MARKER: 1, PREREQUISITE_PLACEMENT_MARKER: 2}
+    current = {**old, PREREQUISITE_PLACEMENT_MARKER: 3}
+    prompt = instructions(current)
+    assert 'in an earlier shared prepare step' in prompt
+    assert 'never mutable model, optimizer or schedule state' in prompt
+    assert 'fixed test states for evaluation only' in prompt
+    assert 'in an earlier shared prepare step' not in instructions(old)
+
+
 def test_latest_design_requires_nonempty_splits_and_explicit_tensor_layout():
     from services.deep_research.shared_experiment_generation import EXECUTION_READINESS_MARKER, instructions
 
