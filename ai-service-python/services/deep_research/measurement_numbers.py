@@ -82,6 +82,7 @@ _THOUSANDS_OF_ITERATIONS = re.compile(
     r'(?<![A-Za-z0-9_.,$€£+\-])(?P<count>[1-9][0-9]{0,5}(?:\.[0-9]{1,3})?)k'
     r'(?=(?:\s*(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+|[、，和与或]\s*)'
     r'[1-9][0-9]{0,5}(?:\.[0-9]{1,3})?k)*(?:\s+iterations?\b|\s*(?:次\s*)?迭代))', re.I)
+_WRAPPED_ITERATION_UNIT = re.compile(r'\b(itera)[-\u00ad][ \t]*\r?\n[ \t]*(tions?)\b', re.I)
 _LISTED_ITERATION_COUNT = re.compile(r'(?<![\d.,])\d{1,9}(?:,\d{3}){0,2}\s*(?:步(?!长)|(?:次\s*)?迭代)')
 _LISTED_ITERATION_REFERENCE = re.compile(r'这(?P<count>两)项计数(?=\s*(?:相加|求和))')
 _CHINESE_COUNTS = re.compile(r'(?<![A-Za-z0-9_第零一二两三四五六七八九十百千万亿点.])'
@@ -339,6 +340,11 @@ def stepwise_quantity_view(text):
 
         text = pattern.sub(extract, text)
     return text, typed
+
+
+def unfold_iteration_unit(text):
+    """Join an iteration unit split at a physical PDF line break."""
+    return _WRAPPED_ITERATION_UNIT.sub(r'\1\2', text)
 
 
 def normalize_explicit_quantity_phrases(text, *, shared_range_scale=False, gaussian_replacement_counts=False,

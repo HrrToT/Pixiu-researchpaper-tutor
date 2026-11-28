@@ -222,6 +222,27 @@ def test_compact_iteration_counts_keep_the_reported_magnitude(quote, missing):
         checker.assert_called_once()
 
 
+@pytest.mark.parametrize(('unit', 'supported'), [
+    ('itera-\r\ntions', True),
+    ('itera-\n  tions', True),
+    ('itera- tions', False),
+    ('samples', False),
+])
+def test_comparison_pdf_wrap_keeps_iteration_quantity_and_original_citation(unit, supported):
+    quote = f'At 30K {unit} (∼35min), the background artifacts have been reduced.'
+    claim, evidence = setup('这一场景 30,000 次迭代约用 35 分钟。', quote)
+    review = Mock(return_value=[{'claimId': 'c', 'status': 'passed'}])
+    assert verify_claims([claim], [evidence], quantity_spelling_version=25)['rejected']
+    result = verify_claims([claim], [evidence], review, quantity_spelling_version=25,
+                           wrapped_iteration_units=True)
+    assert bool(result['accepted']) is supported
+    if supported:
+        assert review.call_args.args[1][0]['quote'] == quote
+    else:
+        assert result['rejected'][0]['missingReportedNumbers'] == ['3e4']
+        review.assert_not_called()
+
+
 @pytest.mark.parametrize('text,missing', [
     ('原始拟合使用7K和30K迭代两种配置。', []),
     ('原始拟合使用7K、30K次迭代。', []),

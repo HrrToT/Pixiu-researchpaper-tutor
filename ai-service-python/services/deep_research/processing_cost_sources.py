@@ -15,6 +15,9 @@ _AMOUNT=re.compile(r'\b\d[\d,.]*[kKmM]?\s*(?:iterations?|steps?|epochs?|seconds?
 _OWN=re.compile(r'\b(?:we|our)\b|我们|本文',re.I)
 _EXCLUDED=re.compile(r'related work|background|references|bibliography|\btable\b|相关工作|参考文献',re.I)
 _SCOPE=re.compile(r'\b(?:conditions?|limitations?|scope|ablat\w*|sensitiv\w*)\b|条件|边界|局限|消融|敏感',re.I)
+_ITERATION_TIMING = re.compile(
+    r'\b\d[\d,.]*\s*k?\s+iterations?\s*\(\s*(?:(?:approx\.?|about|roughly|~|∼|≈)\s*)?'
+    r'\d+(?:\.\d+)?\s*(?:ms|sec(?:onds?)?|s|min(?:utes?)?|h(?:ours?)?)\s*\)', re.I)
 
 
 def requested(text):
@@ -30,6 +33,36 @@ def enabled(record):
 def obligation_requested(obligation):
     return requested(' '.join(str(obligation.get(key,'')) for key in
                               ('question','searchQuery','requestExcerpt')))
+
+
+def iteration_timing_assignments(plan):
+    """Locate exact, paired iteration-and-duration quotes for the cost cell."""
+    from services.deep_research.comparison_wire import targets
+    from services.deep_research.measurement_numbers import unfold_iteration_unit
+
+    assignments = {}
+    cells = {cell['cellId']: cell for cell in plan['cells']}
+    for target in targets(plan):
+        if target['role'] != 'paper_cell':
+            continue
+        cell = cells[target['targetId']]
+        if not requested(cell.get('axisTitle', '')):
+            continue
+        choices = []
+        for eid in target['evidenceIds']:
+            row = plan['evidence'][eid]
+            if (row['source'] != target['source'] or row.get('accessLevel') != 'fulltext'
+                    or row.get('tableData') or row.get('tableDataRef')):
+                continue
+            quote = unfold_iteration_unit(row['quote'])
+            if re.search(r'^\s*Table (?:row|caption)\b', quote, re.I):
+                continue
+            count = len(_ITERATION_TIMING.findall(quote))
+            if count:
+                choices.append((count, -len(quote), eid))
+        if choices:
+            assignments[target['targetId']] = max(choices)[2]
+    return assignments
 
 
 def score(row):

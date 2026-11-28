@@ -715,6 +715,16 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                     if wording_version in (4, 5, 6):
                         policy += ('For spherical harmonics, keep the number of bands separate from the highest degree. '
                                    'A band schedule is not a timing or cost measurement.\n')
+                    if record.get('comparisonIterationTimingContractVersion') == 1:
+                        from services.deep_research.processing_cost_sources import iteration_timing_assignments
+                        timing_ids = iteration_timing_assignments(plan)
+                        for target in (target for paper in data['papers'] for target in paper['targets']):
+                            if target['targetId'] in timing_ids:
+                                target['iterationTimingEvidenceId'] = timing_ids[target['targetId']]
+                        if timing_ids:
+                            policy += ('Use iterationTimingEvidenceId for any figures from its paired training '
+                                       'iterations and durations. Cite that exact passage and keep its example '
+                                       'scope. Never convert a scene example into a training-time average.\n')
                 if any(compression_mapping_requested(dimension, include_operations=mechanism_version in (3, 4, 5, 6))
                        for dimension in dimensions):
                     policy += ('For compression, cite the operation itself, not only an ablation or codebook size. '

@@ -152,6 +152,10 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
         plan_options['standalone_memory_scope'] = True
     full_plan = plan_cells(requirements, sources, rows, **plan_options)
     all_targets = targets(full_plan)
+    timing_ids = {}
+    if record.get('comparisonIterationTimingContractVersion') == 1:
+        from services.deep_research.processing_cost_sources import iteration_timing_assignments
+        timing_ids = iteration_timing_assignments(full_plan)
     paper_subjects = paper_scopes(record, full_plan, all_targets, question=question)
     example_owner = benchmark_example_owner(record, full_plan)
     by_id = {r['evidenceId']: r for r in rows}
@@ -228,6 +232,8 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
         visible_protocols = known_protocols if include_joint else None
         optional_pairs = [(protocol['noteEvidenceId'], table_id)
                           for table_id, protocol in (visible_protocols or {}).items()]
+        if not include_joint:
+            optional_pairs.extend((timing_ids[target_id],) for target_id in target_ids if target_id in timing_ids)
         if not include_joint and wording_version in (5, 6) and example_owner:
             own_ids = {row['evidenceId'] for row in own}
             optional_pairs.extend((protocol['noteEvidenceId'], table_id)

@@ -941,6 +941,29 @@ def test_paper_wording_preserves_properties_and_protocol_exceptions_without_chan
         assert new['allowedEvidenceByTarget'] == old['allowedEvidenceByTarget']
 
 
+def test_paired_iteration_timing_is_local_to_the_cost_target():
+    run, plan, rows, aliases, bundles = fixture()
+    run.update(comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=4,
+               comparisonAuthoringContractVersion=16, comparisonJointReportsContractVersion=16,
+               comparisonPaperWordingContractVersion=6, comparisonMechanismReadContractVersion=6)
+    quote = 'At 30K itera-\r\ntions (∼35min), background artifacts were reduced in the shown scene.'
+    rows.append({'evidenceId': 'E3', 'source': 'P1', 'accessLevel': 'fulltext',
+                 'obligations': ['cost'], 'quote': quote})
+    aliases['E3'] = 'original-E3'
+    args = plan['requirements'], plan['sources'], rows, {}, bundles, aliases
+    previous = prepare(run, *args, merge_joint=False)
+    current = prepare({**run, 'comparisonIterationTimingContractVersion': 1}, *args, merge_joint=False)
+    own, other, joint = current['stages']
+    paper, = packet(own)['papers']
+    cited, = [target for target in paper['targets'] if target.get('iterationTimingEvidenceId')]
+    assert cited['question'] == '额外处理成本'
+    assert cited['iterationTimingEvidenceId'] == 'E3'
+    assert 'E3' in own['allowedEvidenceByTarget'][cited['targetId']]
+    assert next(e['quote'] for e in paper['evidence'] if e['evidenceId'] == 'E3') == quote
+    assert own['requiredEvidenceIds'] == previous['stages'][0]['requiredEvidenceIds']
+    assert other == previous['stages'][1] and joint == previous['stages'][2]
+
+
 def test_representation_priority_uses_only_complete_literal_definitions_for_the_assigned_goal():
     from services.deep_research.comparison_stage_inputs import representation_definition
 

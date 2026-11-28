@@ -139,7 +139,8 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                     comparison_embedded_measurements=False, bound_composite_cells=False,
                     bind_composite_revisions=False, named_revision_table=None, numeric_context=None,
                     cited_passage_scope=False, named_revision_question=None, test_image_sampling=False,
-                    dataset_scene_membership=False, comparison_baseline_scope=False) -> dict:
+                    dataset_scene_membership=False, comparison_baseline_scope=False,
+                    wrapped_iteration_units=False) -> dict:
     """Pure hard checks shared by publication and pre-classification edits.
 
     Candidates still require a separate semantic verdict; nothing is accepted
@@ -264,6 +265,9 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                 source_texts = [_MIP_NERF_360.sub('', text) for text in source_texts]
             if numeric_context:
                 source_texts.extend(text for item in support for text in numeric_context.get(item['evidenceId'], ()))
+            if wrapped_iteration_units:
+                from services.deep_research.measurement_numbers import unfold_iteration_unit
+                source_texts = [unfold_iteration_unit(text) for text in source_texts]
             if dataset_scene_membership:
                 # Membership says which dataset contains the scene. It does not
                 # report a count. A running article/page label supplies no count.
@@ -456,7 +460,8 @@ def verify_claims(claims: list[dict], evidence: list[dict],
                   complete_review_feedback=False,comparison_context=None,bound_duration_spelling=False,
                   comparison_embedded_measurements=False, bound_composite_cells=False,
                   bind_composite_revisions=False, named_revision_table=None, named_revision_question=None,
-                  record_deployment_review=False, comparison_baseline_scope=False) -> dict:
+                  record_deployment_review=False, comparison_baseline_scope=False,
+                  wrapped_iteration_units=False) -> dict:
     """Publish only after hard checks and an independent semantic verdict.
 
     Missing, malformed or duplicate model verdicts fail closed. A proposal or
@@ -478,6 +483,7 @@ def verify_claims(claims: list[dict], evidence: list[dict],
         **({'named_revision_question':named_revision_question} if named_revision_question else {}),
         **({'comparison_embedded_measurements':True} if comparison_embedded_measurements else {}),
         **({'comparison_baseline_scope':True} if comparison_baseline_scope else {}),
+        **({'wrapped_iteration_units':True} if wrapped_iteration_units else {}),
         **({'comparison_context':comparison_context} if comparison_context is not None else {}))
     candidates, rejected = checked['candidates'], checked['rejected']
     proposals = {"suggestion", "proposal", "hypothesis"}
