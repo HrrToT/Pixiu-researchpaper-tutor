@@ -591,7 +591,7 @@ class ResearchFacade:
             "recommendationRepairContractVersion": 1,
             "requestSemanticsContractVersion": 2,
             "answerPreservationContractVersion": 1,
-            "accessRequestProjectionContractVersion": 2,
+            "accessRequestProjectionContractVersion": 3,
             "compactionEditorContractVersion": 8,
             "auditSourceFieldsContractVersion": 4,
             "structuredOutputContractVersion": 15,

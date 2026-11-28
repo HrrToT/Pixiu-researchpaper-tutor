@@ -55,6 +55,27 @@
     "scientificAcceptance": false,
     "independentCredit": 0
   },
+  "offlineFollowUp": {
+    "scope": "Ordinary source-disclosure requests using 正文 and 摘要. Mixed scientific requirements keep their original review.",
+    "projectionVersion": 3,
+    "previousVersion": 2,
+    "focusedTestsPassed": 71,
+    "replayedHistoricalPlan": true,
+    "changedObligations": [
+      "acquired_material_type"
+    ],
+    "unchangedMechanismAndHistoryObligations": true,
+    "pinnedVersionPreserved": true,
+    "sourceDisclosureCanBindAcceptedCitations": true,
+    "sourceDisclosureCannotSatisfyScientificMechanism": true,
+    "oldProjectionUnchanged": true,
+    "modelCalls": 0,
+    "scientificAcceptance": false,
+    "replay": {
+      "path": "tmp/replay-h3-streaming-access-projection-20261129.py",
+      "sha256": "746de0966eeb1b16d9ccf86585d2038510bbE304a976c24e8e5ee077b376ae30"
+    }
+  },
   "artifacts": {
     "tmp/openai-h3-streaming-fresh-20261129/intent.json": "03752d8b8cfeb0f3088e1266f688803b43bb58b32b41ae6ae620e5aec55e77b3",
     "tmp/openai-h3-streaming-fresh-20261129/run.json": "c0d8599fea370e7bf84ddafa9f9597ab181ac38b46a3294d6ecfde7bf3320998",

@@ -7,10 +7,10 @@ _SCIENCE=re.compile(r'实验|机制|结果|性能|对比|比较|指标|数值|�
 
 def enabled(record):
     return (type(record.get('accessRequestProjectionContractVersion')) is int
-        and record['accessRequestProjectionContractVersion'] in (1,2))
+        and record['accessRequestProjectionContractVersion'] in (1,2,3))
 
 
-def project(plan,question, *, citation_access=False):
+def project(plan,question, *, citation_access=False, body_text_access=False):
     from services.deep_research.access_disclosure import access_only
     from services.deep_research.evidence_requirements import _outside_examples
     def is_access(text):
@@ -31,7 +31,7 @@ def project(plan,question, *, citation_access=False):
             if _SCIENCE.search(q) or _SCIENCE.search(description):continue
             if not (is_access(q) or re.search(r'实际.{0,8}(?:读到|阅读|获取|取得|获得|引用|依据)',q)):
                 continue
-            if not ('全文' in q and '摘要' in q):continue
+            if '摘要' not in q or not ('全文' in q or body_text_access and '正文' in q):continue
             grounded=False
             for layer in layers:
                 visible=_outside_examples(layer)

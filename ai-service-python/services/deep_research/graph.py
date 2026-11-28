@@ -504,7 +504,9 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
             from services.deep_research.access_request_projection import enabled as access_projection_enabled,project as project_access
             access_projection=[]
             if access_projection_enabled(record):
-                validated,access_projection=project_access(validated,question, **({'citation_access':True} if record['accessRequestProjectionContractVersion']==2 else {}))
+                version = record['accessRequestProjectionContractVersion']
+                validated,access_projection=project_access(validated, question,
+                    citation_access=version >= 2, body_text_access=version >= 3)
                 validated=validate_plan(validated)
                 validate_completion_criteria(validated,required=criteria_required)
 

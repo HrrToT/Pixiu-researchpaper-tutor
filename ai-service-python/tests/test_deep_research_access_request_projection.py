@@ -50,7 +50,7 @@ def test_unrequested_negated_quoted_or_explicit_additional_human_requirement_sta
     assert project(original,question)==(original,[])
 
 
-@pytest.mark.parametrize('version',[0,1])
+@pytest.mark.parametrize('version',[0,1,2,3])
 def test_projection_runs_in_plan_graph_only_for_new_contract(version):
     raw=plan();record={'question':EXCERPT,'materials':[{'materialId':'p'}],
         'accessRequestProjectionContractVersion':version,'state':{'outputKind':'direction_survey'}}
@@ -64,7 +64,7 @@ def test_projection_runs_in_plan_graph_only_for_new_contract(version):
     invoke.assert_called_once()
 
 
-@pytest.mark.parametrize('replacement',[None,True,0,3,'1'])
+@pytest.mark.parametrize('replacement',[None,True,0,2,'1'])
 def test_projection_contract_is_server_owned_and_immutable(tmp_path,replacement):
     from services.deep_research.repository import DeepResearchRepository
     from services.deep_research.facade import ResearchFacade
@@ -72,7 +72,7 @@ def test_projection_contract_is_server_owned_and_immutable(tmp_path,replacement)
     try:
         run,_=facade.create({'workspaceTaskId':'t','operationKey':'op','question':EXCERPT,'deferStart':True,
             'accessRequestProjectionContractVersion':replacement},start_async=False)
-        assert run['accessRequestProjectionContractVersion']==2
+        assert run['accessRequestProjectionContractVersion']==3
         with pytest.raises(ValueError,match='Immutable'):
             repo.update_run(run['runId'],lambda r:{**r,'accessRequestProjectionContractVersion':replacement})
     finally:facade.shutdown()
@@ -93,6 +93,23 @@ def test_citation_access_contract_keeps_original_excerpt_and_legacy_wire():
     assert audit[0]['requestExcerpt']==excerpt
     from services.deep_research.access_disclosure import access_requirements
     assert access_requirements(result)=={'a':{'overall':True,'criteria':{'access'}}}
+
+
+def test_body_text_or_abstract_is_a_display_requirement_without_replacing_science():
+    from services.deep_research.access_disclosure import access_requirements
+
+    excerpt = '本次实际取得的是摘要还是正文'
+    raw = plan('明确标注本次实际取得的是摘要或正文，不推断未取得的内容。')
+    item = raw[0]['obligations'][0]
+    item.update(question='核实并记录本次在线检索实际取得的是摘要还是正文。', requestExcerpt=excerpt)
+    question = '说明方法的作用。写明' + excerpt + '，用初学者能懂的话解释。'
+    assert project(raw, question, citation_access=True) == (raw, [])
+    projected, audit = project(raw, question, citation_access=True, body_text_access=True)
+    assert audit[0]['after']['question'] == excerpt
+    assert access_requirements(projected) == {'a': {'overall': True, 'criteria': {'access'}}}
+
+    item['completionCriteria'][0]['requirement'] += '并比较实验结果。'
+    assert project(raw, question, citation_access=True, body_text_access=True) == (raw, [])
 
 
 @pytest.mark.parametrize('extra',['并说明具体位置','并解释实验结果','并比较机制','并给出判断依据'])

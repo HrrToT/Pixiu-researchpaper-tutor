@@ -155,4 +155,13 @@ Access is derived from verified citations. Omit unrelated metrics, background an
         output += scope_guidance(record['scopeExpressionContractVersion']) + '\n'
     if compact_evidence_wire:
         output += SHORT_LEGEND + '\n'
+    if record.get('accessRequestProjectionContractVersion') == 3:
+        access_guidance = access_guidance.replace(
+            'or assert "I read the entire paper".',
+            'or speculate about whether the app fetched the cited text online.',
+        )
+        output = output.replace(
+            'Explain unfamiliar terms at first use; replace optional symbols with plain words.',
+            'For beginners, use plain words or briefly define each essential technical term at first use.',
+        )
     return output + access_guidance
