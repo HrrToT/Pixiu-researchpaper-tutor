@@ -1,0 +1,59 @@
+{
+  "gate": "DR5 isolated publication, editing and rollback",
+  "testedSourceCommit": "c1ccf7ffe532f009b5b9a55d4e5714da51d98d32",
+  "backendTree": "af100c3aebff863769dcc16ea9b79c312d5219ac",
+  "frontendTree": "6be0580b62b39f18923e946e850131156ef1a024",
+  "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "testData": "Synthetic report and fresh isolated H2 and SQLite files",
+  "serviceChecks": {
+    "lostAckPersistedInJava": true,
+    "duplicateDeliveryDidNotChangeTask": true,
+    "publicationReplayedWithoutNewOutbox": true,
+    "userEditBetweenDeliveriesPreserved": true,
+    "originalAndProvenanceProtectedThroughHttp": true,
+    "pythonRollbackRestartReadVerified": true,
+    "newEntryDisabledThroughJava": true,
+    "javaRestartPersistenceVerified": true
+  },
+  "browser": {
+    "passCount": 1,
+    "viewportCssPixels": [
+      1366,
+      768
+    ],
+    "assertions": [
+      "report reopened from task history",
+      "citation excerpt displayed before and after clearing browser storage",
+      "latest edit saved and original preserved",
+      "historical version restored",
+      "stale save returned 409",
+      "task content unchanged after isolated Java restart"
+    ]
+  },
+  "newModelCalls": 0,
+  "productionWrites": 0,
+  "productionRolloutVerified": false,
+  "scientificApproval": false,
+  "artifacts": {
+    "docs/deep-research-evidence/publication-integration-dr5-current-20261129.json": "a758f7b9be08f16f9894510076b410ba9c66ffd873e77b17188d73170850a1aa",
+    "tmp/dr5-browser-current-20261129/receipt.json": "32128229351d013750a56c86593b7bc37922d8561c5e51faab58a366de297827",
+    "tmp/dr5-browser-current-20261129/playwright.json": "fedb84597298a5a2b6b52e1fa425ebca9fc0d6df65992159e80e03f0acee577f",
+    "tmp/dr5-browser-current-20261129/browser/research-document-live-pub-b406b-nal-restore-and-stale-write/exact-evidence.png": "d27a1e0fb72e1f6102aa189fb275b60eb8452428059087b9ac848f9e91e5db24",
+    "tmp/dr5-browser-current-20261129/browser/research-document-live-pub-b406b-nal-restore-and-stale-write/published-document.png": "74348ddca8c38d81b4451ee62370858d8f4c99599c2443415fdc970bfa646373",
+    "tmp/dr5-delivery-java-20261129/target/surefire-reports/TEST-com.ai.assistant.backend_java.controller.TaskResearchArtifactOwnershipTest.xml": "a0f53ea608769720fb66d8fa3e798bc206d7e7245e2ae7d30b041a01a98e0d2a",
+    "tmp/dr5-delivery-java-20261129/target/surefire-reports/TEST-com.ai.assistant.backend_java.controller.TaskResearchV2ControllerTest.xml": "7a1a30d592675a88ba8bcf1e490f043d9f90addff87b14e1d720b899bb674a8d",
+    "tmp/dr5-delivery-java-20261129/target/surefire-reports/TEST-com.ai.assistant.backend_java.controller.TaskWorkspaceControllerTest.xml": "87b502aa15e1751f54455c61cc04308960e3191d2fee02354ecbaee577e2ae34",
+    "tmp/dr5-delivery-java-20261129/target/surefire-reports/TEST-com.ai.assistant.backend_java.service.TaskResearchReadProjectionTest.xml": "99a3aef56336a2b0171ac737da3a0bce16270f59d3b104279f2f2d127f69da83"
+  },
+  "javaRegression": {
+    "passed": 63,
+    "classes": {
+      "TaskResearchArtifactOwnershipTest": 4,
+      "TaskResearchV2ControllerTest": 50,
+      "TaskWorkspaceControllerTest": 6,
+      "TaskResearchReadProjectionTest": 3
+    },
+    "fixture": "in-memory H2",
+    "mockitoAgentExplicit": true
+  }
+}
