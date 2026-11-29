@@ -6,7 +6,7 @@
 
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
-| D2 双论文比较 | 最新实测发布 474 字符的部分报告。两篇原表结果和联合可比性判断均通过逐条核验，五处引文及九个数值单元定位到原页。整答仍缺存储、速度与画质的综合取舍。新版保留单独的取舍目标，并尽早为该目标保留可作表内对照的表格。离线草稿为 417 字符。 | 核对新版真实取舍结论、独立内容终审和完整交付。 [真实结果与取舍回放](deep-research-evidence/d2-live-comparability-and-tradeoff-replay-20261129.json) |
+| D2 双论文比较 | 最新实测产出 474 字符的部分报告，隔离交付和重启读取通过。两篇原表结果和联合可比性判断均通过逐条核验，五处引文及九个数值单元定位到原页。整答仍缺存储、速度与画质的综合取舍。新版保留单独的取舍目标，并尽早为该目标保留可作表内对照的表格。离线草稿为 417 字符。 | 核对新版真实取舍结论、独立内容终审和完整交付。 [真实结果与取舍回放](deep-research-evidence/d2-live-comparability-and-tradeoff-replay-20261129.json) |
 | D3 四组实验 | 剪枝与 SH 降阶的原冻结题已在一次空运行中通过 17 项科学检查和无缺口整答审核，保存完整报告。5 条报告引用和 8 条科学审核引用均在两篇固定 PDF 的物理页核对通过。同一正文已通过隔离工作区交付、去重和重启找回。 | 保留开发案例的验收证据。新的 H5 留出题及生产切换仍待验收。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题完整回执](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) |
 | DR4 外部研究 | 空材料开发运行发现三篇公开论文，一篇下载并加入任务，另两篇保留摘要。当前候选源码又在隔离 Docker 容器内通过系统代理检索并解析同一固定版本 PDF 的 13 个页面。 | 正式独立报告的发现、取证、生成与人工核对。 [容器外部取证](deep-research-evidence/dr4-container-system-proxy-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
 | DR5 交付与恢复 | 隔离 Java/Python 入口关闭、重启读取和重新开启通过。Chromium 复验引文跳转、编辑与刷新。新候选在停机研究卷的断网副本上关闭入口启动，500 个运行状态和记录数一致，19 个未决暂停均拒绝恢复，抽查的 5 份报告与原正文一致。 | 正式流量切换及回退，以及第 19 节规定的内容与独立验收。 [候选入口回退](deep-research-evidence/publication-integration-dr5-joint-context-candidate-rollback-20261129.json) · [当前卷副本回退](deep-research-evidence/current-cold-volume-candidate-rollback-20261129.json) |

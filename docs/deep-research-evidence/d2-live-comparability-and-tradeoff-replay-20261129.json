@@ -70,6 +70,27 @@
     "tmp/d2-tradeoff-synthesis-replay-20261129.json": "2b1b4663d54f671ab11d43c3be179a125b16960b8c4540456d8ece871ffe0463",
     "tmp/d2-tradeoff-synthesis-offline-pdf-audit-20261129.json": "fae9625cf3c4d5d65fba7827f3315c99bc76fd0372fb9f4b2d0844aae4521ebd",
     "tmp/d2-tradeoff-synthesis-focus-v4-20261129.xml": "19c4b5b230a5613fd7737554b570fff6d2dc6dcbaa41a0ce27c23372fec740a2",
-    "tmp/replay-d2-tradeoff-synthesis-20261129.py": "e96f1383b8466558a173ac4e4592e3a5949a247637b5bca2b1fb99f99f3ed18c"
+    "tmp/replay-d2-tradeoff-synthesis-20261129.py": "e96f1383b8466558a173ac4e4592e3a5949a247637b5bca2b1fb99f99f3ed18c",
+    "tmp/publication-integration-d2-condition-led-joint-partial-delivery-20261129/receipt.json": "2540402c965e39596543f5e7c8ab8eedaf7de06c459151618d1f0017c3d18986"
+  },
+  "isolatedDelivery": {
+    "reportOutcome": "partial",
+    "reportClaims": 5,
+    "sourcePages": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        6,
+        7
+      ],
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        8,
+        9
+      ]
+    },
+    "documentsMatchHash": true,
+    "duplicateDeliverySuppressed": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "modelCalls": 0,
+    "productionWrites": 0
   }
 }
