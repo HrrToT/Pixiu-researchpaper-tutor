@@ -1,0 +1,56 @@
+{
+  "intent": {
+    "runId": "dr_run_afb7844d75ef5b6880bea14a8d7865ae",
+    "case": "H5-LORAPLUS-RSLORA-FACTORIAL",
+    "materials": [
+      "isolated-loraplus_v1",
+      "isolated-rslora_v1"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "sharedExperimentProfile": 8,
+    "automaticRetry": false,
+    "sourceCommit": "4bbcdff0013eff59599eb92ffdeecdda7e4f8ad2",
+    "definitionHash": "0643b4e8749d0d39b09e670d8fdbfe6582451e567449cace454ef1a935476192",
+    "networkSources": 0,
+    "productionWrites": 0,
+    "reusedStageReceipts": 0
+  },
+  "modelCalls": 0,
+  "transport": {
+    "providerPosts": 0,
+    "externalAcademicRequests": 0
+  },
+  "retrieval": {
+    "isolated-loraplus_v1": {
+      "pages": [
+        13,
+        10,
+        10,
+        11,
+        11
+      ],
+      "methodPageFound": true,
+      "rowCount": 5
+    },
+    "isolated-rslora_v1": {
+      "pages": [
+        1,
+        1,
+        9,
+        3,
+        3
+      ],
+      "methodPageFound": true,
+      "rowCount": 5
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "boundary": "Offline candidate admission only. Test retrieval uses separate evaluator queries and no cache or results enter the first execution."
+}
