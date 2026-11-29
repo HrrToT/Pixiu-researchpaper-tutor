@@ -1,0 +1,50 @@
+{
+  "scope": "Production reading/extraction graph replay and deterministic numeric precheck on bound individual cells. No language model, report repair or publication.",
+  "rawSourceReceiptSha256": "3487a83a3eee18791101f0f89fd26600f6695b50a18985ce7307d02c744241f4",
+  "providerCalls": 0,
+  "independentCredit": 0,
+  "originalFinalRejection": {
+    "claimId": "c1",
+    "reason": "numeric_mismatch",
+    "missingReportedNumbers": [
+      "6e0",
+      "803e-1%",
+      "814e-1%"
+    ],
+    "detail": "本条引用原文未直接报告这些数值：6、80.3%、81.4%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+  },
+  "verifiedCells": [
+    {
+      "version": "2401.09417v3",
+      "method": "Vim-S",
+      "value": "80.3%",
+      "physicalPage": 5,
+      "sourceEvidenceId": "ev_2bf07e3bcf05cca13af605f7e44fc4fb44c13261245ab81d2857294adf3b6ba3"
+    },
+    {
+      "version": "2401.09417v3",
+      "method": "Vim-S†",
+      "value": "81.4%",
+      "physicalPage": 5,
+      "sourceEvidenceId": "ev_2bf07e3bcf05cca13af605f7e44fc4fb44c13261245ab81d2857294adf3b6ba3"
+    },
+    {
+      "version": "2401.09417v1",
+      "method": "Vim-S",
+      "value": "80.3%",
+      "physicalPage": 6,
+      "sourceEvidenceId": "ev_9f16d4b3010301b275e6f5f3e7d5de2262feffe521c5df2d90c0dbce0c88d43a"
+    }
+  ],
+  "positiveNumericHardGate": 3,
+  "wrongVariantAndValueRejected": true,
+  "synthesisInputBytes": 23993,
+  "synthesisSuppliedAllThreeCellsAndNote": true,
+  "sourceCommit": "649bdaf384b685df12245aec5889555549ec4b22",
+  "replayRunnerSha256": "b840bff1963ad9c647f34ab376195903c16da72758fe6ee6f34bb5db7d6ac630",
+  "focusedTests": {
+    "passed": 142,
+    "junitSha256": "e27c3e13bab0e85d186a556ab710e77a94bababa635f567e59866496db540b84"
+  },
+  "verificationBoundary": "Replayed the two byte-pinned papers on production acquisition and extraction and intercepted synthesis. Three individually bound cells cleared the deterministic precheck. A swapped value was refused. The historical report remains partial; no semantic acceptance, regenerated report, or delivery was claimed. The rejected numeric citation page number was not changed."
+}
