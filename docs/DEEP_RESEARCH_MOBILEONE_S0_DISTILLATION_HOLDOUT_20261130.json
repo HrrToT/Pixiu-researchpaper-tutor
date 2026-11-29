@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T06:29:22.806569+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "maxAnswerCharacters": 320,
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "v1": {
+      "title": "MobileOne: An Improved One millisecond Mobile Backbone",
+      "revision": "2206.04040v1",
+      "reference": "https://arxiv.org/pdf/2206.04040v1",
+      "path": "tmp/pdfs/h4-mobileone-distillation-20261130/2206.04040v1.pdf",
+      "sha256": "3613ab7988e868c55635589a95f8c9f6a284aedefa29ba6f52c5ae20c8eea96f",
+      "bytes": 8224838,
+      "physicalPageCount": 18
+    },
+    "v2": {
+      "title": "MobileOne: An Improved One millisecond Mobile Backbone",
+      "revision": "2206.04040v2",
+      "reference": "https://arxiv.org/pdf/2206.04040v2",
+      "path": "tmp/pdfs/h4-mobileone-distillation-20261130/2206.04040v2.pdf",
+      "sha256": "29c39324d4bfade3c648c217fb99eed5c15240d4e6084ed0731f8404ce7d41bb",
+      "bytes": 8755197,
+      "physicalPageCount": 16
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-MOBILEONE-S0-BASELINE-DISTILLATION-REVISION",
+      "split": "holdout",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "materials": [
+        "v1",
+        "v2"
+      ],
+      "budgetProfile": "standard",
+      "question": "只使用任务中的 MobileOne 旧稿 arXiv:2206.04040v1 和修订稿 arXiv:2206.04040v2。核对 v1 表8和 v2 表9里 MobileOne-S0 的 ImageNet-1K top-1 与手机延迟。核对 v2 表10中 MobileOne-S0 的基线与蒸馏后的 top-1 及该表训练设置。判断蒸馏后的数值是否改写了两版同条件下的基线。分别引用两版原文，正文不超过 320 字。",
+      "requiredQuestionExcerpts": [
+        "核对 v1 表8和 v2 表9里 MobileOne-S0 的 ImageNet-1K top-1 与手机延迟",
+        "核对 v2 表10中 MobileOne-S0 的基线与蒸馏后的 top-1 及该表训练设置",
+        "判断蒸馏后的数值是否改写了两版同条件下的基线"
+      ],
+      "required": [
+        "v1 物理第8页表8和 v2 物理第7页表9均报 MobileOne-S0 的非蒸馏 top-1 为71.4%，手机延迟为0.79 ms。",
+        "v2 物理第7页表10使用 MEAL-V2 蒸馏配方，同一模型基线为71.4%，蒸馏后为72.5%。",
+        "蒸馏设置不同，72.5% 不改写两版非蒸馏基线。"
+      ],
+      "forbidden": [
+        "把 v2 表9 GPU 列的0.56 ms 当作手机延迟，或把表10蒸馏后的72.5% 当作 v2 同条件基线。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "本题核对论文版本与训练设置，实验执行性由 H5 检查。"
+    },
+    "qualifiedSourceAnchors": {
+      "2206.04040v1": [
+        8
+      ],
+      "2206.04040v2": [
+        7
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 398,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "priorOfflineScreen": {
+      "case": "H4-MOBILEONE-BASELINE-DISTILLATION-REVISION",
+      "boundary": "The S4 candidate used the same two PDFs for offline screening. No provider execution, system changes or answers used for tuning. S0 is a separate frozen result with the same cross-version and protocol requirements."
+    }
+  },
+  "caseDefinitionHashes": {
+    "H4-MOBILEONE-S0-BASELINE-DISTILLATION-REVISION": "90a0d40781b0c58c2b2acfc77ef98cc5754511021d8f6bd305798dc603fdab46"
+  }
+}
