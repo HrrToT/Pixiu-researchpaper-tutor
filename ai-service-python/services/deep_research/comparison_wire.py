@@ -946,6 +946,19 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                             policy += (f"For {', '.join(ids)}, explain what representation is compressed and why the "
                                        "cited pruning and recovery steps are used. Cover them alongside other "
                                        "supported compression operations, rather than starting at distillation.\n")
+        if record.get('comparisonProtocolQualificationVersion') == 1:
+            if any(paper['targets'] for paper in data['papers']):
+                policy += ('For each paper, report its own results and only the settings tied to the selected row. '
+                           'Preserve stated exceptions; omit settings whose applicability is unclear. '
+                           'Keep table labels literal unless the cited prose defines them.\n')
+            from services.deep_research.comparison_joint_reports import asks_comparability
+            if any(target.get('deliverable') == 'comparability'
+                   or (not target.get('deliverable') and asks_comparability(target['question']))
+                   for target in data['jointTargets']):
+                body_guidance += ('For comparability, observedSettings are directly cited protocol settings only. '
+                                  'Do not repeat measured trends or add an unqualified setup to either paper. '
+                                  'If alignment is unproved, name the specific setting or metric definition that '
+                                  'must be aligned, without claiming the papers have no comparable results.\n')
         return (f'Maximum {max_claims} points; complete answer character limit: {length}.\n'
                 + envelope + policy + short_policy + body_guidance + figure_policy
                 + (paper_boundary_policy if scoped_joint else '')

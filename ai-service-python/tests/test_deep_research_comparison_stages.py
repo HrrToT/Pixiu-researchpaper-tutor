@@ -941,6 +941,35 @@ def test_paper_wording_preserves_properties_and_protocol_exceptions_without_chan
         assert new['allowedEvidenceByTarget'] == old['allowedEvidenceByTarget']
 
 
+def test_protocol_qualification_guides_an_unsplit_direct_comparison_without_reassigning_evidence():
+    record, plan, rows, aliases, bundles = fixture()
+    record.update(comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=3,
+                  comparisonAuthoringContractVersion=16, comparisonJointReportsContractVersion=16)
+    goal = next(row for row in plan['requirements'] if row['comparisonRole']['kind'] == 'joint')
+    goal['question'] = '必须区分各自论文的实验；指出能否直接比较'
+    goal['comparisonRole']['requestExcerpt'] = '指出能否直接比较'
+    record['question'] += goal['question'] + '。'
+    args = (plan['requirements'], plan['sources'], rows, {}, bundles, aliases)
+    legacy = prepare(record, *args, character_limit=500, merge_joint=False)
+    current = prepare({**record, 'comparisonProtocolQualificationVersion': 1}, *args,
+                      character_limit=500, merge_joint=False)
+
+    for old, new in zip(legacy['stages'], current['stages'], strict=True):
+        assert packet(new) == packet(old)
+        assert new['allowedEvidenceByTarget'] == old['allowedEvidenceByTarget']
+        assert new['allowedCellsByTarget'] == old['allowedCellsByTarget']
+        assert 'Keep table labels literal' not in old['prompt']
+        assert 'must be aligned, without claiming' not in old['prompt']
+        if new['stageId'] == 'joint':
+            target = next(t for t in packet(new)['jointTargets'] if t['targetId'] == 'joint_' + goal['obligationId'])
+            assert 'deliverable' not in target
+            assert 'must be aligned, without claiming' in new['prompt']
+            assert 'Keep table labels literal' not in new['prompt']
+        else:
+            assert 'Keep table labels literal' in new['prompt']
+            assert 'must be aligned, without claiming' not in new['prompt']
+
+
 def test_paired_iteration_timing_is_local_to_the_cost_target():
     run, plan, rows, aliases, bundles = fixture()
     run.update(comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=4,

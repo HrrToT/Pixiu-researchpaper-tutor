@@ -18,6 +18,11 @@ _EXAMPLE_CRITERION = re.compile(r'\b(?:one|single|a single)\s+baseline compariso
                                 r'\b(?:one|single)\s+bounded example\b|所选(?:数字|结果)', re.I)
 _COMPARABILITY = re.compile(r'可比|能否比较|能比较|不能比较|比较(?:边界|条件)|\bcomparab\w*\b|'
                             r'\bwhat\s+(?:can|cannot)\b[^.!?]{0,60}\bbe compared\b', re.I)
+_DIRECT_COMPARABILITY = re.compile(r'(?:能否|是否(?:能|可以)?)直接比较|\bcompared directly\b', re.I)
+
+
+def asks_comparability(question):
+    return bool(_COMPARABILITY.search(question) or _DIRECT_COMPARABILITY.search(question))
 _ADVICE = re.compile(r'建议|推荐|(?:有条件|如何|怎样)选择|\b(?:recommend\w*|advice|conditional choice)\b', re.I)
 _SPEED = re.compile(
     r'(?<![A-Za-z0-9])(?:fps|frame\s+rate|rendering\s+(?:speed|time|latency|performance))(?![A-Za-z0-9])'
