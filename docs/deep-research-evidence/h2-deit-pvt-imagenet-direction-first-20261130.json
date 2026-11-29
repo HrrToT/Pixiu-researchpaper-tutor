@@ -1,0 +1,87 @@
+{
+  "intent": {
+    "runId": "dr_run_c796469047a75210a59edc7cfd66e03d",
+    "case": "H2-DEIT-PVT-IMAGENET-METRIC-DIRECTION",
+    "definitionHash": "132153027b83e406c6de51c0d6cc51f6aafe1cdf29510b28801d54782df7e3f2",
+    "materials": [
+      "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f.pdf",
+      "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb.pdf"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "automaticRetry": false,
+    "networkSources": 0,
+    "productionWrites": 0,
+    "sourceCommit": "7382215458b0665e239379b62a5a85a2a7c2710f",
+    "regressionReadiness": {
+      "fullBaselinePassed": 11005,
+      "candidateFullPassedBeforeDispatch": true
+    }
+  },
+  "case": "H2-DEIT-PVT-IMAGENET-METRIC-DIRECTION",
+  "outcome": "inconclusive",
+  "status": "completed",
+  "independentCredit": 0,
+  "accepted": false,
+  "automaticRetries": 0,
+  "providerPosts": 10,
+  "modelRequestCounts": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 5
+  },
+  "providerTokens": 35279,
+  "elapsedSeconds": 61.0,
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "rawDirectory": "tmp/openai-h2-deit-pvt-imagenet-direction-first-20261130",
+  "rawFileSha256": {
+    "run.json": "e7a94f386fc30530bf5b8500fcf9c5511c3743bec780921ee1379e147a64d76f",
+    "calls.json": "6a53317f57dc06183813e9e81b7f7d6c983a726e79e31ff7c266db0e3ae3a5b5",
+    "provider.jsonl": "6c5e1aa22df2df72265d7d2b7568ebeb190f57bba8c5a81247aa2bfb371c0037",
+    "intent.json": "31412406e79a2e8e8057b341935658804639aa364bfde79b9a348e2a2fcb4c8f",
+    "result.json": "8800ffdc5a5c72c52e0833c73ef0f4bb932772fddf97520e2185102102882225"
+  },
+  "localPdfTableDiagnostic": {
+    "DeiT": {
+      "page": 12,
+      "literal": "79.8",
+      "matchedEvidenceIds": [
+        "ev_b52869d09fd319070b572c695b953174bcbc5943a45ce225aed4ebe580257f4d"
+      ],
+      "typedRowsOnNamedPage": 0
+    },
+    "PVT": {
+      "page": 7,
+      "literal": "20.2",
+      "matchedEvidenceIds": [
+        "ev_f48e384996bf37c2b968c15129ed71a00c0e05bcbded6cc4d8da7f7e7d8e8a38",
+        "ev_fc0057f027fb5535458162ce954ae95a4397a869a4b10050edbe019ed19746d1"
+      ],
+      "typedRowsOnNamedPage": 0
+    }
+  },
+  "draftingStages": {
+    "P1": {
+      "status": "compiled_unverified",
+      "points": 0
+    },
+    "P2": {
+      "status": "compiled_unverified",
+      "points": 0
+    },
+    "joint": {
+      "status": "compiled_unverified",
+      "points": 1
+    }
+  },
+  "publishedClaims": 0,
+  "coverageGaps": [
+    "给出 DeiT 表5中未蒸馏 DeiT-S 的 ImageNet 验证集 top-1 准确率。给出 PVT 表2中 PVT-Small 的 ImageNet 验证集 top-1 错误率。",
+    "能否直接用原表数字判断谁的准确率更高？",
+    "仅依据任务中的 DeiT 和 PVT 两篇论文。给出 DeiT 表5中未蒸馏 DeiT-S 的 ImageNet 验证集 top-1 准确率。给出 PVT 表2中 PVT-Small 的 ImageNet 验证集 top-1 错误率。说明两种指标的方向及比较条件，能否直接用原表数字判断谁的准确率更高？分别引用原文，正文不超过 400 字。",
+    "本次回答"
+  ],
+  "boundary": "The case was executed once as an independent first attempt. Absence of structured results and both source-local drafts leaves it unaccepted. Plain-text evidence exists for both requested values."
+}
