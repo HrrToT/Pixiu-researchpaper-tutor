@@ -1,0 +1,172 @@
+{
+  "originalRunId": "dr_run_c796469047a75210a59edc7cfd66e03d",
+  "originalRunSha256": "e7a94f386fc30530bf5b8500fcf9c5511c3743bec780921ee1379e147a64d76f",
+  "originalOutcome": "inconclusive",
+  "oldStructuredTableEvidence": 0,
+  "providerCalls": 0,
+  "sourceStagesWithVerifiedExactCells": 2,
+  "jointReceivesBothTables": true,
+  "stages": [
+    {
+      "stage": "P1",
+      "inputBytes": 23968,
+      "tables": [
+        {
+          "workId": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb.pdf",
+          "versionId": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb",
+          "page": 12,
+          "table": "Table 5",
+          "cells": {
+            "groups": [
+              [
+                "",
+                [
+                  "Params",
+                  "Input size",
+                  "Throughput (image/s)"
+                ]
+              ],
+              [
+                "ImageNet-1K",
+                [
+                  "Top-1 accuracy"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                25,
+                "DeiT-S",
+                [
+                  "22M",
+                  "224×224",
+                  "940.4",
+                  "79.8"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "stage": "P2",
+      "inputBytes": 23955,
+      "tables": [
+        {
+          "workId": "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f.pdf",
+          "versionId": "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f",
+          "page": 7,
+          "table": "Table 2",
+          "cells": {
+            "groups": [
+              [
+                "",
+                [
+                  "Params (M)",
+                  "GFLOPs"
+                ]
+              ],
+              [
+                "ImageNet-1K",
+                [
+                  "Top-1 error (%)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                13,
+                "PVT-Small (ours)",
+                [
+                  "24.5",
+                  "3.8",
+                  "20.2%"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "stage": "joint",
+      "inputBytes": 20701,
+      "tables": [
+        {
+          "workId": "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f.pdf",
+          "versionId": "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f",
+          "page": 7,
+          "table": "Table 2",
+          "cells": {
+            "groups": [
+              [
+                "",
+                [
+                  "Params (M)",
+                  "GFLOPs"
+                ]
+              ],
+              [
+                "ImageNet-1K",
+                [
+                  "Top-1 error (%)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                13,
+                "PVT-Small (ours)",
+                [
+                  "24.5",
+                  "3.8",
+                  "20.2%"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "workId": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb.pdf",
+          "versionId": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb",
+          "page": 12,
+          "table": "Table 5",
+          "cells": {
+            "groups": [
+              [
+                "",
+                [
+                  "Params",
+                  "Input size",
+                  "Throughput (image/s)"
+                ]
+              ],
+              [
+                "ImageNet-1K",
+                [
+                  "Top-1 accuracy"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                25,
+                "DeiT-S",
+                [
+                  "22M",
+                  "224×224",
+                  "940.4",
+                  "79.8"
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "swappedMetricAndValueRejected": true,
+  "independentCredit": 0,
+  "semanticReviewPerformed": false
+}

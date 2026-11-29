@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 ImageNet 验证集列取证**。按双层准确率表头和有明示百分号的错误率表头核对 PDF 绘制坐标与原行。用同一固定材料和首轮规划离线回放，单篇及联合输入均保留 DeiT 第 12 页表 5 的 ImageNet-1K 准确率 79.8 与 PVT 第 7 页表 2 的错误率 20.2%；DeiT 的 ReaL、V2 列未混入请求中的常规验证集。联合输入 20,701 字节，两篇各自的输入也在 24,000 字节上限内。交换指标或数值被拒绝，267 项定向回归通过，零模型调用。原首轮保持未定。 [取证与绑定回放](deep-research-evidence/h2-deit-pvt-imagenet-validation-cells-replay-20261130.json)
+
 - **H2 DeiT 与 PVT 独立留出题**。515 个模块共 11,005 项离线检查通过，保留全部 11,004 项基线。随后按固定题目执行一次，首轮未定，无自动重试。10 次模型请求（Luna 5 次、Terra 5 次），35,279 Token，账本墙钟 61 秒。DeiT 第 12 页表 5 的 79.8 与 PVT 第 7 页表 2 的 20.2 均进入原文证据，两个指定表均无结构化单元，单篇草稿留空，最终无可发布论断。直接回放生产 PDF 解析入口也未恢复这两张表。 [全量回归](deep-research-evidence/research-h2-literal-score-repair-full-loopback-20261130.json) · [冻结题](DEEP_RESEARCH_DEIT_PVT_IMAGENET_DIRECTION_HOLDOUT_20261130.json) · [独立首轮](deep-research-evidence/h2-deit-pvt-imagenet-direction-first-20261130.json)
 
 - **H2 原表得分修订**。复用真实复测保存的 BERT 草稿。仅当单篇论断绑定同版原文中可定位的分类表格单元、原表分数无单位、唯一数值问题是草稿附加百分号时，先按原表得分生成本地候选。回放保留 BERT 第 6 页表 1 的 92.7、引用和原表坐标，改成 92.8、替换来源版本或存在额外审核问题仍被拒绝。314 项定向检查通过。回放零模型调用，候选仍须独立语义与整答审核，原真实结果保持部分完成。 [本地修订回放](deep-research-evidence/h2-qnli-literal-score-local-repair-20261130.json)

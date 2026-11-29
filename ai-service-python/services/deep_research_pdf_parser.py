@@ -141,7 +141,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
               include_sectioned_efficiency_tables=False, include_classification_tables=False,
               include_cifar_error_tables=False, include_glue_tables=False,
-              include_imagenet_accuracy_tables=False, recover_percentage_decimals=False) -> list[dict]:
+              include_imagenet_accuracy_tables=False, recover_percentage_decimals=False,
+              include_imagenet_validation_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -276,7 +277,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
         needs_sections = include_sectioned_efficiency_tables and all(
             metric in row['text'] for metric in ('PSNR', 'SSIM', 'Train Time', '# Params'))
         needs_imagenet_accuracy = include_imagenet_accuracy_tables and 'top-1' in row['text'] and 'ImageNet' in row['text']
-        if needs_triplets or needs_sections or needs_imagenet_accuracy:
+        needs_imagenet_validation = include_imagenet_validation_tables and 'top-1' in row['text'].casefold()
+        if needs_triplets or needs_sections or needs_imagenet_accuracy or needs_imagenet_validation:
 
             try:
                 if modern is None:
@@ -300,6 +302,10 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                     from core.pdf_imagenet_accuracy_tables import verified_imagenet_accuracy_tables
 
                     recovered.extend(verified_imagenet_accuracy_tables(geometry_page, row['text']))
+                if needs_imagenet_validation:
+                    from core.pdf_imagenet_validation_tables import verified_imagenet_validation_tables
+
+                    recovered.extend(verified_imagenet_validation_tables(geometry_page, row['text']))
             except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
                 recovered = []
             if recovered:
@@ -338,7 +344,8 @@ def main():
                            recover_percentage_decimals='--verified-percentage-decimals' in flags,
                            include_classification_tables='--verified-classification-tables' in flags,
                            include_cifar_error_tables='--verified-cifar-error-tables' in flags,
-                           include_glue_tables='--verified-glue-tables' in flags)
+                           include_glue_tables='--verified-glue-tables' in flags,
+                           include_imagenet_validation_tables='--verified-imagenet-validation-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:

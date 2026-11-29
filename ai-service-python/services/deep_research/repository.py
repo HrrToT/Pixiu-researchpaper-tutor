@@ -420,6 +420,7 @@ class DeepResearchRepository:
                                      'openaiResearchModels', 'comparisonPdfTableFallbackVersion', 'comparisonProtocolColumnsVersion',
                                      'comparisonCifarErrorTableVersion',
                                      'comparisonGlueTableVersion',
+                                     'comparisonImageNetValidationTableVersion',
                                      'comparisonContextPassagesVersion',
                                      'countedComparisonAuditContractVersion',
                                      'countedExperimentReviewContractVersion',

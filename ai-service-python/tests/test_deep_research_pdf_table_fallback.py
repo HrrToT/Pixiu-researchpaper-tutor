@@ -35,6 +35,57 @@ def test_imagenet_accuracy_uses_the_aligned_column_and_keeps_the_dagger_note(mon
     assert changed['tableData']['rows'] == [[2, 'Backbone-A', ['73.2%']]]
 
 
+def test_imagenet_validation_columns_keep_quoted_accuracy_error_and_evaluation_splits(monkeypatch):
+    from core import pdf_imagenet_validation_tables as parser
+    from services.deep_research.local_sources import LocalTaskRetriever, _requested_metrics
+
+    title = 'Table 5: Throughput on and accuracy on ImageNet, ImageNet Real and ImageNet V2 with no external data.'
+    # Same printed top-1 headings, each assigned by the heading above it.
+    header = 'Network #param. size (image/s) top-1 top-1 top-1'
+    names = 'image throughput ImNet Real V2'
+    x = [20, 130, 170, 210, 260, 295, 328]
+    body = [('First-S', '22M', '224', '940.4', '79.8', '85.7', '68.5'),
+            ('Second-S', '38M', '224', '660.4', '80.1', '87.3', '70.5')]
+    plain = '\n'.join([names, header, 'First-S 22M 2242940.4 79.8 85.7 68.5',
+                       'Second-S 38M 2242 660.4 80.1 87.3 70.5', title])
+    drawn = [draw(title, 20, 88)]
+    drawn += [draw(t, c, 30) for t, c in zip(names.split(), x[2:], strict=True)]
+    drawn += [draw(t, c, 40) for t, c in zip(header.split(), x, strict=True)]
+    for row, y in zip(body, (60, 70), strict=True):
+        drawn += [draw(t, c, y) for t, c in zip(row, x, strict=True)]
+        drawn.append(draw('2', 181, y - 3))
+    monkeypatch.setattr(parser, 'drawing_runs', lambda _: drawn)
+    monkeypatch.setattr(parser, 'horizontal_rules', lambda _: [(16, 352, 44)])
+    accuracy, = parser.verified_imagenet_validation_tables({}, plain)
+    assert accuracy['tableData']['groups'][1:] == [
+        ['ImageNet-1K', ['Top-1 accuracy']], ['ImageNet ReaL', ['Top-1 accuracy']],
+        ['ImageNet V2', ['Top-1 accuracy']]]
+    assert accuracy['tableData']['rows'][0] == [2, 'First-S', ['22M', '224×224', '940.4', '79.8', '85.7', '68.5']]
+    assert not parser.verified_imagenet_validation_tables({}, plain.replace('ImNet Real', 'Real ImNet'))
+    assert not parser.verified_imagenet_validation_tables({}, plain.replace('79.8 85.7', '85.7 79.8'))
+    assert not parser.verified_imagenet_validation_tables({}, '\n'.join([names, header, *reversed(plain.splitlines()[2:4]), title]))
+    material = {'contentHash': 'fixed-hash', 'versionId': 'v1'}
+    record = {'question': '报告 First-S 的 ImageNet 验证集 top-1 准确率。'}
+    passages = LocalTaskRetriever._pdf_passages('owned', material, [{'page': 12, 'verifiedTables': [accuracy]}],
+                                              record=record)
+    table, = [item['tableData'] for item in passages if item.get('tableData')]
+    assert table['groups'][-1] == ['ImageNet-1K', ['Top-1 accuracy']]
+    assert table['rows'] == [[2, 'First-S', ['22M', '224×224', '940.4', '79.8']]]
+
+    title = 'Table 2: Image classification performance on the ImageNet validation set. Input scale is 224 × 224.'
+    heading = ('Method', '#Param(M)', 'GFLOPs', 'Top-1Err(%)')
+    body = [('Small (ours)', '24.5', '3.8', '20.2'), ('Large (ours)', '61.4', '9.8', '18.3')]
+    drawn = [draw(title, 20, 88)]
+    for row, y in zip((heading, *body), (40, 60, 70), strict=True):
+        drawn += [draw(t, c, y) for t, c in zip(row, (20, 170, 225, 282), strict=True)]
+    plain = '\n'.join([' '.join(heading), *(' '.join(row) for row in body), title])
+    error, = parser.verified_imagenet_validation_tables({}, plain)
+    assert error['tableData']['groups'][-1] == ['ImageNet-1K', ['Top-1 error (%)']]
+    assert error['tableData']['rows'][0] == [2, 'Small (ours)', ['24.5', '3.8', '20.2%']]
+    assert not parser.verified_imagenet_validation_tables({}, plain.replace('Top-1Err(%)', 'Top-1Acc(%)'))
+    assert 'TOP1_ERROR' in _requested_metrics('top-1 错误率', classification=True, imagenet_validation=True)
+
+
 def test_classification_columns_keep_device_latency_separate_from_adjacent_table(monkeypatch):
     from core import pdf_classification_tables as classification
 

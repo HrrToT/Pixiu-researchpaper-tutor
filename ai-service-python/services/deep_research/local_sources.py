@@ -127,7 +127,8 @@ class LocalTaskRetriever:
         table_version = record.get('comparisonPdfTableFallbackVersion')
         if table_version in (1, 2, 3, 4, 5, 6) and limit >= 2:
             metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6,
-                                         glue=record.get('comparisonGlueTableVersion') == 1)
+                                         glue=record.get('comparisonGlueTableVersion') == 1,
+                                         imagenet_validation=record.get('comparisonImageNetValidationTableVersion') == 1)
             if not metrics and re.search(r'\bbaseline\b|基线', query, re.I) and re.search(r'\bbenchmark\b|对照', query, re.I):
                 metrics = {'FPS', 'SIZE', 'PSNR', 'SSIM', 'LPIPS'}
             if metrics:
@@ -343,7 +344,10 @@ class LocalTaskRetriever:
                     from services.deep_research.requested_table_rows import human_row_question, match_priority
 
                     question = human_row_question(record or {})
-                    if table.get('cifarErrorProjection'):
+                    if table.get('imagenetValidationProjection'):
+                        named = [row for row in packet['rows']
+                                 if match_priority(re.sub(r' \(ours\)$', '', row[1], flags=re.I), question)]
+                    elif table.get('cifarErrorProjection'):
                         named = _cifar_requested_rows(packet['rows'], question)
                     else:
                         named = [row for row in packet['rows']
@@ -364,6 +368,13 @@ class LocalTaskRetriever:
                     packet = {**packet, 'rows': named}
                     if table.get('cifarErrorProjection'):
                         packet = _cifar_requested_columns(packet, question)
+                    if (table.get('imagenetValidationProjection')
+                            and re.search(r'ImageNet(?:[- ]1K)?\s*(?:验证集|validation)', question, re.I)
+                            and not re.search(r'ImageNet\s*[- ]?(?:ReaL|V2)\b', question, re.I)):
+                        groups = packet['groups']
+                        width = sum(len(labels) for _, labels in groups[:2])
+                        packet = {'groups': groups[:2], 'rows': [[n, label, values[:width]]
+                                                               for n, label, values in packet['rows']]}
                     if (table.get('comparisonProtocolProjection') and packet['groups'][0][1][-1] == 'APval †'
                             and re.search(r'不(?:带|含)\s*†|无\s*†|\bwithout\s+(?:the\s+)?(?:†|dagger\b)', question, re.I)):
                         group, metrics = packet['groups'][0]
@@ -442,7 +453,8 @@ class LocalTaskRetriever:
             if (limit >= 2 and table_version in (3, 4, 5, 6)
                     and not qualitative_query(record, query, pdf_id)):
                 metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6,
-                                             glue=record.get('comparisonGlueTableVersion') == 1)
+                                             glue=record.get('comparisonGlueTableVersion') == 1,
+                                             imagenet_validation=record.get('comparisonImageNetValidationTableVersion') == 1)
                 if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
                     metric_tables = metrics
             if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables or named_fallback):
@@ -546,6 +558,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonCifarErrorTableVersion') == 1 else {}),
                         **({'include_glue_tables': True}
                            if record.get('comparisonGlueTableVersion') == 1 else {}),
+                        **({'include_imagenet_validation_tables': True}
+                           if record.get('comparisonImageNetValidationTableVersion') == 1 else {}),
                         **({'include_comparison_protocol_columns': record['comparisonProtocolColumnsVersion']}
                            if record.get('comparisonProtocolColumnsVersion') in (1, 2) else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2, 3, 4) else {}),
@@ -638,7 +652,7 @@ def _cifar_requested_columns(packet, question):
                                        for number, label, values in packet['rows']]}
 
 
-def _requested_metrics(query, *, detection=False, classification=False, glue=False):
+def _requested_metrics(query, *, detection=False, classification=False, glue=False, imagenet_validation=False):
     aliases = {
         'FPS': r'\bfps\b|rendering (?:speed|performance)|渲染速度|帧率',
         'PSNR': r'\bpsnr\b', 'SSIM': r'\bssim\b', 'LPIPS': r'\blpips\b',
@@ -652,6 +666,8 @@ def _requested_metrics(query, *, detection=False, classification=False, glue=Fal
                        LATENCY=aliases.get('LATENCY', r'\blatency\b') + r'|延迟|时延')
     if glue:
         aliases['QNLI'] = r'\bQNLI\b'
+    if imagenet_validation and classification:
+        aliases['TOP1_ERROR'] += r'|\btop[\s-]*1\s*错误率'
     return {metric for metric, pattern in aliases.items() if re.search(pattern, query, re.I)}
 
 
@@ -676,7 +692,7 @@ def _include_metric_tables(indexed, tables, query, metrics, limit, *, marked_hea
             headers.update(alias for prefix, alias in [('FPS ', 'FPS'), ('APVAL', 'AP'), ('AP (', 'AP'), ('LATENCY ', 'LATENCY')]
                            if any(header.startswith(prefix) for header in headers))
         if row.get('location', {}).get('requestedBenchmarkRows'):
-            if 'TOP-1 (%)' in headers:
+            if headers & {'TOP-1 (%)', 'TOP-1 ACCURACY'}:
                 headers.add('TOP1')
             if 'TOP-1 ERROR (%)' in headers:
                 headers.add('TOP1_ERROR')
@@ -747,7 +763,7 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
                include_plain_triplet_tables=False, include_sectioned_efficiency_tables=False,
                include_comparison_protocol_columns=False, include_classification_tables=False,
                include_imagenet_accuracy_tables=False, recover_percentage_decimals=False,
-               include_cifar_error_tables=False, include_glue_tables=False):
+               include_cifar_error_tables=False, include_glue_tables=False, include_imagenet_validation_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -769,6 +785,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-cifar-error-tables')
     if include_glue_tables:
         args.append('--verified-glue-tables')
+    if include_imagenet_validation_tables:
+        args.append('--verified-imagenet-validation-tables')
     if include_imagenet_accuracy_tables:
         args.append('--verified-imagenet-accuracy-tables')
     if recover_percentage_decimals:
