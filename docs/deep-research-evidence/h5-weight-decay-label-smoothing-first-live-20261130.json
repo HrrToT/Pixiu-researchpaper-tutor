@@ -1,0 +1,57 @@
+{
+  "caseId": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "definitionHash": "61f13570bd6b7864e8a5e1ec47aecbd1d5aa26b8d1d56967907e28f7534a1027",
+  "runId": "dr_run_a300a05d619c52c68860c1490da51290",
+  "sourceCommit": "e09d2b55ba04272c7ac75053de9e8e8281cbda5b",
+  "providerPosts": 6,
+  "routinePosts": 5,
+  "synthesisPosts": 1,
+  "publicBudget": {
+    "profile": "standard",
+    "modelCalls": 6,
+    "maxModelCalls": 18,
+    "tokens": 27971,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 90.0,
+    "cost": null
+  },
+  "wallClockSeconds": 90.0,
+  "status": "failed",
+  "outcome": "none",
+  "errorCode": "invalid_shared_experiment_response",
+  "generationInputBytes": 31157,
+  "nativeShape": "valid",
+  "failedCheck": {
+    "code": "plan.evaluation_state_leakage",
+    "path": "/steps/2/reads"
+  },
+  "offendingRead": {
+    "trainingStep": "trainprep",
+    "input": "splitok",
+    "createdBy": "splitcheck"
+  },
+  "scientificReviewStarted": false,
+  "experimentExecuted": false,
+  "independentAcceptance": false,
+  "diagnostic": {
+    "modelCalls": 0,
+    "originalFailureReproduced": true,
+    "controlChangedOnly": "/steps/2/reads",
+    "controlRetainedSplitPrecheck": true,
+    "controlPassedStructure": true,
+    "controlBoundForReview": true,
+    "scientificApproval": false
+  },
+  "caseDisposition": "retired_to_development",
+  "rawArtifactsSha256": {
+    "intent.json": "81afb430bc64854588bf85edc86a594d1b786b84f6ce0f1d3868a197cb42406f",
+    "run.json": "d62c234d38552aa41ae09671a5a3a3a2c93a9d1ceb73d2c8e806e2dc0dc88dba",
+    "result.json": "328b808b7f5d502701fae3de20bc96c360d054a1e7cfa52449dd301e9e8a6635",
+    "calls.json": "b4550dd10a85020e92836151c36ed8eec11420074984be3dda1feda3e68636c1",
+    "provider.jsonl": "6b43cc7ce7443218afddca8be27aa926c970e5193015d230c19cec122c27db23",
+    "transport.json": "567d491467797b34ac6ed0a2bb44f81125bb93c3972e564072102905690ec942"
+  },
+  "boundary": "A synthetic control removed a held-out-derived read from the training preparation. It did not change or approve the original failed response or trigger a scientific review."
+}

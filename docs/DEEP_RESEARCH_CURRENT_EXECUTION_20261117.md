@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 权重衰减与标签平滑独立首轮**。新题明确要求 2×2 四组，应用在零模型预检中读到 AdamW 物理第 3 页的更新规则和标签平滑物理第 1 页的目标分布。审核分包修复通过 515 个模块、11,023 项全量回归，全部基线用例保留。新题只提交一次，6 次模型请求、27,971 Token、账本墙钟 90 秒。生成响应通过结构化格式检查，训练准备却读取测试划分预检产生的状态，触发依赖隔离检查，未进入科学审核。离线仅从训练准备移除这一依赖，划分核验和其他步骤保留，方案通过结构检查并可绑定到审核。原首轮保持失败，转入开发验证，无独立 H5 通过。 [全量回归](deep-research-evidence/research-h5-fact-packet-scope-full-20261130.json) · [冻结题和预检](deep-research-evidence/h5-weight-decay-label-smoothing-runtime-preflight-20261130.json) · [首轮与诊断](deep-research-evidence/h5-weight-decay-label-smoothing-first-live-20261130.json)
+
 - **H5 RandAugment 与 Random Erasing 析因方案**。冻结题首轮只执行一次，共 7 次调用、35,176 Token、账本墙钟 100 秒。四组、五个配对种子和每次训练步数进入草稿，结构检查通过。首批审核同时看到了完整方案，但其响应只允许引用来源事实，因此两条方案质疑的五处合法字段被响应架构拒绝，首轮未定。新版首批只审核分配的来源事实，入参由 23,930 降至 10,921 字节，设计与用户要求审核请求保持一致。离线用原材料、原草稿和原始审核响应重放，核对了字段范围及后续设计审核的响应架构。218 项定向回归通过。本题已用于修复，退出独立验收集，仍需验证真实的完整审核和科学结论。 [冻结题](DEEP_RESEARCH_RANDAUGMENT_RANDOM_ERASING_FACTORIAL_HOLDOUT_20261130.json) · [首轮与审核分包回放](deep-research-evidence/h5-randaugment-random-erasing-first-and-review-scope-replay-20261130.json)
 
 - **H4 MobileOne-S0 首轮与长表取证**。章节选证修复通过 515 个模块、11,022 项全量离线回归。两版 MobileOne 的 S4 预检发现修订稿基线未取到，没有发送模型。按同样的比较、蒸馏与引用要求另冻结 S0 题，单次执行 7 次模型调用、31,725 Token、账本墙钟 49 秒，结果未定。实际研究中，v2 表 9 证据未进入综合，表 10 的读段缺少完整目标行及配方。草稿给旧稿表 8 的原值 `71.4` 加百分号，数字核验拦截，修订返回空数组。新版在有唯一表注时允许较长原表窗口，仍按原文整行截断并核对版本。用原规划通过正式节点自动保留 v1 第 8 页表 8 以及 v2 第 7 页表 9 和表 10，综合输入 23,932 字节，未触发模型。48 项定向测试通过，原首轮不计独立验收，S0 已转入开发验证。 [章节选证全量回归](deep-research-evidence/research-h4-owned-section-result-full-20261130.json) · [新题预检](deep-research-evidence/h4-mobileone-s0-distillation-runtime-preflight-20261130.json) · [真实首轮与离线修复](deep-research-evidence/h4-mobileone-s0-first-and-long-table-replay-20261130.json)
