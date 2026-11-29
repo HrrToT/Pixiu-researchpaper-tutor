@@ -1,0 +1,94 @@
+{
+  "caseId": "H2-DENSENET-PREACT-CIFAR100",
+  "runId": "dr_run_687b5197f2e654a9a29cf9e04ce2fefc",
+  "sourceCommit": "88e8be954ee7b978d37c17477b9602f57841ff18",
+  "caseDefinitionHash": "8999ac82aa811ce366bccdb8d67c8e7425d1c31b5c08478d1770dd99ef4896ea",
+  "regressionReadiness": {
+    "fullBaselinePassed": 10983,
+    "currentFocusedPassed": 179,
+    "candidateFullPassedBeforeDispatch": false
+  },
+  "firstOutcome": "partial",
+  "firstStatus": "completed",
+  "firstSubmissionCount": 1,
+  "independentAcceptance": false,
+  "deliveryComplete": false,
+  "providerRequests": 17,
+  "requestsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 12
+  },
+  "providerReportedTotalTokens": 71980,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 23137,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 12,
+    "tokens": 71980,
+    "normalTokens": 45117,
+    "elapsedSeconds": 122.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "publishedBodyWithCitationLabelsRemoved": "本回答引用：全文片段。\n\n- 推断：已报告设置：DenseNet-BC（深度100、k=12）（C100+测试错误率及参数量：22.27%，0.8M）；预激活ResNet-1001（CIFAR-100测试错误率及参数量：22.71%，10.2M）。当前引用不足以比较DenseNet-BC与预激活ResNet-1001的将错误率差异单独归因于网络连接方式的受控比较。  \n\n- 论文：DenseNet 对 CIFAR 使用镜像和平移增强，以“+”标记；最终运行使用全部训练图像，并报告训练结束时的测试错误率。",
+  "coverage": {
+    "ob1": "partial",
+    "ob2": "partial",
+    "ob3": "partial",
+    "answer_scope": "partial"
+  },
+  "initialPerPaperDrafts": [
+    {
+      "claimId": "cmp_0_0",
+      "text": "ImageNet 单裁剪验证中，DenseNet-201 以2000万参数取得与超4000万参数的101层 ResNet 相近的 top-1 验证错误率。"
+    },
+    {
+      "claimId": "cmp_1_0",
+      "text": "摘要报告CIFAR-10上ResNet-1001错误率为4.62%；表3中预激活单元的同深度网络测试错误率为4.92%，两者口径不宜混同。"
+    }
+  ],
+  "sourcePageOmission": {
+    "requiredPaper": "1603.05027v3",
+    "requiredTable": 4,
+    "requestedPage": 12,
+    "candidatesAbsentFromAllGenerationStages": [
+      {
+        "evidenceId": "ev_9a11845d82d9283cc1c034fd681556687c059513e048621d45affe0feeb78b3f",
+        "page": 12,
+        "excerptSha256": "253a6e430f4e2dadd48950196c8949d9ec5b686a7d78819683d390d150578104"
+      },
+      {
+        "evidenceId": "ev_6a886638898dd8acdbc045a8bd168f70397cfae8dec29350bd45a511e2da1d78",
+        "page": 12,
+        "excerptSha256": "cfc0e79f021e304c33769f20b3ed781663f9da2fe42757fed01fd89014f3ebc3"
+      },
+      {
+        "evidenceId": "ev_26a1134e484462bb9c3cd7d561f4bb1aff53421282913935ebbb59b0e28f7efd",
+        "page": 12,
+        "excerptSha256": "c3f96f53578002bdaca132379b087de2c7a5422475162d43525eb63a94470723"
+      }
+    ],
+    "table3Page": 10,
+    "table3Substituted": true,
+    "table4MedianNoteSupplied": false,
+    "pageIsActuallyAvailableInOwnedEvidence": true
+  },
+  "rawArtifactSha256": {
+    "intent.json": "c205684d9c435ebad91b47eba90b5169f9a6201a182b59cb9f7585a62044d895",
+    "run.json": "ede6c89c81ce154e39f08ad58dfeba965868b6b4c859bc06f3e655e331d7d777",
+    "result.json": "8963607c6cbc49e1ebcc9a094b8af88f0cda797cf55bf2b291a958bf6b53ec82",
+    "calls.json": "05bb59418f1af5afadf3f0d7a55b78aa29375017954f03cd5617b9539c44cbb1",
+    "provider.jsonl": "2f9732fcdbb039b2fdf1de384a8823fab96682058f267fb71a3736d668538010"
+  }
+}
