@@ -1,0 +1,35 @@
+{
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "jarSha256": "671c5a26c5ddc362608fe822c5326f6548a6ec5eeca69a2133a4f357f529e0e0",
+  "sourceCommit": "62c4ce9f8ac6009cba7edeb2213e37a169d03747",
+  "verifierSha256": "311854fed1b290f4d410cba8ac0b6a34bf834abfdeec0c0c5df08ffcd95993eb",
+  "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+  "contentBoundary": "Replayed exact provider-generated H3 report with source cross-check",
+  "originalRunId": "dr_run_7b07b1502ed056cb8a46e08ae12771ae",
+  "sourceArtifactSha256": "0bb47ee519424cb1cedc181cc7e422667bf8f949e06b89753ed6575798305d00",
+  "expectedPdfSha256": "0f97faf9743e12d2f0108fc65a2639bc9447c09f1a185942ecd525f6de317a95",
+  "newReplayRunId": "dr_run_e2d7720d8856570494cf6364fda0f9f7",
+  "confirmedExternalPdf": true,
+  "artifactCount": 2,
+  "assistantMessageCount": 1,
+  "citedPages": [
+    5
+  ],
+  "crossTaskFileDenied": true,
+  "unknownSourceDenied": true,
+  "duplicateDispatchDidNotAddArtifact": true,
+  "javaRestartPersistenceVerified": true,
+  "reportBodySha256": "c746733ae0a1706a8688fb251e45237150a7af9b3e3b95353bcafac6ab4cfe10",
+  "isolatedArtifactData": "tmp/publication-integration-h3-colbert-real-handoff-v2-20261129/task-first-read.json",
+  "exitCode": 0,
+  "javaStopped": true,
+  "pythonHttpStopped": true,
+  "blockedRequests": [],
+  "rawArtifacts": {
+    "receipt.json": "de5ca95021b8a5610446934bddcb949c20d7aa47ad247fa8c675e3cbc9e2b597",
+    "task-first-read.json": "8d6a8948ff6d25d83df6b8a3f183e8a5684afb124b9cb253c66ab10129c5280c",
+    "report-first-read.json": "04f6ba28348481d8957ef90e384d471420cd795a5878d077fb7243aafa0c784d"
+  },
+  "caseId": "H3-COLBERT-LATE-INTERACTION"
+}
