@@ -831,7 +831,16 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
             body_guidance = JOINT_BODY_POLICY
             if reasoning_enabled(record, 'paper_comparison'):
                 body_guidance += JOINT_REASONING_POLICY
+            target_policy = (record.get('comparisonJointPromptContractVersion') == 1
+                             and version in (14, 15, 16))
+            matched_example = bool(example_owner) or any(
+                target.get('deliverable') == 'matched_example' or target.get('exampleMode')
+                for target in data['jointTargets'])
+            test_first = [target for target in data['jointTargets']
+                          if target.get('decisionMode') == 'measure_both_before_recommending_either']
             policy = JOINT_COMPACT_DELIVERY_POLICY if version in (14, 15, 16) else JOINT_DELIVERY_POLICY
+            if target_policy and not (matched_example or test_first):
+                policy = 'Distinguish file size, peak device memory and speed. Cite premises for advice.\n'
             if example_owner:
                 policy += BENCHMARK_OWNER_POLICY
             if version in (9, 10):
@@ -842,8 +851,6 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                         target['decisionMode'] = 'measure_both_before_recommending_either'
             if version in (11, 12, 13, 14, 15, 16):
                 deployment_version = record.get('comparisonBeginnerDeploymentGuidanceVersion')
-                test_first = [target for target in data['jointTargets']
-                              if target.get('decisionMode') == 'measure_both_before_recommending_either']
                 if deployment_version in (3, 4, 5) and any(len(target.get('sources', [])) == 2 for target in test_first):
                     body_guidance += ('For paired test-first advice cite a rationale in proposal prose with cellRefs:[]. '
                                       'Return point.memoryCandidates with one {"name":"literal name in quote or title",'
@@ -854,15 +861,16 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                                       'and cellRefs:[]. Cite actual observations that inform testing priorities. First '
                                       'measure both methods under matched settings, then choose by peak memory and '
                                       'acceptable quality. Adjust and retest if neither fits.\n')
-                else:
+                elif not target_policy or test_first:
                     body_guidance += ('For decisionMode=measure_both_before_recommending_either, choose kind="proposal", '
                                       'body={"deviceMemoryAdvice":"measure_then_choose"}, applicable evidenceRefs and '
                                       'cellRefs:[]. If no premise is supported, return null. The app renders the procedure.\n')
                 body_guidance += 'Put evidence-comparison bounds inside point.body.boundary.\n'
             if version in (12, 13, 14, 15, 16):
-                body_guidance += ('For exampleMode=server_renders_selected_cells, use kind="reported", '
-                                  'body={"tableExample":"selected_cells"}, table and note evidenceRefs, and paired '
-                                  'cellRefs. The app renders the values. ')
+                if not target_policy or matched_example:
+                    body_guidance += ('For exampleMode=server_renders_selected_cells, use kind="reported", '
+                                      'body={"tableExample":"selected_cells"}, table and note evidenceRefs, and paired '
+                                      'cellRefs. The app renders the values. ')
                 if compact_paper_scope:
                     body_guidance += 'For targets without paperSubjects, use method names in boundary settings.\n'
                 else:
@@ -870,8 +878,10 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                                       'use actual method names and keep E IDs in evidenceRefs.\n')
             if version in (13, 14, 15, 16):
                 body_guidance += ('For deliverable=comparability, explain what the evidence supports and what it '
-                                  'cannot establish using kind="inference", body.boundary and cellRefs:[]. '
-                                  'Keep the selected measurements in the separate matched_example point.\n')
+                                  'cannot establish using kind="inference", body.boundary and cellRefs:[].')
+                if not target_policy or matched_example:
+                    body_guidance += ' Keep the selected measurements in the separate matched_example point.'
+                body_guidance += '\n'
             if version in (15, 16) and any('exampleChoices' in target for target in data['jointTargets']):
                 body_guidance += ('For exampleChoices [ID,dataset,methods,table], choose one applicable ID as '
                                   'body={"tableExample":"B_ID"}, kind="reported", with empty evidenceRefs and '

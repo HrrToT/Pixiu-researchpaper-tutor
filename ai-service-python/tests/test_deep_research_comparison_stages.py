@@ -1119,6 +1119,35 @@ def test_compact_stage_policy_preserves_the_full_packet_and_request_checkpoint()
         build()
 
 
+def test_joint_prompt_limits_instructions_to_active_targets_without_removing_evidence():
+    r, plan, rows, aliases, bundles = fixture()
+    r.update(question=QUESTION + '500字以内。',
+             comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=3,
+             comparisonAuthoringContractVersion=16, comparisonJointReportsContractVersion=16)
+    joint_goals = [o for o in plan['requirements'] if o['comparisonRole']['kind'] == 'joint']
+    goal = joint_goals[0]
+    goal.update(question='说明两篇论文的实验结果能否直接比较。', completionCriteria=[
+        {'criterionId':'direct', 'requirement':'说明能否直接比较。', 'responseType':'explanation'}])
+    for other in joint_goals[1:]:
+        other.update(question='说明两篇论文在存储、速度和画质上的取舍。', completionCriteria=[
+            {'criterionId':'tradeoff', 'requirement':'说明存储、速度和画质上的取舍。', 'responseType':'explanation'}])
+
+    def build():
+        return prepare(r, plan['requirements'], plan['sources'], rows, {}, bundles, aliases,
+                       merge_joint=False)['stages'][-1]
+
+    historical = build()
+    r['comparisonJointPromptContractVersion'] = 1
+    current = build()
+    assert packet(current) == packet(historical)
+    assert current['inputBytes'] < historical['inputBytes'] - 500
+    for key in ('targetIds', 'requiredEvidenceIds', 'allowedEvidenceByTarget', 'allowedCellsByTarget'):
+        assert current[key] == historical[key]
+    assert 'deviceMemoryAdvice' in historical['prompt'] and 'deviceMemoryAdvice' not in current['prompt']
+    assert 'server_renders_selected_cells' not in current['prompt']
+    assert 'Use exactly one body key' in current['prompt'] and 'Cite applicable E quotes' in current['prompt']
+
+
 def test_preparation_keeps_each_bundle_once_source_local_with_typed_tables_and_no_approval():
     r,p,rows,aliases,bundles=fixture();before=deepcopy((r,p,rows,aliases,bundles))
     snapshot=prepare(r,p['requirements'],p['sources'],rows,{},bundles,aliases,merge_joint=False)
