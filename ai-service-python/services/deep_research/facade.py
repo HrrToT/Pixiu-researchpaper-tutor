@@ -363,7 +363,7 @@ class ResearchFacade:
             "comparisonPlanningContractVersion": (6 if self._comparison_review_batch_version == 1 else 2) if self._comparison_cells_version == 1 else 0,
             **({'comparisonJointRequestCoverageVersion': 3, 'comparisonPerPaperResultRolesVersion': 3,
                 'comparisonSelectedPairBindingVersion': 1, 'comparisonDirectJudgmentPlanningVersion': 4,
-                'comparisonCondensedMeasurementsVersion': 1, 'comparisonScopeFirstCompactionVersion': 1,
+                'comparisonCondensedMeasurementsVersion': 2, 'comparisonScopeFirstCompactionVersion': 1,
                 'comparisonStorageTableGuidanceVersion': 1, 'comparisonProtocolQualificationVersion': 1,
                 'comparisonJointDraftContextVersion': 1}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
@@ -375,7 +375,7 @@ class ResearchFacade:
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonFigureCountSynthesisVersion': 2, 'comparisonGroupedProseVersion': 1,
-                'comparisonLengthFinalizationVersion': 1}
+                'comparisonLengthFinalizationVersion': 2}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonSupervisionPremisesVersion': 1}

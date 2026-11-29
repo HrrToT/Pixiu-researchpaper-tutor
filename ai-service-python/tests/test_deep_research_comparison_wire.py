@@ -168,6 +168,18 @@ def test_short_comparison_preserves_coordinates_and_folds_only_repeated_values(t
     else:
         assert render_report(new) == render_report(old)
 
+    folded = {**new, 'comparisonCells': {**layout, 'condensedMeasurementsVersion': 2}}
+    assert audit_digest(new['comparisonCells'], [claim]) != audit_digest(folded['comparisonCells'], [claim])
+    folded_body, folded_references = render_report(folded).split('<details>', 1)
+    assert '硬件：A6000' in folded_body
+    if expected:
+        assert 'Ours-30K' in folded_body
+        assert '表中口径：FPS · Ours-30K' not in folded_body
+        assert '原表测量：Benchmark / Ours-30K：FPS 134' in folded_references
+        assert visible_answer_character_count(folded) < visible_answer_character_count(new)
+    else:
+        assert render_report(folded) == render_report(old)
+
 
 def test_joint_example_rejects_a_mixed_table_pair_and_advice_rejects_reported_kind():
     from services.deep_research.comparison_wire import resolve_point

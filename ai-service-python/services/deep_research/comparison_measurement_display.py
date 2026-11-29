@@ -157,7 +157,7 @@ def fixed_conditions(claims, evidence):
     return result
 
 
-def shorten_repeated_measurements(claim, evidence):
+def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=False):
     """Keep table coordinates in the answer when its measurements are already visible."""
     from services.deep_research.table_bindings import bound_table_context, dataset_label
 
@@ -209,7 +209,15 @@ def shorten_repeated_measurements(claim, evidence):
     bare_label = r'\s*'.join(re.escape(char) for char in label if not char.isspace())
     visible_dataset = re.search(r'(?<![a-z0-9])' + bare_label + r'(?![a-z0-9_+\-])', text, re.I)
     metrics, = metric_orders
-    context = ' · '.join([*([label] if not visible_dataset else []), ' / '.join(metrics), '、'.join(by_method)])
+    methods = list(by_method)
+    if omit_repeated_coordinates:
+        def named(value):
+            return re.search(r'(?<![A-Za-z0-9_-])' + re.escape(value)
+                             + r'(?![A-Za-z0-9_-])', text, re.I)
+        metrics = [metric for metric in metrics if not named(metric.rstrip('↑↓').strip())]
+        methods = [method for method in methods if not named(method)]
+    context = ' · '.join(filter(None, [*([label] if not visible_dataset else []),
+                                       ' / '.join(metrics), '、'.join(methods)]))
     if len(context) >= len(original):
         return None
     return context

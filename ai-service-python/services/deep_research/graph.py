@@ -2118,8 +2118,8 @@ space with unsupported global absence or incidental iteration/performance values
                 from services.deep_research.comparison_layout import short_prose_enabled
                 if short_prose_enabled(record, question, requested_limit):
                     comparison_cell_draft['shortProseVersion'] = 2 if record.get('comparisonGroupedProseVersion') == 1 else 1
-                    if record.get('comparisonCondensedMeasurementsVersion') == 1:
-                        comparison_cell_draft['condensedMeasurementsVersion'] = 1
+                    if record.get('comparisonCondensedMeasurementsVersion') in (1, 2):
+                        comparison_cell_draft['condensedMeasurementsVersion'] = record['comparisonCondensedMeasurementsVersion']
                 parsed = comparison_cell_draft['report']
                 from services.deep_research.comparison_presentation import metadata as comparison_metadata
                 parsed['comparisonCells'] = comparison_metadata(comparison_cell_draft)
@@ -2314,7 +2314,7 @@ space with unsupported global absence or incidental iteration/performance values
         draft_merge_audit={}
         preserve_measurement_display = record.get('comparisonMeasurementCompactionVersion') == 1
         defer_comparison_length = (cell_mode and bool(requested_limit)
-                                   and record.get('comparisonLengthFinalizationVersion') == 1)
+                                   and record.get('comparisonLengthFinalizationVersion') in (1, 2))
         if blocked_draft_ids:
             pass  # Never let wording edits hide the rejected structure before review.
         elif scope_expression_audit and scope_compaction_enabled(record):
@@ -2335,6 +2335,8 @@ space with unsupported global absence or incidental iteration/performance values
                 preserve_overbudget_draft=(defer_comparison_length
                                            and record.get('comparisonDirectJudgmentPlanningVersion') in (2, 3, 4)),
                 protect_comparison_text=scope_first,
+                measured_comparison_edit=(defer_comparison_length
+                                          and record.get('comparisonLengthFinalizationVersion') == 2),
                 **({'budget_guidance':True} if type(record.get('compactionBudgetContractVersion')) is int
                    and record['compactionBudgetContractVersion'] in (1,2) else {}),
                 **({'reserve_scope_budget':True} if type(record.get('compactionBudgetContractVersion')) is int
@@ -3371,7 +3373,7 @@ def make_publish_node(
         display_payload = display(accepted_claims)
         limit = display_fields.get('characterLimit')
         layout = display_fields.get('comparisonCells')
-        if (accepted_claims and limit and layout and record.get('comparisonLengthFinalizationVersion') == 1):
+        if (accepted_claims and limit and layout and record.get('comparisonLengthFinalizationVersion') in (1, 2)):
             from services.deep_research.comparison_presentation import select_bounded_factual_cells
             from services.deep_research.reporting import visible_answer_character_count
             actual = visible_answer_character_count(display_payload)

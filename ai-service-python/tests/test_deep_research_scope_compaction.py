@@ -101,6 +101,22 @@ def test_comparison_budget_does_not_replace_a_detailed_claim_with_a_fragment():
     assert invoke.call_count == 1
 
 
+def test_measured_comparison_edit_requires_a_real_reduction():
+    report, audits, response = packet()
+    before = report['claims'][0]
+    response['claims'][0]['text'] = before['text'] * 2
+    invoke = Mock(return_value={'content': json.dumps(response)})
+    assert compact(report, audits, '300字以内', invoke, json.loads,
+        presentation_version=2, output_kind='paper_comparison', defer_length_check=True,
+        preserve_overbudget_draft=True, measured_comparison_edit=True) == (report, audits)
+    prompt = invoke.call_args.args[0]
+    assert '"minimumSavingsRequired": ' + str(visible_count(report, 300, 'paper_comparison',
+        presentation_version=2) - 300) in prompt
+    assert 'reservedWithCurrentScopeAndTableCoordinates' in prompt
+    assert 'result quoted from another paper' in prompt
+    invoke.assert_called_once()
+
+
 @pytest.mark.parametrize('mutation',[
     'drop','duplicate','extra','order','foreign_ref','free_scope_text','erase_scope',
     'invent_scope','switch_quantifier','drop_boundary','oversize','truncated','stale_audit'])

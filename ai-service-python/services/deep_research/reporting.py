@@ -147,10 +147,11 @@ def render_report(payload, *, _counting=False):
         if comparison.get('shortProseVersion') in (1, 2):
             from services.deep_research.comparison_presentation import prose_attribution
             short_attribution = prose_attribution(comparison, list(claims.values()), sources, counting=_counting)
-            if limited and comparison.get('condensedMeasurementsVersion') == 1:
+            if limited and comparison.get('condensedMeasurementsVersion') in (1, 2):
                 from services.deep_research.comparison_measurement_display import shorten_repeated_measurements
                 condensed_measurements = {key: context for key, claim in claims.items()
-                                          if (context := shorten_repeated_measurements(claim, list(sources.values())))}
+                                          if (context := shorten_repeated_measurements(claim, list(sources.values()),
+                                              omit_repeated_coordinates=comparison['condensedMeasurementsVersion'] == 2)) is not None}
     # This server-compiled answer is already a complete, audited document.
     # Retain its headings/tables and evidence links without a list-item wrapper.
     # Other reports and malformed/missing citation maps keep the legacy path.
@@ -210,7 +211,7 @@ def render_report(payload, *, _counting=False):
                     conditions = {k: v for k, v in conditions.items() if k != TABLE_MEASUREMENT_CONDITION}
                 if conditions:
                     content.append("  适用条件：" + display_conditions(conditions))
-                if key in condensed_measurements:
+                if condensed_measurements.get(key):
                     content.append("  表中口径：" + condensed_measurements[key])
         if content:
             redundant_heading = (limited and len(sections) == 1
