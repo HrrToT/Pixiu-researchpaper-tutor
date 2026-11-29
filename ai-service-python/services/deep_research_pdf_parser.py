@@ -114,7 +114,7 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_preceding_table_captions=False, include_efficiency_tables=False,
               include_detection_tables=False, include_triplet_tables=False,
               include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
-              include_sectioned_efficiency_tables=False) -> list[dict]:
+              include_sectioned_efficiency_tables=False, include_classification_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -183,6 +183,17 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                 tables = row.setdefault('verifiedTables', [])
                 recognized = {table['number'] for table in tables}
                 tables.extend(table for table in detection_tables if table['number'] not in recognized)
+        if include_classification_tables:
+            from core.pdf_classification_tables import verified_classification_tables
+
+            try:
+                classification_tables = verified_classification_tables(page, row['text'])
+            except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
+                classification_tables = []
+            if classification_tables:
+                tables = row.setdefault('verifiedTables', [])
+                recognized = {table['number'] for table in tables}
+                tables.extend(table for table in classification_tables if table['number'] not in recognized)
         if include_threshold_tables:
             from core.pdf_threshold_tables import verified_threshold_tables
 
@@ -262,7 +273,8 @@ def main():
                                                                 else '--verified-comparison-protocol-columns' in flags),
                            include_triplet_tables='--verified-triplet-tables' in flags,
                            include_plain_triplet_tables='--verified-plain-triplet-tables' in flags,
-                           include_sectioned_efficiency_tables='--verified-sectioned-efficiency-tables' in flags)
+                           include_sectioned_efficiency_tables='--verified-sectioned-efficiency-tables' in flags,
+                           include_classification_tables='--verified-classification-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:

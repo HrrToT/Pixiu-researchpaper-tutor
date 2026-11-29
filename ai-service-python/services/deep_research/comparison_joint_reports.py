@@ -159,7 +159,7 @@ def detection_latency_protocol(text):
 def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_hash, limit):
     """Keep a reported evaluation setting in the scoped speed query's hits."""
     version = record.get('comparisonPdfTableFallbackVersion')
-    includes_speed_table = version in (4, 5) and any(
+    includes_speed_table = version in (4, 5, 6) and any(
         metric.rstrip('↑↓').strip().casefold() == 'fps'
         for row in rows if row.get('pdfId') == pdf_id and row.get('contentHash') == content_hash
         and (row.get('tableData') or {}).get('rows')

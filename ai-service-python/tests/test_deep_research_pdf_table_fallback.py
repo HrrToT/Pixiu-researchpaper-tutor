@@ -6,6 +6,32 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_classification_columns_keep_device_latency_separate_from_adjacent_table(monkeypatch):
+    from core import pdf_classification_tables as classification
+
+    header = 'Network Top-1 MAdds Params P-1 P-2 P-3'
+    first = 'Model-A 71.2 250 3.4M 62 72 52'
+    second = 'Model-B 74.3 230 5.4M 50 60 40'
+    caption = 'Table 3. ImageNet floating point. All latencies are in ms on a single large core.'
+    positions = (50, 115, 145, 175, 205, 235, 265)
+    runs = [draw(caption, 45, 90), draw('39', 340, 65)]
+    for line, y in ((header, 40), (first, 55), (second, 65)):
+        runs.extend(draw(value, x, y) for x, value in zip(positions, line.split(), strict=True))
+    monkeypatch.setattr(classification, 'drawing_runs', lambda _: runs)
+    monkeypatch.setattr(classification, 'horizontal_rules', lambda _: [(47, 284, 45), (47, 284, 77)])
+
+    plain = '\n'.join((header, first, second, caption))
+    table, = classification.verified_classification_tables({}, plain)
+    rows = table['tableData']['rows']
+    assert rows == [[2, 'Model-A', ['71.2', '250', '3.4M', '62', '72', '52']],
+                    [3, 'Model-B', ['74.3', '230', '5.4M', '50', '60', '40']]]
+    assert table['tableData']['groups'][0][1][3:] == [
+        'Pixel 1 latency (ms)', 'Pixel 2 latency (ms)', 'Pixel 3 latency (ms)']
+    assert not classification.verified_classification_tables({}, plain.replace('71.2', '99.0'))
+    assert not classification.verified_classification_tables({}, '\n'.join((header, second, first, caption)))
+    assert not classification.verified_classification_tables({}, plain.replace('in ms', 'in seconds'))
+
+
 def test_sectioned_efficiency_table_keeps_repeated_method_rows_in_their_dataset(monkeypatch):
     from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
     from services.deep_research.named_table_scope import sectioned_efficiency_request_packet

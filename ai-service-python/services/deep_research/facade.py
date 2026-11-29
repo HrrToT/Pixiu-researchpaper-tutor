@@ -347,7 +347,7 @@ class ResearchFacade:
                if self._comparison_cells_version == 1 else {}),
             **({'comparisonEvaluationProtocolVersion': 11} if self._comparison_cells_version == 1 else {}),
             **({'comparisonLiteralAxisGoalVersion': 1} if self._comparison_cells_version == 1 else {}),
-            **({'comparisonPdfTableFallbackVersion': 5, 'comparisonProtocolColumnsVersion': 2,
+            **({'comparisonPdfTableFallbackVersion': 6, 'comparisonProtocolColumnsVersion': 2,
                 'comparisonContextPassagesVersion': 2} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),
             **({'comparisonThresholdTablePdfFallbackVersion': 1} if self._comparison_cells_version == 1

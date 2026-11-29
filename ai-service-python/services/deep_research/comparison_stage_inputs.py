@@ -286,7 +286,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             from services.deep_research.pdf_benchmark_protocol import synthesis_metric_bundles
             optional_pairs = [*synthesis_metric_bundles(record.get('state', {}).get('evidence', []), own, aliases),
                               *optional_pairs]
-        if not include_joint and record.get('comparisonPdfTableFallbackVersion') in (4, 5):
+        if not include_joint and record.get('comparisonPdfTableFallbackVersion') in (4, 5, 6):
             from services.deep_research.comparison_joint_reports import comparison_protocol_priority
             settings = comparison_protocol_priority(own, all_targets, reported_platform=True,
                                                      local_comparability_sources=members)
@@ -301,7 +301,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             if table_id:
                 optional_pairs = [tuple(dict.fromkeys((table_id, *setting_ids))), (table_id,), *optional_pairs]
             optional_pairs = [(eid,) for eid in setting_ids] + optional_pairs
-        if record.get('comparisonPdfTableFallbackVersion') == 5:
+        if record.get('comparisonPdfTableFallbackVersion') in (5, 6):
             from services.deep_research.comparison_joint_reports import detection_latency_protocol
 
             detection_sources = {row['evidenceId']: row for row in record.get('state', {}).get('evidence', [])
@@ -321,6 +321,13 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             if packets:
                 combined = tuple(dict.fromkeys(eid for packet in packets for eid in packet))
                 optional_pairs = [combined, *packets, *optional_pairs]
+        if record.get('comparisonPdfTableFallbackVersion') == 6:
+            classification_tables = tuple(row['evidenceId'] for row in own
+                                          if (row.get('tableData') or row.get('tableDataRef'))
+                                          and original_evidence.get(row['evidenceId'], {}).get('location', {})
+                                          .get('classificationResultRows'))
+            if classification_tables:
+                optional_pairs = [(eid,) for eid in classification_tables] + optional_pairs
         if not include_joint and record.get('comparisonPdfPassageBoundaryVersion') == 2:
             from services.deep_research.comparison_joint_reports import preferred_speed_result
             needs_timing = (record.get('comparisonIterationTimingContractVersion') == 2
