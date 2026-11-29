@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "caseId": "H3-LAZYLLM-AUX-CACHE",
+  "frozenCase": "DEEP_RESEARCH_LAZYLLM_AUX_CACHE_HOLDOUT_20261129.json",
+  "definitionHash": "c0ee67dbca6f8b5e519682ae1ce0fb39264d990a1fa1de0c5c2836402dc74826",
+  "sourceCommit": "a78e61c327bbfc17bb7a5168d80c07e627e4af2c",
+  "runId": "dr_run_7da3f586b677513d9466b36c96f28ef2",
+  "attempt": 1,
+  "status": "completed",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "isolation": {
+    "coldSourceCache": true,
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "automaticCaseRetry": false
+  },
+  "materialCount": 0,
+  "providerPosts": 10,
+  "usage": {
+    "profile": "standard",
+    "modelCalls": 10,
+    "maxModelCalls": 18,
+    "tokens": 40146,
+    "maxTokens": 100000,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "elapsedSeconds": 93.0,
+    "cost": null
+  },
+  "external": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2407.14057v1",
+      "mime": "application/atom+xml",
+      "bytes": 3181,
+      "sha256": "c9e6da08ba56afb4bad0198e1985e247bb6d35946d7ea15d5c24f790133a15e6"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2407.14057v1",
+      "mime": "application/pdf",
+      "bytes": 1068382,
+      "sha256": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048"
+    }
+  ],
+  "fulltextSha256": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048",
+  "anchors": [
+    {
+      "evidenceId": "ev_505256cd20cee78ac7e3842417590f05edfe7a7bf018f8555d93d88963559833",
+      "page": 4,
+      "section": "3.2 I NFERENCE WITH LazyLLM",
+      "version": "arxiv:2407.14057v1",
+      "quoteMatchesPhysicalPage": true,
+      "level": "fulltext",
+      "contentHash": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048"
+    },
+    {
+      "evidenceId": "ev_75688e515e049270f18e93aa641e40834df5a4c9ca29c415aaf0a6caa6f660b5",
+      "page": 6,
+      "section": "3.2 I NFERENCE WITH LazyLLM",
+      "version": "arxiv:2407.14057v1",
+      "quoteMatchesPhysicalPage": true,
+      "level": "fulltext",
+      "contentHash": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048"
+    },
+    {
+      "evidenceId": "ev_4deedcd3a53b84b8574e64c449c04c0fee0873301686b60f5d77bfc58c342006",
+      "page": 5,
+      "section": "3.2 I NFERENCE WITH LazyLLM",
+      "version": "arxiv:2407.14057v1",
+      "quoteMatchesPhysicalPage": true,
+      "level": "fulltext",
+      "contentHash": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048"
+    }
+  ],
+  "publishedClaims": [
+    {
+      "claimId": "C1",
+      "text": "预填充时逐层剪掉暂时不重要的 token，但不是永久排除：每次生成都可从完整输入中重新选择不同的 token，因此后续可能选回它。依据 arXiv:2407.14057v1 正文 §3.2。",
+      "kind": "inference",
+      "evidenceRefs": [
+        "ev_505256cd20cee78ac7e3842417590f05edfe7a7bf018f8555d93d88963559833",
+        "ev_4deedcd3a53b84b8574e64c449c04c0fee0873301686b60f5d77bfc58c342006"
+      ],
+      "conditions": {},
+      "obligationIds": [
+        "prefill-token-explanation"
+      ],
+      "detailLevel": "brief",
+      "verification": "semantic_passed"
+    }
+  ],
+  "incompleteRequirements": [
+    "Aux Cache 存储内容",
+    "缓存中缺少 KV 时如何继续计算"
+  ],
+  "initialRejections": [
+    {
+      "claimId": "C2",
+      "reason": "semantic_unresolved",
+      "detail": "摘录支持所述 Aux Cache 的存储内容和解码时的恢复方式。\n缺少 KV 时可取上一层的隐藏状态，避免重新经过前面的层。\n摘录中有第 5 页标记，但所给证据不能核实是否未联网核验其他页码。"
+    }
+  ],
+  "repairDraft": [
+    {
+      "claimId": "C2",
+      "kind": "reported",
+      "text": "Aux Cache 保存被剪掉且下一层缺少其 KV 的 token 的隐藏状态。解码时若某层缺该 token 的 KV，可从上一层的 Aux Cache 取出其隐藏状态，继续该层计算，无须重新经过前面各层。正文：arXiv:2407.14057v1，§3.2，第5–6页。",
+      "evidenceRefs": [
+        "ev_4deedcd3a53b84b8574e64c449c04c0fee0873301686b60f5d77bfc58c342006",
+        "ev_75688e515e049270f18e93aa641e40834df5a4c9ca29c415aaf0a6caa6f660b5"
+      ],
+      "conditions": {},
+      "detailLevel": "fulltext",
+      "obligationIds": [
+        "aux-cache-content",
+        "kv-recovery-procedure"
+      ]
+    }
+  ],
+  "finalRejections": [
+    {
+      "claimId": "C2",
+      "reason": "semantic_unresolved",
+      "detail": "摘录支持所述 Aux Cache 的存储内容和解码时的恢复方式。\n缺少 KV 时可取上一层的隐藏状态，避免重新经过前面的层。\n摘录中有第 5 页标记，但所给证据不能核实是否未联网核验其他页码。",
+      "revisionRejection": {
+        "claimId": "C2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "6e0"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：6。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    }
+  ],
+  "notes": [
+    "全文版本与冻结评审件相符。",
+    "缓存机制陈述被拦在发布前。首稿附带未核验其他页码的断言，修订稿中的第5–6页则触发数值校验。",
+    "有 KV 时直接复用的分支未在最终答案得到解释。"
+  ],
+  "rawArtifacts": {
+    "intent.json": "046953a1efabb5c0dfa3e4c4eefe4fb9f62abd24a7b77b3b857c64254a01800b",
+    "run.json": "58d7cd24bce025b2529aaba65e41dad107311d021907753c17a60a02aae3e3f8",
+    "result.json": "c51285d2cb30f8689ec388ce0e005db76958cbdd454d99982b281a52f4e3a449",
+    "calls.json": "8f649f0b05133091ab8326409883cdde391372e8c117b5bdc88302f70a6a7998",
+    "external.json": "e16d9fa86bb130d7e893ceb311e8faecbb07b7fb5104a6e4cfd96f3775811d82",
+    "provider.jsonl": "9b4a8f3c3812e0850121f3b5e07c2c546448e5f72bc4cc3ca33c6bc68b2ce5c8"
+  },
+  "rawArtifactDirectory": "tmp/openai-h3-lazyllm-aux-first-20261129"
+}
