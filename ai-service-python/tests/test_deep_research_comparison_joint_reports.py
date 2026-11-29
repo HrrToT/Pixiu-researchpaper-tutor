@@ -90,6 +90,42 @@ def test_places_only_a_unique_two_paper_speed_criterion_in_joint_scope(variant):
     assert place_cross_paper_speed_criterion(placed, question) == (placed, [])
 
 
+@pytest.mark.parametrize('instruction', ['指出能否直接比较', '不要指出能否直接比较'])
+def test_places_direct_comparison_after_the_paper_specific_results(instruction):
+    from services.deep_research.comparison_intent import validate_plan
+    from services.deep_research.comparison_joint_reports import place_direct_comparison_criteria
+    from services.deep_research.coverage import validate_plan as validate_structure
+
+    question = f'比较两篇论文的存储、渲染速度和画质。{instruction}。'
+    goals = []
+    for axis in ('存储', '渲染速度和画质'):
+        goals.append({'obligationId': axis, 'question': f'提取{axis}结果，并判断两者是否可直接比较。',
+            'requestExcerpt': axis, 'searchQuery': axis, 'purpose': 'answer_requirement',
+            'requiredSources': ['p1', 'p2'],
+            'comparisonRole': {'kind': 'per_paper', 'label': axis, 'requestExcerpt': axis},
+            'completionCriteria': [
+                {'criterionId': axis+'-results', 'requirement': 'List each paper’s results and conditions.',
+                 'responseType': 'identification'},
+                {'criterionId': axis+'-boundary', 'requirement': 'Assess whether the results are directly comparable.',
+                 'responseType': 'explanation'}]})
+    original = [{'itemId': 'comparison', 'question': question, 'obligations': goals, 'dependencies': []}]
+    frozen = deepcopy(original)
+    planned, changes = place_direct_comparison_criteria(original, question, ['p1', 'p2'])
+    assert original == frozen
+    if instruction.startswith('不要'):
+        assert (planned, changes) == (original, [])
+        return
+    first, second, joint = planned[0]['obligations']
+    assert joint['comparisonRole']['kind'] == 'joint'
+    assert joint['requestExcerpt'] == instruction
+    assert joint['completionCriteria'] == [g['completionCriteria'][1] for g in goals]
+    assert [g['completionCriteria'] for g in (first, second)] == [[g['completionCriteria'][0]] for g in goals]
+    assert all('直接比较' not in g['question'] for g in (first, second))
+    assert len(changes) == 2
+    validate_plan(validate_structure(planned), question)
+    assert place_direct_comparison_criteria(planned, question, ['p1', 'p2']) == (planned, [])
+
+
 @pytest.mark.parametrize('variant', ['misplaced', 'already_joint', 'single_source', 'negated'])
 def test_preserves_requested_memory_choice_as_its_own_joint_target(variant):
     from services.deep_research.comparison_joint_reports import place_cross_paper_memory_advice, split_joint_deliverables

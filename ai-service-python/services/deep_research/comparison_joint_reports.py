@@ -440,6 +440,55 @@ def place_cross_paper_speed_criterion(plan, question):
                      'criterionId': criterion['criterionId'], 'change': 'placed_cross_paper_speed_criterion'}]
 
 
+def place_direct_comparison_criteria(plan, question, selected):
+    """Move explicit joint judgments out of otherwise paper-specific result axes."""
+    from services.deep_research.evidence_requirements import _outside_examples, _request_parts
+
+    command = re.compile(r'^(?:指出|说明|判断|评估)(?:结果|两者)?能否直接比较'
+                         r'|^(?:please\s+)?(?:state|explain|assess|determine)\s+whether\b'
+                         r'[^.!?;]{0,70}\b(?:directly comparable|compared directly)\b', re.I)
+    layers = getattr(question, 'point_instruction_layers', (str(question),))
+    anchors = {m.group() for layer in layers for part in _request_parts(layer)
+               if (m := command.match(_outside_examples(part))) and m.group() in part}
+    obligations = [goal for step in plan for goal in step['obligations']]
+    if (len(selected) != 2 or len(set(selected)) != 2 or len(anchors) != 1
+            or any(goal['comparisonRole']['kind'] == 'joint' for goal in obligations)):
+        return plan, []
+    anchor, = anchors
+    compare = re.compile(r'^(?:判断|说明|评估|指出)[^。！？；]{0,45}(?:能否|是否)直接比较'
+                         r'|^(?:assess|explain|determine|state)\s+whether\b[^.!?;]{0,85}'
+                         r'\b(?:directly comparable|compared directly)\b', re.I)
+    result = deepcopy(plan)
+    moved = []
+    for step in result:
+        for goal in step['obligations']:
+            if goal['comparisonRole']['kind'] != 'per_paper' or set(goal['requiredSources']) != set(selected):
+                continue
+            criteria = goal.get('completionCriteria', [])
+            boundary = [c for c in criteria if c['responseType'] in {'explanation', 'limitation'}
+                        and compare.match(c['requirement'])]
+            if boundary and len(boundary) < len(criteria):
+                goal['completionCriteria'] = [c for c in criteria if c not in boundary]
+                goal['question'] = re.sub(r'[，,]\s*并(?:判断|说明|评估|指出)[^。！？；]{0,30}'
+                                          r'(?:能否|是否)(?:可|能)?直接比较[。！？]?$', '', goal['question'])
+                moved.extend((step, goal, c) for c in boundary)
+    if not moved or len(moved) > 4 or len({c['criterionId'] for _, _, c in moved}) != len(moved):
+        return plan, []
+    step, first_goal, _ = moved[0]
+    oid = 'requested_direct_comparison'
+    identities = {goal['obligationId'] for goal in obligations}
+    while oid in identities:
+        oid += '_'
+    step['obligations'].append({'obligationId': oid, 'question': anchor, 'requestExcerpt': anchor,
+        'searchQuery': step.get('searchQuery') or first_goal['searchQuery'],
+        'requiredSources': list(selected), 'purpose': 'answer_requirement',
+        'comparisonRole': {'kind': 'joint', 'label': anchor, 'requestExcerpt': anchor},
+        'completionCriteria': [c for _, _, c in moved]})
+    return result, [{'obligationId': oid, 'sourceObligationId': goal['obligationId'],
+                     'criterionId': c['criterionId'], 'change': 'placed_direct_comparison_criterion'}
+                    for _, goal, c in moved]
+
+
 def place_cross_paper_memory_advice(plan, question):
     """Keep an explicitly requested memory choice out of factual paper cells."""
     from services.deep_research.evidence_requirements import _COMMAND, _outside_examples, _request_parts
