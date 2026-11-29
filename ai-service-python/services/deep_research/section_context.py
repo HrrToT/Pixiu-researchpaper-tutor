@@ -216,6 +216,48 @@ def prioritize_pdf_heading(rows, ordered, bundles, record):
     return [*units, *(row for row in ordered if row['evidenceId'] not in ids)][:20], [preferred, *bundles]
 
 
+_GOAL_LOCATION_REQUEST = re.compile(
+    r'导航目标(?:的)?(?:位置|坐标)|目标点(?:的)?(?:位置|坐标)|定位(?:到)?目标|'
+    r'\b(?:navigation goal|goal (?:position|location|coordinates?)|locali[sz]\w* (?:the |a )?target)\b', re.I)
+_LOCATION_RESULT = re.compile(
+    r"\b(?:selected|matched|identified)\s+(?:(?:target|object)\s+)?(?:object|instance|target)"
+    r"(?:[’']s)?\s+(?:location|position|coordinates?)\b|"
+    r'(?:所选|识别出|匹配到)的?(?:实例|物体|目标)的?(?:位置|坐标)', re.I)
+_LOCATION_ACTION = re.compile(
+    r'\b(?:ground\w*|locali[sz]\w*|cluster\w*|triangulat\w*|georeferenc\w*)\b|定位|聚类|三角测量', re.I)
+
+
+def _goal_location_pair(rows, source_for):
+    """Keep an exact method step with the adjacent location it produces."""
+    for result in rows:
+        if not _LOCATION_RESULT.search(result['quote']):
+            continue
+        source = source_for(result)
+        loc = result['location']
+        page = loc.get('page')
+        start, end = loc.get('sourcePassageStart'), loc.get('sourcePassageEnd')
+        if (type(page) is not int or page < 1 or page != source['location'].get('page')
+                or loc.get('section') != source['location'].get('section')
+                or type(start) is not int or type(end) is not int or not 0 < start < end <= len(source['text'])
+                or source['text'][start:end] != result['quote']):
+            continue
+        steps = []
+        for step in rows:
+            if step['sourceId'] != result['sourceId'] or not _LOCATION_ACTION.search(step['quote']):
+                continue
+            step_loc = step['location']
+            left = step_loc.get('sourcePassageStart')
+            if (step_loc.get('page') == page
+                    and step_loc.get('section') == loc.get('section')
+                    and step_loc.get('sourcePassageEnd') == start
+                    and type(left) is int and 0 <= left < start
+                    and source['text'][left:start] == step['quote']):
+                steps.append(step)
+        if len(steps) == 1:
+            return steps[0], result
+    return ()
+
+
 def prioritize_pdf_methods(rows, ordered, bundles, record):
     """Retain bounded exact excerpts from audited method reads in the draft input."""
     from services.deep_research.local_sources import _tokens
@@ -280,7 +322,7 @@ def prioritize_pdf_methods(rows, ordered, bundles, record):
     def source_for(row):
         return reads.get(row['sourceId']) or saved_refs[row['evidenceId']]
 
-    preferred, navigation, exact_navigation = [], [], []
+    preferred, navigation, exact_navigation, goal_navigation = [], [], [], []
     whole_passages = policy in (6, 7, 8, 9)
     for item in state.get('plan', []):
         for obligation in item['obligations']:
@@ -288,8 +330,18 @@ def prioritize_pdf_methods(rows, ordered, bundles, record):
             if owner not in obligation.get('requiredSources', []):
                 continue
             terms = {w[:4] for w in _tokens(obligation.get('searchQuery', ''))}
-            owned = [e for e in candidates if oid in e.get('obligationIds', [])
-                     and oid in source_for(e).get('obligationIds', [])]
+            associated = [e for e in candidates if oid in e.get('obligationIds', [])]
+            owned = [e for e in associated if oid in source_for(e).get('obligationIds', [])]
+            if (type(record.get('localGoalLocationContractVersion')) is int
+                    and record['localGoalLocationContractVersion'] == 1
+                    and _GOAL_LOCATION_REQUEST.search(obligation['question'])):
+                # Extraction can bind an exact passage to another obligation
+                # for the same owned paper after the initial retrieval.
+                pair = _goal_location_pair(associated, source_for)
+                if pair:
+                    goal_navigation.append({'obligationId': oid, 'criterionId': 'pdf_method_goal_location',
+                        'requirement': obligation['question'], 'source': owner,
+                        'evidenceIds': [row['evidenceId'] for row in pair]})
             def relevance(row):
                 return (len(terms & {w[:4] for w in _tokens(row['quote'])}), -len(row['quote']))
             ranked = sorted(owned, key=relevance, reverse=True)
@@ -310,6 +362,11 @@ def prioritize_pdf_methods(rows, ordered, bundles, record):
     shared = Counter(tuple(bundle['evidenceIds']) for _, bundle in exact_navigation)
     exact = [bundle for _, bundle in sorted(exact_navigation,
              key=lambda pair:(pair[0], -shared[tuple(pair[1]['evidenceIds'])]))]
+    goal_ids = list(dict.fromkeys(eid for bundle in goal_navigation for eid in bundle['evidenceIds']))
+    if goal_ids:
+        by_id = {row['evidenceId']: row for row in candidates}
+        preferred = [*(by_id[eid] for eid in goal_ids),
+                     *(row for row in preferred if row['evidenceId'] not in goal_ids)]
     for bundle in exact:
         for part in candidates:
             if part['evidenceId'] in bundle['evidenceIds'] and part not in preferred:
@@ -319,7 +376,8 @@ def prioritize_pdf_methods(rows, ordered, bundles, record):
     reviewed = readiness_bundles(rows, obligations, state.get('coverage', []))
     required = [bundle for bundle in bundles if bundle in reviewed]
     optional = [bundle for bundle in bundles if bundle not in reviewed]
-    return [*preferred, *(row for row in ordered if row['evidenceId'] not in ids)][:20], [*required, *exact, *navigation, *optional]
+    return ([*preferred, *(row for row in ordered if row['evidenceId'] not in ids)][:20],
+            [*required, *goal_navigation, *exact, *navigation, *optional])
 
 
 def include_section_context(rows, candidates, record, owner, limit):

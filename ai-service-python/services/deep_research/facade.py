@@ -612,6 +612,7 @@ class ResearchFacade:
             "mechanismEvidenceContractVersion": 4,
             "sectionPremisesContractVersion": 2,
             "localSectionContextContractVersion": 9,
+            "localGoalLocationContractVersion": 1 if single_task_paper and output_kind == 'claim_verification' else 0,
             "continuationContextContractVersion": 1,
             "continuationContext": continuation_context,
             "planResumeContractVersion": 1,

@@ -386,6 +386,7 @@ class DeepResearchRepository:
                                      'comparisonSupervisionPremisesVersion', 'comparisonGroupedProseVersion',
                                      'comparisonLengthFinalizationVersion', 'comparisonPerPaperResultRolesVersion',
                                      'comparisonPublicationDedupContractVersion',
+                                     'localGoalLocationContractVersion',
                                      'comparisonDirectJudgmentPlanningVersion',
                                      'comparisonCondensedMeasurementsVersion',
                                      'comparisonScopeFirstCompactionVersion',

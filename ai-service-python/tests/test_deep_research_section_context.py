@@ -230,3 +230,46 @@ def test_inline_formula_labels_on_same_page_form_separate_literal_method_passage
     legacy = include_pdf_method_passages([],pages,{**r,'localSectionContextContractVersion':8},
                                          'feature sampling match probabilities',material,3)
     assert len(legacy) == 1 and legacy[0]['location']['section'] == '3 Method'
+
+
+@pytest.mark.parametrize('change', ['eligible', 'legacy', 'unrelated', 'noncontiguous', 'foreign_version', 'different_page'])
+def test_keeps_owned_localization_step_and_result_for_the_requested_second_obligation(change):
+    from services.deep_research.section_context import prioritize_pdf_methods
+
+    material = {'materialId': 'paper', 'contentHash': 'a' * 64, 'versionId': 'edition'}
+    lead = 'We localize the target by clustering the observed points and removing isolated points. '
+    result = 'The matched instance location is then used as the navigation goal.'
+    source = {'sourceId': 'physical-method', 'ownerMaterialId': 'paper', 'workId': 'paper',
+              'versionId': 'edition', 'contentHash': material['contentHash'],
+              'accessLevel': 'fulltext', 'obligationIds': ['identify'], 'text': lead + result,
+              'location': {'page': 3, 'section': 'Method', 'matchedPdfMethodPassage': True}}
+    obligation = {'obligationId': 'locate', 'requiredSources': ['paper'],
+                  'question': '识别后怎样确定导航目标的坐标？'}
+    common = {'sourceId': 'physical-method', 'sourceWorkId': 'paper', 'sourceVersionId': 'edition',
+              'contentHash': material['contentHash'], 'accessLevel': 'fulltext',
+              'obligationIds': ['locate'], 'verification': {'literal': 'passed'}}
+    step = {**common, 'evidenceId': 'step', 'quote': lead,
+            'location': {'page': 3, 'section': 'Method', 'sourcePassageStart': 0, 'sourcePassageEnd': len(lead)}}
+    outcome = {**common, 'evidenceId': 'outcome', 'quote': result,
+               'location': {'page': 3, 'section': 'Method', 'sourcePassageStart': len(lead),
+                            'sourcePassageEnd': len(lead + result)}}
+    r = {'localSectionContextContractVersion': 9, 'localGoalLocationContractVersion': 1,
+         'materials': [material], 'state': {'readResults': [source], 'plan': [{'obligations': [obligation]}]}}
+    if change == 'legacy':
+        r.pop('localGoalLocationContractVersion')
+    if change == 'unrelated':
+        obligation['question'] = '这个场景要怎么训练？'
+    if change == 'noncontiguous':
+        step['location']['sourcePassageEnd'] -= 1
+    if change == 'foreign_version':
+        step['sourceVersionId'] = 'different-edition'
+    if change == 'different_page':
+        outcome['location']['page'] += 1
+    fallback = {'evidenceId': 'fallback'}
+    ordered, bundles = prioritize_pdf_methods([outcome, step], [fallback], [], r)
+    if change == 'eligible':
+        assert ordered == [step, outcome, fallback]
+        assert bundles[0]['obligationId'] == 'locate'
+        assert bundles[0]['evidenceIds'] == ['step', 'outcome']
+    else:
+        assert ordered == [fallback] and not bundles
