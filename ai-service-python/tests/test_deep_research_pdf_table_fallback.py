@@ -61,6 +61,40 @@ def test_classification_columns_keep_device_latency_separate_from_adjacent_table
     assert not classification.verified_classification_tables({}, plain.replace('in ms', 'in seconds'))
 
 
+def test_cifar_error_table_preserves_model_configuration_and_explicit_metric_unit(monkeypatch):
+    from core import pdf_cifar_error_tables as cifar
+    from services.deep_research.local_sources import LocalTaskRetriever
+
+    heading = ('Network', '# of Params', 'Output Feat. Dim.', 'Depth', 'Training Mem.', 'CIFAR-10', 'CIFAR-100')
+    positions = (66, 203, 258, 335, 369, 436, 486)
+    rows = [
+        ('ResNet [7]', '1.7M', '64', '110', '547MB', '5.46', '24.33'),
+        ('Wide ResNet (width×10) [34]', '36.5M', '640', '28', '1,383MB', '4.17', '20.50'),
+        ('PyramidNet (bottleneck, α = 200)', '26.0M', '864', '272', '5,005MB', '3.31±0.08', '16.35±0.24'),
+    ]
+    caption = 'Table 4. Top-1 error rates (%) on CIFAR datasets.'
+    runs = [draw(caption, 52, 124)]
+    for row, y in zip([heading, *rows], (60, 74, 88, 102), strict=True):
+        runs.extend(draw(value, x, y) for value, x in zip(row, positions, strict=True))
+    monkeypatch.setattr(cifar, 'drawing_runs', lambda _: runs)
+    monkeypatch.setattr(cifar, 'horizontal_rules', lambda _: [(60, 530, 65), (60, 530, 110)])
+    text = '\n'.join([' '.join(heading), *(' '.join(row) for row in rows), caption])
+    table, = cifar.verified_cifar_error_tables({}, text)
+    assert not cifar.verified_cifar_error_tables({}, text.replace('16.35±0.24', '16.34±0.24'))
+    assert not cifar.verified_cifar_error_tables({}, text.replace('error rates (%)', 'accuracy (%)'))
+
+    pages = [{'page': 7, 'text': text, 'verifiedTables': [table]}]
+    record = {'question': '报告 width×10 的 Wide ResNet 与深度 272、α=200 的 PyramidNet 在 CIFAR-100 的错误率。'}
+    material = {'contentHash': 'hashed-version', 'versionId': 'version'}
+    result, = [row for row in LocalTaskRetriever._pdf_passages('owned', material, pages, record=record)
+               if row.get('tableData')]
+    assert result['location']['page'] == 7 and result['location']['section'] == 'Table 4'
+    assert result['tableData']['groups'][-1] == ['CIFAR-100', ['Top-1 error (%)']]
+    assert len(result['tableData']['groups']) == 2
+    assert [(label, values[-1]) for _, label, values in result['tableData']['rows']] == [
+        (rows[1][0], '20.50'), (rows[2][0], '16.35±0.24')]
+
+
 def test_sectioned_efficiency_table_keeps_repeated_method_rows_in_their_dataset(monkeypatch):
     from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
     from services.deep_research.named_table_scope import sectioned_efficiency_request_packet

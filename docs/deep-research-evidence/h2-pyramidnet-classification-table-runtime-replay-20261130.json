@@ -1,0 +1,111 @@
+{
+  "runId": "dr_run_731bf976e80751ec90c417e3667c6a8e",
+  "providerCalls": 0,
+  "originalStructuredTableEvidence": 0,
+  "structuredTableEvidence": {
+    "id": "ev_11c28468dfcea4c3bd0ee9cc511f0591416ca62f679ec70c77916212a0d5928a",
+    "location": {
+      "page": 7,
+      "pageIndex": 6,
+      "pageResolution": "exact",
+      "section": "Table 4",
+      "table": "pdf-page-7-table-4",
+      "tableColumnMappingUnverified": false,
+      "requestedBenchmarkRows": [
+        19,
+        29
+      ],
+      "requestedBenchmarkGroups": [
+        "",
+        "CIFAR-100"
+      ],
+      "classificationResultRows": [
+        19,
+        29
+      ],
+      "sourcePassageStart": 0,
+      "sourcePassageEnd": 344
+    },
+    "table": {
+      "groups": [
+        [
+          "",
+          [
+            "Params",
+            "Output feature dimension",
+            "Depth",
+            "Training memory"
+          ]
+        ],
+        [
+          "CIFAR-100",
+          [
+            "Top-1 error (%)"
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          19,
+          "Wide ResNet (width×10) [34]",
+          [
+            "36.5M",
+            "640",
+            "28",
+            "1,383MB",
+            "20.50"
+          ]
+        ],
+        [
+          29,
+          "PyramidNet (bottleneck,α = 200)",
+          [
+            "26.0M",
+            "864",
+            "272",
+            "5,005MB",
+            "16.35±0.24"
+          ]
+        ]
+      ]
+    }
+  },
+  "stageInput": [
+    {
+      "title": "Deep Pyramidal Residual Networks",
+      "retainedTable": true,
+      "inputBytes": 23918
+    },
+    {
+      "title": "Wide Residual Networks",
+      "retainedTable": false,
+      "inputBytes": 23977
+    },
+    {
+      "title": "joint",
+      "retainedTable": true,
+      "inputBytes": 23943
+    }
+  ],
+  "numericPrecheck": [
+    {
+      "rowNumber": 19,
+      "metric": "Top-1 error (%)",
+      "rawValue": "20.50",
+      "crossRowMutationRejected": "table_cell_mismatch"
+    },
+    {
+      "rowNumber": 29,
+      "metric": "Top-1 error (%)",
+      "rawValue": "16.35±0.24",
+      "crossRowMutationRejected": "table_cell_mismatch"
+    }
+  ],
+  "qualification": "Source parser, retrieval, literal verification and synthesis packet only",
+  "focusedRegression": {
+    "passed": 181,
+    "junitSha256": "f91bed17007408d4179294a9c92faa01156c5510c245a7054ef4c002c6ea4cbd"
+  },
+  "firstOutcomeUnchanged": "partial",
+  "regularRuntimeInvoked": true
+}

@@ -340,14 +340,19 @@ class LocalTaskRetriever:
                     from services.deep_research.requested_table_rows import human_row_question, match_priority
 
                     question = human_row_question(record or {})
-                    named = [row for row in packet['rows']
-                             if match_priority(row[1].split(' / ', 1)[0].removesuffix(' (Ours)'), question)]
+                    if table.get('cifarErrorProjection'):
+                        named = _cifar_requested_rows(packet['rows'], question)
+                    else:
+                        named = [row for row in packet['rows']
+                                 if match_priority(row[1].split(' / ', 1)[0].removesuffix(' (Ours)'), question)]
                     if re.search(r'(?:without|no)\s+Objects365|没有\s*Objects365|无\s*Objects365'
                                  r'|不(?:使用)?\s*Objects365', question, re.I):
                         named = [row for row in named if '(pretrained on objects365)' not in row[1].casefold()]
                     if not named or len(named) > 8:
                         continue
                     packet = {**packet, 'rows': named}
+                    if table.get('cifarErrorProjection'):
+                        packet = _cifar_requested_columns(packet, question)
                     if (table.get('comparisonProtocolProjection') and packet['groups'][0][1][-1] == 'APval †'
                             and re.search(r'不(?:带|含)\s*†|无\s*†|\bwithout\s+(?:the\s+)?(?:†|dagger\b)', question, re.I)):
                         group, metrics = packet['groups'][0]
@@ -525,6 +530,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') in (5, 6) else {}),
                         **({'include_classification_tables':True}
                            if record.get('comparisonPdfTableFallbackVersion') == 6 else {}),
+                        **({'include_cifar_error_tables': True}
+                           if record.get('comparisonCifarErrorTableVersion') == 1 else {}),
                         **({'include_comparison_protocol_columns': record['comparisonProtocolColumnsVersion']}
                            if record.get('comparisonProtocolColumnsVersion') in (1, 2) else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2, 3, 4) else {}),
@@ -568,6 +575,55 @@ def _prefer_named_pdf_table(found, passages, record, limit):
     return [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:limit]
 
 
+def _cifar_requested_rows(rows, question):
+    from services.deep_research.requested_table_rows import match_priority
+
+    qualified = [row for row in rows if ' (' in row[1] and _cifar_model_requested(row[1], question)]
+    unqualified_context = question
+    families = {row[1].partition(' (')[0] for row in qualified}
+    for family in sorted(families, key=lambda name: (-len(name), name.casefold())):
+        pattern = r'(?<![A-Za-z0-9])' + re.escape(family) + r'(?![A-Za-z0-9])'
+        unqualified_context = re.sub(pattern, '', unqualified_context, flags=re.I)
+    return [row for row in rows if row in qualified
+            or (' (' not in row[1] and match_priority(row[1], unqualified_context))]
+
+
+def _cifar_model_requested(label, question):
+    from services.deep_research.requested_table_rows import match_priority
+
+    if match_priority(label, question):
+        return True
+    family, separator, variant = label.partition(' (')
+    if not separator:
+        return False
+    # Match the printed configuration near the model name, regardless of
+    # whether the reader puts the qualifier before or after that name.
+    for qualifier in re.finditer(r'(?:width\s*[×x]|α\s*=)\s*(\d+)', variant, re.I):
+        key = qualifier[1]
+        prefix = r'width\s*[×x]' if qualifier[0].casefold().startswith('width') else r'α\s*='
+        if any(match_priority(family, sentence) and re.search(prefix + r'\s*' + re.escape(key) + r'(?!\d)', sentence, re.I)
+               for sentence in re.split(r'[。；;!?\n]', question)):
+            return True
+    return False
+
+
+def _cifar_requested_columns(packet, question):
+    from services.deep_research.requested_table_rows import match_priority
+
+    selected = {label for label, _ in packet['groups'] if match_priority(label, question)}
+    if not selected:
+        return packet
+    offset = 0
+    columns, groups = [], []
+    for label, names in packet['groups']:
+        if not label or label in selected:
+            groups.append([label, names])
+            columns.extend(range(offset, offset + len(names)))
+        offset += len(names)
+    return {'groups': groups, 'rows': [[number, label, [values[i] for i in columns]]
+                                       for number, label, values in packet['rows']]}
+
+
 def _requested_metrics(query, *, detection=False, classification=False):
     aliases = {
         'FPS': r'\bfps\b|rendering (?:speed|performance)|渲染速度|帧率',
@@ -578,7 +634,8 @@ def _requested_metrics(query, *, detection=False, classification=False):
         aliases.update(AP=r'(?<![A-Za-z0-9])AP(?:val)?(?![A-Za-z0-9])|average precision',
                        LATENCY=r'\b(?:inference speed|latency)\b|推理(?:速度|延迟)|时延|端到端延迟')
     if classification:
-        aliases.update(TOP1=r'\btop[\s-]*1\b|分类准确率', LATENCY=aliases.get('LATENCY', r'\blatency\b') + r'|延迟|时延')
+        aliases.update(TOP1=r'\btop[\s-]*1\b|分类准确率', TOP1_ERROR=r'\b(?:top[\s-]*1|test|classification) error|测试错误率|分类错误率',
+                       LATENCY=aliases.get('LATENCY', r'\blatency\b') + r'|延迟|时延')
     return {metric for metric, pattern in aliases.items() if re.search(pattern, query, re.I)}
 
 
@@ -605,6 +662,8 @@ def _include_metric_tables(indexed, tables, query, metrics, limit, *, marked_hea
         if row.get('location', {}).get('requestedBenchmarkRows'):
             if 'TOP-1 (%)' in headers:
                 headers.add('TOP1')
+            if 'TOP-1 ERROR (%)' in headers:
+                headers.add('TOP1_ERROR')
             if any(header.endswith(' LATENCY (MS)') for header in headers):
                 headers.add('LATENCY')
         overlap = len(headers & metrics)
@@ -671,7 +730,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
                include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False,
                include_plain_triplet_tables=False, include_sectioned_efficiency_tables=False,
                include_comparison_protocol_columns=False, include_classification_tables=False,
-               include_imagenet_accuracy_tables=False, recover_percentage_decimals=False):
+               include_imagenet_accuracy_tables=False, recover_percentage_decimals=False,
+               include_cifar_error_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -689,6 +749,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-detection-tables')
     if include_classification_tables:
         args.append('--verified-classification-tables')
+    if include_cifar_error_tables:
+        args.append('--verified-cifar-error-tables')
     if include_imagenet_accuracy_tables:
         args.append('--verified-imagenet-accuracy-tables')
     if recover_percentage_decimals:
