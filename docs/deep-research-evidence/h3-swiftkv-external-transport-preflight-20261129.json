@@ -1,0 +1,48 @@
+{
+  "arxivRevision": "2410.03960v1",
+  "providerCalls": 0,
+  "applicationTaskWrites": 0,
+  "outboundAcademicRequests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2410.03960v1",
+      "mime": "application/atom+xml",
+      "length": 3193,
+      "sha256": "5d99419a62e7043ded23459ae2c81cfaca63cb3e1784c196e16467b7915c8e0f"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2410.03960v1",
+      "mime": "application/pdf",
+      "length": 735146,
+      "sha256": "5ae48e848ea2821cfdfe6f44615803a39f4e530f6b633c9edcfdce513e8f7a9b"
+    }
+  ],
+  "isolatedCacheOnly": true,
+  "passed": true,
+  "fulltextFragments": 10,
+  "abstractFragments": 0,
+  "pdfSha256": "5ae48e848ea2821cfdfe6f44615803a39f4e530f6b633c9edcfdce513e8f7a9b",
+  "pages": [
+    4,
+    5,
+    6
+  ],
+  "sectionPages": {
+    "3.2": [
+      4
+    ],
+    "3.3": [
+      5
+    ]
+  },
+  "markers": {
+    "earlyLayerOutput": true,
+    "lastInputToken": true,
+    "consecutiveLayerSharing": true
+  },
+  "ledgerTools": [
+    "external_discover",
+    "external_fulltext"
+  ]
+}
