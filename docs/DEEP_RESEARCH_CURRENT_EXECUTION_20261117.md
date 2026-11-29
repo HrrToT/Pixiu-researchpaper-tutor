@@ -36,6 +36,8 @@ HyDE 独立首轮从空任务实际检索并下载固定版本全文，8 次生�
 
 MobileNet H2 首轮共 17 次模型生成、82,107 Token、163 秒，终态部分完成。保存了 V3 表 3 的测速条件，三处引用逐条核对到同一固定版本的物理第 6 页。首轮的 69 条材料证据均未绑定表格单元格，综合输入中也没有结构化表。离线定位到 V2 第 7 页的独立 CPU 列，以及 V3 第 6 页并排的浮点表和量化表，目标行在 PDF 原始绘制坐标中均可定位。首轮判定保留，未追加模型重试。 [首轮记录](deep-research-evidence/h2-mobilenet-matched-latency-first-live-20261129.json)
 
+新手改写修复通过 515 个模块共 10,958 项全量离线回归，10,955 项基线全部保留。MobileNet 表格缺口已修复，通过 297 项定向测试。使用原运行计划、原 PDF 和真实读取节点回放，联合综合输入为 22,535 字节，同时包含 V2 原表及 V3 浮点同表两行；旁边的量化表未混入。六个数值与具体行列一一核对通过，替换的错误值被拒绝。首轮仍为部分完成，回放未调用模型。 [改写全量回归](deep-research-evidence/research-h3-reader-provenance-native-full-20261129.json) · [分类表格回放](deep-research-evidence/h2-mobilenet-classification-table-replay-20261129.json)
+
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
 带实际版本和嵌套章节定位的源码通过 10,920 项全量离线回归。随后冻结的 LayerSkip v1 从空任务取得哈希一致的全文。首轮 11 次 OpenAI 请求，37,815 Token，用时约 63 秒，结果仍为部分报告。正文第 8 页的两处引文核对一致，并正确解释草稿与核验所用的层。不一致处理未发布。原初稿给出了版本、页码及该处理规则，但新手改写删掉页码并声称未提供页码，审核说明又将“下一个核验 token”当成新增数量。修复后用同一草稿、改写和审核响应离线回放，保留已核对的定位，两条结论通过硬核验，原不一致处理的审核返回通过。127 项定向测试通过。此次未追加模型调用，未改判 H3。 [冻结题](DEEP_RESEARCH_LAYERSKIP_EXTERNAL_HOLDOUT_20261129.json) · [全量回归](deep-research-evidence/research-h3-source-coordinates-native-full-20261129.json) · [真实首轮及修复回放](deep-research-evidence/h3-layerskip-first-live-20261129.json)

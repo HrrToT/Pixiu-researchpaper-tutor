@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "caseId": "H2-MOBILENET-MATCHED-LATENCY",
+  "sourceCommit": "00873b6c2be7495f4e74d96e8e8c09f2a7caecc6",
+  "firstAttemptOutcome": "partial",
+  "independentCredit": 0,
+  "targetedRegression": {
+    "tests": 297,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "junitSha256": "9b098ffe2b63605cb007c31ae1661a79f974eb3109435069cc5ceb2f0dc0a21e"
+  },
+  "scope": "Replayed real acquisition, reading and extraction before provider dispatch, plus deterministic verification of six selected cells.",
+  "archivedRunId": "dr_run_9d63f2db0f8d54d392dcb07abe38e51d",
+  "providerCalls": 0,
+  "oldStructuredTableEvidence": 0,
+  "stages": [
+    {
+      "stageId": "P1",
+      "inputBytes": 23972,
+      "tables": [
+        {
+          "sourceWorkId": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f.pdf",
+          "location": {
+            "page": 6,
+            "pageIndex": 5,
+            "pageResolution": "exact",
+            "section": "Table 3",
+            "table": "pdf-page-6-table-3",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              2,
+              6
+            ],
+            "requestedBenchmarkGroups": [
+              "ImageNet"
+            ],
+            "classificationResultRows": [
+              2,
+              6
+            ],
+            "sourcePassageStart": 203,
+            "sourcePassageEnd": 594
+          },
+          "tableData": {
+            "groups": [
+              [
+                "ImageNet",
+                [
+                  "Top-1 (%)",
+                  "MAdds",
+                  "Params",
+                  "Pixel 1 latency (ms)",
+                  "Pixel 2 latency (ms)",
+                  "Pixel 3 latency (ms)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                2,
+                "V3-Large 1.0",
+                [
+                  "75.2",
+                  "219",
+                  "5.4M",
+                  "51",
+                  "61",
+                  "44"
+                ]
+              ],
+              [
+                6,
+                "V2 1.0",
+                [
+                  "72.0",
+                  "300",
+                  "3.4M",
+                  "64",
+                  "76",
+                  "56"
+                ]
+              ]
+            ]
+          },
+          "verification": {
+            "literal": "passed",
+            "semantic": "unchecked"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "P2",
+      "inputBytes": 23982,
+      "tables": [
+        {
+          "sourceWorkId": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736.pdf",
+          "location": {
+            "page": 7,
+            "pageIndex": 6,
+            "pageResolution": "exact",
+            "section": "Table 4",
+            "table": "pdf-page-7-table-4",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              6
+            ],
+            "requestedBenchmarkGroups": [
+              "ImageNet"
+            ],
+            "classificationResultRows": [
+              6
+            ],
+            "sourcePassageStart": 292,
+            "sourcePassageEnd": 498
+          },
+          "tableData": {
+            "groups": [
+              [
+                "ImageNet",
+                [
+                  "Top-1 (%)",
+                  "Params",
+                  "MAdds",
+                  "CPU latency (ms)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                6,
+                "MobileNetV2",
+                [
+                  "72.0",
+                  "3.4M",
+                  "300M",
+                  "75"
+                ]
+              ]
+            ]
+          },
+          "verification": {
+            "literal": "passed",
+            "semantic": "unchecked"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "joint",
+      "inputBytes": 22535,
+      "tables": [
+        {
+          "sourceWorkId": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f.pdf",
+          "location": {
+            "page": 6,
+            "pageIndex": 5,
+            "pageResolution": "exact",
+            "section": "Table 3",
+            "table": "pdf-page-6-table-3",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              2,
+              6
+            ],
+            "requestedBenchmarkGroups": [
+              "ImageNet"
+            ],
+            "classificationResultRows": [
+              2,
+              6
+            ],
+            "sourcePassageStart": 203,
+            "sourcePassageEnd": 594
+          },
+          "tableData": {
+            "groups": [
+              [
+                "ImageNet",
+                [
+                  "Top-1 (%)",
+                  "MAdds",
+                  "Params",
+                  "Pixel 1 latency (ms)",
+                  "Pixel 2 latency (ms)",
+                  "Pixel 3 latency (ms)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                2,
+                "V3-Large 1.0",
+                [
+                  "75.2",
+                  "219",
+                  "5.4M",
+                  "51",
+                  "61",
+                  "44"
+                ]
+              ],
+              [
+                6,
+                "V2 1.0",
+                [
+                  "72.0",
+                  "300",
+                  "3.4M",
+                  "64",
+                  "76",
+                  "56"
+                ]
+              ]
+            ]
+          },
+          "verification": {
+            "literal": "passed",
+            "semantic": "unchecked"
+          }
+        },
+        {
+          "sourceWorkId": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736.pdf",
+          "location": {
+            "page": 7,
+            "pageIndex": 6,
+            "pageResolution": "exact",
+            "section": "Table 4",
+            "table": "pdf-page-7-table-4",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              6
+            ],
+            "requestedBenchmarkGroups": [
+              "ImageNet"
+            ],
+            "classificationResultRows": [
+              6
+            ],
+            "sourcePassageStart": 292,
+            "sourcePassageEnd": 498
+          },
+          "tableData": {
+            "groups": [
+              [
+                "ImageNet",
+                [
+                  "Top-1 (%)",
+                  "Params",
+                  "MAdds",
+                  "CPU latency (ms)"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                6,
+                "MobileNetV2",
+                [
+                  "72.0",
+                  "3.4M",
+                  "300M",
+                  "75"
+                ]
+              ]
+            ]
+          },
+          "verification": {
+            "literal": "passed",
+            "semantic": "unchecked"
+          }
+        }
+      ]
+    }
+  ],
+  "cellPrecheck": [
+    {
+      "section": "Table 3",
+      "boundCells": 4,
+      "corruptCellRejectReason": "table_cell_mismatch"
+    },
+    {
+      "section": "Table 4",
+      "boundCells": 2,
+      "corruptCellRejectReason": "table_cell_mismatch"
+    }
+  ]
+}
