@@ -19,6 +19,15 @@ _FPS_ROW = re.compile(
 _LATENCY_ROW = re.compile(
     r'[A-Za-z][\w.-]+(?: \(Ours\))?\s+\d+(?:\.\d+)?[MK]\s+\d+'
     r'\s+\d+\.\d+\s+\d+\.\d+(?:\s+(?:\d+\.\d+|-)){5}')
+_AP_RANGE_COLUMNS = ('50:95', '50', '75', 'S', 'M', 'L')
+_AP_RANGE_HEADER = 'Model#Param.(M)FLOPs(G)' + ''.join(f'APval{x}(%)' for x in _AP_RANGE_COLUMNS)
+_FORWARD_HEADER = 'Model#Param.(M)FLOPs(G)APval(%)Latency(ms)Latencyf(ms)'
+_CELL = r'(?:\d+(?:\.\d+)?|[-–—])'
+_AP_RANGE_ROW = re.compile(rf'(?P<label>\S.{{0,85}}?)\s+{_CELL}\s+{_CELL}'
+                           rf'\s+(?P<ap>\d+(?:\.\d+)?)(?:\s+{_CELL}){{5}}')
+_FORWARD_ROW = re.compile(
+    rf'(?P<label>\S.{{0,85}}?)\s+{_CELL}\s+{_CELL}\s+(?P<ap>{_CELL})'
+    rf'(?:\s*/\s*(?P<marked>\d+(?:\.\d+)?)\s*†)?\s*(?P<total>{_CELL})\s+(?P<forward>{_CELL})')
 
 
 def _lines(page):
@@ -99,8 +108,80 @@ def _fps_rows(body, physical, header):
     return rows
 
 
-def verified_detection_tables(page, text):
-    if page.get('/Rotate', 0) % 360 or not re.search(r'\bModel\s+(?:#Params\.|Backbone\s+Dataset)', text):
+def _comparison_columns(header, physical, *, forward):
+    y, tokens, _ = header
+    labels = [t['text'] for t in tokens]
+    base = ['Model', '#Param.', '(M)', 'FLOPs', '(G)']
+    if forward:
+        if labels != ['Model', '#Param.(M)', 'FLOPs(G)', 'AP', '(%)', 'Latency(ms)', 'Latency', '(ms)']:
+            return ()
+        bounds = [tokens[i]['x'] for i in (3, 5, 6, 7)]
+        subscripts = [(t['text'], t['x']) for yy, line, _ in physical if 0 < y - yy < 6 for t in line]
+        if not (any(word == 'val' and bounds[0] < x < bounds[1] for word, x in subscripts)
+                and any(word == 'f' and bounds[2] < x < bounds[3] for word, x in subscripts)):
+            return ()
+        return bounds
+    if labels != base + ['AP', '(%)'] * 6:
+        return ()
+    delimiters = [(t['text'], t['x']) for yy, line, _ in physical if 0 < yy - y < 6 for t in line]
+    ap_positions = [t['x'] for t in tokens if t['text'] == 'AP']
+    if (tuple(word for word, _ in delimiters) != _AP_RANGE_COLUMNS or
+            not all(x < actual < x + 20 for x, (_, actual) in zip(ap_positions, delimiters))):
+        return ()
+    return ap_positions[:2]
+
+
+def _comparison_rows(body, physical, header, rules, *, forward):
+    bounds = _comparison_columns(header, physical, forward=forward)
+    if not bounds:
+        return []
+    header_y, headings, _ = header
+    left, right = headings[0]['x'], headings[-1]['x']
+    rules = sorted(y for x1, x2, y in rules if x1 <= left < right <= x2 and y > header_y)
+    if len(rules) < 2:
+        return []
+    first, last = rules[0], rules[-1]
+    drawn = {}
+    for y, tokens, line in physical:
+        if first < y < last and abs(tokens[0]['x'] - left) <= 3:
+            drawn.setdefault(_compact(line), []).append((y, tokens))
+    rows = []
+    pattern = _FORWARD_ROW if forward else _AP_RANGE_ROW
+    prior_y = header_y
+    for index, raw in enumerate(body, 2):
+        match = pattern.fullmatch(raw)
+        if not match:
+            break
+        physical_rows = drawn.get(_compact(raw.replace('†', '')) if forward else _compact(raw), ())
+        if len(physical_rows) != 1:
+            continue
+        y, tokens = physical_rows[0]
+        if y <= prior_y:
+            return []
+        prior_y = y
+        if forward:
+            ap, total, latency_only, end = bounds
+            ap_cells = [t for t in tokens if ap - 5 <= t['x'] < total and t['text'] != '/']
+            tail = tokens[-2:]
+            primary, marked = match['ap'], match['marked']
+            if ([t['text'] for t in ap_cells] != ([primary, marked] if marked else [primary])
+                    or [t['text'] for t in tail] != [match['total'], match['forward']]
+                    or not (total <= tail[0]['x'] < latency_only <= tail[1]['x'] < end)):
+                continue
+            if marked and not any(text == '†' and 0 < y - yy < 6
+                                  and ap_cells[-1]['x'] < line[0]['x'] < total
+                                  for yy, line, text in physical):
+                continue
+            rows.append([index, match['label'], [primary, match['total'], match['forward'], marked or '-']])
+        else:
+            ap = [t['text'] for t in tokens if bounds[0] <= t['x'] < bounds[1]]
+            if ap == [match['ap']]:
+                rows.append([index, match['label'], ap])
+    return rows
+
+
+def verified_detection_tables(page, text, *, comparison_columns=False):
+    if page.get('/Rotate', 0) % 360 or not re.search(r'\bModel\s+(?:#Params?\.|Backbone\s+Dataset)', text):
         return []
     plain = [line.strip() for line in text.splitlines() if line.strip()]
     physical = list(_lines(page))
@@ -114,9 +195,29 @@ def verified_detection_tables(page, text):
         if len(caption_positions) != 1:
             continue
         caption_y, = caption_positions
-        for j in range(i + 1, min(i + 4, len(plain))):
+        for j in range(i + 1, min(i + (7 if comparison_columns else 4), len(plain))):
             signature = _compact(''.join(plain[j:j + 2]))
             latency = _compact(''.join(plain[j:j + 6])) == _LATENCY_HEADER
+            forward = comparison_columns and _compact(plain[j]) == _FORWARD_HEADER
+            average_precision = comparison_columns and _compact(''.join(plain[j:j + 7])) == _AP_RANGE_HEADER
+            if forward or average_precision:
+                headers = [row for row in physical if caption_y < row[0] <= caption_y + 72
+                           and row[2].startswith('Model ')]
+                if len(headers) != 1:
+                    continue
+                header, = headers
+                if forward and not ('†' in ' '.join(plain[i:j]) and
+                                    any('without post-processing' in line and '†' in line
+                                        for y, _, line in physical if caption_y < y < header[0])):
+                    continue
+                rows = _comparison_rows(plain[j + (1 if forward else 7):], physical, header, rules,
+                                        forward=forward)
+                if len(rows) >= 2:
+                    metrics = ['APval', 'Latency (ms)', 'Latencyf (ms)', 'APval †'] if forward else ['APval']
+                    tables.append({'number': number[1], 'caption': ' '.join(plain[i:j]),
+                        'detectionProjection': True, 'comparisonProtocolProjection': True,
+                        'tableData': {'groups': [['', metrics]], 'rows': rows}})
+                continue
             if not latency and signature != _FPS_HEADER:
                 continue
             headers = [row for row in physical if caption_y < row[0] <= caption_y + 72

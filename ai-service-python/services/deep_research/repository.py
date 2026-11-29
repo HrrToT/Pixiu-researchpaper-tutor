@@ -414,7 +414,7 @@ class DeepResearchRepository:
                                      'comparisonRepairBatchEnvelopeVersion',
                                      'boundCompositeTableCellsVersion',
                                      'shortComparisonLayoutContractVersion', 'searchCandidateResolutionContractVersion',
-                                     'openaiResearchModels', 'comparisonPdfTableFallbackVersion',
+                                     'openaiResearchModels', 'comparisonPdfTableFallbackVersion', 'comparisonProtocolColumnsVersion',
                                      'countedComparisonAuditContractVersion',
                                      'countedExperimentReviewContractVersion',
                                      'countedExperimentReviewWindowVersion',

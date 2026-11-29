@@ -99,6 +99,78 @@ def test_pdf_only_table_requires_same_group_headers_and_matching_drawn_rows(monk
     assert not verified_metric_tables({'/Rotate': 90}, text)
 
 
+def test_detection_table_distinguishes_end_to_end_forward_and_marked_ap(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+    from services.deep_research.local_sources import LocalTaskRetriever
+
+    caption = 'Table 1: COCO baseline comparison.'
+    note = 'Latency denotes time without post-processing. † means the alternate variant.'
+    header = ['Model', '#Param.(M)', 'FLOPs(G)', 'AP', '(%)', 'Latency(ms)', 'Latency', '(ms)']
+    runs = [draw(caption, 101, 70), draw(note, 101, 81),
+            draw('val', 318, 103), draw('f', 449, 103), draw('†', 341, 133)]
+    runs.extend(draw(v, x, 108) for v, x in zip(header, [100, 185, 240, 300, 330, 360, 418, 465], strict=True))
+    for y, row, xs in [
+        (124, ['Base-B', '[4]', '25.3', '102.1', '52.5', '10.57', '6.13'],
+         [100, 137, 191, 248, 309, 373, 444]),
+        (137, ['New-B', '(Ours)', '19.1', '92.0', '52.5', '/', '52.7', '5.74', '5.67'],
+         [100, 136, 191, 248, 296, 316, 325, 373, 444]),
+    ]:
+        runs.extend(draw(v, x, y) for v, x in zip(row, xs, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: runs)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(96, 490, 115), (96, 490, 150)])
+    text = '\n'.join([
+        caption, note, 'Model #Param.(M) FLOPs(G) APval(%) Latency(ms) Latencyf(ms)',
+        'Base-B [4] 25.3 102.1 52.5 10.57 6.13', 'New-B (Ours) 19.1 92.0 52.5 /52.7†5.74 5.67',
+    ])
+    table, = verified_detection_tables({}, text, comparison_columns=True)
+    assert table['tableData'] == {
+        'groups': [['', ['APval', 'Latency (ms)', 'Latencyf (ms)', 'APval †']]],
+        'rows': [[2, 'Base-B [4]', ['52.5', '10.57', '6.13', '-']],
+                 [3, 'New-B (Ours)', ['52.5', '5.74', '5.67', '52.7']]],
+    }
+    material = {'contentHash': 'hash', 'versionId': 'v1'}
+    page = {'page': 7, 'text': '', 'verifiedTables': [table]}
+    row, = LocalTaskRetriever._pdf_passages('paper', material, [page],
+        record={'question': '比较 Base-B 和 New-B，New-B 只用不带 † 的结果。'})
+    assert row['tableData']['groups'] == [['', ['APval', 'Latency (ms)', 'Latencyf (ms)']]]
+    assert row['tableData']['rows'][1][2] == ['52.5', '5.74', '5.67']
+    assert '52.7' not in row['text']
+    assert not verified_detection_tables({}, text)
+    assert not verified_detection_tables({}, text.replace('5.74 5.67', '5.67 5.74'), comparison_columns=True)
+    runs[:] = [r for r in runs if r['text'] != '†']
+    assert not verified_detection_tables({}, text, comparison_columns=True)
+
+
+def test_detection_table_verifies_the_primary_ap_range_against_its_subscript(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+
+    caption = 'Table 2. COCO validation scores.'
+    range_labels = ['50:95', '50', '75', 'S', 'M', 'L']
+    columns = [256, 298, 340, 382, 424, 466]
+    base = ['Model', '#Param.', '(M)', 'FLOPs', '(G)']
+    runs = [draw(caption, 101, 72)]
+    runs.extend(draw(v, x, 97) for x, v in zip([100, 156, 181, 206, 234], base, strict=True))
+    for x, label in zip(columns, range_labels, strict=True):
+        runs.extend([draw('AP', x, 97), draw('(%)', x + 20, 97), draw(label, x + 7, 100)])
+    model_rows = [
+        ['Base-C', '25.5', '102.8', '53.0', '70.2', '57.8', '36.2', '58.5', '69.3'],
+        ['New-C', '23.4', '99.8', '54.0', '71.2', '58.8', '38.2', '58.5', '71.3'],
+    ]
+    for y, values in zip([115, 128], model_rows, strict=True):
+        runs.extend(draw(v, x, y) for x, v in zip([100, 162, 213, *[x+10 for x in columns]], values, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: runs)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(95, 496, 106), (95, 496, 137)])
+    text = '\n'.join([caption, ' '.join(base) + ' APval',
+                     *[f'{x}(%) APval' for x in range_labels[:-1]], 'L(%)',
+                     *(' '.join(values) for values in model_rows)])
+    table, = verified_detection_tables({}, text, comparison_columns=True)
+    assert table['tableData'] == {'groups': [['', ['APval']]],
+                                 'rows': [[2, 'Base-C', ['53.0']], [3, 'New-C', ['54.0']]]}
+    assert not verified_detection_tables({}, text.replace('53.0 70.2', '70.2 53.0'), comparison_columns=True)
+    runs[:] = [r for r in runs if r['text'] != '50:95']
+    assert not verified_detection_tables({}, text, comparison_columns=True)
+
+
 def test_directional_pdf_headers_retain_original_rows_and_remain_searchable():
     from services.deep_research.local_sources import LocalTaskRetriever, _include_metric_tables
 

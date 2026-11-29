@@ -318,6 +318,11 @@ class LocalTaskRetriever:
                     if not named or len(named) > 8:
                         continue
                     packet = {**packet, 'rows': named}
+                    if (table.get('comparisonProtocolProjection') and packet['groups'][0][1][-1] == 'APval †'
+                            and re.search(r'不(?:带|含)\s*†|无\s*†|\bwithout\s+(?:the\s+)?(?:†|dagger\b)', question, re.I)):
+                        group, metrics = packet['groups'][0]
+                        packet = {'groups': [[group, metrics[:-1]]],
+                                  'rows': [[number, label, values[:-1]] for number, label, values in named]}
                 directions = table.get('metricDirections', ())
                 if ((record or {}).get('comparisonBenchmarkSpeedScopeContractVersion') == 7
                         and len(directions) == sum(len(metrics) for _, metrics in packet['groups'])
@@ -477,6 +482,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') in (4, 5) else {}),
                         **({'include_detection_tables':True}
                            if record.get('comparisonPdfTableFallbackVersion') == 5 else {}),
+                        **({'include_comparison_protocol_columns': True}
+                           if record.get('comparisonProtocolColumnsVersion') == 1 else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2) else {}),
                         **({'include_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') == 2 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
@@ -607,7 +614,8 @@ def _bm25(query, documents):
 
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
                include_threshold_tables=False, include_preceding_table_captions=False,
-               include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False):
+               include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False,
+               include_comparison_protocol_columns=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -623,6 +631,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-efficiency-tables')
     if include_detection_tables:
         args.append('--verified-detection-tables')
+    if include_comparison_protocol_columns:
+        args.append('--verified-comparison-protocol-columns')
     if include_triplet_tables:
         args.append('--verified-triplet-tables')
     process = subprocess.run(args,

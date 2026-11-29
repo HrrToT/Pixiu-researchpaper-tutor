@@ -108,7 +108,7 @@ def _extract_page_text(page):
 def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_named_tables=False,
               include_declared_arrows=False, include_threshold_tables=False,
               include_preceding_table_captions=False, include_efficiency_tables=False,
-              include_detection_tables=False, include_triplet_tables=False) -> list[dict]:
+              include_detection_tables=False, include_triplet_tables=False, include_comparison_protocol_columns=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -169,7 +169,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
             from core.pdf_detection_tables import verified_detection_tables
 
             try:
-                detection_tables = verified_detection_tables(page, row['text'])
+                detection_tables = verified_detection_tables(page, row['text'],
+                    **({'comparison_columns': True} if include_comparison_protocol_columns else {}))
             except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
                 detection_tables = []
             if detection_tables:
@@ -218,6 +219,7 @@ def main():
                            include_preceding_table_captions='--verified-preceding-table-captions' in flags,
                            include_efficiency_tables='--verified-efficiency-tables' in flags,
                            include_detection_tables='--verified-detection-tables' in flags,
+                           include_comparison_protocol_columns='--verified-comparison-protocol-columns' in flags,
                            include_triplet_tables='--verified-triplet-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
