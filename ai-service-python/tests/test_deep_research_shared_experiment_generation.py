@@ -70,6 +70,15 @@ def test_explicit_norm_guidance_requires_a_new_frozen_policy():
     )
 
 
+def test_prepared_asset_identity_instruction_is_selected_only_for_new_profile():
+    from services.deep_research.shared_experiment_generation import PREPARED_ASSET_IDENTITY_MARKER, instructions
+
+    guidance = 'give a specific proposed identity or a reproducible selection rule'
+    assert guidance in instructions({MARKER: 8, PREPARED_ASSET_IDENTITY_MARKER: 1})
+    assert guidance not in instructions({MARKER: 8})
+    assert guidance not in instructions({MARKER: 7, PREPARED_ASSET_IDENTITY_MARKER: 1})
+
+
 def test_topology_guidance_is_bound_to_the_new_run_and_validates_the_same_plan():
     r, data, aliases = context()
     old = build(r, data, aliases)

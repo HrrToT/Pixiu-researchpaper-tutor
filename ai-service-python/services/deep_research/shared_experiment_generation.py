@@ -19,6 +19,7 @@ from services.deep_research.shared_experiment_plan import (
 MARKER = 'experimentSharedPlanContractVersion'
 CLONE_SCOPE_MARKER = 'sharedExperimentCloneScopeVersion'
 EXECUTION_READINESS_MARKER = 'sharedExperimentExecutionReadinessVersion'
+PREPARED_ASSET_IDENTITY_MARKER = 'sharedExperimentPreparedAssetIdentityVersion'
 CLONE_LAYOUT_MARKER = 'experimentArmCloneLayoutVersion'
 NODE = 'plan_experiment_shared'
 FACT_BOUNDARY_MARKER = 'sharedExperimentFactBoundaryVersion'
@@ -563,6 +564,10 @@ def instructions(record, *, required_domains=()):
                 'Define memory windows and counters; failed peaks are incomplete.',
                 'Reset before included allocations; sync and mark failed peaks.',
             )
+        if version == 8 and record.get(PREPARED_ASSET_IDENTITY_MARKER) == 1:
+            prompt = ('For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
+                      'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
+                      'A generic instruction to obtain any usable asset leaves the design unresolved.\n' + prompt)
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
