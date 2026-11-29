@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
 SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT = "shared_binary_factorial_strict_v2"
+SHARED_EXPERIMENT_STRICT_STATE_FORMAT = "shared_binary_factorial_strict_v3"
 SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT = "shared_experiment_scoped_replacements_v2"
 
 
@@ -55,6 +56,12 @@ def _constrain_shared_preparation_budget(schema):
             "cap": {"type": "number", "exclusiveMinimum": 0},
         }},
     ]}
+
+
+def scoped_experiment_schema(schema):
+    projected = _shared_experiment_openai_schema(schema)
+    _constrain_shared_preparation_budget(projected)
+    return projected
 
 
 class OpenAIResearchLLM(CompletionHTTPClient):
@@ -140,13 +147,13 @@ class OpenAIResearchLLM(CompletionHTTPClient):
             format_spec = payload["text"]["format"]
             if format_spec == {"type": "json_object"}:
                 return payload
-            strict_budgets = format_spec["name"] == SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT
-            strict_plan = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT or strict_budgets
-            if strict_plan:
-                schema = _shared_experiment_openai_schema(format_spec["schema"])
-                if strict_budgets:
-                    _constrain_shared_preparation_budget(schema)
-                format_spec = {**format_spec, "schema": schema}
+            format_name = format_spec["name"]
+            if format_name == SHARED_EXPERIMENT_STRICT_FORMAT:
+                format_spec = {**format_spec, "schema": _shared_experiment_openai_schema(format_spec["schema"])}
+            elif format_name == SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT:
+                format_spec = {**format_spec, "schema": scoped_experiment_schema(format_spec["schema"])}
+            strict_plan = format_name in (SHARED_EXPERIMENT_STRICT_FORMAT, SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT,
+                                          SHARED_EXPERIMENT_STRICT_STATE_FORMAT)
             effort = payload["reasoning"]["effort"]
             return {
                 "model": self.model,

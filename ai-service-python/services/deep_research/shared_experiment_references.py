@@ -64,6 +64,46 @@ def wire_schema(profile=3, *, derive_pairing=False, derive_analysis=False, evalu
     return wire
 
 
+def partition_state_references(wire):
+    """Give constrained decoding separate reference types for training and held-out states."""
+    defs = wire['$defs']
+    defs['trainingStateId'] = {'type': 'string', 'pattern': r'^T_[A-Za-z0-9_-]{1,46}$'}
+    defs['heldOutStateId'] = {'type': 'string', 'pattern': r'^E_[A-Za-z0-9_-]{1,46}$'}
+
+    def ref(name):
+        return {'$ref': f'#/$defs/{name}'}
+
+    root = wire['properties']
+    row = root['steps']['items']['properties']
+    defs['operation'] = row['operation']['anyOf'][0]
+    row['operation']['anyOf'][0] = ref('operation')
+    factor = root['factors']['items']['properties']
+    for name in ('offOperation', 'onOperation'):
+        factor[name] = ref('operation')
+    for name, key in (('stepOperation', 'operation'), ('stepFactor', 'factor'), ('stepGroups', 'groups')):
+        defs[name] = row[key]
+        row[key] = ref(name)
+    created = row['creates']['items']['properties']
+    for label, id_type in (('trainingStates', 'trainingStateId'), ('heldOutStates', 'heldOutStateId')):
+        defs[label] = {**row['creates'], 'items': _object({**created, 'id': ref(id_type)})}
+    defs['trainingReads'] = {**row['reads'], 'items': ref('trainingStateId')}
+    defs['allStateReads'] = {**row['reads'], 'items': {'anyOf': [ref('trainingStateId'), ref('heldOutStateId')]}}
+    initial = root['data']['properties']['providedInputs']['items']['properties']
+    initial['initialStates'] = ref('trainingStates')
+    fields_by_name = {name: value for name, value in row.items() if name != 'dataUse'}
+    empty_states = {**row['reads'], 'maxItems': 0}
+
+    def step(data_use, **fields):
+        return _object({'dataUse': {'enum': data_use}, **fields_by_name, **fields})
+
+    root['steps']['items'] = {'anyOf': [
+        step(['training', 'none'], reads=ref('trainingReads'), creates=ref('trainingStates'),
+             updates=ref('trainingReads')),
+        step(['evaluation_prepare', 'evaluation'], kind={'enum': ['prepare', 'measure']},
+             reads=ref('allStateReads'), creates=ref('heldOutStates'), updates=empty_states),
+    ]}
+
+
 def _expand_asset_catalog(proposal):
     data = proposal['data']
     proposal['states'] = []

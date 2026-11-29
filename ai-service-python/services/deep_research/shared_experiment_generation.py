@@ -138,6 +138,10 @@ SPLIT_ISOLATION_GUIDANCE = (
     'Verify split disjointness. Inside shared_preparation_total use its same budgetId on each prepare step. '
     'Define memory windows/counters; failed peaks are incomplete.'
 )
+TYPED_SPLIT_GUIDANCE = (
+    'T_ IDs are ordinary states; E_ IDs are evaluation_prepare outputs, including split certificates, counts or hashes. '
+    'Only held-out preparation and scoring read E_ states. Check disjointness and stop on failure.'
+)
 PREREQUISITE_PLACEMENT_MARKER = 'sharedExperimentPrerequisitePlacementVersion'
 SHARED_PREPARATION_CLOCK_GUIDANCE = (
     '"shared_preparation_total": time continuously from the first covered step through all pre-clone '
@@ -457,6 +461,8 @@ def instructions(record, *, required_domains=()):
                 evaluation_guidance = SPLIT_PREPARATION_GUIDANCE
             elif record.get('sharedExperimentSplitPreparationVersion') == 2:
                 evaluation_guidance = SPLIT_ISOLATION_GUIDANCE
+            if record.get('sharedExperimentOpenAIStrictFormatVersion') == 3:
+                evaluation_guidance = TYPED_SPLIT_GUIDANCE
             prompt = prompt.replace(
                 '  For example, declare arm_optimizer once; each arm reads/updates its own arm_optimizer under that same ID.\n',
                 '',
@@ -611,6 +617,81 @@ def instructions(record, *, required_domains=()):
                           'no mutation or refit.\n' + prompt)
             if record[FIT_BUDGET_SCOPE_MARKER] == 2:
                 prompt = FIXED_EPOCH_GUIDANCE + '\n' + prompt
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 3:
+            prompt = prompt.replace(
+                'For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
+                'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
+                'A generic instruction to obtain any usable asset leaves the design unresolved.',
+                'Pin required assets or give a reproducible selection rule; check version, compatibility and hash.',
+            ).replace(
+                SHARED_PREPARATION_CLOCK_GUIDANCE + SHARED_PREPARATION_DEADLINE_GUIDANCE
+                + ' Bind covered prepare steps to it; null if unbudgeted.',
+                'Use one monotonic shared_preparation_total deadline across covered preparation and pre-clone fit. '
+                'Bind covered prepare steps; null if unbudgeted. Keep the fit update cap. Stop on expiry, including '
+                'checkpoint checks and writes; clone only a complete in-time checkpoint.',
+            ).replace(
+                SHARED_PREPARATION_CLOCK_GUIDANCE + ' Bind covered prepare steps to it; null if unbudgeted.',
+                'Bind covered prepare steps to one continuous shared_preparation_total deadline through pre-clone fit. '
+                'Keep the fit cap. Stop before cloning incomplete state. Null if unbudgeted.',
+            ).replace(
+                'Give distinct fits distinct single budget IDs even when caps match. '
+                'Use each ID once per covered arm or once if shared.',
+                'Each fit uses its own single budget ID, once per arm or once if shared.',
+            ).replace(
+                'Design one complete unexecuted binary-factorial protocol. Preserve every user requirement.',
+                'Design one unexecuted 2×2 protocol meeting all requirements.',
+            ).replace(
+                'Put missing assets in inputsToPrepare, and their acquisition, acceptance checks and stop conditions '
+                'in shared preparation. Use unresolved only for unanswered scientific or design decisions, '
+                'not a planned prerequisite with checks and a stop rule. Do not claim the prerequisite is already met.',
+                'Declare missing assets in inputsToPrepare with shared acquisition, acceptance and stop rules. '
+                'Do not claim readiness; use unresolved for open scientific or design decisions.',
+            ).replace(
+                'Return compact JSON on one line without indentation or Markdown. Use short distinct IDs.',
+                'Return one-line JSON with short unique IDs.',
+            ).replace(
+                'Write four distinct intervene steps: factor A level 0, A level 1, B level 0, B level 1. '
+                'For each, set scope="arm", groups=[], and operation=null. The app assigns the two arms and copies '
+                'the factor operation. Read its affected states, retain original parameters when off, and update only mutable states.',
+                'Give four intervene steps (A0,A1,B0,B1): scope="arm", groups=[], operation=null. '
+                'The server fills arms and operations. Read affected states; retain when off and update only mutable state.',
+            ).replace(
+                'One clone step: kind="clone", scope="arm", groups=["00","10","01","11"]. A creates object defines one\n'
+                '  state ID with independent values in every listed arm. Declare each component once, never once per group.\n'
+                '  In clone.reads list the existing shared starting state used by all arms. Clone mutable parameters,\n'
+                '  optimizer and controls with equal initial values. pairing contains identityChecks only.',
+                'One arm clone for 00,10,01,11. Read shared starting state; declare each parameter, optimizer and '
+                'control ID once with equal initial values in independent arm copies. pairing: identityChecks only.',
+            ).replace(
+                'List each metric once and bind it to read-only measure steps via measureOnSteps. Measure after treatment; measure steps have\n'
+                '  creates=[], updates=[].',
+                'Bind each metric once via measureOnSteps, after treatment, with creates=[] and updates=[].',
+            ).replace(
+                'Use state IDs in reads and updates, never asset or metric IDs.',
+                'reads/updates reference state IDs only.',
+            ).replace(
+                'A conditional state has its own ID in its producing step and exists only in that step\'s arms.',
+                'A conditional state exists only in its creator\'s arms.',
+            ).replace(
+                'List every state a factor changes in its affectedStateIds. Use arm IDs in intervention reads, never shared IDs for mutations.',
+                'Bind all changed state in affectedStateIds. Intervention reads and mutations use arm state.',
+            ).replace(
+                'Shared prepare steps name assets in inputIds and declare produced states in creates before reading them.',
+                'Shared prepare uses asset inputIds and creates states before use.',
+            ).replace(
+                'Keep native vs matched budgets separate. Negate higher-better scores for loss. In order [00,10,01,11], use\n'
+                '  A=[-.5,.5,-.5,.5], B=[-.5,-.5,.5,.5], interaction=[1,-1,-1,1]. Pair uncertainty by independent units.',
+                'Separate native and matched budgets. Negate higher-better scores. Weights [00,10,01,11]: '
+                'A=[-.5,.5,-.5,.5], B=[-.5,-.5,.5,.5], interaction=[1,-1,-1,1]. Pair by independent units.',
+            ).replace(
+                'Separate supported scene identity from the image manifest checked at preparation. '
+                'Specify split index origin and matching count. Use explicit matched control settings; '
+                'separate cited cadence from proposed values. Estimate uncertainty over independent matched blocks; '
+                'with one block report descriptive contrasts.',
+                'Distinguish cited scene identity, verified manifests and proposed cadence. Give split index origin, '
+                'matching count and matched controls. Estimate uncertainty across independent paired blocks; '
+                'one block supports descriptive contrasts only.',
+            )
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
@@ -824,6 +905,7 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
         if discarded_fields is not None:
             discarded_fields.extend(discarded)
     evidence_ids, domains = built['allowedEvidenceIds'], built['requiredDomains']
+    wire_value = value
     if profile in (3, 4, 5, 6, 7, 8):
         from services.deep_research.shared_experiment_references import compile_plan
         value, issues = compile_plan(value, evidence_ids, required_domains=domains,
@@ -839,6 +921,17 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
         issues = validate(value, evidence_ids, required_domains=domains)
     if not issues and built.get(FIT_BUDGET_SCOPE_MARKER) == 2:
         issues = fixed_epoch_budget_issues(value)
+    if not issues:
+        from llm.openai_research import SHARED_EXPERIMENT_STRICT_STATE_FORMAT
+
+        response_format = built.get('request', {}).get('extra', {}).get('response_format', {})
+        if response_format.get('name') == SHARED_EXPERIMENT_STRICT_STATE_FORMAT:
+            from jsonschema import Draft202012Validator
+
+            error = next(Draft202012Validator(response_format['schema']).iter_errors(wire_value), None)
+            if error is not None:
+                issues = [{'code': 'plan.response_state_scope',
+                           'path': '/' + '/'.join(map(str, error.absolute_path))}]
     if not complete:
         issues = [{'code': 'plan.incomplete_response', 'path': '/'}]
     return value, issues

@@ -1062,6 +1062,28 @@ def test_new_openai_experiment_requires_complete_native_response_and_keeps_local
                              'scope': 'arm', 'groups': ['00', '10', '01', '11'], 'matching': 'equal'})
     assert request_format(frozen) == native
 
+    state_descriptor = descriptor_for({**strict_record, 'sharedExperimentOpenAIStrictFormatVersion': 3}, NODE)
+    state_format = request_format(state_descriptor)
+    assert state_format == {**state_descriptor, 'strict': True}
+    state_schema = state_format['schema']
+    Draft202012Validator.check_schema(state_schema)
+    steps = Draft202012Validator(state_schema).evolve(schema=state_schema['properties']['steps']['items'])
+    certificate = {'id': 'E_splitok', 'representation': 'Counts and hashes only', 'meaning': 'Split proof',
+                   'fixed': True, 'persisted': False}
+    prepare_row = {'id': 'prepare_split', 'kind': 'prepare', 'scope': 'shared', 'groups': [],
+                   'dataUse': 'evaluation_prepare', 'factor': None, 'budgetId': 'prep',
+                   'operation': {'action': 'Validate both split manifests', 'parameters': []},
+                   'inputIds': [], 'reads': ['T_raw'], 'creates': [certificate], 'updates': []}
+    assert steps.is_valid(prepare_row)
+    assert not steps.is_valid({**prepare_row, 'creates': [{**certificate, 'id': 'T_splitok'}]})
+    training = {**prepare_row, 'id': 'trainprep', 'dataUse': 'training', 'creates': [], 'reads': ['T_raw']}
+    assert steps.is_valid(training)
+    assert not steps.is_valid({**training, 'reads': ['T_raw', 'E_splitok']})
+    assert steps.is_valid({**training, 'kind': 'measure', 'dataUse': 'evaluation', 'scope': 'arm',
+                           'groups': ['00'], 'reads': ['T_raw', 'E_splitok']})
+    assert not steps.is_valid({**training, 'kind': 'fit', 'dataUse': 'evaluation',
+                               'reads': ['T_raw', 'E_splitok']})
+
 
 def test_call_floor_counts_both_spent_pools_and_stops_without_waiving_reviews():
     r, data, aliases = context(); r['budget'].update(modelCalls=10, reservedModelCalls=3)
