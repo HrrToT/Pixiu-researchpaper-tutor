@@ -140,7 +140,7 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_detection_tables=False, include_triplet_tables=False,
               include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
               include_sectioned_efficiency_tables=False, include_classification_tables=False,
-              include_cifar_error_tables=False,
+              include_cifar_error_tables=False, include_glue_tables=False,
               include_imagenet_accuracy_tables=False, recover_percentage_decimals=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
@@ -227,6 +227,17 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                 tables = row.setdefault('verifiedTables', [])
                 recognized = {table['number'] for table in tables}
                 tables.extend(table for table in cifar_tables if table['number'] not in recognized)
+        if include_glue_tables:
+            from core.pdf_glue_tables import verified_glue_tables
+
+            try:
+                glue_tables = verified_glue_tables(page, row['text'])
+            except (AttributeError, TypeError, ValueError, ArithmeticError):
+                glue_tables = []
+            if glue_tables:
+                tables = row.setdefault('verifiedTables', [])
+                recognized = {table['number'] for table in tables}
+                tables.extend(table for table in glue_tables if table['number'] not in recognized)
         if include_classification_tables:
             from core.pdf_classification_tables import verified_classification_tables
 
@@ -326,7 +337,8 @@ def main():
                            include_imagenet_accuracy_tables='--verified-imagenet-accuracy-tables' in flags,
                            recover_percentage_decimals='--verified-percentage-decimals' in flags,
                            include_classification_tables='--verified-classification-tables' in flags,
-                           include_cifar_error_tables='--verified-cifar-error-tables' in flags)
+                           include_cifar_error_tables='--verified-cifar-error-tables' in flags,
+                           include_glue_tables='--verified-glue-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:

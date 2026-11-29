@@ -126,7 +126,8 @@ class LocalTaskRetriever:
         found = _prefer_named_pdf_table(found, passages, record, min(limit, 5))
         table_version = record.get('comparisonPdfTableFallbackVersion')
         if table_version in (1, 2, 3, 4, 5, 6) and limit >= 2:
-            metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6)
+            metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6,
+                                         glue=record.get('comparisonGlueTableVersion') == 1)
             if not metrics and re.search(r'\bbaseline\b|基线', query, re.I) and re.search(r'\bbenchmark\b|对照', query, re.I):
                 metrics = {'FPS', 'SIZE', 'PSNR', 'SSIM', 'LPIPS'}
             if metrics:
@@ -345,6 +346,14 @@ class LocalTaskRetriever:
                     else:
                         named = [row for row in packet['rows']
                                  if match_priority(row[1].split(' / ', 1)[0].removesuffix(' (Ours)'), question)]
+                    if table.get('glueProjection'):
+                        if not re.search(r'\bQNLI\b', question, re.I):
+                            continue
+                        test = bool(re.search(r'测试|榜单|\b(?:test|leaderboard)\b', question, re.I))
+                        dev = bool(re.search(r'开发集|验证集|\b(?:dev|development|validation)\b', question, re.I))
+                        if test != dev:
+                            split = ' / GLUE test' if test else ' / GLUE dev'
+                            named = [row for row in named if split in row[1]]
                     if re.search(r'(?:without|no)\s+Objects365|没有\s*Objects365|无\s*Objects365'
                                  r'|不(?:使用)?\s*Objects365', question, re.I):
                         named = [row for row in named if '(pretrained on objects365)' not in row[1].casefold()]
@@ -430,7 +439,8 @@ class LocalTaskRetriever:
             table_version = record.get('comparisonPdfTableFallbackVersion')
             if (limit >= 2 and table_version in (3, 4, 5, 6)
                     and not qualitative_query(record, query, pdf_id)):
-                metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6)
+                metrics = _requested_metrics(query, detection=table_version in (5, 6), classification=table_version == 6,
+                                             glue=record.get('comparisonGlueTableVersion') == 1)
                 if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
                     metric_tables = metrics
             if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables or named_fallback):
@@ -532,6 +542,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') == 6 else {}),
                         **({'include_cifar_error_tables': True}
                            if record.get('comparisonCifarErrorTableVersion') == 1 else {}),
+                        **({'include_glue_tables': True}
+                           if record.get('comparisonGlueTableVersion') == 1 else {}),
                         **({'include_comparison_protocol_columns': record['comparisonProtocolColumnsVersion']}
                            if record.get('comparisonProtocolColumnsVersion') in (1, 2) else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2, 3, 4) else {}),
@@ -624,7 +636,7 @@ def _cifar_requested_columns(packet, question):
                                        for number, label, values in packet['rows']]}
 
 
-def _requested_metrics(query, *, detection=False, classification=False):
+def _requested_metrics(query, *, detection=False, classification=False, glue=False):
     aliases = {
         'FPS': r'\bfps\b|rendering (?:speed|performance)|渲染速度|帧率',
         'PSNR': r'\bpsnr\b', 'SSIM': r'\bssim\b', 'LPIPS': r'\blpips\b',
@@ -636,6 +648,8 @@ def _requested_metrics(query, *, detection=False, classification=False):
     if classification:
         aliases.update(TOP1=r'\btop[\s-]*1\b|分类准确率', TOP1_ERROR=r'\b(?:top[\s-]*1|test|classification) error|测试错误率|分类错误率',
                        LATENCY=aliases.get('LATENCY', r'\blatency\b') + r'|延迟|时延')
+    if glue:
+        aliases['QNLI'] = r'\bQNLI\b'
     return {metric for metric, pattern in aliases.items() if re.search(pattern, query, re.I)}
 
 
@@ -731,7 +745,7 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
                include_plain_triplet_tables=False, include_sectioned_efficiency_tables=False,
                include_comparison_protocol_columns=False, include_classification_tables=False,
                include_imagenet_accuracy_tables=False, recover_percentage_decimals=False,
-               include_cifar_error_tables=False):
+               include_cifar_error_tables=False, include_glue_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -751,6 +765,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-classification-tables')
     if include_cifar_error_tables:
         args.append('--verified-cifar-error-tables')
+    if include_glue_tables:
+        args.append('--verified-glue-tables')
     if include_imagenet_accuracy_tables:
         args.append('--verified-imagenet-accuracy-tables')
     if recover_percentage_decimals:

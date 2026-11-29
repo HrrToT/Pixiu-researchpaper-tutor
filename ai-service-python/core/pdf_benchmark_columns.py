@@ -15,10 +15,10 @@ def _compact(value):
     return ''.join(unicodedata.normalize('NFKC', value).split())
 
 
-def _line_groups(runs):
+def _line_groups(runs, *, tolerance=1.5):
     lines = []
     for run in sorted(runs, key=lambda item: (item['y'], item['x'])):
-        if not lines or run['y'] - lines[-1][0]['y'] > 1.5:
+        if not lines or run['y'] - lines[-1][0]['y'] > tolerance:
             lines.append([])
         lines[-1].append(run)
     return lines

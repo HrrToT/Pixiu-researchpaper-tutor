@@ -95,6 +95,41 @@ def test_cifar_error_table_preserves_model_configuration_and_explicit_metric_uni
         (rows[1][0], '20.50'), (rows[2][0], '16.35±0.24')]
 
 
+def test_glue_table_keeps_repeated_model_scores_in_their_reported_splits(monkeypatch):
+    from core import pdf_glue_tables as glue
+    from services.deep_research.local_sources import LocalTaskRetriever
+
+    header = 'MNLI QNLI QQP RTE SST MRPC CoLA STS WNLI Avg'
+    dev = 'Single-task single models on dev'
+    leaderboard = 'Ensembles on test (from leaderboard)'
+    caption = 'Table 5: Results on GLUE.'
+    dev_row = 'Model-A 80.1/80.2 85.5 70.1 50.2 95.0 83.2 55.2 81.1 50.0 -'
+    test_row = 'Model-A 81.0/81.1 89.2 72.2 51.3 96.1 84.0 56.3 82.4 51.0 70.1'
+    runs = [draw(dev, 40, 40), draw(leaderboard, 40, 66), draw(caption, 40, 106)]
+    columns = tuple(range(120, 520, 40))
+    runs += [draw(value, x, 25) for value, x in zip(header.split(), columns, strict=True)]
+    for row, y in ((dev_row, 52), (test_row, 79)):
+        runs += [draw(value, x, y) for value, x in zip(row.split(), (40, *columns), strict=True)]
+    monkeypatch.setattr(glue, 'drawing_runs', lambda _: runs)
+    plain = '\n'.join((header, dev, dev_row, leaderboard, test_row, caption))
+    table, = glue.verified_glue_tables({}, plain)
+    assert table['tableData']['rows'] == [
+        [3, 'Model-A / GLUE dev / single model', ['85.5']],
+        [5, 'Model-A / GLUE test / ensemble', ['89.2']],
+    ]
+    assert not glue.verified_glue_tables({}, plain.replace('89.2', '85.5'))
+    assert not glue.verified_glue_tables({}, plain.replace(dev_row, test_row).replace(leaderboard, dev))
+    assert not glue.verified_glue_tables({}, plain.replace(leaderboard, 'Ensembles on dev (from leaderboard)'))
+
+    pages = [{'page': 8, 'text': plain, 'verifiedTables': [table]}]
+    material = {'contentHash': 'hashed-version'}
+    for split, expected in [('测试', '89.2'), ('开发集', '85.5')]:
+        rows = LocalTaskRetriever._pdf_passages(
+            'owned', material, pages, record={'question': f'Model-A 的 QNLI {split}分数？'})
+        passage, = [row for row in rows if row.get('tableData')]
+        assert [values for _, _, values in passage['tableData']['rows']] == [[expected]]
+
+
 def test_sectioned_efficiency_table_keeps_repeated_method_rows_in_their_dataset(monkeypatch):
     from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
     from services.deep_research.named_table_scope import sectioned_efficiency_request_packet

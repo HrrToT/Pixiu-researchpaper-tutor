@@ -419,6 +419,7 @@ class DeepResearchRepository:
                                      'shortComparisonLayoutContractVersion', 'searchCandidateResolutionContractVersion',
                                      'openaiResearchModels', 'comparisonPdfTableFallbackVersion', 'comparisonProtocolColumnsVersion',
                                      'comparisonCifarErrorTableVersion',
+                                     'comparisonGlueTableVersion',
                                      'comparisonContextPassagesVersion',
                                      'countedComparisonAuditContractVersion',
                                      'countedExperimentReviewContractVersion',

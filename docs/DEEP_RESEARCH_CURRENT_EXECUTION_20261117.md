@@ -4,7 +4,7 @@
 
 ## 2026-11-30 最近验证
 
-- **H2 独立留出题**。冻结 BERT v2 与 RoBERTa v1 的 QNLI 测试比较。题面要求分别核对表格数值、预测形式及单模型和集成设置，再判断预训练归因。隔离应用已从两份固定 PDF 找到对应表格与设置，预检无模型调用。 [冻结题](DEEP_RESEARCH_BERT_ROBERTA_QNLI_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h2-bert-roberta-qnli-preflight-20261130.json)
+- **H2 QNLI 独立留出题**。BERT v2 与 RoBERTa v1 首轮只运行一次，共 15 次请求、58,238 Token、约 93 秒，保留部分结果判定。两处已发布引文均与固定版本 PDF 匹配。两项分数都进入了写作输入，但缺少结构化单元格，两篇各自的结果均被留空，联合判断也未完整解释设置差别。新版核对原 PDF 绘制列、行和开发集、测试集分段，将 BERT 表1的 92.7 与 RoBERTa 表5测试榜单的 98.9 分别作为结构化取证送入单篇与联合写作，拒绝替换成开发集数值。回放未追加生成或改判，仍须复验设置条件的覆盖与完整交付。 [冻结题](DEEP_RESEARCH_BERT_ROBERTA_QNLI_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h2-bert-roberta-qnli-preflight-20261130.json) · [首轮和表格回放](deep-research-evidence/h2-bert-roberta-qnli-first-and-glue-replay-20261130.json)
 
 - **H5 审核绑定全量回归**。修复因素操作和指标状态的审核绑定后，515 个模块共 11,000 项离线检查通过，保留全部 10,999 项基线。 [全量回归](deep-research-evidence/research-h5-design-bindings-full-loopback-20261130.json)
 
