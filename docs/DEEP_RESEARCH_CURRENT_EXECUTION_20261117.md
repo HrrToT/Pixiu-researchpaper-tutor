@@ -24,7 +24,7 @@
 | D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |
 | D6 | 取消、迟到响应、未知调用和发布去重已有离线与隔离验收。 [故障与恢复](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) · [入口恢复](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json) | 正式环境的切换、回退及历史数据保持。 |
 | H1 | 首次独立执行完成并交付，原文复核发现遗漏关键机制和条件。 [首次结果](deep-research-evidence/gsc-explanation-h1-first-real-20261124.json) | 新冻结留出题的原文核对和评分。 |
-| H2 | 已冻结 FSGS v1 与 DNGaussian v1 的比较题。以断网只读方式检查原研究卷的 500 条运行记录和 13,783 条调用结果，两篇论文的固定标识、全名和哈希均无命中。原题首次结果按原记录保留。 [首次结果](deep-research-evidence/adaptation-comparison-h2-first-real-20261125.json) · [新留出题](DEEP_RESEARCH_SPARSE_VIEW_COMPARISON_HOLDOUT_20261129.json) | 完成材料库预检并独立执行一次，核对首份报告的条件、引文和选型建议。 |
+| H2 | FSGS v1 与 DNGaussian v1 新题首次运行用 15 次生成、64,133 Token、116 秒，产出 346 字符的部分报告。11 处引文均定位到原 PDF，未交付两篇的 LLFF 画质和速度数值。比较边界和选型建议的关键条件未引全，本题独立验收未通过。 [新题首次回执](deep-research-evidence/h2-sparse-view-cold-first-20261129.json) · [冻结判据](DEEP_RESEARCH_SPARSE_VIEW_COMPARISON_HOLDOUT_20261129.json) | 修复表格取证和条件引用，另用新留出题验收。保留本次首次结果。 |
 | H3 | 开发复测已真实发现并获取指定版本全文，正文说明有遗漏。已冻结 Prompt Cache v1 的新留出题与评审原文页。 [复测](deep-research-evidence/h3-streaming-fresh-external-acquisition-20261129.json) · [新留出题](DEEP_RESEARCH_PROMPT_CACHE_EXTERNAL_HOLDOUT_20261129.json) | 新题的冷启动获取、正文使用与首轮完整内容核验。 |
 | H4 | 首次独立执行保留未确认调用。已冻结 MCMC Gaussian Splatting v1 和 v3 的新留出题，核对同一数据集与随机初始化表项。 [首次结果](deep-research-evidence/lora-h4-first-real-20261125.json) · [新留出题](DEEP_RESEARCH_MCMC_SPLATTING_VERSION_HOLDOUT_20261129.json) | 新题首次执行及版本差异、比较条件的原文复核。 |
 | H5 | 首次独立执行停在方案响应，未形成可核验实验报告。 [首次结果](deep-research-evidence/dora-h5-first-real-20261125.json) | 新冻结留出题的可执行性、来源支撑和独立核查。 |
