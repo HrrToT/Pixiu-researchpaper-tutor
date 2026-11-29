@@ -203,6 +203,9 @@ def _extract(record, make_evidence, validate, update, *, recheck_scope=False):
             from services.deep_research import comparison_context_passages as comparison_context
             if comparison_context.enabled(record) and location.get(comparison_context.LOCATION):
                 keep_whole = keep_whole or comparison_context.owned_literal(source, location, body, record.get('materials', ()))
+            if record.get('ownedRevisionTableWindowVersion') == 1:
+                from services.deep_research.owned_revision_table_windows import keep_literal as keep_revision_table
+                keep_whole = keep_whole or keep_revision_table(record, source, location, body)
             if (record.get('literalDatasetTableNavigationVersion') == 1
                     and location.get('literalDatasetTable') is True and source['accessLevel'] == 'fulltext'
                     and source.get('ownerMaterialId') == source.get('workId') and body == source.get('text')

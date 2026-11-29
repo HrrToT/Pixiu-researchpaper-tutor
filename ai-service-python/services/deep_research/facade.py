@@ -295,7 +295,7 @@ class ResearchFacade:
                                     'artifactContext': deepcopy(context)}
         
         from services.deep_research.experiment_intent import binary_factorial_request
-        from services.deep_research.named_table_scope import requested_number
+        from services.deep_research.named_table_scope import requested_number, requested_numbers
         output_kind = request.get('outputKind')
         shared_experiment_profile = self._shared_experiment_plan_version if binary_factorial_request(
             str(request.get('question', '')), output_kind) else 0
@@ -304,6 +304,9 @@ class ResearchFacade:
                              and source_policy.get('mode', 'task_only') == 'task_only')
         named_table_verification = (output_kind == 'claim_verification' and bool(materials)
                                     and requested_number(str(request.get('question') or '')) is not None)
+        revision_table_windows = (output_kind == 'claim_verification' and len(materials) > 1
+                                  and isinstance(source_policy, dict) and source_policy.get('mode', 'task_only') == 'task_only'
+                                  and len(requested_numbers(str(request.get('question') or ''))) > 1)
         payload = {
             "runId": run_id,
             "taskId": workspace_task_id,  # Product task ID
@@ -359,6 +362,7 @@ class ResearchFacade:
             **({'namedImageNetAccuracyTableVersion': 1} if named_table_verification else {}),
             **({'literalDatasetTableNavigationVersion': 1} if named_table_verification else {}),
             **({'ownedRevisionPlanningVersion': 3} if output_kind == 'claim_verification' else {}),
+            **({'ownedRevisionTableWindowVersion': 1} if revision_table_windows else {}),
             **({'qualifiedRevisionLocatorsVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'verifiedPercentageDecimalRecoveryVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'namedTableIndexedPageVersion': 1} if named_table_verification else {}),

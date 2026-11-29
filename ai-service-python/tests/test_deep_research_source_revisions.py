@@ -172,6 +172,33 @@ def test_owned_revision_binding_requires_unambiguous_query_for_standalone_revisi
     assert obligation['requiredSources'] == (['new.pdf'] if expected else owners)
 
 
+def test_multi_table_revision_windows_preserve_requested_row_caption_and_protocol():
+    from services.deep_research.owned_revision_table_windows import LOCATION, include, targets
+
+    owner = 'current.pdf'
+    record = {'ownedRevisionTableWindowVersion': 1, 'sourcePolicy': {'mode': 'task_only'},
+              'question': '核对两版表3及修订稿表11的时延',
+              'state': {'planOwnedRevisionBinding': {'bindings': {'arxiv:2308.04079v1': 'old.pdf',
+                                                                  'arxiv:2308.04079v3': owner}},
+                        'plan': [{'obligations': [{'requiredSources': ['old.pdf', owner], 'searchQuery': 'Table 3'},
+                                                  {'requiredSources': [owner], 'searchQuery': 'Table 11'}]}]}}
+    assert targets(record, owner, 'Table 3 Table 11 Table 12') == {'3', '11'}
+    assert targets(record, 'old.pdf', 'Table 11') == set()
+    pages = [{'page': 7, 'text': ('Prior text\n' * 200 + 'Model # Params. Time\n'
+                                  'CompactNet 2.3 M 7.28 ms\nTable 3: Mobile performance.\n'
+                                  'Discussion. Another topic.\n')},
+             {'page': 12, 'text': ('Model # Params. CPU GPU\nCompactNet 2.3 M 17.86 ms 0.62 ms\n'
+                                   'Table 11: Timing by device. GPU uses batch 32.\n'
+                                   '† Uses the alternate implementation.\nFigure 5: Unrelated.\n')}]
+    material = {'materialId': owner, 'contentHash': 'a' * 64}
+    windows = include([], pages, material, targets(record, owner, 'Table 3 Table 11'), 4)
+    assert [window['location'][LOCATION] for window in windows] == ['3', '11']
+    assert '7.28 ms' in windows[0]['text'] and 'Discussion' not in windows[0]['text']
+    assert 'batch 32' in windows[1]['text'] and 'alternate implementation' in windows[1]['text']
+    assert 'Figure 5' not in windows[1]['text'] and 'tableData' not in windows[1]
+    assert not include([], [*pages, {**pages[0], 'page': 20}], material, {'3'}, 4)
+
+
 @pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])
 def test_revision_runtime_premises_keep_both_sources_without_filling_missing_evidence(mode):
     from services.deep_research.owned_revision_runtime_premises import prioritize

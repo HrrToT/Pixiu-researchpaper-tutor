@@ -116,7 +116,8 @@ class LocalTaskRetriever:
             indexed=self._supplement_pdf_measurements(indexed_for_pdf, query, pdf_id, limit)
             found = self._scope_evidence(indexed, self.index_context.get(pdf_id, []), query, pdf_id, limit)
             found = self._comparison_context_passages(found, query, pdf_id, limit)
-            return self._stamp_identity(self._experiment_protocol_passages(found, query, pdf_id, limit), pdf_id)
+            found = self._experiment_protocol_passages(found, query, pdf_id, limit)
+            return self._stamp_identity(self._revision_table_passages(found, query, pdf_id, limit), pdf_id)
         material, pages = self.load_pages(pdf_id)
         record = self.repo.require_run(self.run_id)
         passages = self._pdf_passages(pdf_id, material, pages, record=record)
@@ -171,9 +172,32 @@ class LocalTaskRetriever:
         found = self._comparison_context_passages(found, query, pdf_id, min(limit, 5), pages=pages, material=material)
         from services.deep_research.literal_dataset_table import include_passage
         found = include_passage(found, pages, material, record, query, min(limit, 5))
-        return self._stamp_identity(
-            self._experiment_protocol_passages(found, query, pdf_id, min(limit, 5), passages=passages,
-                                               pages=pages, material=material), pdf_id)
+        found = self._experiment_protocol_passages(found, query, pdf_id, min(limit, 5), passages=passages,
+                                                   pages=pages, material=material)
+        return self._stamp_identity(self._revision_table_passages(
+            found, query, pdf_id, min(limit, 5), pages=pages, material=material), pdf_id)
+
+    def _revision_table_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
+        from services.deep_research.owned_revision_table_windows import include, targets
+
+        if limit < 2:
+            return rows
+        numbers = targets(self.repo.require_run(self.run_id), pdf_id, query)
+        if not numbers:
+            return rows
+        if pages is None:
+            try:
+                material, pages = self.load_pages(pdf_id)
+            except DeepResearchError as error:
+                if (error.code not in {'source_unavailable', 'source_too_large', 'source_parse_failed'}
+                        or error.details.get('status_code') in {401, 403}):
+                    raise
+                return rows
+            except (requests.RequestException, subprocess.TimeoutExpired):
+                return rows
+        if not self.validate(self.run_id, pdf_id):
+            raise DeepResearchError('scope_revoked', '论文范围已变更')
+        return include(rows, pages, material, numbers, limit)
 
     def _comparison_context_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
         from services.deep_research import comparison_context_passages as context

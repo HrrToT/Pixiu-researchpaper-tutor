@@ -1523,6 +1523,9 @@ def make_synthesize_node(
             from services.deep_research.owned_revision_runtime_premises import prioritize as prioritize_revision_runtime
             candidates, premise_bundles = prioritize_revision_runtime(
                 literal_candidates, candidates, premise_bundles, record, question)
+        if premise_mode and record.get('ownedRevisionTableWindowVersion') == 1:
+            from services.deep_research.owned_revision_table_windows import prioritize as prioritize_revision_tables
+            candidates, premise_bundles = prioritize_revision_tables(literal_candidates, candidates, premise_bundles, record)
         if premise_mode and requested_table_evidence:
             from services.deep_research.named_table_scope import prioritize as prioritize_table_scope
             candidates, premise_bundles = prioritize_table_scope(candidates, premise_bundles, requested_table_evidence, question,

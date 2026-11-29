@@ -188,6 +188,15 @@ def requested_number(question):
     return next(iter(numbers)) if len(numbers) == 1 and not _LIST.search(text) else None
 
 
+def requested_numbers(question):
+    layers = getattr(question, 'point_instruction_layers', getattr(question, 'instruction_layers', (question,)))
+    return {label.casefold() for label in _REQUEST.findall('\n'.join(layers))}
+
+
+def literal_captions(text, start=0):
+    return _CAPTION.finditer(text, start)
+
+
 def _identity(row):
     work, version = row.get('sourceWorkId'), row.get('sourceVersionId')
     if (work and version and row.get('ownerMaterialId') == work and row.get('accessLevel') == 'fulltext'

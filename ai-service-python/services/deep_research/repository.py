@@ -455,6 +455,7 @@ class DeepResearchRepository:
                                      'namedImageNetAccuracyTableVersion',
                                      'literalDatasetTableNavigationVersion',
                                      'ownedRevisionPlanningVersion',
+                                     'ownedRevisionTableWindowVersion',
                                      'qualifiedRevisionLocatorsVersion',
                                      'verifiedPercentageDecimalRecoveryVersion',
                                      'namedTableIndexedPageVersion',
