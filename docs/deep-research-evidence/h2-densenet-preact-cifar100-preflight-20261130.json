@@ -1,0 +1,33 @@
+{
+  "runId": "dr_run_7eeb1a831df954e5a744c4acd1735e23",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "dense": {
+      "5": {
+        "22.27": true,
+        "0.8M": true,
+        "mirroring": true
+      },
+      "6": {
+        "only evaluated once": true
+      }
+    },
+    "resnet": {
+      "12": {
+        "22.71": true,
+        "10.2M": true,
+        "median of 5 runs": true,
+        "flip/translation": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "3dab2c813770a71f5a2fdfb6097ae29567f0cce8",
+  "caseDefinitionHash": "8999ac82aa811ce366bccdb8d67c8e7425d1c31b5c08478d1770dd99ef4896ea"
+}
