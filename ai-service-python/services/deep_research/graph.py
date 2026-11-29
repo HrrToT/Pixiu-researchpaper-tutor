@@ -2309,6 +2309,12 @@ space with unsupported global absence or incidental iteration/performance values
             pass  # Never let wording edits hide the rejected structure before review.
         elif scope_expression_audit and scope_compaction_enabled(record):
             fixed_table_ids = set(revision_table_ids)
+            scope_first = (defer_comparison_length and record.get('comparisonScopeFirstCompactionVersion') == 1)
+            if scope_first:
+                from services.deep_research.scope_compaction import fixed_factual_points
+                fixed_table_ids.update(fixed_factual_points(parsed, scope_expression_audit, requested_limit,
+                    output_kind=output_kind, evidence=evidence,
+                    presentation_version=record.get('reportPresentationContractVersion', 0)))
             original_claims = parsed['claims']
             scope_edit_input = {**parsed, 'claims': [c for c in original_claims if c.get('claimId') not in fixed_table_ids]}
             fixed_tables = [c for c in original_claims if c.get('claimId') in fixed_table_ids]
@@ -2318,6 +2324,7 @@ space with unsupported global absence or incidental iteration/performance values
                 defer_length_check=defer_comparison_length,
                 preserve_overbudget_draft=(defer_comparison_length
                                            and record.get('comparisonDirectJudgmentPlanningVersion') == 2),
+                protect_comparison_text=scope_first,
                 **({'budget_guidance':True} if type(record.get('compactionBudgetContractVersion')) is int
                    and record['compactionBudgetContractVersion'] in (1,2) else {}),
                 **({'reserve_scope_budget':True} if type(record.get('compactionBudgetContractVersion')) is int
@@ -2334,7 +2341,8 @@ space with unsupported global absence or incidental iteration/performance values
                 **({'compact_layout':True} if compact_layout else {}),
                 **({'joint_layout':True} if joint_compaction(record,output_kind,requested_limit) else {}),
                 **({'expression_version':record['scopeExpressionContractVersion']} if record.get('scopeExpressionContractVersion') in (3,4,5) else {}),
-                **({'fixed_scope_first':True,'invoke_fixed':fixed_compact_invoke} if fixed_scope_compaction(record,question,output_kind) else {}),
+                **({'fixed_scope_first':True,'invoke_fixed':fixed_compact_invoke}
+                   if not scope_first and fixed_scope_compaction(record,question,output_kind) else {}),
                 **({'explicit_edit_scope':True} if explicit_compaction_scope(record,question,output_kind) else {}),
                 **({'measured_guidance':True} if compact_options else {}))
             if parsed is not None and fixed_tables:

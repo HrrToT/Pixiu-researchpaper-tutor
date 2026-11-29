@@ -13,10 +13,24 @@ def enabled(record):
             and record['scopeExpressionContractVersion'] in (2,3,4,5))
 
 
+def fixed_factual_points(report, audits, limit, *, output_kind, evidence, presentation_version):
+    """Keep the paper facts fixed when the comparison judgment has room to shorten."""
+    if not limit:
+        return set()
+    scoped = {audit['claimId'] for audit in audits}
+    review_only = {**report, 'claims': [c if c['claimId'] not in scoped else {**c, 'text': ''}
+                                      for c in report['claims']]}
+    fixed_cost = visible_count(review_only, limit, output_kind, evidence, presentation_version)
+    # The remaining allowance is a scheduling heuristic, not a release check.
+    if limit - fixed_cost < max(32, limit // 5):
+        return set()
+    return {c['claimId'] for c in report['claims']} - scoped
+
+
 def compact(report, audits, question, invoke, parse, *, output_kind='', evidence=(), presentation_version=0,
             fixed_claims=(),measured_guidance=False,expression_version=2,fixed_scope_first=False,invoke_fixed=None,explicit_edit_scope=False,compact_layout=False,joint_layout=False,authored_body=False,budget_guidance=False,selective_editing=False,prefer_fixed_scope=False,selective_fixed_edit=False,
             reserve_scope_budget=False, preserve_measurement_display=False, defer_length_check=False,
-            preserve_overbudget_draft=False):
+            preserve_overbudget_draft=False, protect_comparison_text=False):
     """Return revised report and matching unchecked ASTs, or reject atomically.
 
     All existing points, kinds, citations, obligations and table bindings remain.
@@ -222,6 +236,9 @@ checked against the original sources. No approval is inherited from this edit.
                 elif not isinstance(new,dict) or new.get('quantifier')!=before['quantifier']:
                     return None, audits
         if not isinstance(row['text'],str) or not isinstance(row['conditions'],dict): return None, audits
+        if (protect_comparison_text and old is None and len(original[key]['text'].strip()) >= 12
+                and len(row['text'].strip()) < 4):
+            return deferred_original
         try:
             if key in measurements:
                 row = {**row, 'conditions': restore_conditions(row['conditions'], measurements[key])}

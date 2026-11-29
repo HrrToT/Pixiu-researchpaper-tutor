@@ -78,6 +78,29 @@ def test_deferring_comparison_length_keeps_original_if_fixed_scope_editor_return
     invoke.assert_not_called()
 
 
+def test_short_comparison_keeps_factual_points_fixed_if_the_scope_has_room():
+    from services.deep_research.scope_compaction import fixed_factual_points
+
+    report, audits, _ = packet()
+    assert fixed_factual_points(report, audits, 300, output_kind='paper_comparison',
+                                evidence=[], presentation_version=2) == set()
+    report['claims'][0]['text'] = '论文甲在同一对照实验中报告存储减少。'
+    assert fixed_factual_points(report, audits, 300, output_kind='paper_comparison',
+                                evidence=[], presentation_version=2) == {'f'}
+
+
+def test_comparison_budget_does_not_replace_a_detailed_claim_with_a_fragment():
+    report, audits, response = packet()
+    response['claims'][0]['text'] = '缩'
+    invoke = Mock(return_value={'content': json.dumps(response)})
+    revised, checked = compact(report, audits, '300字以内', invoke, json.loads,
+        presentation_version=2, output_kind='paper_comparison', defer_length_check=True,
+        preserve_overbudget_draft=True, protect_comparison_text=True)
+    assert revised == report and checked == audits
+    assert checked[0]['verification'] == 'unchecked'
+    assert invoke.call_count == 1
+
+
 @pytest.mark.parametrize('mutation',[
     'drop','duplicate','extra','order','foreign_ref','free_scope_text','erase_scope',
     'invent_scope','switch_quantifier','drop_boundary','oversize','truncated','stale_audit'])
