@@ -2334,7 +2334,8 @@ space with unsupported global absence or incidental iteration/performance values
                     'absence_scope_version':current.get('absenceScopeContractVersion',0),
                     'quantity_spelling_version':quantity_spelling_for_record(current),
                     'feedback_version':current.get('verificationFeedbackContractVersion',0),
-                    'table_references_version':current.get('tableReferencesContractVersion',0)}}
+                    'table_references_version':current.get('tableReferencesContractVersion',0),
+                    **({'qualified_revision_locators':True} if current.get('qualifiedRevisionLocatorsVersion') == 1 else {})}}
                    if current.get('audienceRewriteContractVersion') in (7,8,9) else {}),
                 **({'contract_version':current['audienceRewriteContractVersion'],'requirement_context':[
                     {key:o[key] for key in ('obligationId','question','completionCriteria','requiredSources') if key in o}

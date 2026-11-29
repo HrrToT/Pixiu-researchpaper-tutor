@@ -142,7 +142,7 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                     bind_composite_revisions=False, named_revision_table=None, numeric_context=None,
                     cited_passage_scope=False, named_revision_question=None, test_image_sampling=False,
                     dataset_scene_membership=False, comparison_baseline_scope=False,
-                    wrapped_iteration_units=False) -> dict:
+                    wrapped_iteration_units=False, qualified_revision_locators=False) -> dict:
     """Pure hard checks shared by publication and pre-classification edits.
 
     Candidates still require a separate semantic verdict; nothing is accepted
@@ -232,7 +232,8 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
             claim_text = claim.get("text", "") + " " + _condition_values_text(claim.get("conditions") or {})
             if spelling >= 23:
                 from services.deep_research.answer_locators import split_cited_locators
-                claim_text, unsupported_locators = split_cited_locators(claim_text, support)
+                claim_text, unsupported_locators = split_cited_locators(
+                    claim_text, support, qualified_revisions=qualified_revision_locators)
                 if unsupported_locators and not reason:
                     rejected.append({'claimId': claim_id, 'reason': 'uncited_source_locator',
                         'unsupportedLocators': unsupported_locators,
@@ -474,7 +475,7 @@ def verify_claims(claims: list[dict], evidence: list[dict],
                   comparison_embedded_measurements=False, bound_composite_cells=False,
                   bind_composite_revisions=False, named_revision_table=None, named_revision_question=None,
                   record_deployment_review=False, comparison_baseline_scope=False,
-                  wrapped_iteration_units=False) -> dict:
+                  wrapped_iteration_units=False, qualified_revision_locators=False) -> dict:
     """Publish only after hard checks and an independent semantic verdict.
 
     Missing, malformed or duplicate model verdicts fail closed. A proposal or
@@ -497,6 +498,7 @@ def verify_claims(claims: list[dict], evidence: list[dict],
         **({'comparison_embedded_measurements':True} if comparison_embedded_measurements else {}),
         **({'comparison_baseline_scope':True} if comparison_baseline_scope else {}),
         **({'wrapped_iteration_units':True} if wrapped_iteration_units else {}),
+        **({'qualified_revision_locators':True} if qualified_revision_locators else {}),
         **({'comparison_context':comparison_context} if comparison_context is not None else {}))
     candidates, rejected = checked['candidates'], checked['rejected']
     proposals = {"suggestion", "proposal", "hypothesis"}

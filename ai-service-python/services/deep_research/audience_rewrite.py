@@ -702,7 +702,8 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
                             _search_process_sentences(rewrite['text']) - _search_process_sentences(original['text']))
             if adds_process:
                 retained_provenance.append(original['claimId'])
-            if adds_process or changes_pinned_locators(original, rewrite, evidence):
+            if adds_process or changes_pinned_locators(original, rewrite, evidence,
+                    qualified_revisions=(verification_policy or {}).get('qualified_revision_locators', False)):
                 edited['claims'][index] = deepcopy(original)
     if preserve_source_provenance:
         state['retainedSourceProvenanceClaimIds'] = retained_provenance

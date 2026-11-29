@@ -356,6 +356,7 @@ class ResearchFacade:
             **({'namedImageNetAccuracyTableVersion': 1} if named_table_verification else {}),
             **({'literalDatasetTableNavigationVersion': 1} if named_table_verification else {}),
             **({'ownedRevisionPlanningVersion': 2} if output_kind == 'claim_verification' else {}),
+            **({'qualifiedRevisionLocatorsVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'namedTableIndexedPageVersion': 1} if named_table_verification else {}),
             **({'comparisonPdfPassageBoundaryVersion': 2} if self._comparison_cells_version == 1
                 and request.get('outputKind') == 'paper_comparison' else {}),
@@ -1701,6 +1702,7 @@ class ResearchFacade:
                 **({'comparison_baseline_scope':True} if record.get('comparisonPaperWordingContractVersion') == 6
                    and record.get('state', {}).get('outputKind') == 'paper_comparison' else {}),
                 **({'wrapped_iteration_units':True} if record.get('comparisonIterationTimingContractVersion') in (1, 2) else {}),
+                **({'qualified_revision_locators':True} if record.get('qualifiedRevisionLocatorsVersion') == 1 else {}),
                 **({'bound_duration_spelling':True} if type(record.get('comparisonPlanningContractVersion')) is int
                    and record['comparisonPlanningContractVersion'] in (4,5,6)
                    and type(record.get('comparisonReviewBatchContractVersion')) is int

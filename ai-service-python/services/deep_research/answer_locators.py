@@ -17,6 +17,11 @@ _REVISION_LOCATOR = re.compile(
     r'(?<![A-Za-z0-9_.-])(v[1-9][0-9]*)[ \t]*[,，、:：]?[ \t]*'
     r'(?=第[ \t]*[1-9][0-9]*(?:[ \t]*[-–—−][ \t]*[1-9][0-9]*)?[ \t]*页|'
     r'(?:pages?|pp?\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
+_QUALIFIED_PAGE = re.compile(
+    r'(?<![A-Za-z0-9_.-])(?P<version>' + _PINNED_ARXIV.pattern + r'|v[1-9][0-9]*)'
+    r'[ \t]*[,，、:：]?[ \t]*'
+    r'(?P<table>(?:表|Table[ \t]+)[ \t]*[1-9][0-9]*[a-z]?[ \t]*(?:及|和|and\b|[,，、:：])[ \t]*)?'
+    r'(?P<page>' + _CITED_PAGE_RANGE.pattern + '|' + _CITED_PAGE.pattern + ')', re.I)
 
 
 def _page_range(match):
@@ -30,6 +35,10 @@ def confirms_pinned_pages(text, version, cited_pages):
     versions = re.findall(r'(?<![A-Za-z0-9_.-])arxiv:[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*(?![A-Za-z0-9_.-])', text, re.I)
     if {identity.casefold() for identity in versions} != {version}:
         return False
+    return _pages_supported(text, cited_pages)
+
+
+def _pages_supported(text, cited_pages):
     pages = {str(page): page for page in cited_pages if type(page) is int and page > 0}
     ranges = [_page_range(match) for match in _CITED_PAGE_RANGE.finditer(text)]
     single_pages = [match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', text))]
@@ -44,7 +53,33 @@ def confirms_pinned_pages(text, version, cited_pages):
     return True
 
 
-def split_cited_locators(text, support):
+def _split_revision_pages(text, support, publications):
+    works = {publication['workId'] for publication in publications}
+    versions = {}
+    for item, publication in zip(support, publications, strict=True):
+        key = (publication['displayId'], publication['contentHash'])
+        exact = versions.setdefault(key, set())
+        location = item.get('location') or {}
+        page = location.get('page')
+        if location.get('pageResolution') == 'exact' and type(page) is int and page > 0:
+            exact.add(page)
+    unsupported = []
+
+    def check(match):
+        version = match['version'].casefold()
+        matches = [pages for (identity, _), pages in versions.items()
+                   if version == identity or (len(works) == 1 and version == 'v' + identity.rsplit('v', 1)[1])]
+        if len(matches) != 1 or not _pages_supported(match['page'], matches[0]):
+            unsupported.append(match[0].strip())
+        return ' ' + (match['table'] or '')
+
+    text = _QUALIFIED_PAGE.sub(check, text)
+    unsupported.extend(match[0].strip() for match in _CITED_PAGE_RANGE.finditer(text))
+    unsupported.extend(match[0].strip() for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', text)))
+    return text, unsupported
+
+
+def split_cited_locators(text, support, *, qualified_revisions=False):
     """Validate explicit locators against the claim's cited revision and locations."""
     if not support or any(item.get('accessLevel') != 'fulltext' for item in support):
         return text, []
@@ -55,7 +90,7 @@ def split_cited_locators(text, support):
         # Verified passages may have different chunk hashes but share a PDF.
         owners = {(p['displayId'], p['contentHash']) for p in publications}
         if len(owners) != 1:
-            return text, []
+            return _split_revision_pages(text, support, publications) if qualified_revisions else (text, [])
         locations = [location for location in locations if location.get('pageResolution') == 'exact']
         if not locations:
             return text, []
@@ -109,11 +144,11 @@ def without_section_locators(text):
     return re.sub(r'\b(?:section|chapter)\s+'+number+r"(?![\d.])(?:'s|’s)\s*",'',text,flags=re.I)
 
 
-def changes_pinned_locators(original, edited, evidence):
+def changes_pinned_locators(original, edited, evidence, *, qualified_revisions=False):
     """Keep known source coordinates through a prose-only edit."""
     support = [row for row in evidence if row.get('evidenceId') in original.get('evidenceRefs', ())]
     text = original['text']
-    stripped, unknown = split_cited_locators(text, support)
+    stripped, unknown = split_cited_locators(text, support, qualified_revisions=qualified_revisions)
     if unknown or text == stripped:
         return False
 
@@ -124,4 +159,11 @@ def changes_pinned_locators(original, edited, evidence):
                 {match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', value))},
                 {_page_range(match) for match in _CITED_PAGE_RANGE.finditer(value)})
 
+    if qualified_revisions:
+        def version_pages(value):
+            return {(match['version'].casefold(), tuple(re.findall(r'[0-9]+', match['page'])))
+                    for match in _QUALIFIED_PAGE.finditer(value)}
+
+        if version_pages(text) != version_pages(edited['text']):
+            return True
     return coordinates(text) != coordinates(edited['text'])

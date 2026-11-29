@@ -448,6 +448,7 @@ class DeepResearchRepository:
                                      'namedImageNetAccuracyTableVersion',
                                      'literalDatasetTableNavigationVersion',
                                      'ownedRevisionPlanningVersion',
+                                     'qualifiedRevisionLocatorsVersion',
                                      'namedTableIndexedPageVersion',
                                      'comparisonLiteralAxisGoalVersion', 'comparisonPdfPassageBoundaryVersion',
                                      'comparisonPaperWordingContractVersion', 'comparisonQualitativeTableFallbackContractVersion',

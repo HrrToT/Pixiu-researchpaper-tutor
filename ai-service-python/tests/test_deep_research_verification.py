@@ -92,6 +92,41 @@ def test_cited_nested_section_uses_the_parser_heading_path():
     assert result['rejected'][0]['unsupportedLocators'] == ['§4.3.1']
 
 
+@pytest.mark.parametrize(('locator', 'same_work', 'reason'), [
+    ('v3 表1及第5页', True, None),
+    ('v3 表1及第6页', True, 'uncited_source_locator'),
+    ('v3 第5–7页', True, 'uncited_source_locator'),
+    ('第5页', True, 'uncited_source_locator'),
+    ('v3 第5页', False, 'uncited_source_locator'),
+    ('arXiv:2401.01234v3 Table 1, p. 5', False, None),
+    ('arXiv:2401.01234v4 第5页', True, 'uncited_source_locator'),
+])
+def test_comparison_locator_checks_the_pages_of_its_own_pinned_revision(locator, same_work, reason):
+    from services.deep_research.publication_identity import from_verified_pages
+
+    citations = []
+    old_id = '2401.01234' if same_work else '2401.04321'
+    for version, digest, page in [(old_id + 'v1', 'a' * 64, 6),
+                                  ('2401.01234v3', 'b' * 64, 5), ('2401.01234v3', 'b' * 64, 7)]:
+        owner = digest + '.pdf'
+        publication = from_verified_pages({'contentHash':digest}, [{'page':1, 'text':'arXiv:'+version}])
+        quote = 'Table 1. The model reports 80.3%.'
+        evidence = make_evidence({**source(),'workId':owner,'versionId':digest,'contentHash':digest},
+            quote,quote,location={'page':page,'pageResolution':'exact'},obligation_ids=[])
+        citations.append({**evidence,'ownerMaterialId':owner,'sourcePublicationIdentity':publication})
+    draft = claim(citations[0], f'两版报告准确率为80.3%（{locator}）。',
+                  evidenceRefs=[row['evidenceId'] for row in citations])
+    options = {'quantity_spelling_version':28, 'qualified_revision_locators':True}
+    result = precheck_claims([draft],citations,**options)
+    assert [row['reason'] for row in result['rejected']] == ([reason] if reason else [])
+    assert bool(result['candidates']) is (reason is None)
+    if reason is None:
+        wrong = {**draft,'text':draft['text'].replace('80.3%', '84.2%')}
+        assert precheck_claims([wrong],citations,**options)['rejected'][0]['reason']=='numeric_mismatch'
+        legacy = precheck_claims([draft],citations,quantity_spelling_version=28)
+        assert legacy['rejected'][0]['reason']=='numeric_mismatch'
+
+
 @pytest.mark.parametrize(('locator', 'pages', 'statement', 'reason'), [
     ('第5–6页', [5, 6], 'The cache stores hidden states.', None),
     ('pp. 5-6', [5, 6], 'The cache stores hidden states.', None),
