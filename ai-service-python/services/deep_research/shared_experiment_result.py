@@ -6,11 +6,11 @@ scope checks and publication integration remain mandatory after compilation.
 import re
 
 from services.deep_research.contracts import DeepResearchError, digest
+from services.deep_research.shared_experiment_plan import CONDITIONAL_EFFECTS_REPORT, PROVENANCE_REPORT_MARKER
 from services.deep_research.shared_experiment_review import prepare, _generation, review_slot
 
 
 MEMORY_REPORT_MARKER = 'sharedExperimentMemoryReportVersion'
-PROVENANCE_REPORT_MARKER = 'sharedExperimentReportProvenanceVersion'
 _OPTIMIZER = re.compile(r'优化器|(?<![A-Za-z])(?:optim[isz]ers?|adam)(?![A-Za-z])', re.IGNORECASE)
 
 
@@ -66,7 +66,7 @@ def compile_candidate(record, input_data, aliases):
     if assessment.get('complete') is not True or assessment.get('scientificApproval') is not True:
         raise DeepResearchError('shared_experiment_incomplete','方案尚有未通过或未解决的科学问题。')
     p = generation['boundProposal']['proposal']
-    current_report = record.get(PROVENANCE_REPORT_MARKER) == 2
+    current_report = record.get(PROVENANCE_REPORT_MARKER) in (2, 3)
     states = {s['id']:s for s in p['states']}
     factors = {f['id']:f for f in p['factors']}
     step_numbers = {s['id']:i+1 for i,s in enumerate(p['steps'])}
@@ -159,12 +159,7 @@ def compile_candidate(record, input_data, aliases):
     for contrast in p['analysis']['contrasts']:
         lines += ['- '+labels[contrast['kind']]+'：'+str(contrast['weights'])]
     if current_report:
-        lines += [
-            '',
-            '用 L00、L10、L01、L11 表示四组损失。分别固定另一因素时，A 的效应为 L10 − L00 和 L11 − L01，'
-            'B 的效应为 L01 − L00 和 L11 − L10。每个因素的平均主效应是其两个条件效应的平均，'
-            '交互效应是两个条件效应之差（开启另一因素时减去关闭时）。',
-        ]
+        lines += ['', CONDITIONAL_EFFECTS_REPORT]
     lines += ['', p['analysis']['uncertainty'], '', p['analysis']['decisionRule'], '', '**解释边界：** '+p['analysis']['limitations']]
     if p['sourceFacts']:
         lines += ['', '## 论文依据', '']
@@ -172,7 +167,7 @@ def compile_candidate(record, input_data, aliases):
             refs=' '.join('['+str(citations[e]['number'])+'](#research-evidence-'+citations[e]['evidenceId']+')'
                           for e in fact['evidenceRefs'])
             lines += ['- '+fact['text']+' '+refs]
-        if record.get(PROVENANCE_REPORT_MARKER) in (1, 2):
+        if record.get(PROVENANCE_REPORT_MARKER) in (1, 2, 3):
             from services.deep_research.request_context import effective_question
             if note := optimizer_provenance(effective_question(record), p):
                 lines += ['', note]

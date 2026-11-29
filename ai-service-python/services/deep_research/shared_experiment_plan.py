@@ -16,6 +16,12 @@ EVALUATION_PREPARATION_MARKER = 'sharedExperimentEvaluationPreparationVersion'
 OPERATION_CAPACITY_MARKER = 'sharedExperimentOperationCapacityVersion'
 SHARED_PREFIT_WINDOW_MARKER = 'sharedExperimentSharedPrefitWindowVersion'
 EXPLICIT_SEMANTICS_MARKER = 'sharedExperimentExplicitSemanticsVersion'
+PROVENANCE_REPORT_MARKER = 'sharedExperimentReportProvenanceVersion'
+CONDITIONAL_EFFECTS_REPORT = (
+    '用 L00、L10、L01、L11 表示四组损失。分别固定另一因素时，A 的效应为 L10 − L00 和 L11 − L01，'
+    'B 的效应为 L01 − L00 和 L11 − L10。每个因素的平均主效应是其两个条件效应的平均，'
+    '交互效应是两个条件效应之差（开启另一因素时减去关闭时）。'
+)
 NORMALIZATION_GUIDANCE = (
     'For an update normalized by a norm, name its complete argument before division, specify the axis, '
     'and identify what is detached if gradients change.\n'

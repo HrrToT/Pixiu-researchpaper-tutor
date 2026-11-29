@@ -8,7 +8,9 @@ import json
 
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
 from services.deep_research.shared_experiment_generation import enabled, build as build_generation, prepare as prepare_generation, _parse
-from services.deep_research.shared_experiment_plan import EXPLICIT_SEMANTICS_MARKER, GROUPS, validate_bound, _object, _array
+from services.deep_research.shared_experiment_plan import (
+    CONDITIONAL_EFFECTS_REPORT, EXPLICIT_SEMANTICS_MARKER, GROUPS, PROVENANCE_REPORT_MARKER, validate_bound, _object, _array,
+)
 from services.deep_research.shared_experiment_protocol_checks import (
     EXECUTION_BOUNDARIES_MARKER, execution_boundaries_enabled, state_source_binding_enabled,
 )
@@ -685,6 +687,10 @@ def build(record, input_data, aliases, *, required_domains=()):
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (1, 2, 3, 4) and view['proposal'].get('analysis', {}).get('contrasts'):
             arm_order = ','.join(GROUPS)
             policy = f'Contrast weight order is [{arm_order}] (bits A,B), independent of groups list order.\n' + policy
+        if record.get(PROVENANCE_REPORT_MARKER) == 3 and view['proposal'].get('analysis', {}).get('contrasts'):
+            policy += ('\nThe report derives these conditional effects from the four validated arms: '
+                       + CONDITIONAL_EFFECTS_REPORT
+                       + '\nAudit the design and decision rule; the report does not require duplicated contrast rows.\n')
         if record.get(DELIVERABLE_SCOPE_MARKER) == 1 and view.get('humanChecks'):
             policy = DELIVERABLE_SCOPE_GUIDANCE + policy
         prompt = policy + input_text(view)

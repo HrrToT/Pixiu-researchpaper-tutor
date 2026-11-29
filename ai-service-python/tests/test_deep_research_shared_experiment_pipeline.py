@@ -13,6 +13,18 @@ from services.deep_research.shared_experiment_pipeline import verify
 from test_deep_research_shared_experiment_review import ready,check,verdict,reply
 
 
+def test_scientific_review_sees_the_conditional_effects_rendered_by_the_current_report():
+    from services.deep_research.shared_experiment_plan import CONDITIONAL_EFFECTS_REPORT, PROVENANCE_REPORT_MARKER
+    from services.deep_research.shared_experiment_review import build
+
+    record, data, aliases = ready()
+    legacy = build({**record, PROVENANCE_REPORT_MARKER: 2}, data, aliases)
+    assert CONDITIONAL_EFFECTS_REPORT not in legacy['request']['prompt']
+    current = build({**record, PROVENANCE_REPORT_MARKER: 3}, data, aliases)
+    assert CONDITIONAL_EFFECTS_REPORT in current['request']['prompt']
+    assert current['targets'] == legacy['targets']
+
+
 def test_optimizer_disclosure_separates_scientific_facts_from_the_proposed_rule():
     from services.deep_research.shared_experiment_result import optimizer_provenance
 

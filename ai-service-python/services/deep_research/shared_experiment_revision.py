@@ -12,7 +12,7 @@ from services.deep_research.shared_experiment_generation import (
 )
 from services.deep_research.shared_experiment_plan import (
     EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
-    NORMALIZATION_GUIDANCE, TRAINING_PROTOCOL_GUIDANCE,
+    NORMALIZATION_GUIDANCE, PROVENANCE_REPORT_MARKER, TRAINING_PROTOCOL_GUIDANCE,
     _array, _object, bind_for_review, validate, validate_bound,
 )
 
@@ -578,6 +578,10 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     def measure(data, *, policy=None, output_tokens=6144):
         context = {key:value for key,value in data.items() if not fact_only or key != 'requirements'}
         guidance = instructions if policy is None else policy
+        if record.get(PROVENANCE_REPORT_MARKER) == 3 and 'scientificReview' in feedback and not fact_only:
+            guidance = ('The report derives conditional effects from the four arms. Keep the three canonical '
+                        'contrast rows; use /analysis/decisionRule for any required conditional-effect decision rule.\n'
+                        + guidance)
         boundary_version = record.get(protocol.EXECUTION_BOUNDARIES_MARKER)
         if ('scientificReview' in feedback and boundary_version in (4, 5, 6) and protocol.render_details_requested(record)):
             guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + guidance
