@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 独立留出题**。冻结 Cutout v2 与 mixup v2 的 CIFAR-10 四组实验设计。题面明确双开组的增强次序和标签、配对预算、效应与判据。按材料哈希、既有账本和本地真实回执查重，未发现命中。隔离应用从各自原 PDF 取到 Cutout 第 4 页的训练遮罩和 mixup 第 3 页的同权重插值及批内配对。预检无模型调用，独立首轮尚未执行。 [冻结题](DEEP_RESEARCH_CUTOUT_MIXUP_FACTORIAL_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h5-cutout-mixup-preflight-20261130.json)
+
 - **H2 全量离线回归**。CIFAR 分类错误率取证修复通过 515 个模块、10,999 项检查，上一版 10,998 项全部保留。尚需一次独立的真实比较验证。 [全量回归](deep-research-evidence/research-h2-cifar-classification-columns-full-loopback-20261130.json)
 
 - **H5 检查点固化**。新版草拟和修订要求在同一个单调时钟截止时间内完成并固化共享检查点。所有被覆盖步骤在超时时中止，只有截止前固化的完整检查点可以克隆。用 SWA/SGDR 原始方案回放，复审明确核查最后的 `freeze` 步骤，数值和证据审核批次逐字保持一致，预算批次增加 160 字节且仍在原上限内。376 项定向检查通过，无新增模型调用。 [审核输入回放](deep-research-evidence/h5-swa-sgdr-checkpoint-deadline-replay-20261130.json)
