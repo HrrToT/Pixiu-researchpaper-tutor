@@ -91,8 +91,16 @@ def test_places_only_a_unique_two_paper_speed_criterion_in_joint_scope(variant):
 
 
 @pytest.mark.parametrize('instruction', ['指出能否直接比较', '不要指出能否直接比较'])
-@pytest.mark.parametrize('condition_led', [False, True])
-def test_places_direct_comparison_after_the_paper_specific_results(instruction, condition_led):
+def test_places_direct_comparison_after_the_paper_specific_results(instruction):
+    check_direct_comparison_routing(instruction, condition_led=False)
+
+
+@pytest.mark.parametrize('instruction', ['指出能否直接比较', '不要指出能否直接比较'])
+def test_places_condition_led_comparison_after_the_paper_specific_results(instruction):
+    check_direct_comparison_routing(instruction, condition_led=True)
+
+
+def check_direct_comparison_routing(instruction, *, condition_led):
     from services.deep_research.comparison_intent import validate_plan
     from services.deep_research.comparison_joint_reports import place_direct_comparison_criteria
     from services.deep_research.coverage import validate_plan as validate_structure
