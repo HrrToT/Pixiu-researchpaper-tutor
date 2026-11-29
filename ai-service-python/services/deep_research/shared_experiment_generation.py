@@ -505,7 +505,7 @@ def instructions(record, *, required_domains=()):
                 if fit_protocol.sparse_recipe_requested(record):
                     prompt = prompt.replace('No proposed groups in sourceFacts.',
                                             'No proposed groups or P/E aliases in sourceFacts.text.')
-                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) == 4:
+                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5):
                     guidance = guidance.rstrip() + ' ' + fit_protocol.RENDER_EXECUTION_GUIDANCE + '\n'
                     prompt = prompt.replace(
                         'Put missing assets in inputsToPrepare, and their acquisition, acceptance checks and stop '
@@ -514,6 +514,20 @@ def instructions(record, *, required_domains=()):
                         'prerequisite is already met.',
                         'Declare missing assets in inputsToPrepare. Acquire them in shared prep; stop on failed '
                         'acceptance checks. Use unresolved only for open design decisions. Do not claim asset readiness.',
+                    )
+                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) == 5:
+                    guidance += fit_protocol.POSE_CONFIGURATION_GUIDANCE + '\n'
+                    prompt = prompt.replace(
+                        'Separate supported scene identity from the image manifest checked at preparation. '
+                        'Specify split index origin and matching count. Use explicit matched control settings; '
+                        'separate cited cadence from proposed values. Estimate uncertainty over independent '
+                        'matched blocks; with one block report descriptive contrasts.',
+                        'Separate cited scene/cadence from proposed settings and checked manifests. Fix split '
+                        'origin/count and matched controls. Use independent blocks for uncertainty; a single '
+                        'block is descriptive.',
+                    ).replace(
+                        'Return compact JSON on one line without indentation or Markdown. Use short distinct IDs.',
+                        'Return single-line minified JSON with short distinct IDs.',
                     )
                 prompt = guidance + prompt
             elif gaussian_recipe:

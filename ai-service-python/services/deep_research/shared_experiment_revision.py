@@ -578,9 +578,11 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     def measure(data, *, policy=None, output_tokens=6144):
         context = {key:value for key,value in data.items() if not fact_only or key != 'requirements'}
         guidance = instructions if policy is None else policy
-        if ('scientificReview' in feedback and record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 4
-                and protocol.render_details_requested(record)):
+        boundary_version = record.get(protocol.EXECUTION_BOUNDARIES_MARKER)
+        if ('scientificReview' in feedback and boundary_version in (4, 5) and protocol.render_details_requested(record)):
             guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + guidance
+            if boundary_version == 5:
+                guidance = protocol.POSE_CONFIGURATION_GUIDANCE + '\n' + guidance
         placement = record.get(PREREQUISITE_PLACEMENT_MARKER)
         if not scoped_fact_edit and not recipe_slots and placement in (4, 5):
             guidance = guidance.replace('Keep open prerequisites explicit. Re-review required.', 'Re-review required.')
@@ -634,12 +636,12 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                 recipe_guidance = recipe_guidance.replace('Retain unrelated parameters verbatim. ', '').replace(
                     'Replace one parameterPath with its full parameter array.',
                     'At one parameterPath, send only changed named recipe parameters; the server keeps the rest.')
-                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (3, 4):
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (3, 4, 5):
                     supply['preserveValidatedAlphaFixture'] = True
                     recipe_guidance = ('Omit an unchanged render_test_vector. A changed vector must contain only '
                                        'the four numbers or their four labels and values, with no prose.\n'
                                        + recipe_guidance)
-                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 4:
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5):
                     recipe_guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + recipe_guidance
             recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)

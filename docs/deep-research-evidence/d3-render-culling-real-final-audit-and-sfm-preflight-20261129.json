@@ -1,0 +1,78 @@
+{
+  "case": "D3",
+  "sourceCommit": "880a7d5fa7f0ceee2780740e507c89edccbc3170",
+  "runId": "dr_run_b201bb7775985a48924b97ff5ff5c381",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "budget": {
+    "generatedRequests": 13,
+    "inputCountRequests": 3,
+    "tokens": 92031,
+    "wallClockSeconds": 256.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "maxTokens": 100000,
+    "maxModelCalls": 18,
+    "maxWallClockSeconds": 360
+  },
+  "initialReview": {
+    "passed": 15,
+    "total": 16,
+    "remaining": "SfM and held-out camera localization were not specified."
+  },
+  "scientificRevisionReview": {
+    "passed": 16,
+    "total": 16,
+    "valid": true,
+    "complete": true
+  },
+  "wholeAnswerAudit": {
+    "dispatched": true,
+    "status": "checked",
+    "countedInputTokens": 8267,
+    "coherent": true,
+    "gaps": [
+      {
+        "obligationId": "experiment_deliverable",
+        "criteria": [
+          "configuration"
+        ]
+      },
+      {
+        "obligationId": "answer_scope",
+        "criteria": []
+      }
+    ],
+    "rootGap": "The version was fixed but the answer left outcome-sensitive COLMAP reconstruction/localization settings to defaults."
+  },
+  "publishedComplete": false,
+  "offlineReplay": {
+    "generationInputBytesAfter": [
+      31764,
+      31604,
+      31491,
+      31479,
+      31977
+    ],
+    "revisionInputBytesBefore": 31938,
+    "revisionInputBytesAfter": 31979,
+    "positioningGuidancePresentInMeasuredRevision": true,
+    "generationAndRevisionProposalsUnchanged": true,
+    "modelCalls": 0,
+    "focusedTestsPassed": 180
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-render-culling-20261129/intent.json": "110ff7ceb33ecc1ef2d66b4e612e3dff1d6c6196bc1dc6cab6db52dd412b49f7",
+    "tmp/openai-original-d3-render-culling-20261129/run.json": "5307ec6fc84feffe7298b2397331853e7cda33f7898f135345cd56c55bc540cd",
+    "tmp/openai-original-d3-render-culling-20261129/result.json": "6a7897d15cc11c000afd778ef60f0f09b05788eeb31ba58114bfd755e5a52e07",
+    "tmp/openai-original-d3-render-culling-20261129/calls.json": "baac8c362f131e6c6ffe10bd2d83d9a5f7165969f54e4e35646e3569e8f0c4a4",
+    "tmp/openai-original-d3-render-culling-20261129/provider.jsonl": "aa807977c2882bf4e8119d1612c9767be662f4354c922d87f27382e1e22fbec8",
+    "tmp/d3-sfm-config-focus-junit-20261129.xml": "398af030bba442ab53ef9d21d81e22e8fba8e43efee2f66260b62fe54836d285"
+  },
+  "boundary": "Actual science and final coverage ran within budget. Complete release did not pass the answer audit, and offline guidance replay does not constitute a new judgment."
+}
