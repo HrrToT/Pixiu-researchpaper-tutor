@@ -6,6 +6,8 @@
 
 ## 2026-11-29 发布门槛核对
 
+新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
+
 带实际版本和嵌套章节定位的源码通过 10,920 项全量离线回归。随后冻结的 LayerSkip v1 从空任务取得哈希一致的全文。首轮 11 次 OpenAI 请求，37,815 Token，用时约 63 秒，结果仍为部分报告。正文第 8 页的两处引文核对一致，并正确解释草稿与核验所用的层。不一致处理未发布。原初稿给出了版本、页码及该处理规则，但新手改写删掉页码并声称未提供页码，审核说明又将“下一个核验 token”当成新增数量。修复后用同一草稿、改写和审核响应离线回放，保留已核对的定位，两条结论通过硬核验，原不一致处理的审核返回通过。127 项定向测试通过。此次未追加模型调用，未改判 H3。 [冻结题](DEEP_RESEARCH_LAYERSKIP_EXTERNAL_HOLDOUT_20261129.json) · [全量回归](deep-research-evidence/research-h3-source-coordinates-native-full-20261129.json) · [真实首轮及修复回放](deep-research-evidence/h3-layerskip-first-live-20261129.json)
 
 论文定位核验修复通过 10,918 项全量离线回归。将 SwiftKV 原始输入重放后，确认第 4、5 页本来就在证据行中，缺失的是来源表中的实际修订号。新综合输入在同一证据窗口提供版本、物理页和各自主张的引用规则，保留两节正文。63 项定向测试通过。备用独立题 LayerSkip v1 已通过公开 PDF 哈希与第 8 页两节正文定位核对，嵌套章节的相邻小节误引被测试拒绝。本次只有公开资料读取及本地回放，仍待独立题冻结和真实报告验收。 [定位修复全量回归](deep-research-evidence/research-h3-pinned-locator-verification-native-full-20261129.json) · [综合输入和下一候选的取证](deep-research-evidence/h3-source-coordinates-and-nested-transport-20261129.json)
