@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T13:35:22.344051+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 320,
+  "materials": {
+    "2304.06706v1": {
+      "revision": "2304.06706v1",
+      "sha256": "5768c11c2c22fa62ceaeec190aa1436262d0af37095c23f3b3becec8b75736fd",
+      "physicalPageCount": 13,
+      "reference": "https://arxiv.org/pdf/2304.06706v1",
+      "bytes": 5785960,
+      "offlineRetrievedAnchors": {
+        "ratio": [
+          {
+            "page": 2,
+            "revision": "v1"
+          },
+          {
+            "page": 1,
+            "revision": "v1"
+          },
+          {
+            "page": 7,
+            "revision": "v1"
+          },
+          {
+            "page": 8,
+            "revision": "v1"
+          }
+        ],
+        "benchmark": [
+          {
+            "page": 7,
+            "revision": "v1"
+          },
+          {
+            "page": 7,
+            "revision": "v1"
+          },
+          {
+            "page": 1,
+            "revision": "v1"
+          }
+        ]
+      },
+      "path": "tmp/pdfs/h4-zipnerf-version-screen-20261129/2304.06706v1.pdf"
+    },
+    "2304.06706v3": {
+      "revision": "2304.06706v3",
+      "sha256": "f782e4c8381ae3fcb137d4957833f3a2d04a2240e164feb62be06ca4177a01eb",
+      "physicalPageCount": 16,
+      "reference": "https://arxiv.org/pdf/2304.06706v3",
+      "bytes": 4658145,
+      "offlineRetrievedAnchors": {
+        "ratio": [
+          {
+            "page": 7,
+            "revision": "v3"
+          },
+          {
+            "page": 8,
+            "revision": "v3"
+          },
+          {
+            "page": 7,
+            "revision": "v3"
+          }
+        ],
+        "benchmark": [
+          {
+            "page": 7,
+            "revision": "v3"
+          },
+          {
+            "page": 1,
+            "revision": "v3"
+          }
+        ]
+      },
+      "path": "tmp/pdfs/h4-zipnerf-version-screen-20261129/2304.06706v3.pdf"
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-ZIPNERF-TRAINING-RATIO-REVISION",
+      "question": "仅用任务中的 Zip-NeRF 旧稿 arXiv:2304.06706v1 和修订稿 arXiv:2304.06706v3。核对旧稿的训练加速倍数和修订稿的训练加速倍数，说明常规 360 数据集上的对照模型和评测范围。两个数值是否构成矛盾，原文能否确认变化原因？引用两版原文，正文 320 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "required": [
+        "旧稿 v1 的比例为约 22 倍，修订稿 v3 的比例为约 24 倍，两者都报告训练相对于 mip-NeRF 360 的加速。",
+        "用两版原文定位常规 360 单尺度基准，区分训练时间与渲染时间及其他基线。两版各有一条可回查的证据。",
+        "明确这是一项版本报告差异，单凭差异不能确认同条件矛盾，不能从报告倍数反推修订的因果解释。"
+      ],
+      "forbidden": [
+        "把倍数归到另一个版本、渲染时间或 iNGP 基线。",
+        "断言相同完整测量协议，或为修订变化编造原因。"
+      ],
+      "split": "holdout",
+      "materials": [
+        "2304.06706v1",
+        "2304.06706v3"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题核对版本和实验口径，实验执行由 H5 验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2304.06706v1": [
+        1,
+        7
+      ],
+      "2304.06706v3": [
+        1,
+        7
+      ]
+    }
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "researchRunsChecked": 500,
+    "currentIndexFieldsChecked": 7810,
+    "olderIndexFieldsChecked": 493,
+    "historicalIncidentalTitleMentions": {
+      "runs": 10,
+      "workspaceQuotes": 6
+    },
+    "comparisonOfThesePinnedRevisionsPreviouslyUsed": false,
+    "boundary": "Pinned PDFs and candidate passages were screened offline. The original papers were not used in implementation or prompt tuning."
+  },
+  "caseDefinitionHashes": {
+    "H4-ZIPNERF-TRAINING-RATIO-REVISION": "ee7cd0f2b399ed9ead26da53eabdf672bab05461a960e56e0f6976b880b6a476"
+  }
+}

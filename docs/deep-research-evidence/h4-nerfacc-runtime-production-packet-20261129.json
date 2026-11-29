@@ -1,0 +1,19 @@
+{
+  "historicalRunId": "dr_run_0963c85c44ae5741890dd90a0f92ac1a",
+  "historicalRunSha256": "a38e95e29ab0155d2947eecd883bdc2ed5a83ef2c790e4f4dcb5f798279e8589",
+  "stage": "synthesize",
+  "actualRenderedInputBytes": 23905,
+  "inputLimitBytes": 24000,
+  "observedAnchorsInPrompt": {
+    "oldAbsoluteTrainingTimeAndSoftware": true,
+    "oldHardware": true,
+    "newRelativeTrainingRange": true,
+    "newHardware": true
+  },
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "boundary": "Production synthesis allocation with the saved evidence and rebound plan. Dispatch was intercepted before any provider call. Scientific acceptance remains unchanged.",
+  "sourceCommit": "19cdf3a80d3246cd54e315c12e406683bb9fc423",
+  "targetedTestsPassed": 126
+}
