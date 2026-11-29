@@ -366,6 +366,7 @@ class DeepResearchRepository:
                                      'sharedExperimentDerivedAnalysisVersion',
                                      'sharedExperimentOperationCapacityVersion',
                                      'sharedExperimentEvaluationPreparationVersion',
+                                     'sharedExperimentSplitPreparationVersion',
                                      'sharedExperimentFinalAuditPacketVersion',
                                      'sharedExperimentPrerequisitePlacementVersion',
                                      'sharedExperimentScientificRepairVersion',

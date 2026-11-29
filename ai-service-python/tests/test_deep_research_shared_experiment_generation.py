@@ -745,6 +745,12 @@ def test_new_evaluation_guidance_requires_ready_tools_and_fixed_references():
     assert 'never mutable model, optimizer or schedule state' in prompt
     assert 'fixed test states for evaluation only' in prompt
     assert 'in an earlier shared prepare step' not in instructions(old)
+    separate = instructions({**current, 'sharedExperimentSplitPreparationVersion': 1})
+    assert 'Acquire and validate assets in shared prepare before evaluation_prepare.inputIds' in separate
+    assert 'Create training states in separate prepare steps' in separate
+    assert 'create only fixed held-out states' in separate
+    assert 'fit must never read evaluation states' in separate
+    assert 'Create training states in separate prepare steps' not in prompt
 
 
 def test_latest_design_requires_nonempty_splits_and_explicit_tensor_layout():

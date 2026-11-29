@@ -125,6 +125,12 @@ EVALUATION_PREPARATION_INPUT_GUIDANCE = (
     'Create fixed test states for evaluation only, updates=[]. Verify disjoint held-out lists; never train on them. '
     'Define memory windows and counters; failed peaks are incomplete.'
 )
+SPLIT_PREPARATION_GUIDANCE = (
+    'Acquire and validate assets in shared prepare before evaluation_prepare.inputIds. '
+    'Create training states in separate prepare steps. Use a shared wall-clock budget for evaluation_prepare; '
+    'create only fixed held-out states or calibration, updates=[]. Read fixed references, never mutable state. '
+    'Verify split disjointness; fit must never read evaluation states. Define memory windows/counters; failed peaks are incomplete.'
+)
 PREREQUISITE_PLACEMENT_MARKER = 'sharedExperimentPrerequisitePlacementVersion'
 SHARED_PREPARATION_CLOCK_GUIDANCE = (
     '"shared_preparation_total": time continuously from the first covered step through all pre-clone '
@@ -440,6 +446,8 @@ def instructions(record, *, required_domains=()):
             evaluation_guidance = (EVALUATION_PREPARATION_INPUT_GUIDANCE
                                    if record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4, 5, 6)
                                    else EVALUATION_PREPARATION_GUIDANCE)
+            if record.get('sharedExperimentSplitPreparationVersion') == 1:
+                evaluation_guidance = SPLIT_PREPARATION_GUIDANCE
             prompt = prompt.replace(
                 '  For example, declare arm_optimizer once; each arm reads/updates its own arm_optimizer under that same ID.\n',
                 '',

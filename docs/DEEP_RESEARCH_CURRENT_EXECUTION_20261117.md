@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 随机深度与 DropBlock 独立首轮**。只提交一次，6 次模型请求、29,251 Token、账本墙钟 102 秒。草稿将尚未取得的压缩包直接交给评估准备，同一步还创建训练和测试两个固定态，导致初始化与训练读取被标为评估专用的状态，运行在结构检查停止。离线将压缩包获取、训练态准备、测试态准备拆开，原因素、预算和后续步骤保留，新夹具通过硬检查，故意让训练读测试态仍被拒绝。新版生成指令明确三步的依赖关系，原始证据和传输模式保持一致，输入 31,786 字节，低于 32,000 上限。未重发，首轮仍失败，无独立验收通过。 [冻结题](DEEP_RESEARCH_STOCHASTIC_DEPTH_DROPBLOCK_HOLDOUT_20261130.json) · [首轮与划分回放](deep-research-evidence/h5-stochastic-depth-dropblock-first-and-split-replay-20261130.json)
+
 - **H2 原表准确率与输入分辨率**。综合阶段对已绑定的单篇 ImageNet-1K 准确率使用原表分数写法，保留模型原始响应。尺寸核验区分 Input size 224×224 与存储大小。用冻结材料与草稿夹具走正常综合入口，保留 79.8 和 224×224 两项绑定，硬检查通过，外论文单元格和无支持的存储单位仍拒绝。没有额外模型调用或语义核验，真实复测仍为部分结果。 [原值与分辨率回放](deep-research-evidence/h2-deit-imagenet-resolution-score-replay-20261130.json)
 
 - **H2 DeiT 与 PVT 取证修复复测**。515 个模块共 11,006 项回归通过，保留全部 11,005 项基线。同题执行一次，15 次请求、65,803 Token、账本墙钟 85 秒。两篇均绑定指定单元，PVT 的 20.2% 错误率通过审核并发布，整体部分完成。DeiT 草稿将 79.8 写为 79.8%，同时绑定输入尺寸。去掉百分号后，显示字段 Input size 224×224 仍触发通用 Size 检查的误判；同时明确字段为输入分辨率的诊断夹具保留两项绑定并通过硬检查。联合推断未通过语义审核。保留首轮未定结果，无独立验收通过。 [全量回归](deep-research-evidence/research-h2-imagenet-validation-tables-full-loopback-20261130.json) · [复测与离线诊断](deep-research-evidence/h2-deit-pvt-imagenet-table-recheck-20261130.json)

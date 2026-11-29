@@ -435,7 +435,8 @@ class ResearchFacade:
             **({"sharedExperimentFitBudgetScopeVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentDerivedAnalysisVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentOperationCapacityVersion": 1} if shared_experiment_profile == 8 else {}),
-            **({"sharedExperimentEvaluationPreparationVersion": 1} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentEvaluationPreparationVersion": 1, "sharedExperimentSplitPreparationVersion": 1}
+               if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFinalAuditPacketVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentPrerequisitePlacementVersion": 6} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentScientificRepairVersion": 4} if shared_experiment_profile == 8 else {}),
