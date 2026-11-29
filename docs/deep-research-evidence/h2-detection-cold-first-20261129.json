@@ -1,0 +1,281 @@
+{
+  "case": "H2-DETR-DETECTION-LATENCY",
+  "sourceCommit": "9a031ff2bd92d48ea78976c196559e9d26b856c0",
+  "runId": "dr_run_ee783819eec653db81c73265543855a6",
+  "firstExecution": true,
+  "holdoutAccepted": false,
+  "status": "completed",
+  "outcome": "partial",
+  "inputSeal": "089deb815a2eec9e53273a3b18cd4f9dec83259a87fe0109bc7dd36fa687053b",
+  "inputMaterials": {
+    "3b712f4d8255e75da33c57fafd7c1380f5fbb0ec6127d80e1598b5c625485dcd.pdf": "3b712f4d8255e75da33c57fafd7c1380f5fbb0ec6127d80e1598b5c625485dcd",
+    "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716.pdf": "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716"
+  },
+  "regressionReadiness": {
+    "method": "full-suite-plus-single-test-recheck",
+    "fullSuiteSourceCommit": "1e42122b06d129debb647c532ecd072da9f9c90b",
+    "fullSuiteJUnitSha256": "92dfef93d32326384e586a910ec0c26f0d93ba1e53029c2512e984d02d5d6c4e",
+    "targetedJUnitSha256": "f2d8e3e1b1f5eb53d5c01d338bdd52024988d6bcb17547fd62f22c7444e07542",
+    "correctedSourceCommit": "9a031ff2bd92d48ea78976c196559e9d26b856c0"
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 21153,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 12,
+    "tokens": 78797,
+    "normalTokens": 49950,
+    "elapsedSeconds": 132.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "wallSeconds": 135.12,
+  "returnedProviderUsage": {
+    "gpt-6-luna": {
+      "requests": 5,
+      "input_tokens": 16798,
+      "output_tokens": 1749,
+      "total_tokens": 18547,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 16161
+    },
+    "gpt-6.1-terra": {
+      "requests": 12,
+      "input_tokens": 57822,
+      "output_tokens": 2428,
+      "total_tokens": 60250,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 57786
+    }
+  },
+  "requests": 17,
+  "reserveGenerationRequests": 5,
+  "externalSearchRequests": 0,
+  "productionWrites": 0,
+  "retryOfFirstExecution": false,
+  "reportedClaims": [
+    {
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_e0c9a8a82adb1353be76ed9a9298ae51144bbf7328cd50b536216180989372e1",
+        "ev_48ee7f68d8b55ec59462ab2b83c4d152103f40c8878d4eddcc1f9b5a57b8ed30"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [],
+      "claimId": "cmp_0_0",
+      "obligationIds": [
+        "ob1"
+      ],
+      "text": "不同尺度特征采用不同采样点数，以选择性提取多尺度特征；可选离散采样替代grid_sample以缓解部署约束，并采用动态数据增强和尺度自适应超参数。",
+      "conditions": {},
+      "verification": "semantic_passed"
+    },
+    {
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_0169d8e6ebc9954e8f1729ad8927d7028cc5ae3b99b42b25afe1708d43a7400c",
+        "ev_3ff991e8f1c2948423d5b586a205ddd9caad066b0423316a07457a21086e0b6d"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [],
+      "claimId": "cmp_1_0",
+      "obligationIds": [
+        "ob1"
+      ],
+      "text": "FDR将边界框固定坐标回归改为概率分布的迭代细化，以提高定位精度；GO-LSD通过自蒸馏将细化分布的定位知识传给浅层，并简化深层残差预测。另对计算密集模块和操作进行轻量化。",
+      "conditions": {},
+      "verification": "semantic_passed"
+    },
+    {
+      "claimId": "cmp_3_0",
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_210ba0dcf9131b8cb814b0edacc3a03d198abfe92b04cc608d53ba2280ae40a8"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [],
+      "text": "D-FINE v1 报告 D-FINE-L 在 COCO val2017 上达到 54.0% AP，NVIDIA T4 上速度为 124 FPS。",
+      "conditions": {
+        "预训练": "无 Objects365 预训练"
+      },
+      "obligationIds": [
+        "ob2"
+      ],
+      "verification": "semantic_passed"
+    }
+  ],
+  "publishedPhysicalCitations": [
+    {
+      "evidenceId": "ev_0169d8e6ebc9954e8f1729ad8927d7028cc5ae3b99b42b25afe1708d43a7400c",
+      "owner": "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716.pdf",
+      "page": 1,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_210ba0dcf9131b8cb814b0edacc3a03d198abfe92b04cc608d53ba2280ae40a8",
+      "owner": "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716.pdf",
+      "page": 2,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_3ff991e8f1c2948423d5b586a205ddd9caad066b0423316a07457a21086e0b6d",
+      "owner": "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716.pdf",
+      "page": 2,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_48ee7f68d8b55ec59462ab2b83c4d152103f40c8878d4eddcc1f9b5a57b8ed30",
+      "owner": "3b712f4d8255e75da33c57fafd7c1380f5fbb0ec6127d80e1598b5c625485dcd.pdf",
+      "page": 1,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_e0c9a8a82adb1353be76ed9a9298ae51144bbf7328cd50b536216180989372e1",
+      "owner": "3b712f4d8255e75da33c57fafd7c1380f5fbb0ec6127d80e1598b5c625485dcd.pdf",
+      "page": 1,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "frozenChecks": {
+    "separateMechanisms": "passed",
+    "rtDetrExactOriginalResultAndProtocol": "missing",
+    "dFineOwnResultAndProtocol": "partial. 54.0 AP and 124 FPS are reported in prose, but Table 1/end-to-end 8.07 ms is absent.",
+    "sameTableBaselineAndCrossPaperMeasurementBoundary": "missing",
+    "conditionalT4DeploymentTrialUnder9ms": "missing"
+  },
+  "manualReviewSixScores": {
+    "goalResponse": 2,
+    "evidenceSupport": 3,
+    "conditions": 2,
+    "synthesis": 1,
+    "actionability": 1,
+    "readability": 4
+  },
+  "sourceChecks": {
+    "rtDetrOriginal": {
+      "physicalPage": 3,
+      "table": "2",
+      "model": "RT-DETRv2-L",
+      "ap": "53.4",
+      "fps": "108",
+      "conditions": [
+        "T4 GPU",
+        "TensorRT FP16",
+        "640×640",
+        "FPS bs=1"
+      ],
+      "retrievalEvidenceId": "ev_14b2d7322990657459082b072ff81a309ba52f631e5c63de975dc192fd4cdbea"
+    },
+    "dFineOriginalAndSameTable": {
+      "physicalPage": 7,
+      "protocolPage": 6,
+      "table": "1",
+      "trainingGroup": "without Objects365",
+      "dFineL": {
+        "ap": "54.0",
+        "latencyMs": "8.07"
+      },
+      "rtDetrV2L": {
+        "ap": "53.4",
+        "latencyMs": "9.15"
+      },
+      "conditions": [
+        "end-to-end latency",
+        "NVIDIA T4",
+        "TensorRT FP16"
+      ],
+      "retrievalEvidenceId": "ev_8e4f0e2494cc6aa005147e1ab3f4d6ca29206130896f15d56a090ee9223605f0"
+    }
+  },
+  "diagnosis": {
+    "retrievedEvidenceItems": 77,
+    "verifiedTableEvidenceItems": 0,
+    "stages": [
+      {
+        "stageId": "P1",
+        "inputBytes": 23988,
+        "numericTextMatches": {
+          "rt_detr_fps": 4,
+          "d_fine_latency": 0,
+          "same_table_baseline_latency": 0
+        },
+        "structuredCellCount": 0
+      },
+      {
+        "stageId": "P2",
+        "inputBytes": 22099,
+        "numericTextMatches": {
+          "rt_detr_fps": 0,
+          "d_fine_latency": 3,
+          "same_table_baseline_latency": 0
+        },
+        "structuredCellCount": 0
+      },
+      {
+        "stageId": "joint",
+        "inputBytes": 23971,
+        "numericTextMatches": {
+          "rt_detr_fps": 4,
+          "d_fine_latency": 0,
+          "same_table_baseline_latency": 0
+        },
+        "structuredCellCount": 0
+      }
+    ],
+    "reviewRejections": [
+      {
+        "claimId": "cmp_conclusion_0",
+        "reason": "semantic_unresolved",
+        "detail": "审核说明中的新增事实未绑定本条可见原文，本条尚未核验；不能据此改动具体参数。",
+        "reviewDiagnosticAudit": {
+          "version": 1,
+          "reportedStatus": "passed",
+          "reasonSha256": "3f45e41a60df896409afa5c997a6bb966913d4e0cd76a67ac29bd2638929e0ed",
+          "bindingCount": 0,
+          "newNumberCount": 1,
+          "unboundNewNumberCount": 1,
+          "errors": [
+            "new_diagnostic_numbers_not_bound"
+          ],
+          "sourceParameterIdentityContractVersion": 7
+        },
+        "executionState": "received_invalid"
+      },
+      {
+        "claimId": "cmp_conclusion_1",
+        "reason": "semantic_unresolved",
+        "detail": "E2 支持 D-FINE-L 在 T4 上为 124 FPS，倒数约 8.06 ms；E3 的端到端延迟测量属于图 1，不能直接认定为 E2 的 FPS 倒数。建议在目标 T4 和实际流程中测量端到端延迟并据结果调整或换模型，是部署测量计划，而非允许的仅针对峰值显存的部署预检，因此不属于可通过的非实验性建议。"
+      }
+    ],
+    "boundary": "Stage counts detect text only. A literal outside a structured row is not a verified measurement binding. Physical quote lookup alone does not establish completed science."
+  },
+  "artifacts": {
+    "tmp/openai-h2-detection-cold-first-20261129/intent.json": "7abbf023feea7a775ee7dcb5d29f770a9eaa6e4b2b34bf5d5cee45380e6488aa",
+    "tmp/openai-h2-detection-cold-first-20261129/calls.json": "adc10cb5c6c5025dd70890c3ec6010e6d23f9dade0be67b177f73715bcab18c7",
+    "tmp/openai-h2-detection-cold-first-20261129/run.json": "57298654c0e09803d09aea9091de5c16e43990a6450860f9b76d60fd044d8c80",
+    "tmp/openai-h2-detection-cold-first-20261129/result.json": "57fe372ed8ab313ed8688fbc041e57e17745a27e0cabb526c165911ed8161f4d",
+    "tmp/openai-h2-detection-cold-first-20261129/provider.jsonl": "586f5646455ab615050f204776bb009bfc020d76cb8bac1978857ad8a0868af3",
+    "tmp/openai-h2-detection-cold-first-20261129/physical-audit.json": "94369e502069f47825017b1b261d3506fe10e35401dc46918a1b9caa3be76401"
+  }
+}
