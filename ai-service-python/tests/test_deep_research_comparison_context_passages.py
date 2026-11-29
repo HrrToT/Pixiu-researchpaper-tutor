@@ -1,0 +1,58 @@
+from services.deep_research import comparison_context_passages as evidence
+
+
+MATERIAL = {'materialId': 'paper', 'contentHash': 'hash', 'versionId': 'edition'}
+METHOD = ('The auxiliary branch generates reliable gradients to guide the main branch. '
+          'The main branch is used for inference.')
+INFERENCE = ('During inference, the detector only uses the main branch and discards '
+             'the auxiliary branch without running its prediction head.')
+TIMING = ('We measure latency on the COCO validation set. The exported plugin runs '
+          'for post-processing and the I/Ooverhead is omitted. We report average latency.')
+PLATFORM = ('The authors report that latency for all models was measured using '
+            'an NVIDIA T4 GPU with TensorRT FP16 under the same evaluation setup.')
+
+
+def test_short_exact_passages_preserve_training_inference_and_timing_separately():
+    pages = [{'page': 4, 'text': METHOD + ' ' + INFERENCE},
+             {'page': 12, 'text': TIMING}]
+    table = {'sourceId': 'table', 'tableData': {'rows': []}}
+    filler = {'sourceId': 'unrelated'}
+    result = evidence.include([table, filler], pages, MATERIAL,
+                              'training inference latency timing boundary', 3)
+    assert len(result) == 3 and table in result and filler not in result
+    passages = {row['location'][evidence.LOCATION]: row for row in result if row is not table}
+    assert set(passages) == {evidence.METHOD, evidence.TIMING}
+    assert 'generates reliable gradients' in passages[evidence.METHOD]['text']
+    assert 'only uses the main branch' in passages[evidence.METHOD]['text']
+    assert 'I/Ooverhead is omitted' in passages[evidence.TIMING]['text']
+    for row in passages.values():
+        loc = row['location']
+        page = next(value for value in pages if value['page'] == loc['page'])
+        assert page['text'].startswith(row['text'], loc['offset'])
+        source = {**row, 'workId': 'paper', 'ownerMaterialId': 'paper'}
+        assert evidence.owned_literal(source, loc, row['text'], [MATERIAL])
+        assert not evidence.owned_literal({**source, 'versionId': 'other'}, loc, row['text'], [MATERIAL])
+        assert not evidence.owned_literal(source, loc, row['text'][1:], [MATERIAL])
+
+
+def test_inference_is_reserved_as_a_second_literal_passage_on_the_same_page():
+    padding = 'The table reports author results. ' * 28
+    pages = [{'page': 4, 'text': METHOD + ' ' + padding + INFERENCE},
+             {'page': 9, 'text': 'Unrelated document section. ' + TIMING}]
+    result = evidence.include([], pages, MATERIAL, 'training and inference design', 3)
+    assert {(r['location'][evidence.LOCATION], r['location']['page']) for r in result} == {
+        (evidence.METHOD, 4), (evidence.RETAINED_INFERENCE, 4),
+    }
+    assert evidence.include([], pages, MATERIAL, 'accuracy results', 3) == []
+    assert evidence.include([], [{'page': 4, 'text': TIMING.replace('omitted', 'included')}],
+                            MATERIAL, 'latency timing boundary', 3) == []
+
+
+def test_platform_and_timing_context_remain_separate_citations():
+    pages = [{'page': 6, 'text': PLATFORM}, {'page': 15, 'text': TIMING}]
+    result = evidence.include([], pages, MATERIAL, 'latency hardware and timing boundaries', 2)
+    assert {r['location'][evidence.LOCATION]: r['location']['page'] for r in result} == {
+        evidence.PLATFORM: 6, evidence.TIMING: 15,
+    }
+    assert evidence.include([], [{'page': 6, 'text': PLATFORM.replace('latency', 'memory')}],
+                            MATERIAL, 'latency hardware and timing boundaries', 2) == []

@@ -415,6 +415,7 @@ class DeepResearchRepository:
                                      'boundCompositeTableCellsVersion',
                                      'shortComparisonLayoutContractVersion', 'searchCandidateResolutionContractVersion',
                                      'openaiResearchModels', 'comparisonPdfTableFallbackVersion', 'comparisonProtocolColumnsVersion',
+                                     'comparisonContextPassagesVersion',
                                      'countedComparisonAuditContractVersion',
                                      'countedExperimentReviewContractVersion',
                                      'countedExperimentReviewWindowVersion',

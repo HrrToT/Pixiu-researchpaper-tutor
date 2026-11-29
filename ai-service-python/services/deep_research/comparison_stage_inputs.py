@@ -355,6 +355,23 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             from services.deep_research.comparison_joint_reports import paper_figure_count_evidence
             counts = paper_figure_count_evidence(record, question, all_targets, requirements, own)
             optional_pairs.extend((eid,) for eid in dict.fromkeys(counts.values()))
+        from services.deep_research import comparison_context_passages as comparison_context
+        if comparison_context.enabled(record):
+            context_by_source = {}
+            table_ids = []
+            for row in own:
+                eid = row['evidenceId']
+                original = original_evidence.get(eid, {})
+                location = original.get('location', {})
+                role = location.get(comparison_context.LOCATION)
+                if (role and original.get('verification', {}).get('literal') == 'passed'
+                        and original.get('accessLevel') == 'fulltext'):
+                    context_by_source.setdefault((row['source'], role), eid)
+                if location.get('detectionResultRows') and (row.get('tableData') or row.get('tableDataRef')):
+                    table_ids.append(eid)
+            if context_by_source:
+                context_ids = tuple(context_by_source.values())
+                optional_pairs[:0] = [(*table_ids, *context_ids), *((eid,) for eid in context_ids)]
         def render_stage(selected):
             plan = plan_cells(requirements, sources, selected, **plan_options)
             return render(record, question, plan, tables, character_limit, len(target_ids),

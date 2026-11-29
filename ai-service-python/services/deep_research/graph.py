@@ -932,6 +932,11 @@ def make_read_node(
                 **({'measurement_tables':True} if record['readingPriorityContractVersion'] in (8,9) and record.get('state',{}).get('outputKind') in {'paper_comparison','claim_verification'} else {}),
                 **({'illustrative_context':True} if continuity_enabled(record) else {}),
                 **({'method_context':True} if method_enabled(record) else {}))
+            from services.deep_research import comparison_context_passages as comparison_context
+            if comparison_context.enabled(record):
+                context_sources = [s for s in available if s.get('location', {}).get(comparison_context.LOCATION)
+                                   and s.get('accessLevel') == 'fulltext']
+                selected = comparison_context.reserve(selected, context_sources, read_limit, already_read=extracted)
         else:
             selected = balanced_sample(available,
                 lambda source: (source.get("workId"), tuple(source.get("obligationIds", []))),read_limit)

@@ -115,6 +115,7 @@ class LocalTaskRetriever:
             # fallback catch; a programming error must not trigger a second GET.
             indexed=self._supplement_pdf_measurements(indexed_for_pdf, query, pdf_id, limit)
             found = self._scope_evidence(indexed, self.index_context.get(pdf_id, []), query, pdf_id, limit)
+            found = self._comparison_context_passages(found, query, pdf_id, limit)
             return self._stamp_identity(self._experiment_protocol_passages(found, query, pdf_id, limit), pdf_id)
         material, pages = self.load_pages(pdf_id)
         record = self.repo.require_run(self.run_id)
@@ -165,9 +166,28 @@ class LocalTaskRetriever:
         if _read_runtime_tradeoff(record, query):
             from services.deep_research.runtime_evidence import include_pdf_tradeoff
             found = include_pdf_tradeoff(found, passages, min(limit, 5))
+        found = self._comparison_context_passages(found, query, pdf_id, min(limit, 5), pages=pages, material=material)
         return self._stamp_identity(
             self._experiment_protocol_passages(found, query, pdf_id, min(limit, 5), passages=passages,
                                                pages=pages, material=material), pdf_id)
+
+    def _comparison_context_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
+        from services.deep_research import comparison_context_passages as context
+
+        record = self.repo.require_run(self.run_id)
+        if limit < 2 or not context.enabled(record) or not context.requested_roles(query):
+            return rows
+        if pages is None:
+            try:
+                material, pages = self.load_pages(pdf_id)
+            except DeepResearchError as error:
+                if (error.code not in {'source_unavailable', 'source_too_large', 'source_parse_failed'}
+                        or error.details.get('status_code') in {401, 403}):
+                    raise
+                return rows
+            except (requests.RequestException, subprocess.TimeoutExpired):
+                return rows
+        return context.include(rows, pages, material, query, limit)
 
     def _experiment_protocol_passages(self, rows, query, pdf_id, limit, *, passages=None, pages=None, material=None):
         from services.deep_research import experiment_protocol_sources as protocol
