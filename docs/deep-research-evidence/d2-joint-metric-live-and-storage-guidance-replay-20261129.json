@@ -183,6 +183,21 @@
     "requiredEvidenceUnchanged": true,
     "scientificApproval": false
   },
+  "offlineSourceScopedDraftReplay": {
+    "providerCalls": 0,
+    "draftClaims": 5,
+    "draftCharacterCount": 497,
+    "storageBinding": {
+      "group": "Mip-NeRF360",
+      "method": "Ours-30K",
+      "metric": "Mem",
+      "value": "734MB"
+    },
+    "literalTableBindingPassed": true,
+    "scientificApproval": false,
+    "publication": false,
+    "boundary": "Replaced the original paper's storage stage with a local exact-cell fixture, retained the other saved stage responses, and passed the production compiler's declared reference and table-binding checks."
+  },
   "focusedTestsPassed": 211,
   "scientificApproval": false,
   "boundary": "Original question now has both papers’ FPS and PSNR and a bounded comparison judgment, but the original paper’s storage result is missing. The supported column Mem is present in the frozen page table; the generator used an unrelated unsupported count. Offline guidance replay stops before dispatch.",
@@ -195,6 +210,8 @@
     "tmp/d2-joint-metric-goals-live-pdf-audit-20261129.json": "4828e4b85b8f1dd04daf8243048f517910b18cbe127cf1985effeaa370dba276",
     "tmp/d2-storage-exact-table-prompt-replay-20261129.json": "8563e0cc0b828dbee062af2e1f58abed5eaf87646b1168f1a94ef5dacca28f25",
     "tmp/replay-d2-storage-exact-table-prompt-20261129.py": "c794795a461aec5e23e1adc7056374f475ae7024dc2f91ad7b2839546c0f9881",
-    "tmp/d2-storage-table-focus-20261129.xml": "bb8cd1674332a2dc0495aa4f3b7e3ee127089e73690ef8650e2e6323740d1c23"
+    "tmp/d2-storage-table-focus-20261129.xml": "bb8cd1674332a2dc0495aa4f3b7e3ee127089e73690ef8650e2e6323740d1c23",
+    "tmp/d2-storage-source-scoped-five-claim-replay-20261129.json": "6706502c319462dc7451cc41882c231a7659a874137bb143d14d079380b11e6a",
+    "tmp/replay-d2-storage-source-scoped-five-claims-20261129.py": "fb26db9460065fa2b1eb3ef0c838810458f5fbbe063bcd40d94c23a09dde95a0"
   }
 }
