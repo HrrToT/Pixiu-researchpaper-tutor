@@ -6,6 +6,35 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_imagenet_accuracy_uses_the_aligned_column_and_keeps_the_dagger_note(monkeypatch):
+    from core.pdf_imagenet_accuracy_tables import verified_imagenet_accuracy_tables
+    from unittest.mock import Mock
+
+    caption = 'Table 2: ImageNet-1K validation set.'
+    note = '† denotes additional fine-tuning.'
+    layout = '\n'.join((
+        '                    image                    ImageNet',
+        'Method               size       #param.      top-1 acc.',
+        'Backbone-A           2562       28M          73.2' + ' ' * 24 + 'Side score 96.9',
+        'Backbone-A†          2562       28M          76.4 +3.2',
+        caption,
+        note,
+    ))
+    plain = '\n'.join(('Methodimage', 'size#param.ImageNet', 'top-1 acc.',
+                       'Backbone-A 256228M 73.2', 'Backbone-A† 256228M 76.4 +3.2', caption, note))
+    page = Mock()
+    page.get.return_value = 0
+    page.extract_text.return_value = layout
+    table, = verified_imagenet_accuracy_tables(page, plain)
+    assert table['caption'] == f'{caption} {note}'
+    assert table['tableData'] == {'groups': [['ImageNet-1K', ['Top-1 (%)']]],
+                                  'rows': [[2, 'Backbone-A', ['73.2%']], [3, 'Backbone-A†', ['76.4%']]]}
+    assert not verified_imagenet_accuracy_tables(page, plain + '\n' + caption)
+    assert not verified_imagenet_accuracy_tables(page, plain.replace(note, 'Another condition.'))
+    changed, = verified_imagenet_accuracy_tables(page, plain.replace('76.4', '74.6'))
+    assert changed['tableData']['rows'] == [[2, 'Backbone-A', ['73.2%']]]
+
+
 def test_classification_columns_keep_device_latency_separate_from_adjacent_table(monkeypatch):
     from core import pdf_classification_tables as classification
 

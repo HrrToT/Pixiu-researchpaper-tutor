@@ -114,7 +114,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_preceding_table_captions=False, include_efficiency_tables=False,
               include_detection_tables=False, include_triplet_tables=False,
               include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
-              include_sectioned_efficiency_tables=False, include_classification_tables=False) -> list[dict]:
+              include_sectioned_efficiency_tables=False, include_classification_tables=False,
+              include_imagenet_accuracy_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -220,7 +221,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
             metric in row['text'] for metric in ('PSNR', 'SSIM', 'LPIPS'))
         needs_sections = include_sectioned_efficiency_tables and all(
             metric in row['text'] for metric in ('PSNR', 'SSIM', 'Train Time', '# Params'))
-        if needs_triplets or needs_sections:
+        needs_imagenet_accuracy = include_imagenet_accuracy_tables and 'top-1' in row['text'] and 'ImageNet' in row['text']
+        if needs_triplets or needs_sections or needs_imagenet_accuracy:
 
             try:
                 if modern is None:
@@ -240,6 +242,10 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                     from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
 
                     recovered.extend(verified_sectioned_efficiency_tables(geometry_page, row['text']))
+                if needs_imagenet_accuracy:
+                    from core.pdf_imagenet_accuracy_tables import verified_imagenet_accuracy_tables
+
+                    recovered.extend(verified_imagenet_accuracy_tables(geometry_page, row['text']))
             except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
                 recovered = []
             if recovered:
@@ -274,6 +280,7 @@ def main():
                            include_triplet_tables='--verified-triplet-tables' in flags,
                            include_plain_triplet_tables='--verified-plain-triplet-tables' in flags,
                            include_sectioned_efficiency_tables='--verified-sectioned-efficiency-tables' in flags,
+                           include_imagenet_accuracy_tables='--verified-imagenet-accuracy-tables' in flags,
                            include_classification_tables='--verified-classification-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
