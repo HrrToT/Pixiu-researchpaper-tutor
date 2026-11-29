@@ -1,0 +1,34 @@
+{
+  "providerCalls": 0,
+  "requestBytes": 23960,
+  "originalRequestBytes": 23963,
+  "retainedEvidenceIds": [
+    "ev_a553de6a50b617c95bbcb830fc85daf580f433fb950c1700a1cd398b74b33978",
+    "ev_6a051826cee0e63d54ebcd9a7f5b511de263803fc01da2252c377aa4746c7436",
+    "ev_35cefb05ee92d44859f353a4e0dae878b38aeed459a633d9f70062234cf45191"
+  ],
+  "boundary": "Automatic selection through production retrieval, extraction, source location and synthesis allocation. Stopped before generation.",
+  "sourceCommit": "4728028dda904e101cca35640a0d6106a1c0af95",
+  "case": "H4-EDGENEXT-DISTILLED-CLASSIFICATION-REVISION",
+  "previousReceipt": "h4-edgenext-distilled-classification-first-and-selection-probe-20261130.json",
+  "crossRevisionProbe": "Old revision did not receive a v3-specific section result",
+  "focalAnchors": [
+    {
+      "revision": "2206.10589v1",
+      "role": "Table 2 baseline",
+      "physicalPage": 6
+    },
+    {
+      "revision": "2206.10589v3",
+      "role": "Table 2 baseline",
+      "physicalPage": 9
+    },
+    {
+      "revision": "2206.10589v3",
+      "role": "Section 4.3 additional measurement; 81.1% with knowledge distillation",
+      "physicalPage": 10
+    }
+  ],
+  "focusedTests": 47,
+  "independentCredit": 0
+}
