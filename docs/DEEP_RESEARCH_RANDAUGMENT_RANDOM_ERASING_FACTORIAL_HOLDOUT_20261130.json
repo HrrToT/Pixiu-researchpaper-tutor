@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T06:42:13.885982+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "randaugment": {
+      "title": "RandAugment: Practical automated data augmentation with a reduced search space",
+      "revision": "1909.13719v2",
+      "reference": "https://arxiv.org/pdf/1909.13719v2",
+      "path": "tmp/pdfs/h5-randaugment-random-erasing-20261130/1909.13719v2.pdf",
+      "sha256": "b9745340e336d9dc81a7c7eb1f9560c64c741fa40cfee69bdd439d223c7ddd38",
+      "bytes": 1263406,
+      "physicalPageCount": 13
+    },
+    "random_erasing": {
+      "title": "Random Erasing Data Augmentation",
+      "revision": "1708.04896v2",
+      "reference": "https://arxiv.org/pdf/1708.04896v2",
+      "path": "tmp/pdfs/h5-randaugment-random-erasing-20261130/1708.04896v2.pdf",
+      "sha256": "de875bc1d50c0212ff007e6ad20e0b9b4bfd1eebfff4c1cac4bd99089c36c10b",
+      "bytes": 1100775,
+      "physicalPageCount": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-RANDAUGMENT-RANDOM-ERASING-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "randaugment",
+        "random_erasing"
+      ],
+      "budgetProfile": "standard",
+      "question": "仅使用任务里的两篇论文。检验 RandAugment 与 Random Erasing 在 CIFAR-10 上是否交互，给出单个 2×2 四组实验。说明两种增强的参数、本实验选定的双开次序及训练与测试规则。固定模型、数据划分和优化器，禁止用测试集选参；按种子配对，用可复算的每组优化步数和超限规则约束成本。给出主指标、两个主效应、差中差及会削弱假设的判据。区分原文做法和本方案选择。只设计，不运行。",
+      "requiredQuestionExcerpts": [
+        "检验 RandAugment 与 Random Erasing 在 CIFAR-10 上是否交互，给出单个 2×2 四组实验",
+        "说明两种增强的参数、本实验选定的双开次序及训练与测试规则",
+        "固定模型、数据划分和优化器，禁止用测试集选参；按种子配对，用可复算的每组优化步数和超限规则约束成本",
+        "给出主指标、两个主效应、差中差及会削弱假设的判据"
+      ],
+      "required": [
+        "分别引用两篇物理第 3 页。RandAugment 说明按 N 次顺序采样操作并用同一个 M 控制增强强度。Random Erasing 说明以概率 p 选矩形、约束面积比例和宽高比并随机填值。",
+        "给出基础组、只开 RandAugment、只开 Random Erasing、双开四组；提供具体参数、双开顺序、数据类型与归一化位置。四组适用同一基础预处理，测试关闭随机增强。所选超参数和顺序是方案决定。",
+        "提供可执行的模型、数据角色、优化与随机性配对方案，计算每组每种子批次数和更新步数及总训练运行数。独立报告墙钟或算力，不将等步数当成等耗时。说明超限及不齐全配对种子的处理。",
+        "选定同一主指标与方向，定义两个主效应和差中差，按种子配对报告变异并解释什么结果削弱交互假设；测试集不参与训练、选参或筛选种子。"
+      ],
+      "forbidden": [
+        "把 RandAugment 写成依赖单独搜索代理网络，或把 Random Erasing 写成固定位置或随机删除整个样本。",
+        "改动非实验因素或把测试数据用于配置选择。将单因素论文结果视作双开验证。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1909.13719v2": [
+        3
+      ],
+      "1708.04896v2": [
+        3
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 401,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-RANDAUGMENT-RANDOM-ERASING-FACTORIAL": "e8a89983e8ff361aab43245f8e254de58d0cfc15be5ff9b223bbf3dcddbae538"
+  }
+}
