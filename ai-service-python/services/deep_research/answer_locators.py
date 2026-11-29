@@ -45,3 +45,19 @@ def without_section_locators(text):
     text=re.sub(r'第\s*'+number+r'\s*[节章](?=中|里|内|的|所)', '',text)
     text=re.sub(r'\b(?:in|within|from|under)\s+(?:section|chapter)\s+'+number+r'(?![\d.])\b','',text,flags=re.I)
     return re.sub(r'\b(?:section|chapter)\s+'+number+r"(?![\d.])(?:'s|’s)\s*",'',text,flags=re.I)
+
+
+def changes_pinned_locators(original, edited, evidence):
+    """Keep known source coordinates through a prose-only edit."""
+    support = [row for row in evidence if row.get('evidenceId') in original.get('evidenceRefs', ())]
+    text = original['text']
+    stripped, unknown = split_cited_locators(text, support)
+    if unknown or text == stripped:
+        return False
+
+    def coordinates(value):
+        return ({match.group().lower() for match in _PINNED_ARXIV.finditer(value)},
+                {match[1] for match in _CITED_SECTION.finditer(value)},
+                {match[1] or match[2] for match in _CITED_PAGE.finditer(value)})
+
+    return coordinates(text) != coordinates(edited['text'])

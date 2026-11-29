@@ -57,6 +57,19 @@ def test_repeating_questioned_number_is_not_a_new_source_correction():
     assert result['status']=='failed'
 
 
+@pytest.mark.parametrize('extra', ['', '，共验证3个 token'])
+def test_diagnostic_distinguishes_a_bound_next_token_from_an_unbound_count(extra):
+    original = 'The matching draft prefix is added along with the next verified token.'
+    ev = evidence()
+    ev[0]['quote'] = original
+    statement = '保留匹配前缀，并加入下一个核验 token' + extra
+    raw = {'status': 'passed', 'reason': statement, 'diagnosticFacts': [fact(statement, original)]}
+    claim = {**target(), 'text': '保留匹配前缀，并输出核验阶段在分歧处得到的 token。'}
+    verdict = bind(raw, claim, ev, {'E1': 'own'})
+    assert verdict['status'] == ('failed' if extra else 'passed')
+    assert verdict['reviewDiagnosticAudit']['unboundNewNumberCount'] == bool(extra)
+
+
 def test_scientific_notation_number_binding_uses_exact_equivalent_spelling():
     claim={**target(),'text':'The initial condition is unspecified.'}
     raw={'status':'failed','reason':'The source uses 0.1.','diagnosticFacts':[fact('The source uses 0.1.','1e-1')]}

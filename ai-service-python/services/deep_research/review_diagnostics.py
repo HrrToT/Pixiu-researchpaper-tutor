@@ -11,6 +11,8 @@ _COMPARED_METHOD_PAIR = re.compile(r'(?<![第零一二两三四五六七八九�
 _NUMBERED_REFERENCE = re.compile(
     r'(?:文献|参考文献|\breference|\bcitation)\s*\[\s*([1-9][0-9]{0,3})\s*\]', re.I)
 _BRACKETED_LABEL = re.compile(r'\[\s*([1-9][0-9]{0,3})\s*\]')
+_NEXT_TOKEN = re.compile(r'下一个(?=\s*(?:核验|验证|经核验的|已核验的)?\s*(?:token\b|词元))', re.I)
+_SOURCE_NEXT_TOKEN = re.compile(r'\bnext\s+(?:(?:verified|validated)\s+)?token\b', re.I)
 _QUALIFIED_SCENE_COUNT = re.compile(
     r'\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)'
     r'(?:\s+(?:real[- ]world|large[- ]scale|synthetic|indoor|outdoor)){1,3}(?=\s+scenes?\b)', re.I)
@@ -126,6 +128,11 @@ def bind(verdict, claim, evidence, reverse=None, *, source_parameter_ids=False,t
             errors.append('diagnostic_source_not_bound')
             continue
         statement, excerpt = fact['statement'], fact['excerpt']
+        if _SOURCE_NEXT_TOKEN.search(excerpt):
+            # "Next" orders decoding steps. Leave actual token counts intact.
+            cleaned = _NEXT_TOKEN.sub('后续的', statement)
+            numeric_reason = numeric_reason.replace(statement, cleaned)
+            statement = cleaned
         if bound_citation_labels:
             labels = set(_NUMBERED_REFERENCE.findall(statement)) & set(_BRACKETED_LABEL.findall(excerpt))
             cited_labels.update(labels)

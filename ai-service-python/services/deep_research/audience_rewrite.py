@@ -671,6 +671,11 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
         before={c['claimId']:c for c in report['claims']};after={c['claimId']:c for c in edited['claims']}
         if any(before[k]!=after.get(k) for k in protected_claim_ids):
             reasons.append('structured_scope_changed');edited=None
+    if edited is not None and contract_version == 9:
+        from services.deep_research.answer_locators import changes_pinned_locators
+        for index, (original, rewrite) in enumerate(zip(report['claims'], edited['claims'])):
+            if changes_pinned_locators(original, rewrite, evidence):
+                edited['claims'][index] = deepcopy(original)
     if edited is not None and (preserve_parameter_anchors or selection_scope):
         retained_parameters = _retain_named_parameters(report, edited, evidence) if preserve_parameter_anchors else []
         if preserve_parameter_anchors:

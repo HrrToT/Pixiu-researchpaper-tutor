@@ -48,6 +48,19 @@ def test_short_beginner_answer_is_rewritten_once_without_changing_identity_or_co
         json.loads, saved_state=states[-1]) == result
 
 
+def test_beginner_rewrite_retains_known_revision_and_page_without_freezing_other_claims():
+    report, evidence = fixture()
+    report['claims'][0]['text'] = 'arXiv:2401.01234v1 正文第8页 §4.3.1。预测分布覆盖可能位置。'
+    evidence[0].update(sourceVersionId='arxiv:2401.01234v1', sourceWorkId='arxiv:2401.01234',
+                       contentHash='digest', location={'page': 8, 'section': '4.3 Approach / 4.3.1 Prediction'})
+    response = {'claims': [{'claimId': 'why', 'text': '摘录没有提供页码。保留可能的位置。', 'conditions': {}},
+                           {'claimId': 'how', 'text': '用观测差异来改进位置预测。', 'conditions': {}}]}
+    actual = rewrite_for_beginner(report, evidence, '给新手解释并注明版本和页码，300字以内',
+                                  lambda *_: {'content': json.dumps(response)}, json.loads, contract_version=9)
+    assert actual['claims'][0] == report['claims'][0]
+    assert actual['claims'][1]['text'] == response['claims'][1]['text']
+
+
 @pytest.mark.parametrize(('new_text', 'keeps_original'), [
     ('第二个阈值决定累积分数下限。', True),
     ('第二个阈值 γ 决定累积分数下限。', False),
