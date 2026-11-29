@@ -1,0 +1,63 @@
+{
+  "case": "D2",
+  "sourceRunId": "dr_run_e37752399370513ab8f434f46f7c8b96",
+  "originalArtifactSha256": "8530dc557e7d815029def600f5a72bfa752c2d98bdd80f6bf21b97021e35967b",
+  "originalPlanCallArtifactSha256": "e4a986b2fb784fdbedecc8a3b6376efdfff15240640b60a39ae820c8a07459a0",
+  "providerCalls": 0,
+  "existingGoalsPreserved": [
+    "requested_tradeoff",
+    "speed-quality",
+    "storage"
+  ],
+  "restoredGoal": {
+    "obligationId": "requested_paper_results",
+    "question": "按论文分别报告渲染速度、画质的实测结果，并保留数据集和测量条件",
+    "requestExcerpt": "渲染速度",
+    "searchQuery": "rendering speed or FPS image quality PSNR SSIM LPIPS original reported results dataset evaluation settings",
+    "requiredSources": [
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+    ],
+    "purpose": "answer_requirement",
+    "comparisonRole": {
+      "kind": "per_paper",
+      "label": "渲染速度与画质",
+      "requestExcerpt": "渲染速度"
+    },
+    "completionCriteria": [
+      {
+        "criterionId": "reported_results",
+        "requirement": "按论文分别报告渲染速度、画质的实测结果，并保留数据集和测量条件",
+        "responseType": "identification"
+      }
+    ]
+  },
+  "scientificContentAccepted": false,
+  "stages": [
+    {
+      "stageId": "P1",
+      "targetIds": [
+        "cell_0_0",
+        "cell_3_0"
+      ],
+      "inputBytes": 23992
+    },
+    {
+      "stageId": "P2",
+      "targetIds": [
+        "cell_0_1",
+        "cell_3_1"
+      ],
+      "inputBytes": 23980
+    },
+    {
+      "stageId": "joint",
+      "targetIds": [
+        "joint_speed-quality",
+        "joint_requested_tradeoff"
+      ],
+      "inputBytes": 22460
+    }
+  ],
+  "boundary": "Replayed the unchanged original planner response through the normal plan node. Rebound the original owned verified result tables to the restored measured goal and stopped synthesis at dispatch. No provider generation or publication."
+}
