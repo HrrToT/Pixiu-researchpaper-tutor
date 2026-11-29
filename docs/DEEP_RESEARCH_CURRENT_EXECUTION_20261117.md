@@ -6,6 +6,8 @@
 
 ## 2026-11-29 发布门槛核对
 
+论文定位核验修复通过 10,918 项全量离线回归。将 SwiftKV 原始输入重放后，确认第 4、5 页本来就在证据行中，缺失的是来源表中的实际修订号。新综合输入在同一证据窗口提供版本、物理页和各自主张的引用规则，保留两节正文。63 项定向测试通过。备用独立题 LayerSkip v1 已通过公开 PDF 哈希与第 8 页两节正文定位核对，嵌套章节的相邻小节误引被测试拒绝。本次只有公开资料读取及本地回放，仍待独立题冻结和真实报告验收。 [定位修复全量回归](deep-research-evidence/research-h3-pinned-locator-verification-native-full-20261129.json) · [综合输入和下一候选的取证](deep-research-evidence/h3-source-coordinates-and-nested-transport-20261129.json)
+
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
 | D2 双论文比较 | 固定题实测得到六条通过核验的结论，首次发布因正文超长丢失两条综合结论。用同一批结论重放修复后的发布节点，完整报告为 491 字。已逐条核对 6 处引文和 14 个表格单元格，并通过隔离服务交付和重启找回。 | 固定开发案例已覆盖实测、同表取舍和跨论文可比性。H2 独立留出及正式上线按各自门槛验收。 [原始部分发布](deep-research-evidence/d2-per-paper-length-fallback-live-20261129.json) · [完整发布与交付重放](deep-research-evidence/d2-display-dedup-complete-20261129.json) |
