@@ -1,0 +1,122 @@
+{
+  "sourceCommit": "6ef8699a71a560249e26f9796955925e7230d114",
+  "caseId": "H4-CHRONOS-BENCHMARK-REVISION",
+  "caseDefinitionHash": "ab474eb61e32f724ffd4a5690ec49375d1404349c5d228cf2419257b23491f6a",
+  "runId": "dr_run_56fcc975246e5192940daa69b4b57fc4",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "independentH4Passed": false,
+  "independentCredit": 0,
+  "publicAnswerStartsWith": "本次尚未形成通过核验的结论。",
+  "scope": "First real execution of the frozen case on the application graph with isolated persistence and byte-matched task PDFs. No production writes, external acquisition or automatic retry. Isolated report serialization does not prove Java/browser delivery.",
+  "readiness": {
+    "method": "verified-full-regression-and-isolated-retrieval-preflight",
+    "fullSuiteCommit": "cdfb50e595292f9116bd380ef90c27d49918205c",
+    "fullSuiteTests": 10969
+  },
+  "actualProviderRequests": 6,
+  "graphBudgetModelCalls": 5,
+  "perModel": {
+    "gpt-6-luna": {
+      "requests": 5,
+      "tokens": 17125
+    },
+    "gpt-6.1-terra": {
+      "requests": 1,
+      "tokens": 5765
+    }
+  },
+  "providerReportedTokens": 22890,
+  "graphElapsedSeconds": 69.0,
+  "externalSearches": 0,
+  "externalFulltextFetches": 0,
+  "stopReason": "max_requery",
+  "fallbackPreflight": {
+    "prepared": true,
+    "modelCalls": 0,
+    "versionAnchorsVerified": true,
+    "anchors": {
+      "arxiv:2403.07815v1": [
+        {
+          "physicalPage": 8,
+          "tableProjected": false,
+          "pdfId": "ad580ccba8a6e834e40ef4f5086c67dae5f8421cbd39345a376d05ab28f8c837.pdf",
+          "retrievalMode": "pdf_lexical_fallback"
+        }
+      ],
+      "arxiv:2403.07815v3": [
+        {
+          "physicalPage": 8,
+          "tableProjected": false,
+          "pdfId": "46fb566d9e70ea63487babe197a036e3522919dddcd776d673257ad32fcd7df7.pdf",
+          "retrievalMode": "pdf_lexical_fallback"
+        }
+      ]
+    },
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    },
+    "models": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "caseDefinitionHash": "ab474eb61e32f724ffd4a5690ec49375d1404349c5d228cf2419257b23491f6a"
+  },
+  "liveVersionBindings": {
+    "arxiv:2403.07815v1": "ad580ccba8a6e834e40ef4f5086c67dae5f8421cbd39345a376d05ab28f8c837.pdf",
+    "arxiv:2403.07815v3": "46fb566d9e70ea63487babe197a036e3522919dddcd776d673257ad32fcd7df7.pdf"
+  },
+  "retrievalFromJournal": {
+    "v1": {
+      "page8PassageHits": 2,
+      "page8TargetRowHits": 0,
+      "otherPhysicalPagesWithNumber": []
+    },
+    "v3": {
+      "page8PassageHits": 0,
+      "page8TargetRowHits": 0,
+      "otherPhysicalPagesWithNumber": [
+        43
+      ]
+    }
+  },
+  "supportedFinding": "The natural-language offline preflight query returned both versions’ exact-page passages, while the saved graph retrieval calls returned neither Table 1 target row. v3 p43 contains both numbers in a later checklist, and is not a substitute for v1 or either required Table 1 anchor. The graph stopped at max_requery and withheld claims.",
+  "nextDiagnostic": "Retain an unambiguous literal caption and requested row from the same owned physical PDF page when verified structured table projection is unavailable. Verify that relevance and verification receive the right versions and pages, without relaxing quantitative or comparability requirements.",
+  "rawArtifacts": {
+    "tmp/openai-h4-chronos-benchmark-first-20261129/intent.json": "405b5ccdbe9da47a963fae26f797de87bd963b145fc29bca5e7d3c979b0ecc4e",
+    "tmp/openai-h4-chronos-benchmark-first-20261129/run.json": "67ce82011402b1b9b2f2462803d4e25e4b50ab1971513547615345e7d9aae152",
+    "tmp/openai-h4-chronos-benchmark-first-20261129/result.json": "ce4396d9b48792ad4de0bdcd4aca99ab168208de7acc627b23b4d2741ebd4ca6",
+    "tmp/openai-h4-chronos-benchmark-first-20261129/calls.json": "e01ee916fe2ceb3e35a391dd377069c2a24c58be251c19bf924752c2b21af8a3",
+    "tmp/openai-h4-chronos-benchmark-first-20261129/provider.jsonl": "54db3cdf1cacaa56e574f350365c2bcd5d3be241028cb81ae8324bdf950d5abc"
+  },
+  "savedPlanQueryOfflineReplay": {
+    "modelCalls": 0,
+    "results": {
+      "arxiv:2403.07815v1": {
+        "query": "arXiv:2403.07815v1 Chronos Table 1 Benchmark II number of datasets time series",
+        "topFivePhysicalPages": [
+          10,
+          11,
+          27,
+          11,
+          33
+        ],
+        "topFiveContainsExactTable1Count": false
+      },
+      "arxiv:2403.07815v3": {
+        "query": "arXiv:2403.07815v3 Chronos Table 1 Benchmark II number of datasets time series",
+        "topFivePhysicalPages": [
+          43,
+          12,
+          43,
+          9,
+          1
+        ],
+        "topFiveContainsExactTable1Count": false
+      }
+    },
+    "sha256": "db563ca66a3697bbd5651913b5d20f2fe9b1ead2fdf2cde7e555c8c9f4787d51"
+  }
+}
