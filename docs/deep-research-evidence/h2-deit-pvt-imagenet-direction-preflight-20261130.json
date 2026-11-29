@@ -1,0 +1,40 @@
+{
+  "runId": "dr_run_e8db194393825ffbb17096835ce6762c",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "deit": {
+      "12": {
+        "79.8": true,
+        "DeiT-S": true
+      },
+      "11": {
+        "ImageNet validation set": true
+      }
+    },
+    "pvt": {
+      "7": {
+        "20.2": true,
+        "PVT-Small (ours)": true
+      },
+      "6": {
+        "top-1 error on the validation set": true,
+        "300 epochs from scratch": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "b191f8dcf55dd57815b2636572dfb900bcbd9796",
+  "caseDefinitionHash": "132153027b83e406c6de51c0d6cc51f6aafe1cdf29510b28801d54782df7e3f2",
+  "preflightResultSha256": "ad6d6e2bc279d64533e0b4d1678cf52422e4b09046617d736c8f2c3918b0c0f0",
+  "structuredTableRowsObservedByRetriever": 0,
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "technicalScope": "Both PDFs are scoped to isolated task materials. Own version, page, and literal anchor text were observed by the local retriever; structured cells and generated reports were not observed."
+}
