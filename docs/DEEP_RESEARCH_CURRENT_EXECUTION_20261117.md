@@ -8,7 +8,7 @@
 
 - **H2 全量离线回归**。CIFAR 分类错误率取证修复通过 515 个模块、10,999 项检查，上一版 10,998 项全部保留。尚需一次独立的真实比较验证。 [全量回归](deep-research-evidence/research-h2-cifar-classification-columns-full-loopback-20261130.json)
 
-- **H5 检查点固化**。新版草拟和修订要求在同一个单调时钟截止时间内完成并固化共享检查点。所有被覆盖步骤在超时时中止，只有截止前固化的完整检查点可以克隆。用 SWA/SGDR 原始方案回放，复审明确核查最后的 `freeze` 步骤，数值和证据审核批次逐字保持一致，预算批次增加 160 字节且仍在原上限内。376 项定向检查通过，无新增模型调用。 [审核输入回放](deep-research-evidence/h5-swa-sgdr-checkpoint-deadline-replay-20261130.json)
+- **H5 检查点固化**。新版草拟和修订要求在同一个单调时钟截止时间内完成并固化共享检查点。所有被覆盖步骤在超时时中止，只有截止前固化的完整检查点可以克隆。用 SWA/SGDR 原始方案回放，复审明确核查最后的 `freeze` 步骤，数值和证据审核批次逐字保持一致，预算批次增加 160 字节且仍在原上限内。376 项定向检查和 515 个模块的 10,999 项全量离线检查通过，全部基线用例保留。 [审核输入回放](deep-research-evidence/h5-swa-sgdr-checkpoint-deadline-replay-20261130.json) · [全量回归](deep-research-evidence/research-h5-checkpoint-deadline-full-loopback-20261130.json)
 
 - **H5 数据划分预检**。校验官方 CIFAR-10 Python 归档后，逐张对比 50,000 张训练图和 10,000 张测试图的原始像素哈希，跨划分完全相同的图像数为零，两组类别计数符合规范。SWA/SGDR 原草案对应的精确重复停止条件未触发。此次不评估近重复，也没有运行实验训练或修改首轮判定。 [预检证据](deep-research-evidence/h5-swa-sgdr-cifar10-input-preflight-20261130.json)
 
