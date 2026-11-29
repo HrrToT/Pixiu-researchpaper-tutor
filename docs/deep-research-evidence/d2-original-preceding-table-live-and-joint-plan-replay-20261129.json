@@ -1,0 +1,119 @@
+{
+  "case": "D2",
+  "liveSourceCommit": "523428badc0ec7d36ac719218628b721e258c017",
+  "runId": "dr_run_a3c7c27d49a25cdf8cb0ccae8fb8388d",
+  "state": "completed",
+  "outcome": "partial",
+  "generationCalls": 10,
+  "providerTokens": 49207,
+  "serviceSeconds": 86.0,
+  "externalSearches": 0,
+  "automaticRetry": false,
+  "liveStages": [
+    {
+      "stage": "P1",
+      "bytes": 23995,
+      "tableCellCounts": {
+        "cell_0_0": 90,
+        "cell_1_0": 90
+      }
+    },
+    {
+      "stage": "P2",
+      "bytes": 23982,
+      "tableCellCounts": {
+        "cell_0_1": 90,
+        "cell_1_1": 90
+      }
+    }
+  ],
+  "tableHeaders": {
+    "P2": [
+      "Mip-NeRF 360 Datasets",
+      [
+        "FPS↑",
+        "Size↓",
+        "PSNR↑",
+        "SSIM↑",
+        "LPIPS↓"
+      ]
+    ],
+    "P1": [
+      "Mip-NeRF360",
+      [
+        "SSIM",
+        "PSNR",
+        "LPIPS",
+        "Train",
+        "FPS",
+        "Mem"
+      ]
+    ]
+  },
+  "publicationCharacterLimit": {
+    "limit": 500,
+    "verifiedCharacters": 566,
+    "omittedClaimIds": [
+      "cmp_3_0"
+    ]
+  },
+  "repairStatus": "skipped_budget",
+  "repairLimit": {
+    "kind": "repairEvidenceBytes",
+    "limit": 7913,
+    "used": 9954
+  },
+  "offline": {
+    "moves": [
+      {
+        "obligationId": "requested_direct_comparison",
+        "sourceObligationId": "obl-storage",
+        "criterionId": "crit-storage-comparison",
+        "change": "placed_direct_comparison_criterion"
+      },
+      {
+        "obligationId": "requested_direct_comparison",
+        "sourceObligationId": "obl-speed-quality",
+        "criterionId": "crit-speed-quality-comparison",
+        "change": "placed_direct_comparison_criterion"
+      }
+    ],
+    "stageInputLimitBytes": 24000,
+    "stages": [
+      {
+        "stage": "P1",
+        "bytes": 23869,
+        "targets": [
+          "cell_0_0",
+          "cell_1_0"
+        ]
+      },
+      {
+        "stage": "P2",
+        "bytes": 23995,
+        "targets": [
+          "cell_0_1",
+          "cell_1_1"
+        ]
+      },
+      {
+        "stage": "joint",
+        "bytes": 23877,
+        "targets": [
+          "joint_requested_direct_comparison"
+        ]
+      }
+    ],
+    "providerCalls": 0
+  },
+  "scientificApproval": false,
+  "boundary": "Fresh run recovered both physical tables and published partial. Offline replays saved planner output and rebinds existing evidence for prompt inspection only. Char limit and full report remain open.",
+  "artifacts": {
+    "tmp/openai-original-d2-preceding-table-20261129/intent.json": "b48e9d08c91ef41de79e81e40dffe83628593df87a3da4b83ed6a18c9817f161",
+    "tmp/openai-original-d2-preceding-table-20261129/run.json": "3548fa252d95835067957999dd27b4189c1b0c1a17a07b448ac0d12ed7425e98",
+    "tmp/openai-original-d2-preceding-table-20261129/calls.json": "df75252157ea212771a2b97e777ba64ffbceb02379f781227fc681c5b93638cd",
+    "tmp/openai-original-d2-preceding-table-20261129/result.json": "b7b0afa6fd478d5c6bc333b31bb57d1b0e8ca07bf78a80b9d541b8c4e873580c",
+    "tmp/openai-original-d2-preceding-table-20261129/provider.jsonl": "d07553f97b4260205f311ddde30a264e7c3680be2affe2cc0102e11fe537a839",
+    "tmp/replay-d2-direct-comparison-plan-20261129.py": "473abe767a25975b93fefae3635dafe2289e7ad2f7055c030fc5c3049385b0b2"
+  }
+}
