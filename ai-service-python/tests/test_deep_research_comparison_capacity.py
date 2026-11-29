@@ -196,6 +196,69 @@ def test_local_future_work_repair_still_rechecks_the_claim_and_whole_answer():
     invoke.assert_not_called()
 
 
+def test_local_literal_score_repair_still_rechecks_the_claim_and_whole_answer():
+    from unittest.mock import Mock, patch
+    from services.deep_research.authored_body import decode
+    from services.deep_research.comparison_repair import local_literal_score_repair
+    from services.deep_research.graph import make_verify_node
+    from services.deep_research.verification import precheck_claims
+
+    record = populated_factual_record()
+    record['comparisonLiteralScoreRepairVersion'] = 1
+    report = record['state']['reportBody']
+    report['comparisonCells'] = {key: record['state']['comparisonCellDraft'][key] for key in ('layout', 'sources')}
+    original = report['claims'][0] = decode(report['claims'][0])
+    cid = original['claimId']
+    row = next(e for e in record['state']['evidence'] if e['evidenceId'] in original['evidenceRefs'])
+    row.update(accessLevel='fulltext', location={'classificationResultRows': [7]},
+               quote='Table caption: Test scores.\nTable row 1: Method | GLUE / QNLI\nTable row 7: Model | 92.7',
+               tableData={'groups': [['GLUE', ['QNLI']]], 'rows': [[7, 'Model', ['92.7']]]})
+    binding = {'evidenceId': row['evidenceId'], 'rowNumber': 7, 'groupIndex': 0, 'metric': 'QNLI', 'value': '92.7'}
+    text = 'Model 在GLUE测试集的QNLI准确率为92.7%。'
+    original['text'] = text
+    original['tableBindings'] = [binding]
+    events = []
+
+    def update(_, mutate, **kwargs):
+        nonlocal record
+        record = mutate(deepcopy(record))
+        return deepcopy(record)
+
+    def verify(targets, evidence, semantic):
+        target = next(c for c in targets if c['claimId'] == cid)
+        checked = precheck_claims([target], evidence, quantity_spelling_version=1, table_references_version=4)
+        if not events:
+            events.append('initial')
+            assert checked['rejected'][0]['reason'] == 'numeric_mismatch'
+            assert local_literal_score_repair(
+                {**report, 'claims': [{**target, 'text': text.replace('92.7', '92.8')}]},
+                checked['rejected'], evidence) is None
+            assert local_literal_score_repair(
+                report, checked['rejected'], [{**e, 'location': {}} for e in evidence]) is None
+            return {'accepted': [c for c in targets if c['claimId'] != cid], 'rejected': checked['rejected']}
+        events.append('independent')
+        assert len(targets) == 1 and not checked['rejected']
+        assert target['text'] == 'Model 在GLUE测试集的QNLI得分为92.7。'
+        assert target['evidenceRefs'] == original['evidenceRefs'] and target['tableBindings'] == [binding]
+        return {'accepted': [], 'rejected': [{'claimId': cid, 'reason': 'semantic_unresolved'}]}
+
+    def audit(*args, **kwargs):
+        events.append('whole')
+        assert not any(c['claimId'] == cid for c in args[3])
+        return {'status': 'checked', 'gaps': [{'obligationId': 'required'}]}
+
+    invoke = Mock(side_effect=AssertionError('Restoring the printed score needs no repair generation'))
+    with patch('services.deep_research.final_coverage.audit_final_answer', side_effect=audit):
+        run = make_verify_node(verify, None, update, llm_invoke=invoke)
+        run({'run_id': 'r'})
+        run({'run_id': 'r'})
+    assert events == ['initial', 'independent', 'whole']
+    assert record['state']['localLiteralScoreRepair'] == [
+        {'claimId': cid, 'original': 'QNLI准确率为92.7%', 'replacement': 'QNLI得分为92.7',
+         'tableBinding': binding, 'scientificApproval': False}]
+    invoke.assert_not_called()
+
+
 @pytest.mark.parametrize('when', ['deferred', 'checked_with_gaps'])
 def test_audit_reservation_restricts_optional_repair_budget(monkeypatch, when):
     from unittest.mock import Mock

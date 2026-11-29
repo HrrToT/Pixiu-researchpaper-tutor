@@ -2848,20 +2848,25 @@ def make_verify_node(
                 return response
             try:
                 revised = saved.get('repairDraft')
-                if (type(record.get('comparisonLocalFutureWorkRepairVersion')) is int
-                        and record['comparisonLocalFutureWorkRepairVersion'] == 1
-                        and not saved.get('repairBatchState')
-                        and (revised is None or 'localFutureWorkRepair' in saved)):
-                    from services.deep_research.comparison_repair import local_future_work_repair
-                    local = local_future_work_repair(repair_report, repair_targets['rejected'], evidence)
-                    if 'localFutureWorkRepair' in saved:
-                        if local != (revised, saved['localFutureWorkRepair']):
-                            raise DeepResearchError('invalid_repair_plan', '本地修订候选或原引文已变更。')
-                    elif local is not None:
-                        revised, changes = local
-                        repo_update(run_id, lambda r: {**r, 'state': {**r.get('state', {}),
-                            'repairDraft': revised, 'repairStatus': 'local_candidate',
-                            'localFutureWorkRepair': changes}}, expected_revision=None)
+                if not saved.get('repairBatchState'):
+                    from services.deep_research.comparison_repair import local_future_work_repair, local_literal_score_repair
+                    local_repairs = (
+                        ('comparisonLocalFutureWorkRepairVersion', 'localFutureWorkRepair', local_future_work_repair),
+                        ('comparisonLiteralScoreRepairVersion', 'localLiteralScoreRepair', local_literal_score_repair),
+                    )
+                    for version_key, audit_key, repair_locally in local_repairs:
+                        version = record.get(version_key)
+                        if type(version) is not int or version != 1 or (revised is not None and audit_key not in saved):
+                            continue
+                        local = repair_locally(repair_report, repair_targets['rejected'], evidence)
+                        if audit_key in saved:
+                            if local != (revised, saved[audit_key]):
+                                raise DeepResearchError('invalid_repair_plan', '本地修订候选或原引文已变更。')
+                        elif local is not None:
+                            revised, changes = local
+                            repo_update(run_id, lambda r: {**r, 'state': {**r.get('state', {}),
+                                'repairDraft': revised, 'repairStatus': 'local_candidate',
+                                audit_key: changes}}, expected_revision=None)
                 if revised is None:
                     from services.deep_research.repair_budget import repair_prompt_byte_limit
                     current = repo_update(run_id, lambda r: r, expected_revision=None)

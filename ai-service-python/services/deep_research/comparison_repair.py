@@ -1,5 +1,6 @@
 """Source-local repair scheduling and explicit response outcomes, not approval."""
 import json
+import re
 
 
 def local_future_work_repair(report, rejected, evidence):
@@ -47,6 +48,62 @@ def local_future_work_repair(report, rejected, evidence):
         candidates.append(revised)
         audit.append({'claimId': cid, 'removedSuffix': removed, 'scientificApproval': False})
     return candidates, audit
+
+
+def local_literal_score_repair(report, rejected, evidence):
+    """Restore a single bound classification score for independent rechecking."""
+    from services.deep_research.measurement_numbers import measurement_numbers
+    from services.deep_research.repair_premises import comparison_scope
+    from services.deep_research.table_bindings import bound_table_context
+
+    if len(rejected) != 1 or not report.get('comparisonCells'):
+        return None
+    issue, = rejected
+    if issue.get('reason') != 'numeric_mismatch' or issue.get('additionalChecks'):
+        return None
+    claim = next((c for c in report.get('claims', []) if c['claimId'] == issue['claimId']), None)
+    if not claim or claim.get('kind') != 'reported' or claim.get('scopeExpression'):
+        return None
+    bindings = claim.get('tableBindings') or []
+    if len(bindings) != 1:
+        return None
+    binding, = bindings
+    refs = claim.get('evidenceRefs', [])
+    cited = [row for row in evidence if row['evidenceId'] in refs]
+    if not refs or len(cited) != len(set(refs)) or any(
+            row.get('accessLevel') != 'fulltext'
+            or row.get('verification', {}).get('literal') != 'passed' for row in cited):
+        return None
+    table = next((row for row in cited if row['evidenceId'] == binding['evidenceId']), {})
+    if binding['rowNumber'] not in table.get('location', {}).get('classificationResultRows', []):
+        return None
+    try:
+        scope = comparison_scope(claim, report['comparisonCells'], cited)
+        cells = bound_table_context(claim, cited)
+    except ValueError:
+        return None
+    if scope is None or len(cells) != 1:
+        return None
+    cell, = cells
+    value = cell['value']
+    metric = cell['metric'].rstrip('↑↓').strip()
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', value) or not metric or '%' in metric or '％' in metric:
+        return None
+    metric_token = r'(?<![A-Za-z0-9_])' + re.escape(metric)
+    score = re.compile(
+        metric_token + r'\s*(?:准确率|得分)\s*(?:为|是|[:：])\s*'
+        + re.escape(value) + r'\s*[%％](?=\s*(?:[；;。。，,）)]|$))', re.I)
+    matches = list(score.finditer(claim['text']))
+    missing = issue.get('missingReportedNumbers')
+    if len(matches) != 1 or missing != sorted(measurement_numbers(value + '%')):
+        return None
+    match, = matches
+    replacement = f'{metric}得分为{value}'
+    candidate = {**claim, 'text': claim['text'][:match.start()] + replacement + claim['text'][match.end():]}
+    candidate.pop('verification', None)
+    audit = {'claimId': claim['claimId'], 'original': match[0], 'replacement': replacement,
+             'tableBinding': binding, 'scientificApproval': False}
+    return [candidate], [audit]
 
 
 def admit_source_batches(groups, prepare):
