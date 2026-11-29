@@ -6,6 +6,8 @@
   "providerCalls": 0,
   "independentCredit": 0,
   "targetedOfflineTestsPassed": 439,
+  "fullOfflineRegression": "research-efficiency-packet-full-20261129.json",
+  "fullOfflineTestsPassed": 10877,
   "rawReplaySha256": "4052bc15815fd838c0d9d9e3bf5f3441a3ee89b87723c0bbdf973fe5177961a4",
   "replay": {
     "fsgs": {
