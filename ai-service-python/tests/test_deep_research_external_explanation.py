@@ -76,3 +76,18 @@ def test_external_head_identification_keeps_penalty_and_threshold_together():
     selected, bundles = prioritize(rows, [], [], plan, include_head_identification=True)
     assert selected == [penalty, threshold]
     assert bundles[0]['evidenceIds'] == ['penalty', 'threshold']
+def test_wait_stage_prefers_fulltext_with_distinct_first_and_later_token_behavior():
+    from services.deep_research.external_explanation import prioritize
+
+    source = 'arxiv:1234.56789v1'
+    passage = {'sourceWorkId': source, 'verification': {'literal': 'passed'}}
+    abstract = {**passage, 'evidenceId': 'A', 'accessLevel': 'abstract',
+                'quote': 'Our method improves first-token latency and may affect later tokens.'}
+    result = {**passage, 'evidenceId': 'P', 'accessLevel': 'fulltext',
+              'quote': 'Our method improves first-token latency. Generating subsequent tokens uses the same complexity.'}
+    plan = [{'obligations': [{'obligationId': 'timing', 'question': '主要缩短哪一阶段的等待',
+                             'requiredSources': [source]}]}]
+    assert prioritize([abstract], [], [], plan, include_wait_stage=True) == ([], [])
+    selected, bundles = prioritize([abstract, result], [], [], plan, include_wait_stage=True)
+    assert selected == [result] and bundles[0]['evidenceIds'] == ['P']
+    assert prioritize([result], [], [], plan) == ([], [])

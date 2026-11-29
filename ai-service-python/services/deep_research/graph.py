@@ -507,7 +507,8 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
             if access_projection_enabled(record):
                 version = record['accessRequestProjectionContractVersion']
                 validated,access_projection=project_access(validated, question,
-                    citation_access=version >= 2, body_text_access=version >= 3)
+                    citation_access=version >= 2, body_text_access=version >= 3,
+                    conditional_fulltext=version >= 4)
                 validated=validate_plan(validated)
                 validate_completion_criteria(validated,required=criteria_required)
 
@@ -1468,7 +1469,8 @@ def make_synthesize_node(
                     external_explanation_rows, candidates, premise_bundles, brief_state.get('plan', []),
                     include_selection_rule=record.get(external_explanation.MARKER) in (2, 3, 4, 5, 6, 7, 8),
                     include_selection_unit=record.get(external_explanation.MARKER) in (5, 6, 7, 8),
-                    include_head_identification=record.get(external_explanation.MARKER) in (7, 8))
+                    include_head_identification=record.get(external_explanation.MARKER) in (7, 8),
+                    include_wait_stage=record.get('accessRequestProjectionContractVersion') == 4)
         elif output_kind == 'paper_comparison':
             candidates = comparison_evidence_order(candidates, paper_titles)
         elif output_kind == 'experiment_design':

@@ -6,6 +6,9 @@ from services.deep_research.method_navigation import _READ_REQUEST, _RETENTION_L
 
 
 MARKER = 'externalExplanationInputVersion'
+_WAIT_STAGE = re.compile(r'哪(?:一|个)?阶段.{0,10}等待|等待时间.{0,15}(?:哪(?:一|个)?阶段|对应的阶段)')
+_FIRST_TOKEN = re.compile(r'\b(?:first[- ]token|TTFT)\b', re.I)
+_LATER_TOKEN = re.compile(r'\b(?:subsequent|later) tokens\b', re.I)
 _RETRIEVE = re.compile(r'\b(?:selectiv\w*\s+retriev\w*|quer\w*[^.!?]{0,42}most relevant|retriev\w*\s+(?:the\s+)?most relevant)\b', re.I)
 _MERGE_REQUEST = re.compile(r'合并|汇合|\b(?:merge|combine)\b', re.I)
 _MERGE_RULE = re.compile(r'\b(?:combin\w*|merg\w*)[^.!?]{0,170}\b(?:following equations?|normaliz\w*|rescal\w*|weighted|denominator|maximum)\b', re.I)
@@ -57,7 +60,7 @@ def cited_selection_scope(claims, evidence):
 
 
 def prioritize(rows, ordered, bundles, plan, *, include_selection_rule=False, include_selection_unit=False,
-               include_head_identification=False):
+               include_head_identification=False, include_wait_stage=False):
     """Keep storage and merge passages with the literal, same-source premises."""
     priority_rows, priority_bundles = [], []
     for item in plan:
@@ -67,7 +70,8 @@ def prioritize(rows, ordered, bundles, plan, *, include_selection_rule=False, in
             seeks_merge = asks_split_merge(question)
             seeks_unit = include_selection_unit and _LAYERS.search(question) and _SELECT_RETENTION.search(question)
             seeks_heads = include_head_identification and asks_head_identification(question)
-            if not (seeks_storage or seeks_merge or seeks_unit or seeks_heads):
+            seeks_wait_stage = include_wait_stage and _WAIT_STAGE.search(question)
+            if not (seeks_storage or seeks_merge or seeks_unit or seeks_heads or seeks_wait_stage):
                 continue
             for source in obligation.get('requiredSources', []):
                 own = [(row, ' '.join(row['quote'].split())) for row in rows
@@ -77,6 +81,11 @@ def prioritize(rows, ordered, bundles, plan, *, include_selection_rule=False, in
                     return next((row for row, text in own if matches(text)), None)
 
                 selected = []
+                if seeks_wait_stage:
+                    latency = next((row for row, text in own if row.get('accessLevel') == 'fulltext'
+                                    and _FIRST_TOKEN.search(text) and _LATER_TOKEN.search(text)), None)
+                    if latency is not None:
+                        selected.append(latency)
                 if seeks_heads:
                     penalty = first(_GATE_PENALTY.search)
                     threshold = first(lambda text: _HEAD.search(text) and _HEAD_THRESHOLD.search(text))
@@ -117,7 +126,7 @@ def prioritize(rows, ordered, bundles, plan, *, include_selection_rule=False, in
 
 def prompt(record, *, question, limit, claim_limit, sections, obligations, sources, evidence_marker, table_marker,
            claim_fields, scope_enabled, compact_evidence_wire):
-    from services.deep_research.access_disclosure import GUIDANCE as access_guidance
+    from services.deep_research.access_disclosure import GUIDANCE as access_guidance, access_only
     from services.deep_research.evidence_wire import SHORT_LEGEND
     from services.deep_research.request_context import separate_clarification
     from services.deep_research.scope_expression import guidance as scope_guidance
@@ -125,6 +134,11 @@ def prompt(record, *, question, limit, claim_limit, sections, obligations, sourc
 
     clarification = separate_clarification(record)
     scope = ', scopeExpression' if scope_enabled else ''
+    projected = record.get('accessRequestProjectionContractVersion') == 4
+    if projected:
+        obligations = [o for o in obligations if not (access_only(o.get('question'))
+                       and o.get('completionCriteria')
+                       and all(access_only(c.get('requirement')) for c in o['completionCriteria']))]
     output = f"""Answer the exact question in beginner-friendly Chinese with only supplied evidence.
 Question: {question}
 Clarification: {input_text(clarification) if clarification else 'none'}
@@ -155,7 +169,7 @@ Access is derived from verified citations. Omit unrelated metrics, background an
         output += scope_guidance(record['scopeExpressionContractVersion']) + '\n'
     if compact_evidence_wire:
         output += SHORT_LEGEND + '\n'
-    if record.get('accessRequestProjectionContractVersion') == 3:
+    if record.get('accessRequestProjectionContractVersion') in (3, 4):
         access_guidance = access_guidance.replace(
             'or assert "I read the entire paper".',
             'or speculate about whether the app fetched the cited text online.',
@@ -164,4 +178,7 @@ Access is derived from verified citations. Omit unrelated metrics, background an
             'Explain unfamiliar terms at first use; replace optional symbols with plain words.',
             'For beginners, use plain words or briefly define each essential technical term at first use.',
         )
+    if projected:
+        output += ('\nAnswer each requested scientific point separately. Leave conditional full-text '
+                   'notices to the application. Do not append retrieval or access status to a scientific claim.\n')
     return output + access_guidance

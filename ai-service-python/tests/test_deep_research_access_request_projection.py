@@ -72,8 +72,8 @@ def test_projection_contract_is_server_owned_and_immutable(tmp_path,replacement)
     try:
         run,_=facade.create({'workspaceTaskId':'t','operationKey':'op','question':EXCERPT,'deferStart':True,
             'accessRequestProjectionContractVersion':replacement},start_async=False)
-        assert run['accessRequestProjectionContractVersion']==3
-        incompatible = 2 if replacement == 3 else replacement
+        assert run['accessRequestProjectionContractVersion']==4
+        incompatible = 2 if replacement == 4 else replacement
         with pytest.raises(ValueError,match='Immutable'):
             repo.update_run(run['runId'],lambda r:{**r,'accessRequestProjectionContractVersion':incompatible})
     finally:facade.shutdown()
@@ -118,3 +118,20 @@ def test_citation_access_cannot_erase_actual_additional_requests(extra):
     excerpt='标明本次实际引用的是全文片段还是摘要'+extra
     raw=plan(excerpt);raw[0]['obligations'][0]['requestExcerpt']=excerpt
     assert project(raw,excerpt,citation_access=True)==(raw,[])
+
+
+def test_conditional_fulltext_notice_is_projected_without_rewriting_a_method_request():
+    from services.deep_research.access_disclosure import access_requirements
+
+    excerpt = '取不到全文时请说明'
+    raw = plan('报告本次检索实际取得的材料范围；若未取得全文，明确说明。')
+    item = raw[0]['obligations'][0]
+    item.update(question='核实是否取得并阅读 arXiv:1234.56789v1 的全文。', requestExcerpt=excerpt)
+    question = f'解释缓存何时起作用。标明依据摘要还是正文。{excerpt}。'
+    assert project(raw, question, citation_access=True, body_text_access=True) == (raw, [])
+    projected, changes = project(raw, question, citation_access=True, body_text_access=True,
+                                 conditional_fulltext=True)
+    assert changes and projected[0]['obligations'][0]['requestExcerpt'] == excerpt
+    assert access_requirements(projected) == {'a': {'overall': True, 'criteria': {'access'}}}
+    item['completionCriteria'][0]['requirement'] += '列出三位作者。'
+    assert project(raw, question, conditional_fulltext=True) == (raw, [])
