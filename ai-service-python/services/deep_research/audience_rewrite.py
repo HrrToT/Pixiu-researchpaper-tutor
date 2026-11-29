@@ -548,9 +548,12 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
         verification_policy = deepcopy(verification_policy) if verification_policy is not None else {
             'absence_scope_version':6 if contract_version in (8,9) else 5, 'quantity_spelling_version':5 if contract_version in (8,9) else 4,
             'feedback_version':2, 'table_references_version':1}
-        if (not isinstance(verification_policy, dict) or set(verification_policy) != {
-                'absence_scope_version','quantity_spelling_version','feedback_version','table_references_version'}
-                or any(type(v) is not int or v < 0 for v in verification_policy.values())):
+        numeric_policy = {'absence_scope_version', 'quantity_spelling_version',
+                          'feedback_version', 'table_references_version'}
+        if (not isinstance(verification_policy, dict)
+                or set(verification_policy) - {'qualified_revision_locators'} != numeric_policy
+                or any(type(verification_policy[key]) is not int or verification_policy[key] < 0 for key in numeric_policy)
+                or type(verification_policy.get('qualified_revision_locators', False)) is not bool):
             raise DeepResearchError('invalid_audience_rewrite_state', '新手改写事实检查契约无效。')
         identity_inputs['verificationPolicy'] = verification_policy
     if contract_version in (2,3,4,5,6,7,8,9):

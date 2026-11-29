@@ -61,6 +61,23 @@ def test_beginner_rewrite_retains_known_revision_and_page_without_freezing_other
     assert actual['claims'][1]['text'] == response['claims'][1]['text']
 
 
+def test_beginner_rewrite_accepts_and_freezes_revision_page_verification_policy():
+    report, evidence = fixture()
+    question = '用初学者能懂的话解释，300字以内'
+    policy = {'absence_scope_version': 6, 'quantity_spelling_version': 28, 'feedback_version': 2,
+              'table_references_version': 1, 'qualified_revision_locators': True}
+    states = []
+    result = rewrite_for_beginner(report, evidence, question, lambda *_: answer(), json.loads,
+                                  contract_version=9, checkpoint=states.append, verification_policy=policy)
+    assert states[-1]['verificationPolicy'] == policy
+    assert rewrite_for_beginner(report, evidence, question, lambda *_: pytest.fail('No paid repeat'), json.loads,
+                                contract_version=9, saved_state=states[-1], verification_policy=policy) == result
+    with pytest.raises(DeepResearchError):
+        rewrite_for_beginner(report, evidence, question, lambda *_: pytest.fail('Mismatched policy'), json.loads,
+                             contract_version=9, saved_state=states[-1],
+                             verification_policy={**policy, 'qualified_revision_locators': False})
+
+
 @pytest.mark.parametrize(('new_text', 'keeps_original'), [
     ('第二个阈值决定累积分数下限。', True),
     ('第二个阈值 γ 决定累积分数下限。', False),
