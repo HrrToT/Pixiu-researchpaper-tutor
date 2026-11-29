@@ -7,7 +7,7 @@
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
 | D2 双论文比较 | 保存回执回放中，11 条论断通过本地检查，其中 5 条与已核验文本一致。其余 6 条已本地回查两篇固定版本的 PDF 原页，核对表 1 的两个数据组及训练、额外处理与渲染各自的口径。 | 完成 6 条论断的独立核验，随后确认完整审核请求可在既有预算内发送，并核对最终报告。 [比较回放](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) · [原页核对](deep-research-evidence/d2-replay-candidate-original-page-check-20261129.json) |
-| D3 四组实验 | 原冻结题考查剪枝与 SH 降阶的交互。路由已识别原题的四组和效应要求，在启用共享方案的隔离候选中读取了两篇固定版本的 PDF。新增的原始 3DGS 克隆与分裂开发题验证了共享训练配方的预检和局部修订。 | 原冻结题仍需验收可执行干预、划分和效应定义。新增开发题的手写夹具通过本地检查，真实草稿还需完成科学审核。 [冻结题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题路由验收](deep-research-evidence/d3-original-factorial-route-20261129.json) · [历史失败](deep-research-evidence/D3-config-v11-failure-20261013.json) · [共享配方回放](deep-research-evidence/d3-shared-training-recipe-admission-20261129.json) |
+| D3 四组实验 | 原冻结题考查剪枝与 SH 降阶的交互。真实运行已进入科学初审与修订，初审曾通过留出视图隔离和显存计量检查。另一个克隆与分裂开发题已有科学审核、整答审核和隔离交付回执。 | 原冻结题仍需在同一运行中通过完整科学审核和整答审核，并按第 19 节核对实验设计。克隆与分裂回执只对应其自身题目。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题科学复测](deep-research-evidence/d3-execution-boundaries-real-and-state-source-replay-20261129.json) · [克隆与分裂开发题](deep-research-evidence/d3-provenance-final-complete-and-delivery-20261128.json) |
 | DR4 外部研究 | 同一次空材料开发运行从主题词发现三篇公开论文，实际下载一篇并取出 9 段可定位的全文，另两篇保留摘要。相同全文在隔离服务中完成加入任务和重启后读取。 | 部署容器和正式独立报告的发现、取证、生成与人工核对。 [真实取证](deep-research-evidence/dr4-topic-fulltext-live-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
 | DR5 交付与恢复 | 隔离浏览器实测编辑冲突、显式复核、版本保留与重启找回。当前候选从本地历史备份核对 103 个任务、365 个运行和 15 个暂停请求。 | 完整部署切换及回退，以及第 19 节规定的内容与独立验收。 [编辑冲突](deep-research-evidence/dr5-browser-concurrent-edits-20261129.json) · [恢复演练](deep-research-evidence/backup-restore-local-current-20261129.json) |
 
@@ -1241,7 +1241,7 @@ D3 按现有回执真实发送一次定向修订，复用十项事实审核，�
 | --- | --- | --- |
 | D1 单论文聚焦 | 冻结开发题 D1-v27 经人工原文、指标与研究范围核对通过。 [记录](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 保留历史通过。新单篇材料由 H1 验证。 |
 | D2 两论文比较 | 从头运行在标准预算内核验 11 条内容，压缩机制审核通过。隔离续验补齐显存选择分支，六项整答要求通过。新版使用同一建议核验和整答回执，完整报告在隔离工作区交付并重开找回。 [从头运行](deep-research-evidence/d2-mechanism-advice-fresh-real-20261128.json) · [完整交付回放](deep-research-evidence/d2-deployment-review-delivery-replay-20261128.json) | 更新后从头执行的完整交付和 H2 独立留出仍待验收。 |
-| D3 四组实验 | 冻结开发题已通过 25 项科学检查与真实整答终审，累计 89,038 Token，9 个引文可逐字定位，保存完整报告并在隔离工作区验证交付和找回。 [同题开发验收](deep-research-evidence/d3-provenance-final-complete-and-delivery-20261128.json) | 空运行完成生成及原稿续验，两个科学缺口仍开放。修复后须验证一次完整运行，并以新冻结题完成 H5 独立验收。 [空运行回执](deep-research-evidence/d3-fresh-ordinal-and-scientific-scope-20261128.json) |
+| D3 四组实验 | 克隆与分裂开发题 `D3-DENSIFICATION-FACTORIAL` 已通过 25 项科学检查与真实整答终审，累计 89,038 Token，9 个引文可逐字定位，保存完整报告并在隔离工作区验证交付和找回。 [该题开发验收](deep-research-evidence/d3-provenance-final-complete-and-delivery-20261128.json) | 该开发题从空运行开始的完整复验和新的 H5 独立验收仍待完成。剪枝与 SH 降阶的原冻结 D3 另见本页首部。 [空运行回执](deep-research-evidence/d3-fresh-ordinal-and-scientific-scope-20261128.json) |
 | D4 证据不足 | 原冻结题历史人工审查通过。其部分成果保留一般化边界。 [D4 历史状态](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 保留该题的人工结果，独立内容还须按各留出题重新核对。 |
 | D5 计划调整与追问 | 固定开发题通过真实生成、逐项核验与整答核验。134 字子报告用两篇原文解释 FPS 比值的限制。沿用父报告证据，无重新检索。隔离 Java 工作区分别保存父子成果、保留引用并在重启后读回。 [内容及交付验收](deep-research-evidence/d5-speed-explanation-final-audit-20261127.json) | D5 固定开发验收通过。生产切换仍按统一上线验收执行。 |
 | D6 中断与发布 | 当前离线回归含突然退出、迟到响应、暂停继续、未知请求与幂等发布。候选 `728309431` 在禁网容器上使用现用研究库的只读副本冷启动。463 个运行、12,562 条调用、504 条操作、304 个发布和 304 条发布队列记录的内容哈希逐表保持一致。通过 API 重开 D2、H3 及原 H4，原 H4 保持未知且仅允许取消。 [隔离恢复记录](deep-research-evidence/composite-revision-isolated-recovery-20261125.json) | 发布切换时仍需复核现用任务与数据。 |
