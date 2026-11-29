@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "45f65d696afc8857b5c18092d7d9d65a38db17b4",
+  "caseId": "H4-VISION-MAMBA-CLASSIFICATION-SETTING-REVISION",
+  "caseDefinitionHash": "acfd95e7625e976c05cf4dba5c9296997a7830e1282bd765f426f5d3d70d3ae1",
+  "originalFirstRunId": "dr_run_520f66ec984f5170a17b56006b0eaa08",
+  "reviewedRunId": "dr_vision_mamba_revision_coverage_20261130",
+  "developmentCaseOutcome": "complete",
+  "independentH4Passed": false,
+  "independentCredit": 0,
+  "meaning": "The saved post-fix answer passed development verification and isolated delivery. The first independent run remains partial; no fresh end-to-end generation or production rollout was executed.",
+  "verifiedUnchangedClaims": [
+    "c1",
+    "c3"
+  ],
+  "reusedSettledProviderReceipts": 2,
+  "newGenerationCalls": 0,
+  "wholeAnswerAudit": {
+    "queries": 1,
+    "reportedTokens": 5235,
+    "status": "checked",
+    "coherence": "checked",
+    "verdicts": {
+      "old-vim-s-table1": "covered",
+      "revised-results": "covered",
+      "cross-revision-interpretation": "covered",
+      "answer_scope": "covered"
+    }
+  },
+  "visibleBodyCharactersWithoutCitationLinksOrWhitespace": 224,
+  "releaseControl": "released",
+  "pinnedPdfCheck": [
+    {
+      "revision": "2401.09417v1",
+      "verifiedTablePhysicalPage": 6,
+      "additionalSettingPages": []
+    },
+    {
+      "revision": "2401.09417v3",
+      "verifiedTablePhysicalPage": 5,
+      "additionalSettingPages": [
+        6
+      ]
+    }
+  ],
+  "isolatedDelivery": {
+    "replayRunId": "dr_run_71d4d3d4f5c152e081471618dbb88ca1",
+    "jarSha256": "671c5a26c5ddc362608fe822c5326f6548a6ec5eeca69a2133a4f357f529e0e0",
+    "sourcePages": {
+      "a7058ce073147a87c6b1a5916ba2755ee13dcb3df2ab9cf799c96df3049398d6.pdf": [
+        6
+      ],
+      "15c3ccf7340a412e6ce408526c03a67e412d9bb4958e6c0bfe310394b6337444.pdf": [
+        5,
+        6
+      ]
+    },
+    "reportOutcome": "complete",
+    "duplicateDeliverySuppressed": true,
+    "documentsMatchHash": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "materialReadinessFixture": true,
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "exitCode": 0
+  },
+  "newProviderTokensAcrossBothVerificationPhases": 17091,
+  "artifacts": {
+    "tmp/publication-integration-h4-vision-mamba-saved-repair-complete-20261130/receipt.json": "aa662c120dfd57351cda5472861410bf78aedbc7574cc813e51f5760d06a4a9b",
+    "tmp/openai-h4-vision-mamba-saved-repair-coverage-20261130/intent.json": "b7aa7c2a21f57e5f70c474adbbe350c3107c5b87564fc9fe756abaff94ffabd4",
+    "tmp/openai-h4-vision-mamba-saved-repair-coverage-20261130/run.json": "593285ecdd460f1c12dce4f043ad09bbff04c820ab29a8b17fa97ffe1a328029",
+    "tmp/openai-h4-vision-mamba-saved-repair-coverage-20261130/result.json": "d24a318601b98aed1ee153b4aa2048452aa51fa7e62359113e40dad12ef509d3",
+    "tmp/openai-h4-vision-mamba-saved-repair-coverage-20261130/calls.json": "018b262b8d67aac4f8dcfbb4be3189c0211ed9446cedbd60fc10fef49a23b3cf",
+    "tmp/openai-h4-vision-mamba-saved-repair-coverage-20261130/provider.jsonl": "6f9414b173d72859e70d516175ba2ec1a974ad53ee8554ff7c33c26807c32f7d"
+  }
+}
