@@ -6,10 +6,10 @@
 
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
-| D2 双论文比较 | 最新真实草稿绑定两篇原表，576 字符。核查发现存储段超出原文措辞，联合结论与单篇实验硬件表述不一致，报告被拦截。新版联合阶段使用本轮单篇草稿对齐措辞，并优先取各论文自己的实验条件原文。离线草稿 451 字符，核对 4 处物理页引文和 9 个实际表格单元。 | 核对新版真实生成、独立内容终审、500 字上限和完整交付。 [真实结果与联合阶段回放](deep-research-evidence/d2-live-inconsistency-and-joint-draft-replay-20261129.json) |
+| D2 双论文比较 | 最新真实运行发布 363 字符的部分报告，两篇共六项数据通过核验，四处引文和八个数值单元定位原页。规划器遗漏联合可比性任务。新版回放原规划，将三项可比性要求归入同一个联合阶段，加入本地结论草稿后共 463 字符。真实部分报告通过隔离交付、去重与重启读取。 | 核对新版真实联合结论、独立内容终审和完整交付。 [真实结果与规划回放](deep-research-evidence/d2-direct-judgment-planner-and-partial-delivery-20261129.json) |
 | D3 四组实验 | 剪枝与 SH 降阶的原冻结题已在一次空运行中通过 17 项科学检查和无缺口整答审核，保存完整报告。5 条报告引用和 8 条科学审核引用均在两篇固定 PDF 的物理页核对通过。同一正文已通过隔离工作区交付、去重和重启找回。 | 保留开发案例的验收证据。新的 H5 留出题及生产切换仍待验收。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题完整回执](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) |
 | DR4 外部研究 | 空材料开发运行发现三篇公开论文，一篇下载并加入任务，另两篇保留摘要。当前候选源码又在隔离 Docker 容器内通过系统代理检索并解析同一固定版本 PDF 的 13 个页面。 | 正式独立报告的发现、取证、生成与人工核对。 [容器外部取证](deep-research-evidence/dr4-container-system-proxy-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
-| DR5 交付与恢复 | 新候选通过隔离 Java/Python 入口关闭、重启读取和重新开启，保留用户编辑及原报告。前端已有六个 Chromium 场景。历史备份恢复核对 103 个任务、365 个运行和 15 个暂停请求。当前停机研究卷只读查验两库完整，保存 500 个运行，其中 19 个暂停。 | 完整部署切换及回退，以及第 19 节规定的内容与独立验收。 [候选入口回退](deep-research-evidence/publication-integration-dr5-joint-context-candidate-rollback-20261129.json) · [研究卷核对](deep-research-evidence/d2-live-inconsistency-and-joint-draft-replay-20261129.json) |
+| DR5 交付与恢复 | 隔离 Java/Python 入口关闭、重启读取和重新开启通过。Chromium 复验引文跳转、编辑与刷新。新候选在停机研究卷的断网副本上关闭入口启动，500 个运行状态和记录数一致，19 个未决暂停均拒绝恢复，抽查的 5 份报告与原正文一致。 | 正式流量切换及回退，以及第 19 节规定的内容与独立验收。 [候选入口回退](deep-research-evidence/publication-integration-dr5-joint-context-candidate-rollback-20261129.json) · [当前卷副本回退](deep-research-evidence/current-cold-volume-candidate-rollback-20261129.json) |
 
 保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
@@ -18,7 +18,7 @@
 | 案例 | 已查证结果 | 发布前仍需核对 |
 | --- | --- | --- |
 | D1 | 历史聚焦题通过内容核查。 [原报告](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 候选版本的研究边界与引文继续纳入回归。 |
-| D2 | 最新实测两侧有结果，但整体一致性未通过。新版对联合阶段持久化实际请求摘要，崩溃后仅接受同一请求的已结算响应。当前离线回放覆盖实际证据坐标与两侧硬件条件。 [真实结果与联合阶段回放](deep-research-evidence/d2-live-inconsistency-and-joint-draft-replay-20261129.json) | 核对完整回答和独立内容，验证预算内终审和报告交付。 |
+| D2 | 最新部分报告通过一致性检查，完整度缺口是跨论文可比性。新版保留用户明确要求的直接比较，并将依实验条件提出的三项判断交给联合阶段。原始规划响应已通过生产规划入口离线回放。 [真实结果与规划回放](deep-research-evidence/d2-direct-judgment-planner-and-partial-delivery-20261129.json) | 核对完整回答和独立内容，验证预算内终审和报告交付。 |
 | D3 | 原冻结题完整产出四组实验方案，科学与整答审核通过。已核对四组及损失、主效应与交互权重，交付后重启找回正文。 [实测与交付](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) | 这是固定开发案例的结果。H5 独立留出、正式上线与回退仍按原设计验收。 |
 | D4 | 历史固定题内容核查通过，保留泛化证据不足。 [案例记录](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 候选版本继续验证未知边界和预算停止。 |
 | D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |

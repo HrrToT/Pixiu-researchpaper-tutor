@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "9bcf93f7c8d98a29a7956894aa0fdbd8b7f4fd22",
+  "originalVolumeHashes": {
+    "research.sqlite3": "a2b03c4d88e226d80ffc1a7ef2b6ea514c8e58bf804a04891b822e6f6f565e60",
+    "research.sqlite3.checkpoints": "b6c9a0462242b52cd08ea7ac11759f8327d394f39cfa67b3bbf7ceb8b614b289"
+  },
+  "allRunIdentitiesAndStatusesPreserved": true,
+  "rowCounts": {
+    "deep_research_runs_v2": 500,
+    "deep_research_calls_v2": 13783,
+    "deep_research_publications_v2": 328,
+    "deep_research_outbox_v2": 328
+  },
+  "pausedPreserved": 19,
+  "unknownResumeDenied": 19,
+  "recentReportsReadExactly": 5,
+  "entryDenied": true,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "boundary": "Current cold volume cloned into disposable container tmpfs. Application startup and report reads with the new engine entrance closed; no production switch.",
+  "artifacts": {
+    "tmp/cold-volume-candidate-rollback-20261129.json": "bc9a699c970e6b3068c9f4538172e709193cd483f0d182b30c0ff7849a19f8f2",
+    "tmp/verify-cold-research-rollback-copy-20261129.py": "f1a5685bd7e07c10f3fdf1a94862dc83d5480e1b40e8635ed5b53e8058ee9cd2"
+  }
+}
