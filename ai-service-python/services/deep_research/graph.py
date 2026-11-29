@@ -2292,6 +2292,9 @@ space with unsupported global absence or incidental iteration/performance values
             from services.deep_research.audience_publication_budget import enabled as publication_reader_budget
             from services.deep_research.verification import quantity_spelling_for_record
             current = repo_update(run_id, lambda r: r, expected_revision=None)
+            mapped_reader = current.get('audienceMappedSourceContractVersion')
+            if type(mapped_reader) is not int:
+                mapped_reader = 0
             def checkpoint_audience(value):
                 repo_update(run_id, lambda r: {**r, 'state': {**r.get('state', {}),
                     'audienceRewrite': value}}, expected_revision=None)
@@ -2303,20 +2306,15 @@ space with unsupported global absence or incidental iteration/performance values
                     and current.get(external_explanation.MARKER) in (4, 5, 6)),
                 preserve_selection_scope=(external_explanation.enabled(current, output_kind)
                     and current.get(external_explanation.MARKER) == 6),
-                **({'mapped_source_first':True} if type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion'] in (1,2,3,4,5) else {}),
-                **({'plain_explanations':True} if type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion'] in (2,3,4,5) else {}),
-                **({'writing_roles':True} if type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion'] in (3,4,5) else {}),
+                **({'mapped_source_first':True} if mapped_reader in (1,2,3,4,5,6) else {}),
+                **({'plain_explanations':True} if mapped_reader in (2,3,4,5,6) else {}),
+                **({'writing_roles':True} if mapped_reader in (3,4,5,6) else {}),
                 **({'retain_for_compaction':True} if pending_compaction
-                   and type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion'] in (3,4,5) and publication_reader_budget(current,question)
+                   and mapped_reader in (3,4,5,6) and publication_reader_budget(current,question)
                    and not (authored_body and scope_expression_audit) else {}),
-                **({'lean_reader':True} if type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion'] in (4,5) else {}),
-                **({'comparison_roles':True} if type(current.get('audienceMappedSourceContractVersion')) is int
-                   and current['audienceMappedSourceContractVersion']==5 else {}),
+                **({'lean_reader':True} if mapped_reader in (4,5,6) else {}),
+                **({'comparison_roles':True} if mapped_reader in (5,6) else {}),
+                **({'preserve_source_provenance':True} if mapped_reader == 6 else {}),
                 **({'protected_claim_ids':[a['claimId'] for a in scope_expression_audit]} if authored_body and scope_expression_audit else {}),
                 **({'protected_edits':True} if authored_body and scope_expression_audit and budgeted_reader(current) else {}),
                 **({'source_first_single':True} if single_source_reader(current,draft,

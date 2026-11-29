@@ -31,6 +31,24 @@ _NEGATIVE = re.compile(r'(?:不要|不用|无需|不需要)[^。！？\n]{0,8}(?
 _PARAMETER_ORDINAL = re.compile(r'第\s*(?:[一二三四五六七八九十]+|\d+)\s*[个项]?\s*(?:阈值|参数|系数|权重)')
 _NAMED_PARAMETER = re.compile(r'(?<![A-Za-zα-ωΑ-Ω])[α-ωΑ-Ω](?:_?\d+)?(?![A-Za-zα-ωΑ-Ω0-9_])')
 _LEADING_PAGE_ATTRIBUTION = re.compile(r'^正文\s*第\s*([1-9]\d*)\s*页\s*[：:]')
+_SENTENCE_BOUNDARY = re.compile(r'(?<=[.!?])\s+|[。！？；;\n]')
+_SEARCH_PROCESS = re.compile(
+    r'^(?:(?:本次|我|我们)?(?:尚?未|没有|没能|已(?:经)?)联网(?:查|搜|核|验证|检索|确认)'
+    r'|(?:本次(?:回答|研究)?|我|我们)(?:只|仅|尚未|没有|已(?:经)?)'
+    r'(?:查阅|核验|看到|阅读|获取|下载)(?:了|到)?[^。！？]{0,28}(?:页码|正文|全文|摘要|其他来源)'
+    r"|(?:I|we)\s+(?:(?:did not|could not|have not|haven't|only)\s+)?"
+    r'(?:search|check|verify|access|fetch|download)(?:ed)?\b[^.!?]{0,48}'
+    r'\b(?:web|online|page(?:s)?|full text|abstract)\b)', re.I)
+_SOURCE_PROVENANCE_INSTRUCTION = (
+    '\nThe app displays source access and page provenance from verified citations. '
+    'Keep paper identities and supported passage locations when needed. '
+    'Do not invent a statement about what you searched, accessed, or verified.\n'
+)
+
+
+def _search_process_sentences(text):
+    return {clause for sentence in _SENTENCE_BOUNDARY.split(text)
+            if _SEARCH_PROCESS.match(clause := sentence.strip())}
 
 
 def _retain_named_parameters(original, edited, evidence):
@@ -471,7 +489,7 @@ def _merge(report, content, parse, question, *, contract_version=1, allowed_infe
 
 
 def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_state=None, checkpoint=None,
-                         can_start=True, contract_version=1, requirement_context=(), verification_policy=None, objective_framing=False, process_explanations=False, protected_claim_ids=(), protected_edits=False, source_first_single=False, publication_context=None, editable_source_first=False, scoped_editable_source=False, mapped_source_first=False, plain_explanations=False, writing_roles=False, retain_for_compaction=False, lean_reader=False, comparison_roles=False, preserve_parameter_anchors=False, preserve_selection_scope=False):
+                         can_start=True, contract_version=1, requirement_context=(), verification_policy=None, objective_framing=False, process_explanations=False, protected_claim_ids=(), protected_edits=False, source_first_single=False, publication_context=None, editable_source_first=False, scoped_editable_source=False, mapped_source_first=False, plain_explanations=False, writing_roles=False, retain_for_compaction=False, lean_reader=False, comparison_roles=False, preserve_parameter_anchors=False, preserve_selection_scope=False, preserve_source_provenance=False):
     """Frozen request + settlement reuse; unknown transports propagate unchanged.
 
     Legacy rejected edits retain the original draft. New opt-in handoff retains
@@ -480,7 +498,10 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
     """
     if type(comparison_roles) is not bool or comparison_roles and not lean_reader:
         raise ValueError('Comparison roles require the lean source reader')
-    mapped_version = 5 if comparison_roles else 4 if lean_reader else 3 if writing_roles else 2 if plain_explanations else 1
+    if type(preserve_source_provenance) is not bool or preserve_source_provenance and not comparison_roles:
+        raise ValueError('Source provenance protection requires comparison-capable reader')
+    mapped_version = (6 if preserve_source_provenance else 5 if comparison_roles else
+                      4 if lean_reader else 3 if writing_roles else 2 if plain_explanations else 1)
     if lean_reader and not writing_roles:raise ValueError('Lean reader requires writing roles')
     if type(writing_roles) is not bool or writing_roles and not plain_explanations:
         raise ValueError('Writing roles require plain reader policy')
@@ -596,8 +617,10 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
             request, comparison_audit = prepare_comparison_roles(request, report, evidence)
             if request is None:
                 reason = comparison_audit['status']
-        if reason is None and (preserve_parameter_anchors or selection_scope):
+        if reason is None and (preserve_parameter_anchors or selection_scope or preserve_source_provenance):
             prompt = request['prompt']
+            if preserve_source_provenance:
+                prompt += _SOURCE_PROVENANCE_INSTRUCTION
             if selection_scope:
                 prompt += ('\nFor claims ' + ', '.join(selection_scope) +
                            ', keep selection separate for each attention head and explain what a head does in plain words. '
@@ -671,11 +694,22 @@ def rewrite_for_beginner(report, evidence, question, invoke, parse, *, saved_sta
         before={c['claimId']:c for c in report['claims']};after={c['claimId']:c for c in edited['claims']}
         if any(before[k]!=after.get(k) for k in protected_claim_ids):
             reasons.append('structured_scope_changed');edited=None
+    retained_provenance = []
     if edited is not None and contract_version == 9:
         from services.deep_research.answer_locators import changes_pinned_locators
-        for index, (original, rewrite) in enumerate(zip(report['claims'], edited['claims'])):
-            if changes_pinned_locators(original, rewrite, evidence):
+        for index, (original, rewrite) in enumerate(zip(report['claims'], edited['claims'], strict=True)):
+            adds_process = (preserve_source_provenance and
+                            _search_process_sentences(rewrite['text']) - _search_process_sentences(original['text']))
+            if adds_process:
+                retained_provenance.append(original['claimId'])
+            if adds_process or changes_pinned_locators(original, rewrite, evidence):
                 edited['claims'][index] = deepcopy(original)
+    if preserve_source_provenance:
+        state['retainedSourceProvenanceClaimIds'] = retained_provenance
+        limit = requested_character_limit(question)
+        if retained_provenance and limit is not None and answer_character_count(edited) > limit:
+            reasons.append('character_limit')
+            edited = None
     if edited is not None and (preserve_parameter_anchors or selection_scope):
         retained_parameters = _retain_named_parameters(report, edited, evidence) if preserve_parameter_anchors else []
         if preserve_parameter_anchors:

@@ -146,3 +146,26 @@ def test_scoped_comparison_request_is_durable_and_cannot_reuse_legacy_identity()
     assert invoke.call_count == 1
     assert edited['claims'][0]['evidenceRefs'] == report['claims'][0]['evidenceRefs']
     assert edited['comparisonCells'] == report['comparisonCells']
+
+
+@pytest.mark.parametrize(('text', 'retain'), [
+    ('缓存复用前一层的状态。未联网核验其他页码。', True),
+    ('The cache reuses the hidden state. I did not verify other pages.', True),
+    ('缓存复用前一层的状态。作者只在两组序列中验证了机制。', False),
+])
+def test_reader_does_not_append_its_own_search_process(text, retain):
+    report, ev, q = comparison_fixture()
+    states = []
+    invoke = Mock(return_value=answer(text))
+    options_v5 = {**comparison_opts(), 'comparison_roles': True}
+    options_v6 = {**options_v5, 'preserve_source_provenance': True}
+    result = rewrite_for_beginner(report, ev, q, invoke, json.loads, checkpoint=states.append, **options_v6)
+    state = states[-1]
+    assert state['audienceMappedSourceContractVersion'] == 6
+    assert 'what you searched, accessed, or verified' in state['request']['prompt']
+    assert state['retainedSourceProvenanceClaimIds'] == (['edit'] if retain else [])
+    assert result['claims'][0]['text'] == (report['claims'][0]['text'] if retain else text)
+    assert rewrite_for_beginner(report, ev, q, invoke, json.loads, saved_state=state, **options_v6) == result
+    with pytest.raises(DeepResearchError):
+        rewrite_for_beginner(report, ev, q, invoke, json.loads, saved_state=state, **options_v5)
+    invoke.assert_called_once()

@@ -625,7 +625,7 @@ class ResearchFacade:
             "clarificationContractVersion": 1,
             "adaptiveResearchContractVersion": 1,
             "audienceRewriteContractVersion": 9,
-            "audienceMappedSourceContractVersion": 5,
+            "audienceMappedSourceContractVersion": 6,
             "audienceRequestContractVersion": 1,
             "audienceFirstContractVersion": 4,
             "audienceBudgetContractVersion": 1,
