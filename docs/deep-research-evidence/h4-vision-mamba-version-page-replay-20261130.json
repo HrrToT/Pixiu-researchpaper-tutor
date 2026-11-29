@@ -1,0 +1,34 @@
+{
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "originalRunId": "dr_run_520f66ec984f5170a17b56006b0eaa08",
+  "savedRunSha256": "3487a83a3eee18791101f0f89fd26600f6695b50a18985ce7307d02c744241f4",
+  "savedRepairTextUnmodified": true,
+  "addedVerifiedCellCitations": [
+    "ev_2bf07e3bcf05cca13af605f7e44fc4fb44c13261245ab81d2857294adf3b6ba3",
+    "ev_9f16d4b3010301b275e6f5f3e7d5de2262feffe521c5df2d90c0dbce0c88d43a"
+  ],
+  "beforeRejection": {
+    "claimId": "c1",
+    "reason": "numeric_mismatch",
+    "missingReportedNumbers": [
+      "6e0"
+    ],
+    "detail": "本条引用原文未直接报告这些数值：6。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+  },
+  "passedNumericPrecheck": true,
+  "negativeChecks": {
+    "unsupported_page": "uncited_source_locator",
+    "wrong_revision_for_page": "uncited_source_locator",
+    "unqualified_page": "uncited_source_locator",
+    "changed_accuracy": "numeric_mismatch"
+  },
+  "scope": "Replayed the original repair text after adding the newly verified table cell citations. The explicit v3 locator was checked against exact physical pages from the cited edition before numeric extraction. No semantic verdict or new publication.",
+  "sourceCommit": "a57ca9ddeec791f736aac86c845ce652eb4fa817",
+  "focusedTests": {
+    "passed": 142,
+    "junitSha256": "bf555206a0efc65a285eafa233f0b3ae19171f095f7a6fd6b96b386bbe11e5fd"
+  },
+  "resumeCompatibility": "The new locator policy is pinned when a claim-verification run is created. The saved-run control without the policy still reproduced the earlier page-number rejection."
+}
