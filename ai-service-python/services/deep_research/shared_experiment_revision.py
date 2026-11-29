@@ -444,6 +444,7 @@ def _fact_repair_context(input_data, facts, reference_candidates):
 
 
 def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
+    from services.deep_research import shared_experiment_protocol_checks as protocol
     from services.deep_research.shared_experiment_review import SCOPED_PACKET_MARKER, prepare as science
     from services.deep_research.shared_strings import input_text
     from services.deep_research.experiment_planning import request_identity
@@ -513,7 +514,6 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             and any(issue['reason'] == 'shared_training_recipe_missing' for issue in hard_issues)
             and all(issue['reason'] == 'shared_training_recipe_missing'
                     or record.get(PATH_MARKER) == 4 and issue.get('factId') in paths for issue in hard_issues)):
-        from services.deep_research import shared_experiment_protocol_checks as protocol
         recipe_slots = protocol.existing_recipe_slots(proposal, allow_neutral=protocol.alpha_fixture_requested(record))
     scoped_fact_edit = fact_only or bool(recipe_slots and paths)
     scoped_transport_paths = []
@@ -578,6 +578,9 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     def measure(data, *, policy=None, output_tokens=6144):
         context = {key:value for key,value in data.items() if not fact_only or key != 'requirements'}
         guidance = instructions if policy is None else policy
+        if ('scientificReview' in feedback and record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 4
+                and protocol.render_details_requested(record)):
+            guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + guidance
         placement = record.get(PREREQUISITE_PLACEMENT_MARKER)
         if not scoped_fact_edit and not recipe_slots and placement in (4, 5):
             guidance = guidance.replace('Keep open prerequisites explicit. Re-review required.', 'Re-review required.')
@@ -631,11 +634,13 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                 recipe_guidance = recipe_guidance.replace('Retain unrelated parameters verbatim. ', '').replace(
                     'Replace one parameterPath with its full parameter array.',
                     'At one parameterPath, send only changed named recipe parameters; the server keeps the rest.')
-                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 3:
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (3, 4):
                     supply['preserveValidatedAlphaFixture'] = True
                     recipe_guidance = ('Omit an unchanged render_test_vector. A changed vector must contain only '
                                        'the four numbers or their four labels and values, with no prose.\n'
                                        + recipe_guidance)
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 4:
+                    recipe_guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + recipe_guidance
             recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)
         recipe_context = {'question': input_data['question']}

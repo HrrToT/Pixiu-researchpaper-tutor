@@ -10,6 +10,9 @@ _PIN_FIELDS = ('fit_implementation_pin', 'fit_entrypoint', 'fit_config')
 RECIPE_PARAMETER_NAMES = frozenset(('fit_recipe_state', *_RECIPE_FIELDS, *_PIN_FIELDS))
 INITIALIZATION_FIELD = 'model_initialization'
 RENDER_FIELDS = ('pixel_alpha_rule', 'sh_rgb_mapping', 'render_test_vector')
+RENDER_EXECUTION_GUIDANCE = (
+    'For custom rendering, fix near-plane culling, pixel centers, footprint bounds, depth ties and blending.'
+)
 RENDER_GUIDANCE = (
     'pixel_alpha_rule: kernel, clip and depth ties; sh_rgb_mapping: exact DC encode/decode; '
     'render_test_vector: numeric inputs and expected outputs.'
@@ -77,11 +80,11 @@ def sparse_recipe_requested(record):
 
 
 def execution_boundaries_enabled(record):
-    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2, 3)
+    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2, 3, 4)
 
 
 def state_source_binding_enabled(record):
-    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] in (2, 3)
+    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] in (2, 3, 4)
 
 
 def fit_recipe_requested(record):

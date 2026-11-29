@@ -505,6 +505,16 @@ def instructions(record, *, required_domains=()):
                 if fit_protocol.sparse_recipe_requested(record):
                     prompt = prompt.replace('No proposed groups in sourceFacts.',
                                             'No proposed groups or P/E aliases in sourceFacts.text.')
+                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) == 4:
+                    guidance = guidance.rstrip() + ' ' + fit_protocol.RENDER_EXECUTION_GUIDANCE + '\n'
+                    prompt = prompt.replace(
+                        'Put missing assets in inputsToPrepare, and their acquisition, acceptance checks and stop '
+                        'conditions in shared preparation. Use unresolved only for unanswered scientific or design '
+                        'decisions, not a planned prerequisite with checks and a stop rule. Do not claim the '
+                        'prerequisite is already met.',
+                        'Declare missing assets in inputsToPrepare. Acquire them in shared prep; stop on failed '
+                        'acceptance checks. Use unresolved only for open design decisions. Do not claim asset readiness.',
+                    )
                 prompt = guidance + prompt
             elif gaussian_recipe:
                 prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt
