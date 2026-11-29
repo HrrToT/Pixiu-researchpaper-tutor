@@ -363,7 +363,7 @@ class ResearchFacade:
             **({'literalDatasetTableNavigationVersion': 1} if named_table_verification else {}),
             **({'ownedRevisionPlanningVersion': 3} if output_kind == 'claim_verification' else {}),
             **({'ownedSectionResultPassagesVersion': 1} if output_kind == 'claim_verification' and len(materials) > 1 else {}),
-            **({'ownedRevisionTableWindowVersion': 1} if revision_table_windows else {}),
+            **({'ownedRevisionTableWindowVersion': 2} if revision_table_windows else {}),
             **({'qualifiedRevisionLocatorsVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'verifiedPercentageDecimalRecoveryVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'namedTableIndexedPageVersion': 1} if named_table_verification else {}),

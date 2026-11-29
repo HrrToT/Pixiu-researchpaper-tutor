@@ -1523,7 +1523,7 @@ def make_synthesize_node(
             from services.deep_research.owned_revision_runtime_premises import prioritize as prioritize_revision_runtime
             candidates, premise_bundles = prioritize_revision_runtime(
                 literal_candidates, candidates, premise_bundles, record, question)
-        if premise_mode and record.get('ownedRevisionTableWindowVersion') == 1:
+        if premise_mode and record.get('ownedRevisionTableWindowVersion') in (1, 2):
             from services.deep_research.owned_revision_table_windows import prioritize as prioritize_revision_tables
             candidates, premise_bundles = prioritize_revision_tables(literal_candidates, candidates, premise_bundles, record)
         if premise_mode and requested_table_evidence:
@@ -1882,6 +1882,10 @@ space with unsupported global absence or incidental iteration/performance values
         if objective_framing_enabled(record):prompt+='\n'+objective_guidance
         from services.deep_research.process_explanations import drafting_enabled as process_framing_enabled, DRAFT_GUIDANCE as process_guidance
         if process_framing_enabled(record):prompt+='\n'+process_guidance
+        if record.get('ownedRevisionTableWindowVersion') == 2:
+            prompt += ('\nReport the literal number spelling in flattened tables, including a bare score if '
+                       'its column has no printed unit. Keep experimental settings, table labels and PDF '
+                       'revisions attached to their own values.\n')
         if requested_table:
             from services.deep_research.named_table_scope import GUIDANCE as table_scope_guidance
             prompt += '\n' + table_scope_guidance

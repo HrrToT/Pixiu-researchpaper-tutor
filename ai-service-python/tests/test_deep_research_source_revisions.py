@@ -184,6 +184,9 @@ def test_multi_table_revision_windows_preserve_requested_row_caption_and_protoco
                                                   {'requiredSources': [owner], 'searchQuery': 'Table 11'}]}]}}
     assert targets(record, owner, 'Table 3 Table 11 Table 12') == {'3', '11'}
     assert targets(record, 'old.pdf', 'Table 11') == set()
+    expanded = {**record, 'ownedRevisionTableWindowVersion': 2}
+    assert targets(expanded, owner, 'arxiv:2308.04079v1 Table 3') == set()
+    assert targets(expanded, owner, 'arxiv:2308.04079v3 Table 3') == {'3'}
     pages = [{'page': 7, 'text': ('Prior text\n' * 200 + 'Model # Params. Time\n'
                                   'CompactNet 2.3 M 7.28 ms\nTable 3: Mobile performance.\n'
                                   'Discussion. Another topic.\n')},
@@ -249,6 +252,24 @@ def test_ambiguous_revision_shorthand_cannot_navigate_an_additional_result():
               'question': '核对 v3 第4.3节另报的准确率。', 'state': {'planOwnedRevisionBinding': {
                   'bindings': {'arxiv:2308.04079v3': 'a.pdf', 'arxiv:2408.04079v3': 'b.pdf'}}}}
     assert targets(record, 'a.pdf', 'Section 4.3 accuracy') == set()
+
+
+def test_revision_table_windows_retain_long_rows_and_fused_following_header():
+    from services.deep_research.owned_revision_table_windows import table_windows
+
+    filler = ''.join(f'TestModel-{i} 30.1 20.2 6.3\n' for i in range(43))
+    text = ('Model Top-1 FLOPs Latency\n' + filler + 'RequestedModel 56.4 19.3 0.88\n'
+            'Table 3. Baseline reported values.\n' + 'Notes about the separate training setting.\n' * 14
+            + 'The caption starts here.ModelParams Latency Top-1 Accuracy\n'
+            'Params Latency Baseline Distilled\nRequestedModel 2.1 0.88 56.4 58.1\n'
+            'Table 4. Results with distillation.\n')
+    pages = [{'page': 9, 'text': text}]
+    assert not table_windows(pages, {'3', '4'})
+    baseline, distilled = table_windows(pages, {'3', '4'}, expanded=True)
+    assert 'RequestedModel 56.4 19.3 0.88\nTable 3.' in baseline['quote']
+    assert 'Table 4' not in baseline['quote'] and len(baseline['quote'].encode('utf8')) <= 1800
+    assert distilled['quote'].startswith('ModelParams Latency Top-1 Accuracy')
+    assert 'RequestedModel 2.1 0.88 56.4 58.1\nTable 4.' in distilled['quote']
 
 
 @pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])

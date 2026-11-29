@@ -200,7 +200,8 @@ class LocalTaskRetriever:
         if not self.validate(self.run_id, pdf_id):
             raise DeepResearchError('scope_revoked', '论文范围已变更')
         if tables:
-            rows = owned_revision_table_windows.include(rows, pages, material, tables, limit)
+            rows = owned_revision_table_windows.include(rows, pages, material, tables, limit,
+                expanded=record.get(owned_revision_table_windows.MARKER) == 2)
         return section_result_passages.include(rows, pages, material, sections, limit) if sections else rows
 
     def _comparison_context_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):

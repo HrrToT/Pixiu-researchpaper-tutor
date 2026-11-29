@@ -11,12 +11,15 @@ _HEADER = re.compile(
     r'|(?<=[A-Za-z]-)(?:Model|Method)[ \t]+#[ \t]*Params?[ \t]+#[ \t]*FLOPs\b[^\n]{0,110}$',
     re.I | re.M,
 )
+_FUSED_CLASSIFICATION_HEADER = re.compile(
+    r'(?<=\.)(?:Model|Method)Params?[ \t]+Latency[ \t]+Top-1(?:[ \t]+Accuracy)?[ \t]*$', re.I | re.M,
+)
 _NEXT_BLOCK = re.compile(r'^[ \t]*(?:Figure[ \t]+\d+[.:]|\d+(?:\.\d+)*[ \t]+[A-Za-z]|Discussion\.)', re.M)
 MARKER = 'ownedRevisionTableWindowVersion'
 LOCATION = 'ownedRevisionTableWindow'
 
 
-def table_windows(pages, numbers):
+def table_windows(pages, numbers, *, expanded=False):
     anchors = {number: [] for number in numbers}
     for page in pages:
         for caption in literal_captions(page.get('text', '')):
@@ -30,11 +33,14 @@ def table_windows(pages, numbers):
             continue
         page, caption = matches[0]
         text = page['text']
-        before = text[max(0, caption.start() - 850):caption.start()]
+        before_limit = 1600 if expanded else 850
+        before = text[max(0, caption.start() - before_limit):caption.start()]
         headers = list(_HEADER.finditer(before))
+        if expanded:
+            headers.extend(_FUSED_CLASSIFICATION_HEADER.finditer(before))
         if not headers:
             continue
-        header = headers[-1]
+        header = max(headers, key=lambda match: match.start())
         table = before[header.start():]
         if next(literal_captions(table), None) or not re.search(r'\d+[.×]\d+', table[header.end()-header.start():]):
             continue
@@ -45,6 +51,8 @@ def table_windows(pages, numbers):
                       if (match := pattern.search(after, after_label))]
         if following := next(literal_captions(after, after_label), None):
             boundaries.append(following.start())
+        if expanded and (fused := _FUSED_CLASSIFICATION_HEADER.search(after, after_label)):
+            boundaries.append(fused.start())
         next_offset = min(boundaries, default=len(after))
         end = caption.start() + next_offset
         if end < len(text) and text[end - 1:end] != '\n':
@@ -52,6 +60,10 @@ def table_windows(pages, numbers):
         if end <= caption.end():
             continue
         quote = text[start:end].rstrip()
+        if expanded and len(quote.encode('utf8')) > 1800:
+            quote = quote.encode('utf8')[:1800].decode('utf8', errors='ignore').rsplit('\n', 1)[0].rstrip()
+            if len(quote) <= caption.end() - start:
+                continue
         if quote and len(quote.encode('utf8')) <= 1800:
             windows.append({'table': label, 'page': page['page'], 'offset': start, 'quote': quote})
     return sorted(windows, key=lambda row: (row['page'], row['offset']))
@@ -60,7 +72,7 @@ def table_windows(pages, numbers):
 def _owner_tables(record, owner):
     from services.deep_research.request_context import effective_question
 
-    if record.get(MARKER) != 1 or record.get('sourcePolicy', {}).get('mode') != 'task_only':
+    if record.get(MARKER) not in (1, 2) or record.get('sourcePolicy', {}).get('mode') != 'task_only':
         return set()
     state = record.get('state') or {}
     if owner not in state.get('planOwnedRevisionBinding', {}).get('bindings', {}).values():
@@ -74,16 +86,23 @@ def _owner_tables(record, owner):
 
 
 def targets(record, owner, query):
+    if record.get(MARKER) == 2:
+        from services.deep_research.owned_revision_planning import reference_revisions
+
+        bindings = record.get('state', {}).get('planOwnedRevisionBinding', {}).get('bindings', {})
+        references = reference_revisions(query, bindings)
+        if references and not any(bindings.get(revision) == owner for revision in references):
+            return set()
     return _owner_tables(record, owner) & requested_numbers(query)
 
 
-def include(rows, pages, material, numbers, limit):
+def include(rows, pages, material, numbers, limit, *, expanded=False):
     """Prefer original text containing a requested table and its adjacent caption."""
     if limit < 2 or not numbers:
         return rows
     owner, digest = material['materialId'], material['contentHash']
     windows = []
-    for window in table_windows(pages, numbers)[:limit - 1]:
+    for window in table_windows(pages, numbers, expanded=expanded)[:limit - 1]:
         number, page, offset = (window[key] for key in ('table', 'page', 'offset'))
         identifier = sha256(f'{owner}:{digest}:revision-table-window:{page}:{offset}:{number}'.encode()).hexdigest()
         windows.append({'sourceId': 'src_' + identifier, 'pdfId': owner, 'text': window['quote'],
