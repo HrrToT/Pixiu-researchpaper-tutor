@@ -25,7 +25,7 @@ def current_request(question):
 
 def resolve(record, question, retrieve, scope_validator):
     """Use tracked local retrieval to prove the mapping. An incomplete map grants no narrowing."""
-    if (record.get(MARKER) != 1 or record.get('sourcePolicy', {}).get('mode') != 'task_only'
+    if (record.get(MARKER) not in (1, 2) or record.get('sourcePolicy', {}).get('mode') != 'task_only'
             or record.get('state', {}).get('outputKind') != 'claim_verification'
             or retrieve is None or scope_validator is None):
         return {}

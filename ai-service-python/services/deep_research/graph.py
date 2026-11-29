@@ -1517,6 +1517,10 @@ def make_synthesize_node(
         from services.deep_research.claim_check import enabled as claim_check_enabled,prioritize_results
         if premise_mode and claim_check_enabled(record) and record['claimCheckContractVersion'] in (2,3,4,5,6,7,8,9):
             candidates,premise_bundles=prioritize_results(candidates,premise_bundles,question)
+        if premise_mode and record.get('ownedRevisionPlanningVersion') == 2:
+            from services.deep_research.owned_revision_runtime_premises import prioritize as prioritize_revision_runtime
+            candidates, premise_bundles = prioritize_revision_runtime(
+                literal_candidates, candidates, premise_bundles, record, question)
         if premise_mode and requested_table_evidence:
             from services.deep_research.named_table_scope import prioritize as prioritize_table_scope
             candidates, premise_bundles = prioritize_table_scope(candidates, premise_bundles, requested_table_evidence, question,

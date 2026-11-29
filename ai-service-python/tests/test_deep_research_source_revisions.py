@@ -138,6 +138,54 @@ def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligatio
     assert retrieve.call_count == 2
 
 
+@pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])
+def test_revision_runtime_premises_keep_both_sources_without_filling_missing_evidence(mode):
+    from services.deep_research.owned_revision_runtime_premises import prioritize
+    from services.deep_research.publication_identity import from_verified_pages
+
+    old, new = (letter * 64 + '.pdf' for letter in ('a', 'b'))
+    question = ('分别核对旧稿的训练时长和新稿的加速倍数以及实验条件，两者是否矛盾？'
+                '区分论文与软件版本。')
+    revisions = {old: 'arxiv:2410.10001v1', new: 'arxiv:2410.10002v2'}
+    plan = [{'obligations': [
+        {'obligationId': 'older', 'requestExcerpt': '旧稿的训练时长', 'requiredSources': [old]},
+        {'obligationId': 'newer', 'requestExcerpt': '新稿的加速倍数', 'requiredSources': [new]},
+        {'obligationId': 'joint', 'requestExcerpt': '两者是否矛盾', 'requiredSources': [old, new]},
+    ]}]
+    record = {'ownedRevisionPlanningVersion': 1 if mode == 'legacy' else 2,
+              'sourcePolicy': {'mode': 'task_only'},
+              'state': {'plan': plan, 'planOwnedRevisionBinding': {
+                  'bindings': {revision: owner for owner, revision in revisions.items()}
+              }}}
+
+    def evidence(owner, identity, quote, obligation, page, *, revision=None):
+        digest = owner.removesuffix('.pdf')
+        publication = from_verified_pages({'contentHash': digest},
+                                          [{'page': 1, 'text': revision or revisions[owner]}])
+        return {'sourceWorkId': owner, 'sourceVersionId': digest, 'ownerMaterialId': owner,
+                'accessLevel': 'fulltext', 'evidenceId': identity, 'quote': quote,
+                'sourcePublicationIdentity': publication, 'obligationIds': [obligation],
+                'verification': {'literal': 'passed'}, 'location': {'page': page, 'pageResolution': 'exact'}}
+
+    rows = [
+        evidence(old, 'old-training', 'Training took 30 minutes on an NVIDIA A100 GPU.', 'older', 2),
+        evidence(old, 'software', 'The write-up matches toolbox v2.4.1.', 'older', 1),
+        evidence(new, 'new-training', 'We report 1.5× to 4× training speedup on an NVIDIA RTX A5000 GPU.',
+                 'different' if mode == 'unrelated_scope' else 'newer', 3,
+                 revision='arxiv:2410.10002v3' if mode == 'incorrect_revision' else None),
+        evidence(new, 'distractor', 'A separate model is described in the appendix.', 'newer', 10),
+    ]
+    candidates = [rows[-1]]
+    result, bundles = prioritize(rows, candidates, [], record, question)
+    if mode != 'owned':
+        assert result == candidates and bundles == []
+        return
+    assert {row['evidenceId'] for row in result[:3]} == {'old-training', 'software', 'new-training'}
+    bundle, = bundles
+    assert bundle['obligationId'] == 'joint'
+    assert set(bundle['evidenceIds']) == {'old-training', 'software', 'new-training'}
+
+
 def test_fulltext_identity_cannot_replace_successful_pinned_metadata(tmp_path):
     from services.deep_research.contracts import DeepResearchError
     repo=DeepResearchRepository(tmp_path/'r.sqlite3');repo.initialize()
