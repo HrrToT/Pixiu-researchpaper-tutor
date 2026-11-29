@@ -1,0 +1,207 @@
+{
+  "intent": {
+    "runId": "dr_run_ba9bc952e5c35f8e944c62ad465e6077",
+    "case": "H2-YOLOX-RTMDET-BENCHMARK-SCOPE",
+    "definitionHash": "7e8bf9f14b9845b71c3067102407f5af19eddfd3bc041175ba08a04594ceb055",
+    "materials": [
+      "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+      "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "automaticRetry": false,
+    "networkSources": 0,
+    "productionWrites": 0,
+    "sourceCommit": "b235cbc6ea66466d1cc22da4d94466939f78d7b7"
+  },
+  "outcome": "partial",
+  "status": "completed",
+  "errorCode": "",
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 17283,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 11,
+    "tokens": 79490,
+    "normalTokens": 46773,
+    "elapsedSeconds": 120.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "providerGenerations": 16,
+  "providerCountCalls": 0,
+  "providerTokens": 79490,
+  "rawRunSha256": "1ff1e497e0ba4985cfa70c36befc5fc91c3b81c3807242c3c02e2a881ea472b1",
+  "caseManifest": "DEEP_RESEARCH_RTMDET_YOLOX_BENCHMARK_HOLDOUT_20261129.json",
+  "independentAccepted": false,
+  "scientificAssessment": "failed_incomplete",
+  "providerRunAttempts": 1,
+  "additionalRuns": 0,
+  "elapsedSecondsMeasured": 123.11,
+  "providerCallsDefinition": "Successful model-generation requests reported in provider transport, including finalization. budget.modelCalls is the application exploration counter.",
+  "literalCitationAudit": [
+    {
+      "id": "ev_8966dec12e59baae2656596b5778168779eca93568e0eb84ebb631927f568478",
+      "paper": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+      "pdfPage": 7,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_099e964e803b4bd6fe1e40dfa1aa7fde99a2eee3ed6b435ad45c63fc0b6d878f",
+      "paper": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+      "pdfPage": 6,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_1d623e51b839aa78e4fc93a208b82edce6b97157ffd43252fb5f2261fec6918e",
+      "paper": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+      "pdfPage": 1,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_ee0f3af93449e35f9f4f4ff358e8268fe6fba50b2c6bb406b0ac882f43a8816a",
+      "paper": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+      "pdfPage": 2,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_f9ecd2a8f86a2cca05b0953b973d6410d8e254cbee80fd3d66d591a4f49f6d9e",
+      "paper": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+      "pdfPage": 5,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_0966c8b69eeab3b80d76bb2cb2249040c59135913398db5ca59576cf6c9ea891",
+      "paper": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+      "pdfPage": 6,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_e37551092b5ee7e1976f11bbcca812227727b0072cdb9991c2213479928db2be",
+      "paper": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+      "pdfPage": 7,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_b9c31759300393e4a85cee9aa65643db3a41ae7120d08f8f6a5aada5e104bbde",
+      "paper": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+      "pdfPage": 6,
+      "directPageMatch": true
+    },
+    {
+      "id": "ev_a6e95da6aba6777454c4589db774d1065021f18d3a0828fefc12d3c51f23f7c7",
+      "paper": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+      "pdfPage": 5,
+      "directPageMatch": true
+    }
+  ],
+  "scientificChecks": {
+    "trainingControls": "reported for both papers",
+    "abstractAndTable6": "partial: abstract FPS reported; paired AP/FPS and 69.0 comparison omitted",
+    "sameTableRtmdet": "failed: draft had correct four table values, but its reported claim mixed computed deltas and raw cells with implicit percentage units and failed numeric admission",
+    "timingAndComparability": "partial: hardware differences reported, but batch and exclusion of NMS omitted from the same-table conclusion"
+  },
+  "stages": [
+    {
+      "stage": "P1",
+      "inputBytes": 23991,
+      "literalMarkers": {
+        "yoloxAbstract": true,
+        "yoloxTable6": true,
+        "rtmdetTableOwn": false,
+        "rtmdetTableComparator": false,
+        "rtmdetNmsExcluded": false,
+        "batchOne": false
+      }
+    },
+    {
+      "stage": "P2",
+      "inputBytes": 24000,
+      "literalMarkers": {
+        "yoloxAbstract": false,
+        "yoloxTable6": false,
+        "rtmdetTableOwn": true,
+        "rtmdetTableComparator": true,
+        "rtmdetNmsExcluded": true,
+        "batchOne": true
+      }
+    },
+    {
+      "stage": "joint",
+      "inputBytes": 23972,
+      "literalMarkers": {
+        "yoloxAbstract": true,
+        "yoloxTable6": false,
+        "rtmdetTableOwn": true,
+        "rtmdetTableComparator": true,
+        "rtmdetNmsExcluded": false,
+        "batchOne": false
+      }
+    }
+  ],
+  "initialRejections": [
+    {
+      "claimId": "cmp_conclusion_0",
+      "reason": "absence_not_established",
+      "detail": "本条引用没有明确建立作者或论文缺少这些验证。把结论限定为本次引用能支持的实验范围及其不能证明的推广；不要写成作者未在其他条件验证、论文没有提供或全文不存在。引用中的其他否定句不构成这项缺席判断的依据。保留引用支持的操作、数值和未来研究建议。未来建议本身不能证明论文未实施相应操作；缺少成本数据时，只说明引文不足以量化什么。"
+    },
+    {
+      "claimId": "cmp_conclusion_1",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "18e-1",
+        "21e-2",
+        "497e-1%",
+        "515e-1%"
+      ],
+      "detail": "本条引用原文未直接报告这些数值：1.8、0.21、49.7%、51.5%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+    },
+    {
+      "claimId": "cmp_0_0",
+      "reason": "semantic_unresolved",
+      "detail": "表6说明所选比较模型均训练300轮。\n学习计划和优化参数近似相同的表述针对作者的实验模型，未明示适用于表6中的所有比较模型。"
+    }
+  ],
+  "repairStop": {
+    "batch": 2,
+    "kind": "repairEvidenceBytes",
+    "limit": 6960,
+    "used": 7307
+  },
+  "verifiedAlternative": "The exact frozen originals are available. Their bibliographic citations and page matches do not establish a complete scientific answer.",
+  "rawArtifacts": {
+    "run.json": {
+      "path": "tmp/openai-h2-rtmdet-yolox-first-20261129/run.json",
+      "sha256": "1ff1e497e0ba4985cfa70c36befc5fc91c3b81c3807242c3c02e2a881ea472b1"
+    },
+    "calls.json": {
+      "path": "tmp/openai-h2-rtmdet-yolox-first-20261129/calls.json",
+      "sha256": "df5aafcade7c8dfbad90f65471b2b278b55ae3f401bdd0e49ff7e938872eafa2"
+    },
+    "provider.jsonl": {
+      "path": "tmp/openai-h2-rtmdet-yolox-first-20261129/provider.jsonl",
+      "sha256": "ac58d5291b945fae4a40451ed2e2a7db8ad3bb12d1f33621a3081e26623caf57"
+    },
+    "physical-audit.json": {
+      "path": "tmp/openai-h2-rtmdet-yolox-first-20261129/physical-audit.json",
+      "sha256": "85f3350b6f450f1b499cabecf0fee36a367726b523c4fe00a3127efc14772d47"
+    },
+    "result.json": {
+      "path": "tmp/openai-h2-rtmdet-yolox-first-20261129/result.json",
+      "sha256": "29070857a32fedeec61aed6c1877c8f5b74d9f155c7ee9dd6922464413568924"
+    }
+  }
+}

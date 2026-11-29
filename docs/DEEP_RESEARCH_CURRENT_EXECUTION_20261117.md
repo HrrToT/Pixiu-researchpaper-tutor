@@ -17,6 +17,8 @@
 
 YOLOv9 与 YOLOv10 的取证修复版 `17df8a5ea` 通过 515 个模块的 10,905 项全量离线回归，保留全部 10,895 项基线。随后用 YOLOv6 v3.0 v1 与 PP-YOLOE v1 定位并修复下置表题的解析缺口。应用从原 PDF 第 4 页表 2 和第 5 页表 4 提取带列条件的基准数据，两张表在联合综合输入中均保留，输入 23,953 字节。YOLOv6-L 的常规 AP、自蒸馏 AP、两种 batch 的 FPS 和 batch=1 延迟分别保留。PP-YOLOE-l 的 V100 测速列保留各自精度与 TensorRT 条件。172 项定向测试通过。两篇用于修复和离线回放，独立验收仍需新的固定案例与真实报告。 [全量回归](deep-research-evidence/research-h2-comparison-context-native-full-20261129.json) · [下置表题应用回放](deep-research-evidence/h2-captioned-protocols-app-replay-20261129.json)
 
+下置表题版本 `448917cdb` 通过 515 个模块的 10,907 项离线回归，保留全部 10,905 项基线。新的 YOLOX v1 与 RTMDet v1 独立题只执行一次，真实模型调用 16 次、79,490 Token、约 123 秒，保存为部分结果。9 处已发布引文均核对到固定版本的物理页。报告保留了训练控制和摘要中的 FPS，遗漏了 YOLOX 主表对应数据以及 RTMDet 同表的完整取舍。联合输入有 RTMDet 两行数值，但遗漏了 NMS 不计时的段落。原始草稿中的两项差值被当作直接报告数字，原表 AP 的单位仅在表头出现，四个数字在核验时被拒绝。保留首次未通过判定，待离线验证同表列单位、推导数字与计时边界能否一起流转。 [新版全量回归](deep-research-evidence/research-h2-captioned-protocols-native-full-20261129.json) · [新冻结题](DEEP_RESEARCH_RTMDET_YOLOX_BENCHMARK_HOLDOUT_20261129.json) · [独立首轮回执](deep-research-evidence/h2-rtmdet-yolox-first-live-20261129.json)
+
 ### 固定案例的发布证据
 
 | 案例 | 已查证结果 | 发布前仍需核对 |
