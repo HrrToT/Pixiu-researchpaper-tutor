@@ -1,0 +1,55 @@
+{
+  "arxivRevision": "2310.07240v1",
+  "providerCalls": 0,
+  "applicationTaskWrites": 0,
+  "outboundAcademicRequests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2310.07240v1",
+      "mime": "application/atom+xml",
+      "length": 3768,
+      "sha256": "e403039fafdc0c47d97aae944f39766e3a40a6c5717532686a961fd0dd19952e"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2310.07240v1",
+      "mime": "application/pdf",
+      "length": 942889,
+      "sha256": "93b15245832813f769c457924a4120c8d63483700b6533f0a0cd2c3fde1b6d00"
+    }
+  ],
+  "isolatedCacheOnly": true,
+  "passed": true,
+  "fulltextFragments": 9,
+  "abstractFragments": 0,
+  "pdfSha256": "93b15245832813f769c457924a4120c8d63483700b6533f0a0cd2c3fde1b6d00",
+  "pages": [
+    5,
+    6,
+    8
+  ],
+  "controllerAnchors": {
+    "offline and online cost": [],
+    "raw text comparison": [
+      8
+    ],
+    "budget selection": [
+      8
+    ]
+  },
+  "ledgerTools": [
+    "external_discover",
+    "external_fulltext"
+  ],
+  "initialMarkerMatchFailure": "The PDF text layer concatenates isoffline and isstill; the raw transport receipt is unchanged.",
+  "recheckedStoredCalls": true,
+  "replayOutboundRequests": 0,
+  "controllerNormalizedPhysicalPage8": {
+    "offlineEncoding": true,
+    "onlineDecompression": true,
+    "rawTextRecompute": true,
+    "ttftBudget": true
+  },
+  "fulltextDownloadedExact": true,
+  "allRequiredControllerMarkers": true
+}
