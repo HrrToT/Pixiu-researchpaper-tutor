@@ -56,6 +56,8 @@ OpenAI 已接受新版预算结构，单次合成请求返回了累计共享时�
 
 局部修订版 `09ffa087a` 全量离线回归通过 514 个模块、10,843 项检查，保留全部 10,842 项基线用例。 [全量回归](deep-research-evidence/research-d3-sparse-recipe-full-20261129.json)
 
+严格修订结构 `4a8bba612` 的接口兼容性已用一次合成 OpenAI 请求验证。论断正文、引用列表、受限配方参数三种路径均返回了有效值，共 427 Token。新版双论文复测和独立科学审核仍待完成。 [合成接口回执](deep-research-evidence/d3-scoped-repair-openai-smoke-20261129.json)
+
 隔离 Java 与 Python 服务验证了研究入口开启、关闭和再次开启。关闭期间，新请求被拒绝且任务内容保持一致。重新开启后，同一请求成功登记，重复提交未创建额外运行，原报告和用户编辑均能找回。演练使用合成报告和独立数据库，未调用模型。正式环境的切换仍需验收。 [隔离开关演练](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json)
 
 原冻结 D3 在 `4d644910e` 单次实测，完整四组草稿已收到。结构校验拒绝了评估准备步骤提前引用的配准工具，以及该步骤读取的可变训练状态。下一版需明确在共享准备中取得并验收工具，评估准备仅读固定的训练参照。此次消耗 6 次模型调用、29,247 Token、约 92 秒，未进入科学审核，未发布，未自动重试。 [真实运行回执](deep-research-evidence/d3-original-factorial-first-current-20261129.json)
