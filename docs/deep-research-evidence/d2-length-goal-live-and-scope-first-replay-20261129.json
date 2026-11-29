@@ -1,0 +1,94 @@
+{
+  "case": "D2",
+  "runId": "dr_run_02ce622a58a05c938aa83bd851f59300",
+  "sourceCommit": "c26acee79e92e43069e2f277d77dba303db53870",
+  "status": "completed",
+  "outcome": "partial",
+  "usage": {
+    "generationCalls": 15,
+    "providerTokens": 80420,
+    "serviceSeconds": 121.0,
+    "externalSearches": 0,
+    "generationByReportedModel": {
+      "gpt-6-luna": 6,
+      "gpt-6.1-terra": 9
+    }
+  },
+  "automaticRetry": false,
+  "formatOnlyGoalPresent": false,
+  "visibleReportCharacters": 212,
+  "publishedClaims": 2,
+  "physicalCitationChecks": [
+    {
+      "evidenceId": "ev_2cc2c943ae8eddcf512f77bd000dff16d3a8da72ccb6328fb12b9f96b3385e2e",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_7cc7849eb069ddaf68dc5791afdeb398f504126a7a42999a1baf3f07989c7b7b",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "wholeAnswerAuditStatus": "invalid_response",
+  "comparisonGap": "No verified joint judgment. The original 3DGS paper has an exception to the A6000 statement, which the generated joint draft did not retain.",
+  "synthesisCompaction": {
+    "beforeCharacters": 590,
+    "editablePaperPointTexts": [
+      "缩",
+      "高",
+      "快降",
+      "速"
+    ],
+    "scientificApproval": false
+  },
+  "offlineRepair": {
+    "fixedClaims": [
+      "cmp_0_0",
+      "cmp_1_0",
+      "cmp_2_0",
+      "cmp_3_0"
+    ],
+    "editableClaims": [
+      "cmp_conclusion_0"
+    ],
+    "availableComparisonCharacters": 130,
+    "promptBytes": 7434,
+    "providerCalls": 0,
+    "focusedTestsPassed": 249
+  },
+  "boundary": "Exact real case published a partial answer. Physical citation verification covers only published claims. The scope-first replay changed the edit allocation, stopped before dispatch, and did not validate a new answer.",
+  "artifacts": {
+    "tmp/openai-original-d2-length-goal-gate-20261129/run.json": "3b605fd937850d2abb2efc4b4712a08f1b20e282c8d84665ea8c786911a88216",
+    "tmp/openai-original-d2-length-goal-gate-20261129/intent.json": "4362e74c9c8eacb5bcd50d2b743746091f95901b04c6a91b3dd33cf65b5fdd68",
+    "tmp/openai-original-d2-length-goal-gate-20261129/calls.json": "c93ba73729d0d2b2d67666fdfc69c42aa0c0c43b1981ec1c3020ba6e341360de",
+    "tmp/openai-original-d2-length-goal-gate-20261129/result.json": "66d9669c7662bb662cd1b627c30f10242050858d234dbd2bcc110690825de837",
+    "tmp/openai-original-d2-length-goal-gate-20261129/provider.jsonl": "8e6a52f13d7c00aa10e957c32a53c7d1ccbe272f6b3d6e74ef5466eeae79a807",
+    "tmp/d2-length-goal-live-pdf-audit-20261129.json": "34b7c5db723739c3056c863bdb0bcf93a26474315149736c163d1bbdd8565e4f",
+    "tmp/d2-scope-first-compaction-replay-20261129.json": "9e82318d6a6656cf9126d77e04f1d8bee3d87ba21542d3c9ee2203d59ba4e151",
+    "tmp/d2-scope-first-focus-20261129.xml": "eca75f1a9192319a3b8f78f658a6dc314dda3c667bef311f33a1fc95cd73b613",
+    "tmp/d2-replay-scope-first-compaction-20261129.py": "928df0526e7cb66447891b634fd7fafb8766152e3d27f46f23df29c4c5111952"
+  }
+}
