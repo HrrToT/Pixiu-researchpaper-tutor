@@ -6,7 +6,9 @@
 
 - **H2 全量离线回归**。CIFAR 分类错误率取证修复通过 515 个模块、10,999 项检查，上一版 10,998 项全部保留。尚需一次独立的真实比较验证。 [全量回归](deep-research-evidence/research-h2-cifar-classification-columns-full-loopback-20261130.json)
 
-- **H5 检查点固化**。新版草拟和修订要求在同一个单调时钟截止时间内完成并固化共享检查点。所有被覆盖步骤在超时时中止，只有截止前固化的完整检查点可以克隆。用 SWA/SGDR 原始方案回放，复审明确核查最后的 `freeze` 步骤，数值和证据审核批次逐字保持一致，预算批次增加 160 字节且仍在原上限内。376 项定向检查通过，无新增模型调用。数据划分的实际预检与独立验收仍待完成。 [审核输入回放](deep-research-evidence/h5-swa-sgdr-checkpoint-deadline-replay-20261130.json)
+- **H5 检查点固化**。新版草拟和修订要求在同一个单调时钟截止时间内完成并固化共享检查点。所有被覆盖步骤在超时时中止，只有截止前固化的完整检查点可以克隆。用 SWA/SGDR 原始方案回放，复审明确核查最后的 `freeze` 步骤，数值和证据审核批次逐字保持一致，预算批次增加 160 字节且仍在原上限内。376 项定向检查通过，无新增模型调用。 [审核输入回放](deep-research-evidence/h5-swa-sgdr-checkpoint-deadline-replay-20261130.json)
+
+- **H5 数据划分预检**。校验官方 CIFAR-10 Python 归档后，逐张对比 50,000 张训练图和 10,000 张测试图的原始像素哈希，跨划分完全相同的图像数为零，两组类别计数符合规范。SWA/SGDR 原草案对应的精确重复停止条件未触发。此次不评估近重复，也没有运行实验训练或修改首轮判定。 [预检证据](deep-research-evidence/h5-swa-sgdr-cifar10-input-preflight-20261130.json)
 
 - **H2 多论文比较**。DenseNet 与预激活 ResNet 的独立首轮返回部分报告，OpenAI 17 次请求消耗 71,980 Token。取证阶段读到了 ResNet 的表 4 和表注，但写作输入只保留了表 3。接入按论文归属和物理页保留用户指定表格的逻辑后，原始证据回放将表 4 的三段原文同时放回单论文和联合写作输入，定向回归 258 项通过。首轮判定保持部分完成。 [实测记录](deep-research-evidence/h2-densenet-preact-cifar100-first-live-20261130.json) · [输入回放](deep-research-evidence/h2-densenet-preact-requested-table-replay-20261130.json)
 - **H5 实验设计**。教师标签平滑与蒸馏温度的冻结首轮共 6 次请求，消耗 27,811 Token。草稿为教师与学生两个训练步骤重复分配同一单次预算，未通过结构检查。新版明确不同训练步骤、共享检查点与各组训练的预算归属。零调用回放仍拒绝原草稿，新请求在原容量内保留 13 段证据。独立验收仍待完成。 [冻结定义](DEEP_RESEARCH_DISTILLATION_TEMPERATURE_FACTORIAL_HOLDOUT_20261130.json) · [首轮与输入回放](deep-research-evidence/h5-distillation-temperature-first-and-budget-replay-20261130.json)

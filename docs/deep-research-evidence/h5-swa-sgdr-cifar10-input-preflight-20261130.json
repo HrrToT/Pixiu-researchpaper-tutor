@@ -1,0 +1,50 @@
+{
+  "archivedRunId": "dr_run_8bad456773f355719670378c1b648ae0",
+  "archivedRunSha256": "394e1d3ebe22acb35589c53a377bb3a9034057972bffe3744b401c64ffd00e4e",
+  "source": "https://cave.cs.toronto.edu/kriz/cifar.html",
+  "download": "https://huggingface.co/datasets/MIT-OL-AI-D/cifar-10-python/resolve/main/cifar-10-python.tar.gz?download=true",
+  "verifier": "scripts/verify-cifar10-split.py",
+  "verifierSha256": "e2c95b8e21df112d47f81a73b59904de484c5f9791160e4e21eb66eb1c76394f",
+  "proposalSplitPrecheck": "训练与测试均非空；核对全量索引唯一、计数分别为50000和10000、标签范围及每类数量；比较原始图像字节SHA-256，任何跨划分重复即停止并报告，不用标签区别重复图像；固定并记录排序后的索引和图像哈希清单。",
+  "measurement": {
+    "archiveBytes": 170498071,
+    "archiveMd5": "c58f30108f718f92721af3b95e74349a",
+    "archiveSha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "trainCount": 50000,
+    "testCount": 10000,
+    "trainUniquePixels": 50000,
+    "testUniquePixels": 10000,
+    "trainLabelCounts": {
+      "0": 5000,
+      "1": 5000,
+      "2": 5000,
+      "3": 5000,
+      "4": 5000,
+      "5": 5000,
+      "6": 5000,
+      "7": 5000,
+      "8": 5000,
+      "9": 5000
+    },
+    "testLabelCounts": {
+      "0": 1000,
+      "1": 1000,
+      "2": 1000,
+      "3": 1000,
+      "4": 1000,
+      "5": 1000,
+      "6": 1000,
+      "7": 1000,
+      "8": 1000,
+      "9": 1000
+    },
+    "crossSplitDistinctImageHashes": 0,
+    "crossSplitTrainRows": 0,
+    "crossSplitTestRows": 0,
+    "method": "SHA-256 of each raw 3072-byte planar RGB row; exact pixels only"
+  },
+  "exactPixelAndLabelsPreflightPassed": true,
+  "providerCalls": 0,
+  "trainingRun": false,
+  "independentAcceptance": false
+}
