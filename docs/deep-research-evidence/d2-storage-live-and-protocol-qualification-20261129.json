@@ -1,0 +1,84 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "f4ea1d70b2b6d10dabb37a9445fce3e693a22737",
+    "runId": "dr_run_92ee1a4afe6c5bf184e46ba5ff2ceb9b",
+    "outcome": "inconclusive",
+    "providerGenerations": 16,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 11
+    },
+    "providerTokens": 80622,
+    "elapsedSeconds": 130.0,
+    "searches": 0,
+    "fullTextFetches": 0,
+    "initialDraftCharacters": 582,
+    "characterLimit": 500,
+    "visiblePublishedClaims": 0,
+    "publicationCoherence": {
+      "contractVersion": 2,
+      "answerDigest": "94e07b2029d1a95e791003c13c9ea6f24ef6d208040eb2c05dfc7553f46e7f6b",
+      "status": "held",
+      "heldClaimIds": [
+        "cmp_0_0",
+        "cmp_1_0",
+        "cmp_2_0",
+        "cmp_3_0"
+      ],
+      "reason": "inconsistent_answer"
+    },
+    "draftStorageMeasurementFromOriginalTable": {
+      "dataset": "Mip-NeRF360",
+      "row": "Ours-30K",
+      "metric": "Mem",
+      "value": "734MB"
+    },
+    "rejectedJointPoint": {
+      "claimId": "cmp_conclusion_0",
+      "reason": "semantic_unresolved",
+      "detail": "观察条件尚未通过事实核查：原论文表格报告了Mip-NeRF 360数据集上的Ours-30K结果。\n原论文称结果在A6000 GPU上报告，Mip-NeRF360方法除外。\n表中的“30K”标签未在所给证据中明确释为训练步数。"
+    },
+    "localRepairConflict": "A repaired LightGaussian cell incorrectly says the original 3DGS results were not verified despite those results in separate cells.",
+    "repairInputStop": {
+      "batch": 2,
+      "kind": "repairEvidenceBytes",
+      "limit": 9607,
+      "used": 10006
+    }
+  },
+  "offlineReplay": {
+    "case": "D2",
+    "sourceRunId": "dr_run_92ee1a4afe6c5bf184e46ba5ff2ceb9b",
+    "sourceArtifactSha256": "6316990a60a15e5b668ebeff4ae0860914148a038b02439de489dfa32e40d45c",
+    "providerCalls": 0,
+    "stageInputBytes": {
+      "P1": 23193,
+      "P2": 23922,
+      "joint": 23960
+    },
+    "requiredEvidenceUnchanged": true,
+    "reportedPointCount": 4,
+    "comparabilityPointCount": 1,
+    "visibleDraftCharacters": 428,
+    "scientificApproval": false,
+    "publication": false,
+    "boundary": "Local authored replacements with the exact live-run table coordinates. Compiled draft only; no model quality or approval asserted.",
+    "physicalCitationsChecked": 6,
+    "exactNumericCells": 9
+  },
+  "focusedTestsPassed": 276,
+  "boundary": "Live verification confirmed the new original-paper storage draft used its own Mem column. It did not produce a coherent report. The local replacement draft checks size, references and exact cells only. The fixed case, independent holdouts and production delivery remain open.",
+  "artifacts": {
+    "tmp/openai-original-d2-storage-table-guidance-20261129/run.json": "6316990a60a15e5b668ebeff4ae0860914148a038b02439de489dfa32e40d45c",
+    "tmp/openai-original-d2-storage-table-guidance-20261129/intent.json": "2bb0ee08d3da95326f5b2ddcb10e49153cc3b6606fd03206a9514949dbb0e216",
+    "tmp/openai-original-d2-storage-table-guidance-20261129/provider.jsonl": "4254567a4b95a9be83a8b479cb3425c6f807794565f89d51f783c65e5e138031",
+    "tmp/openai-original-d2-storage-table-guidance-20261129/calls.json": "29e1ef03ad54f04ca10193031ede041ed0d563ef107c6c2009f24f1c6ba750e9",
+    "tmp/openai-original-d2-storage-table-guidance-20261129/result.json": "acb6b5d76da6011f20231634d63865fef06aed092d4014ea164b2fd3ea351e19",
+    "tmp/d2-protocol-qualification-replay-20261129.json": "c7b45383ce6adbe26655418f18ba7f382b9dbf7cadc1e7497e2bfc11239968f7",
+    "tmp/d2-protocol-qualification-draft-pdf-audit-20261129.json": "9efbc4a573ce498ee61f626b861c49267be45dd3cea01d7998235873b69ce569",
+    "tmp/d2-protocol-qualification-focus-v3-20261129.xml": "3cc3dc1bf4f87916f3a576d21490c0bb6f8f4230da7ace00e0f4ad8dd4552532",
+    "tmp/replay-d2-protocol-qualification-20261129.py": "f95e4f0626d7f2b2ef29b5ce5b3e5e3839c49c8ef44298c794e0cdb41c8ef590"
+  }
+}
