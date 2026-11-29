@@ -6,6 +6,8 @@
 
 ## 2026-11-29 发布门槛核对
 
+四组实验条件效应修复通过 10,924 项完整离线回归。对 LoRA+ / rsLoRA 的原草案只请求一次设计复核，9,768 Token、约 17 秒，8 项检查中的 7 项通过，包括条件效应。另 1 项指出基座模型和分词器没有具体身份或可执行的选择规则，设计仍无完整验收。生成阶段已加入资产身份要求；复用原材料回放保留 7 条必需证据和两个指标域，输入 31,936 字节，163 项定向测试通过。NeRF v1/v2 的 H4 预检核对了两版第 10 页表 1 的值，但当前 PDF 几何提取未建立完整行列绑定，尚未冻结或提交真实 H4 案例。 [条件效应全量回归](deep-research-evidence/research-h5-conditional-effects-review-native-full-20261129.json) · [H5 单批复核及新生成输入](deep-research-evidence/h5-loraplus-rslora-scoped-design-recheck-20261129.json) · [H4 取证预检](deep-research-evidence/h4-nerf-version-table-admission-20261129.json)
+
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
 带实际版本和嵌套章节定位的源码通过 10,920 项全量离线回归。随后冻结的 LayerSkip v1 从空任务取得哈希一致的全文。首轮 11 次 OpenAI 请求，37,815 Token，用时约 63 秒，结果仍为部分报告。正文第 8 页的两处引文核对一致，并正确解释草稿与核验所用的层。不一致处理未发布。原初稿给出了版本、页码及该处理规则，但新手改写删掉页码并声称未提供页码，审核说明又将“下一个核验 token”当成新增数量。修复后用同一草稿、改写和审核响应离线回放，保留已核对的定位，两条结论通过硬核验，原不一致处理的审核返回通过。127 项定向测试通过。此次未追加模型调用，未改判 H3。 [冻结题](DEEP_RESEARCH_LAYERSKIP_EXTERNAL_HOLDOUT_20261129.json) · [全量回归](deep-research-evidence/research-h3-source-coordinates-native-full-20261129.json) · [真实首轮及修复回放](deep-research-evidence/h3-layerskip-first-live-20261129.json)
