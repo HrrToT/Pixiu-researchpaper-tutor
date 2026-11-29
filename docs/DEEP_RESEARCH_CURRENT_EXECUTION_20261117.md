@@ -15,6 +15,8 @@
 
 与 RoboGSim 首轮使用相同应用源码的 H1 修复版通过 514 个模块的 10,895 项全量离线回归。10,889 项历史基线全部保留，失败、错误和跳过均为零。 [全量回归](deep-research-evidence/research-h1-goal-location-native-full-20261129.json)
 
+YOLOv9 与 YOLOv10 的取证修复版 `17df8a5ea` 通过 515 个模块的 10,905 项全量离线回归，保留全部 10,895 项基线。随后用 YOLOv6 v3.0 v1 与 PP-YOLOE v1 定位并修复下置表题的解析缺口。应用从原 PDF 第 4 页表 2 和第 5 页表 4 提取带列条件的基准数据，两张表在联合综合输入中均保留，输入 23,953 字节。YOLOv6-L 的常规 AP、自蒸馏 AP、两种 batch 的 FPS 和 batch=1 延迟分别保留。PP-YOLOE-l 的 V100 测速列保留各自精度与 TensorRT 条件。172 项定向测试通过。两篇用于修复和离线回放，独立验收仍需新的固定案例与真实报告。 [全量回归](deep-research-evidence/research-h2-comparison-context-native-full-20261129.json) · [下置表题应用回放](deep-research-evidence/h2-captioned-protocols-app-replay-20261129.json)
+
 ### 固定案例的发布证据
 
 | 案例 | 已查证结果 | 发布前仍需核对 |

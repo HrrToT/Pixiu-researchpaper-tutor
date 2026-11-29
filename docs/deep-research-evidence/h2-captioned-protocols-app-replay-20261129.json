@@ -1,0 +1,173 @@
+{
+  "question": "只依据任务中的 YOLOv6 v3.0 v1 与 PP-YOLOE v1。简述两篇各自的主要训练或结构改动。按各自原论文主表报告 YOLOv6-L 的常规和自蒸馏 AP 以及 PP-YOLOE-l 的 AP，注明 COCO 的评测划分。用 YOLOv6 的表 2 比较 YOLOv6-L 与同表 PPYOLOE-L 的 640 输入、batch=1 和 batch=32 的 FPS、batch=1 延迟，并注明硬件、精度与推理引擎。交代 PP-YOLOE 表 4 两列 V100 FPS 的精度与 TensorRT 条件，解释为什么不能把跨论文自报 FPS 直接当同条件排名。引用两篇原文，650 字以内。",
+  "materials": {
+    "yolov6": [
+      "2301.05586v1.pdf",
+      "224a56be3506ef59206084674db8ce1af3974496a0cb7c578f3b1cda654ae9a4",
+      "YOLOv6 v3.0: A Full-Scale Reloading"
+    ],
+    "ppyoloe": [
+      "2203.16250v1.pdf",
+      "1108fcd9e4af976a1772e09b72398c48b09b4023cadecb3d12c82e49daef286c",
+      "PP-YOLOE: An Evolved Version of YOLO"
+    ]
+  },
+  "generationCalls": 0,
+  "tables": [
+    {
+      "sourceWorkId": "224a56be3506ef59206084674db8ce1af3974496a0cb7c578f3b1cda654ae9a4.pdf",
+      "location": {
+        "page": 4,
+        "pageIndex": 3,
+        "pageResolution": "exact",
+        "section": "Table 2",
+        "table": "pdf-page-4-table-2",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          17,
+          29
+        ],
+        "sourcePassageStart": 538,
+        "sourcePassageEnd": 765
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "APval (%)",
+              "APval (%) with self-distillation",
+              "FPS bs=1",
+              "FPS bs=32",
+              "Latency (ms) bs=1"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            17,
+            "PPYOLOE-L [17]",
+            [
+              "51.4%",
+              "-",
+              "101",
+              "127",
+              "10.1"
+            ]
+          ],
+          [
+            29,
+            "YOLOv6-L",
+            [
+              "51.8%",
+              "52.8%",
+              "98",
+              "116",
+              "10.3"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "sourceWorkId": "1108fcd9e4af976a1772e09b72398c48b09b4023cadecb3d12c82e49daef286c.pdf",
+      "location": {
+        "page": 5,
+        "pageIndex": 4,
+        "pageResolution": "exact",
+        "section": "Table 4",
+        "table": "pdf-page-5-table-4",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          31
+        ],
+        "sourcePassageStart": 612,
+        "sourcePassageEnd": 756
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "AP (%)",
+              "FPS V100 without TensorRT (FP32)",
+              "FPS V100 with TensorRT (FP16)"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            31,
+            "PP-YOLOE-l",
+            [
+              "51.4%",
+              "78.1",
+              "149.2"
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "P1",
+      "bytes": 23987,
+      "tables": [
+        "E1"
+      ]
+    },
+    {
+      "stage": "P2",
+      "bytes": 23948,
+      "tables": [
+        "E3"
+      ]
+    },
+    {
+      "stage": "joint",
+      "bytes": 23953,
+      "tables": [
+        "E1",
+        "E3"
+      ]
+    }
+  ],
+  "retainedLiteralTerms": {
+    "self-distillation": [
+      "P1",
+      "joint"
+    ],
+    "task aligned": [
+      "P2"
+    ],
+    "anchor-free": [
+      "P2",
+      "joint"
+    ],
+    "FP16": [
+      "P1",
+      "P2",
+      "joint"
+    ],
+    "CSPRepResNet": [
+      "P2",
+      "joint"
+    ],
+    "BiC": [],
+    "AAT": [],
+    "bidirectional concatenation": [],
+    "anchor-aided": [],
+    "SimCSPSPPF": []
+  },
+  "boundary": "Development replay on papers used to diagnose the parser, with a hand-authored plan and a mocked local binary transport. This does not count as an independent holdout, provider response, scientific acceptance or publication.",
+  "sourceCommit": "448917cdb25a0f94349bb039f34181401c61a87f"
+}
