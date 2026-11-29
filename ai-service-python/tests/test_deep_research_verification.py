@@ -92,6 +92,41 @@ def test_cited_nested_section_uses_the_parser_heading_path():
     assert result['rejected'][0]['unsupportedLocators'] == ['§4.3.1']
 
 
+@pytest.mark.parametrize(('locator', 'pages', 'statement', 'reason'), [
+    ('第5–6页', [5, 6], 'The cache stores hidden states.', None),
+    ('pp. 5-6', [5, 6], 'The cache stores hidden states.', None),
+    ('第5–7页', [5, 7], 'The cache stores hidden states.', 'uncited_source_locator'),
+    ('第5–7页', [5, 6], 'The cache stores hidden states.', 'uncited_source_locator'),
+    ('第6–5页', [5, 6], 'The cache stores hidden states.', 'uncited_source_locator'),
+    ('第5–6页', [5, 6], 'The cache saves 6 GB.', 'numeric_mismatch'),
+])
+def test_cited_page_range_requires_evidence_on_each_page(locator, pages, statement, reason):
+    paper = {**source(), 'workId': 'arxiv:2407.14057', 'versionId': 'arxiv:2407.14057v1'}
+    citations = [
+        make_evidence(paper, quote, quote, location={'page': page, 'section': '3.2 Inference'},
+                      obligation_ids=['o1'])
+        for page, quote in zip(pages, ('The cache stores hidden states.', 'The decoder retrieves these states.'))
+    ]
+    draft = claim(citations[0], f'{statement} ({locator}, §3.2)',
+                  evidenceRefs=[item['evidenceId'] for item in citations])
+    result = precheck_claims([draft], citations, quantity_spelling_version=23)
+    assert [error['reason'] for error in result['rejected']] == ([reason] if reason else [])
+    assert bool(result['candidates']) is (reason is None)
+
+
+def test_prose_edit_preserves_page_range_but_may_change_dash_style():
+    from services.deep_research.answer_locators import changes_pinned_locators
+
+    paper = {**source(), 'workId': 'arxiv:2407.14057', 'versionId': 'arxiv:2407.14057v1'}
+    citations = [
+        make_evidence(paper, quote, quote, location={'page': page}, obligation_ids=['o1'])
+        for page, quote in [(5, 'Hidden states are cached.'), (6, 'Decoding retrieves them.')]
+    ]
+    original = claim(citations[0], '见第5–6页。', evidenceRefs=[item['evidenceId'] for item in citations])
+    assert not changes_pinned_locators(original, {**original, 'text': '见第5-6页。'}, citations)
+    assert changes_pinned_locators(original, {**original, 'text': '见第5页。'}, citations)
+
+
 @pytest.mark.parametrize('revision,page,factor,reason', [
     ('v2', 7, 22, None),
     ('v3', 7, 22, 'uncited_source_locator'),

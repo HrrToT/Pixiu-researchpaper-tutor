@@ -7,10 +7,20 @@ _SECTION_NUMBER = r'[0-9]+(?:\.[0-9]+){0,3}'
 _CITED_SECTION = re.compile(r'(?:§\s*|\bsection\s+)(' + _SECTION_NUMBER + r')(?![\d]|\.\d)', re.I)
 _SECTION_HEADING = re.compile(r'^\s*(' + _SECTION_NUMBER + r')(?=\s+\S)')
 _CITED_PAGE = re.compile(r'第\s*([1-9][0-9]*)\s*页|\b(?:page|p\.)\s*([1-9][0-9]*)(?![\d]|[.,]\d)', re.I)
+_PAGE_NUMBER = r'([1-9][0-9]*)'
+_PAGE_RANGE = _PAGE_NUMBER + r'[ \t]*[-–—−][ \t]*' + _PAGE_NUMBER
+_CITED_PAGE_RANGE = re.compile(
+    r'第[ \t]*' + _PAGE_RANGE + r'[ \t]*页|'
+    r'\b(?:pages?|pp?\.)[ \t]*' + _PAGE_RANGE + r'(?![\d]|[.,]\d)', re.I)
 _PINNED_ARXIV = re.compile(r'arxiv:[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*', re.I)
 _REVISION_LOCATOR = re.compile(
     r'(?<![A-Za-z0-9_.-])(v[1-9][0-9]*)[ \t]*[,，、:：]?[ \t]*'
-    r'(?=第[ \t]*[1-9][0-9]*[ \t]*页|(?:page|p\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
+    r'(?=第[ \t]*[1-9][0-9]*(?:[ \t]*[-–—−][ \t]*[1-9][0-9]*)?[ \t]*页|'
+    r'(?:pages?|pp?\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
+
+
+def _page_range(match):
+    return tuple(value for value in match.groups() if value is not None)
 
 
 def split_cited_locators(text, support):
@@ -49,9 +59,21 @@ def split_cited_locators(text, support):
             unsupported.append(match[0].strip())
         return ' '
 
+    def remove_page_range(match):
+        first, last = _page_range(match)
+        if first not in pages or last not in pages:
+            unsupported.append(match[0].strip())
+            return ' '
+        start, end = int(first), int(last)
+        # A citation to each endpoint alone does not establish the intervening pages.
+        if start >= end or sum(start <= int(page) <= end for page in pages) != end - start + 1:
+            unsupported.append(match[0].strip())
+        return ' '
+
     if short_revision:
         text = _REVISION_LOCATOR.sub(lambda match: remove_locator(match, {short_revision}), text)
     text = _CITED_SECTION.sub(lambda match: remove_locator(match, sections), text)
+    text = _CITED_PAGE_RANGE.sub(remove_page_range, text)
     text = _CITED_PAGE.sub(lambda match: remove_locator(match, pages), text)
     return text, unsupported
 
@@ -78,6 +100,7 @@ def changes_pinned_locators(original, edited, evidence):
         return ({match.group().lower() for match in _PINNED_ARXIV.finditer(value)},
                 {match[1].lower() for match in _REVISION_LOCATOR.finditer(value)},
                 {match[1] for match in _CITED_SECTION.finditer(value)},
-                {match[1] or match[2] for match in _CITED_PAGE.finditer(value)})
+                {match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', value))},
+                {_page_range(match) for match in _CITED_PAGE_RANGE.finditer(value)})
 
     return coordinates(text) != coordinates(edited['text'])
