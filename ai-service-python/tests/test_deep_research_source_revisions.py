@@ -93,8 +93,12 @@ def test_local_material_identity_is_never_relabelled_as_a_public_revision():
     assert result==original
 
 
-@pytest.mark.parametrize('valid_header_hash', [True, False])
-@pytest.mark.parametrize('short_revision', [False, True])
+@pytest.mark.parametrize(('valid_header_hash', 'short_revision'), [
+    pytest.param(True, False, id='True'),
+    pytest.param(False, False, id='False'),
+    pytest.param(True, True, id='shorthand-valid'),
+    pytest.param(False, True, id='shorthand-invalid'),
+])
 def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligation(
         tmp_path, valid_header_hash, short_revision):
     from services.deep_research.publication_identity import from_verified_pages
