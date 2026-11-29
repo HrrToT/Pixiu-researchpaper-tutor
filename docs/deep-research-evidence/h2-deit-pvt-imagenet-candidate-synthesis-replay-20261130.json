@@ -1,0 +1,62 @@
+{
+  "originalRunId": "dr_run_c796469047a75210a59edc7cfd66e03d",
+  "originalOutcome": "inconclusive",
+  "originalRunSha256": "e7a94f386fc30530bf5b8500fcf9c5511c3743bec780921ee1379e147a64d76f",
+  "fixtureClaims": [
+    {
+      "claimId": "cmp_0_0",
+      "kind": "reported",
+      "text": "DeiT-S 在 ImageNet 验证集的 top-1 准确率为 79.8，输入为 224×224。",
+      "tableBindings": [
+        {
+          "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+          "rowNumber": 25,
+          "groupIndex": 1,
+          "metric": "Top-1 accuracy",
+          "value": "79.8"
+        }
+      ],
+      "evidenceRefs": [
+        "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f"
+      ]
+    },
+    {
+      "claimId": "cmp_1_0",
+      "kind": "reported",
+      "text": "PVT-Small 在 ImageNet 验证集的 top-1 错误率为 20.2%。",
+      "tableBindings": [
+        {
+          "evidenceId": "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b",
+          "rowNumber": 13,
+          "groupIndex": 1,
+          "metric": "Top-1 error (%)",
+          "value": "20.2%"
+        }
+      ],
+      "evidenceRefs": [
+        "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b"
+      ]
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "kind": "inference",
+      "text": "已报告设置：DeiT-S（指标方向：top-1 准确率越高越好）；PVT-Small（指标方向：top-1 错误率越低越好）。当前引用不足以比较DeiT-S与PVT-Small的同口径 top-1 准确率高低。",
+      "tableBindings": [],
+      "evidenceRefs": [
+        "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+        "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b"
+      ]
+    }
+  ],
+  "visibleDraftCharacters": 310,
+  "foreignCellIsolated": [
+    {
+      "targetId": "cell_0_0",
+      "reason": "stage_table_permission"
+    }
+  ],
+  "remainingValidDraftClaims": 2,
+  "providerCalls": 0,
+  "semanticReviewPerformed": false,
+  "independentCredit": 0
+}
