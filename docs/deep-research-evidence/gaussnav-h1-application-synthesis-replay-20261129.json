@@ -1,0 +1,38 @@
+{
+  "case": "H1-GAUSSNAV",
+  "originalLiveRunId": "dr_run_cd8b7b9ef01f51a396ea22828e2cfe14",
+  "originalOutcome": "partial",
+  "independentCredit": 0,
+  "applicationCommit": "548caa08bd1f65426377192b5240bf7de4f1ec02",
+  "inputReplay": {
+    "originalBytes": 23899,
+    "currentBytes": 23905,
+    "candidateCount": 20,
+    "directPairSupplied": [
+      "ev_4e5e50124716f82e3a890a5b6106ccd4e8f8a5011d7503d889ff59205168690e",
+      "ev_b88e0a23cba565f41396e853e282046eea2eeb70e846f4009a003446f0875128"
+    ],
+    "newProviderCalls": 0,
+    "inputCapBytes": 24000,
+    "originalAllocationReproducedExactly": true,
+    "path": "Application synthesis node, provider boundary intercepted before submit."
+  },
+  "newRunValidation": {
+    "serverActivatesNewPolicyForSingleTaskPaper": true,
+    "repositoryRejectsPolicyMutation": true,
+    "modelCalls": 0
+  },
+  "focusedRegression": {
+    "tests": 115,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "artifacts": {
+    "tmp/openai-h1-gaussnav-first-20261129/run.json": "673f1c601771f372137ace6fc0d5d4cc72ab0d37a5d308c6d3fcd61175d8cbed",
+    "tmp/replay-h1-localization-application-20261129.py": "8c5e081fca33921148bcaa5fd45952226c7b7ebe98ecad636843541710d3eb08",
+    "tmp/h1-goal-location-focused-native-20261129.xml": "2154cd22c0a92d17603b9776f153f427f365af6eb78ce4cf0e04841a67085731",
+    "tmp/preflight-h1-goal-location-20261129.py": "968bab7fb0c3bc494023d628cfbd5eb38b93c3d8b59dd5a2e5b39d649df71784"
+  },
+  "boundary": "Acquisition already contained both excerpts. Application selection now includes both excerpts under the original byte cap. No generation, semantic review, product delivery or new independent pass was exercised."
+}
