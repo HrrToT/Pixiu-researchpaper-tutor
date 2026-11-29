@@ -77,7 +77,28 @@
     "availableComparisonCharacters": 130,
     "promptBytes": 7434,
     "providerCalls": 0,
-    "focusedTestsPassed": 249
+    "focusedTestsPassed": 249,
+    "compiledEditFixture": {
+      "fixedClaims": [
+        "cmp_0_0",
+        "cmp_1_0",
+        "cmp_2_0",
+        "cmp_3_0"
+      ],
+      "editableClaims": [
+        "cmp_conclusion_0"
+      ],
+      "availableComparisonCharacters": 130,
+      "promptBytes": 7434,
+      "providerCalls": 0,
+      "fixedClaimsUnchanged": true,
+      "visibleDraftCharacters": 510,
+      "previousVisibleDraftCharacters": 590,
+      "a6000ExceptionRetained": true,
+      "liveSourceArtifactSha256": "3b605fd937850d2abb2efc4b4712a08f1b20e282c8d84665ea8c786911a88216",
+      "scientificApproval": false,
+      "publication": false
+    }
   },
   "boundary": "Exact real case published a partial answer. Physical citation verification covers only published claims. The scope-first replay changed the edit allocation, stopped before dispatch, and did not validate a new answer.",
   "artifacts": {
@@ -89,6 +110,8 @@
     "tmp/d2-length-goal-live-pdf-audit-20261129.json": "34b7c5db723739c3056c863bdb0bcf93a26474315149736c163d1bbdd8565e4f",
     "tmp/d2-scope-first-compaction-replay-20261129.json": "9e82318d6a6656cf9126d77e04f1d8bee3d87ba21542d3c9ee2203d59ba4e151",
     "tmp/d2-scope-first-focus-20261129.xml": "eca75f1a9192319a3b8f78f658a6dc314dda3c667bef311f33a1fc95cd73b613",
-    "tmp/d2-replay-scope-first-compaction-20261129.py": "928df0526e7cb66447891b634fd7fafb8766152e3d27f46f23df29c4c5111952"
+    "tmp/d2-replay-scope-first-compaction-20261129.py": "928df0526e7cb66447891b634fd7fafb8766152e3d27f46f23df29c4c5111952",
+    "tmp/d2-scope-first-source-bound-edit-fixture-20261129.py": "297af84ab4f4b12beb2255bf65cd3113c71e9432142f5dcfed54a89535749212",
+    "tmp/d2-scope-first-compiled-source-bound-replay-20261129.json": "17ccb7b6fd75d883cafe9c08862770851265d2f8a713add815d8d3d74eb9d789"
   }
 }
