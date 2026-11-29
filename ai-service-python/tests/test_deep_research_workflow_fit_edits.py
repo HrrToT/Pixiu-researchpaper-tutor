@@ -21,8 +21,10 @@ def record(): return {**previous(), 'workflowFitEditsContractVersion': 1,
 
 def example():
     path = Path(__file__).parent / 'fixtures/dr_fit_group_revision_20261115.json'
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == '24c974547dd366a1bf3862a2b4e3b35eb71fc4b546b850ffcfd94abb6c36d38b'
-    wire = json.loads(path.read_text(encoding='utf8'))['wire']; aliases = {f'E{i}': f'E{i}' for i in range(1, 21)}
+    # The tracked fixture uses LF. Older Windows worktrees may still have CRLF.
+    content = path.read_bytes().replace(b'\r\n', b'\n')
+    assert hashlib.sha256(content).hexdigest() == '9d0d2efc801daaca238b13878d1b524e11849d20e404f9000784ea4b370f5cc9'
+    wire = json.loads(content)['wire']; aliases = {f'E{i}': f'E{i}' for i in range(1, 21)}
     feedback = {**field_feedback(wire, aliases), 'codes': unit_errors(decode(wire), aliases, node=META, version=7, metadata_rows=True)}
     scope = fits.scope_for(record(), wire, feedback)
     assert scope and feedback['codes'] == ['timeline.input.group_leak']
