@@ -1,4 +1,5 @@
 from copy import deepcopy
+from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -259,7 +260,8 @@ def test_misaligned_group_heading_and_unknown_font_widths_leave_rows_unverified(
     assert verify_table_columns(section, runs) is None
 
 
-def test_pdf_drawing_tokens_keep_kerning_coordinates_font_widths_and_star_mapping():
+@pytest.mark.parametrize('spacing, next_x', [(-1000, 30), (Decimal('-1000.5'), 30.005)])
+def test_pdf_drawing_tokens_keep_kerning_coordinates_font_widths_and_star_mapping(spacing, next_x):
     class Page:
         mediabox = SimpleNamespace(height=100)
         def __getitem__(self, key):
@@ -267,14 +269,15 @@ def test_pdf_drawing_tokens_keep_kerning_coordinates_font_widths_and_star_mappin
         def extract_text(self, visitor_operand_before):
             cm, tm = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 10, 80]
             visitor_operand_before(b'Tf', ['/F', 10], cm, tm)
-            visitor_operand_before(b'TJ', [[b'12', -1000, b'3MB']], cm, tm)
+            visitor_operand_before(b'TJ', [[b'12', spacing, b'3MB']], cm, tm)
             visitor_operand_before(b'TJ', [[b'\x03']], cm, tm)
     font = {'/Widths': [500] * 256, '/FirstChar': 0}
     with patch('PyPDF2._cmap.build_char_map', return_value=('Type1', 100, 'latin-1', {'\x03': '∗'}, font)):
         runs = drawing_runs(Page())
-    assert runs[0]['tokens'] == [{'text': '12', 'x': 10}, {'text': '3MB', 'x': 30}]
+    assert runs[0]['tokens'] == [
+        {'text': '12', 'x': 10}, {'text': '3MB', 'x': pytest.approx(next_x)}]
     assert runs[1]['text'] == '∗' and runs[1]['tokens'][0]['text'] == '∗'
-    assert runs[1]['tokens'][0]['x'] == 45  # Consecutive TJ continues after 3MB.
+    assert runs[1]['tokens'][0]['x'] == pytest.approx(next_x + 15)  # Continues after 3MB.
 
 
 def test_text_position_reset_clears_advance_and_unsupported_font_cannot_verify_next_cells():

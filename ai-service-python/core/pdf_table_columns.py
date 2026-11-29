@@ -4,6 +4,7 @@ Regular groups, one-level mixed groups and flat headers are supported. Ambiguous
 hierarchies, rotated pages and unsupported font geometry remain unverified. The
 private PyPDF2 font adapter is isolated here; unsupported adapters fail closed.
 """
+from decimal import Decimal
 import re
 import unicodedata
 
@@ -81,7 +82,7 @@ def drawing_runs(page, *, named_glyphs=None):
             # Header labels can still be read, but unsupported values stay raw.
             supported = text_advance[0] is not None and '/Widths' in ft and '/FirstChar' in ft
             for value in values if supported else []:
-                if isinstance(value, (int, float)):
+                if isinstance(value, (int, float, Decimal)):
                     gap = -float(value) / 1000 * font_size[0] * scale
                     if gap > font_size[0] * scale * .18 and token:
                         tokens.append({'text': token, 'x': token_x})
