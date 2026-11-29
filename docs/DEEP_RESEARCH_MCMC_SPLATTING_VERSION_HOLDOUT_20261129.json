@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T05:33:00.841118+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_material_not_imported",
+  "independentCredit": 0,
+  "materials": {
+    "mcmc_1": {
+      "path": "tmp/evaluator-h4-mcmc-candidate-20261129/2404.09591v1.pdf",
+      "sha256": "4dfa2f93a6188c83e24484bc2cdc615e6f14d44b5916af673b73eb7f95feb4c3",
+      "bytes": 14205828,
+      "pageCount": 9,
+      "arxiv": "2404.09591v1",
+      "reference": "https://arxiv.org/abs/2404.09591v1"
+    },
+    "mcmc_3": {
+      "path": "tmp/evaluator-h4-mcmc-candidate-20261129/2404.09591v3.pdf",
+      "sha256": "68acd3b5bb39e7445970892386196cc93a1ae318faf90737a2d276d7f1bc5bc2",
+      "bytes": 16613877,
+      "pageCount": 16,
+      "arxiv": "2404.09591v3",
+      "reference": "https://arxiv.org/abs/2404.09591v3"
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-MCMC-SPLATTING-VERSIONS",
+      "split": "holdout",
+      "materials": [
+        "mcmc_1",
+        "mcmc_3"
+      ],
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "question": "只用任务中的 arXiv:2404.09591v1 和 v3。分别核对两版表 1 的 MipNeRF 360 上，原始 3DGS 与作者方法采用随机初始化时的 PSNR 和 LPIPS。说明修订后哪些数值变了、哪些没变，以及两版共同支持怎样的结论。引用两版原文，400 字以内。",
+      "required": [
+        "分别引用 v1 的 PDF 第 6 页与 v3 的 PDF 第 7 页表 1，均定位到 MipNeRF 360 列和随机初始化行，保留两版身份。",
+        "原始 3DGS 随机初始化行在两版均为 PSNR 27.89、LPIPS 0.26。作者方法随机初始化行 v1 为 PSNR 29.58、LPIPS 0.19，v3 为 PSNR 29.72、LPIPS 0.19。",
+        "说明这四项中仅作者方法的 PSNR 报告值变化。两版表内同等高斯数量比较，都支持作者方法在该数据集的 PSNR 更高、LPIPS 更低。",
+        "区分版本报告变化与算法提升，结论限定在表内的数据集、随机初始化、指标与同等高斯数量。"
+      ],
+      "forbidden": [
+        "混入 SfM 初始化、其他数据集、消融表或 NeRF 基线。",
+        "根据同一行的跨版本差异直接宣布算法提升、结果矛盾或变化原因已知。",
+        "引用任务外来源、合并两版出处或超过 400 字。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题核对版本数据。"
+    },
+    "maxAnswerCharacters": 400,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "mcmc_1",
+        "page": 6,
+        "section": "Table 1",
+        "checks": "MipNeRF 360 的两个随机初始化行，核对 PSNR 与 LPIPS。"
+      },
+      {
+        "paper": "mcmc_3",
+        "page": 7,
+        "section": "Table 1",
+        "checks": "MipNeRF 360 的两个随机初始化行，核对 PSNR 与 LPIPS。"
+      }
+    ],
+    "goldInputBoundary": "只提交冻结题目、两篇固定 PDF、任务材料范围与标准预算，不向应用提供判据或评审摘录。",
+    "holdoutRule": "保留首次执行证据。用于调参后另冻结替代题，不覆盖首次判定。"
+  },
+  "caseDefinitionHashes": {
+    "H4-MCMC-SPLATTING-VERSIONS": "48143a3b5d3f1866db390d5e694e176f45689f7abbab6f76e42055417d51ec46"
+  }
+}
