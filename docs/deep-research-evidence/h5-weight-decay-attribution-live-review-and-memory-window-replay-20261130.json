@@ -1,0 +1,92 @@
+{
+  "caseId": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "runId": "dr_h5_weight_decay_source_attribution_review_20261130",
+  "candidateCommit": "5e6344b6f003fdc7ae0dc5a8260f13da8cd95912",
+  "newGenerationCalls": 0,
+  "reviewProviderPosts": 2,
+  "reviewTokens": 12409,
+  "cumulativeTokens": 40481,
+  "reviewStatus": "stopped_design_failure",
+  "verifiedPrefixFindings": {
+    "checks": [
+      {
+        "checkId": "section_6",
+        "status": "failed",
+        "planBindings": [
+          "/metrics/0/procedure",
+          "/metrics/1/procedure",
+          "/steps/8/operation/action",
+          "/steps/10/operation/action",
+          "/states/7/meaning"
+        ],
+        "evidenceBindings": [],
+        "reason": "The peak-memory reset occurs before fit, but final model and optimizer saving occurs inside fit while the memory report excludes saving. Thus the stated measurement window and exclusions conflict."
+      }
+    ],
+    "issues": [
+      {
+        "reason": "The fit step includes final checkpoint saving, yet the peak-memory procedure excludes saving while reading a peak covering the entire fit. Specify a consistent window and readout.",
+        "planBindings": [
+          "/steps/8/operation/action",
+          "/steps/10/operation/action",
+          "/metrics/1/procedure"
+        ]
+      }
+    ],
+    "uncheckedIds": [
+      "requirement_0_0",
+      "requirement_0_1",
+      "requirement_0_2",
+      "requirement_0_3"
+    ],
+    "passedSourceFacts": [
+      "fact_0",
+      "fact_1",
+      "fact_2"
+    ]
+  },
+  "harnessRecovery": {
+    "firstPacketRetained": true,
+    "firstPacketTokens": 2730,
+    "secondPacketTokens": 9679,
+    "initialFixtureCapBytes": 24000,
+    "applicationCapBytes": 32000,
+    "secondPacketUnsentBeforeContinuation": true,
+    "humanPacketUnsent": true,
+    "providerRetries": 0
+  },
+  "offlineRepair": {
+    "modelCalls": 0,
+    "changedPaths": [
+      "/steps/8/operation/action",
+      "/steps/10/operation/action",
+      "/metrics/1/procedure"
+    ],
+    "repairRequestBytes": 31837,
+    "repairStatus": "awaiting_scientific_review",
+    "sourceFactsGroupsBudgetsAndDataUnchanged": true,
+    "reusesSettledFactBatch": true,
+    "newReviewPacketBytes": [
+      10307,
+      29898,
+      28818
+    ]
+  },
+  "rawArtifactsSha256": {
+    "initial": {
+      "intent.json": "283fcad0777027188677f7d4c5b80f831a270a7bbfc6dd53ff56766086304c9e",
+      "run.json": "fd296f7b8710ec4a9d3b2dcfef00a781e52e8829b784ce1c562decc967b2cb0f",
+      "calls.json": "e10a4ab6ad1c8c459c2b912173982404cfd01b14ee989513a26201f2900cab32"
+    },
+    "continuation": {
+      "intent.json": "bb20798ee2bd47dc1a1f6a864d377629f10b25922e2f63c59abfd417a6fb811a",
+      "run.json": "cea7ffdf4ddc1c1e6ab87e220aff28afcb7062ca9f33db4548aa27dbf5ed8a8d",
+      "calls.json": "aa605e596a39aff17db8de78ef462e7c7f7d61d3961ce58ac4e029297ccfb505",
+      "result.json": "f070e524d2715e3c780691cb6d83560606641afa6c993a6ef002d29176bee1d5"
+    }
+  },
+  "productionWrites": 0,
+  "independentAcceptance": false,
+  "scientificApproval": false,
+  "boundary": "Actual fact and design reviews on a previously seen case; no user-requirement review, no new generation or live repair, no publication. The repair control is synthetic and awaits scientific review."
+}
