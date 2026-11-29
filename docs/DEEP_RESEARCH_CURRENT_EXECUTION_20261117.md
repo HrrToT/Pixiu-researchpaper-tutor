@@ -6,7 +6,9 @@
 
 ## 2026-11-29 发布门槛核对
 
-四组实验条件效应修复通过 10,924 项完整离线回归。对 LoRA+ / rsLoRA 的原草案只请求一次设计复核，9,768 Token、约 17 秒，8 项检查中的 7 项通过，包括条件效应。另 1 项指出基座模型和分词器没有具体身份或可执行的选择规则，设计仍无完整验收。生成阶段已加入资产身份要求；复用原材料回放保留 7 条必需证据和两个指标域，输入 31,936 字节，163 项定向测试通过。NeRF v1/v2 的 H4 预检核对了两版第 10 页表 1 的值，但当前 PDF 几何提取未建立完整行列绑定，尚未冻结或提交真实 H4 案例。 [条件效应全量回归](deep-research-evidence/research-h5-conditional-effects-review-native-full-20261129.json) · [H5 单批复核及新生成输入](deep-research-evidence/h5-loraplus-rslora-scoped-design-recheck-20261129.json) · [H4 取证预检](deep-research-evidence/h4-nerf-version-table-admission-20261129.json)
+对 LoRA+ / rsLoRA 的原草案只请求一次设计复核，9,768 Token、约 17 秒，8 项检查通过 7 项，包括条件效应。未通过项涉及基座模型和分词器的具体身份或可执行选择规则。生成阶段加入资产身份要求后，复用原材料回放保留 7 条必需证据和两个指标域，输入 31,936 字节，10,925 项完整离线回归通过。H5 仍待独立验收。 [H5 单批复核及新生成输入](deep-research-evidence/h5-loraplus-rslora-scoped-design-recheck-20261129.json) · [资产身份全量回归](deep-research-evidence/research-h5-prepared-asset-identity-full-20261129.json)
+
+NeRF v1/v2 用于开发版的版本对照取证。第 10 页表 1 的单线表头布局已可从 PDF 验证。通过正常任务检索回放，两版均返回 Real Forward-Facing 的 LLFF 和 Ours 两行，绑定到对应版本、文件哈希及表号。PSNR 和 LPIPS 维持原值，Ours 的 SSIM 从 0.935 变为 0.811，LLFF 从 0.909 变为 0.798。43 项定向检查通过，零模型调用。H4 独立留出题仍待验收。 [修复前取证预检](deep-research-evidence/h4-nerf-version-table-admission-20261129.json) · [修复后取证回放](deep-research-evidence/h4-nerf-versions-plain-triplet-dev-20261129.json)
 
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
