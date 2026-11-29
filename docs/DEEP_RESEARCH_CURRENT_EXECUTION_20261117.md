@@ -2,6 +2,8 @@
 
 更新：2026-11-29。完整目标仍为《DEEP_RESEARCH_DESIGN_20261012.md》的 DR0—DR5 及第 19 节验收。整体尚未完成，PR #1 保持草稿。
 
+指定章节取证修复后，10,913 项离线回归全部通过。用 CacheGen 的原始材料回放，§4.3 的两段正文均进入综合输入，仍使用原有 12 个读取名额。新留出的 SwiftKV v1 首轮从空任务取得精确版本全文，§3.2 与 §3.3 均进入综合。OpenAI 共 11 次请求，消耗 43,260 Token，用时约 69 秒。报告只交付了 SingleInputKV，H3 独立验收仍未通过。核验将草稿中的章节和页码当成实验数字，导致 AcrossKV 被驳回。修复后的离线回放接受同一份修订草稿的两条结论进入语义核验，并继续阻止引用外的章节。尚需核对完整发布结果。 [离线回归](deep-research-evidence/research-h3-pinned-section-routing-native-full-20261129.json) · [CacheGen 回放](deep-research-evidence/h3-cachegen-section-routing-replay-20261129.json) · [SwiftKV 首轮及硬核验回放](deep-research-evidence/h3-swiftkv-first-live-20261129.json)
+
 ## 2026-11-29 发布门槛核对
 
 | 项目 | 已核对的证据 | 仍需完成 |
