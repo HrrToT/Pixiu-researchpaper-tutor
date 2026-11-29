@@ -299,6 +299,25 @@ def stage_table_catalog(catalog, *, joint, reserved_benchmark, known_protocols=N
     return result
 
 
+def storage_measurement_tables(target, paper):
+    """Point a storage result target to its own printed storage columns."""
+    dimension = target.get('question', '')
+    if not re.fullmatch(r'(?:表示存储|存储(?:结果|大小|开销)?|模型(?:大小|体积)|'
+                        r'(?:representation\s+|model\s+)?storage(?:\s+(?:results?|size|cost))?|model\s+size)',
+                        dimension.strip(), re.I):
+        return []
+    visible = set(target['evidenceIds'])
+    hits = []
+    for table in paper['tableCatalog']:
+        if table['evidenceId'] not in visible or not table['rows']:
+            continue
+        columns = list(dict.fromkeys(metric for _, metrics in table['groups'] for metric in metrics
+            if metric.rstrip('↑↓').strip().casefold() in {'size', 'mem', 'storage', 'model size', 'file size'}))
+        if columns:
+            hits.append([table['evidenceId'], columns])
+    return hits[:2]
+
+
 def example_pairs(catalog, allowed_evidence):
     """Bind each option to two distinct methods and one exactly quoted group."""
     from services.deep_research.measurement_table_navigation import benchmark_metric
@@ -732,6 +751,18 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                                'or storage format unless the quoted method specifies it.\n')
             one_example = (joint_numeric_example(plan['roles'], question) if deliver_joint
                            else has_single_numeric_example(plan['roles']))
+            if record.get('comparisonStorageTableGuidanceVersion') == 1 and not one_example:
+                found_storage = False
+                for paper in data['papers']:
+                    for target in paper['targets']:
+                        choices = storage_measurement_tables(target, paper)
+                        if choices:
+                            target['storageMeasurementTables'] = choices
+                            found_storage = True
+                if found_storage:
+                    policy += ('For a target with storageMeasurementTables, use its own measured column and exact '
+                               'cellRefs, naming the row and dataset. Keep Mem literal if its definition is unclear. '
+                               'A count of elements is not a storage measurement.\n')
             if one_example:
                 data['requestContext']['numericExample'] = 'one joint example for the entire report'
                 policy += ('The joint stage owns the sole benchmark number example. Describe storage, quality '

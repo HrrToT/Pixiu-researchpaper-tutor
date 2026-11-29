@@ -19,6 +19,17 @@ def test_memory_advice_accepts_prospective_budget_condition_without_predicting_m
     assert not device_memory_test_first(text.replace('该方案', 'LightGaussian'))
 
 
+def test_storage_guidance_keeps_only_visible_literal_measurement_columns():
+    from services.deep_research.comparison_wire import storage_measurement_tables
+
+    target = {'question': 'Representation storage', 'evidenceIds': ['E1', 'E2']}
+    tables = [{'evidenceId': 'E1', 'groups': [['test', ['Mem', 'Size↓', 'FPS']]], 'rows': [[1]]},
+              {'evidenceId': 'E2', 'groups': [['test', ['Gaussian count']]], 'rows': [[1]]},
+              {'evidenceId': 'E3', 'groups': [['test', ['Size']]], 'rows': [[1]]}]
+    assert storage_measurement_tables(target, {'tableCatalog': tables}) == [['E1', ['Mem', 'Size↓']]]
+    assert storage_measurement_tables({**target, 'question': 'Compression mechanism'}, {'tableCatalog': tables}) == []
+
+
 @pytest.mark.parametrize('editor', ['plain', 'joint_scope', 'merge'])
 def test_editor_preserves_verified_cell_display_before_enforcing_presentation_limit(editor):
     from services.deep_research.answer_constraints import compact_answer

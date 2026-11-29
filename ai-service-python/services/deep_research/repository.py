@@ -388,6 +388,7 @@ class DeepResearchRepository:
                                      'comparisonDirectJudgmentPlanningVersion',
                                      'comparisonCondensedMeasurementsVersion',
                                      'comparisonScopeFirstCompactionVersion',
+                                     'comparisonStorageTableGuidanceVersion',
                                      'comparisonSelectedPairBindingVersion',
                                      'comparisonBenchmarkRecheckReviewVersion',
                                      'comparisonEvaluationProtocolVersion',
