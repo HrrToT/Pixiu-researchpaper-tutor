@@ -657,6 +657,12 @@ def test_shared_preparation_cap_and_arm_peak_memory_have_distinct_accounting(fau
         assert '对每个实验组取本组各拟合窗口中的最大值' not in scoped_report['markdown']
         assert scoped_report['generationBindingDigest'] == report['generationBindingDigest']
         assert scoped_report['reviewDigest'] == report['reviewDigest']
+        current[MEMORY_REPORT_MARKER] = 2
+        scoped_window = compile_candidate(current, data, aliases)
+        assert '按上述测量口径分实验组和配对重复记录' in scoped_window['markdown']
+        assert '完整拟合窗口记录峰值' not in scoped_window['markdown']
+        assert scoped_window['reviewDigest'] == report['reviewDigest']
+        assert scoped_window['citations'] == report['citations']
         if fault == 'shared_fit_peak':
             assert '步骤 1–2 共用 100 秒准备预算' in report['markdown']
             assert 'L10 − L00' not in report['markdown']

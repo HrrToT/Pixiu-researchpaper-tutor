@@ -454,7 +454,7 @@ class ResearchFacade:
             **({"sharedExperimentReviewGroupBindingsVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentExplicitSemanticsVersion": 4} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentReviewDeliverableScopeVersion": 1} if shared_experiment_profile == 8 else {}),
-            **({"sharedExperimentMemoryReportVersion": 1} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentMemoryReportVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentMetricScopeVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentReportProvenanceVersion": 3} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentTestSamplingVersion": 1} if shared_experiment_profile == 8 else {}),

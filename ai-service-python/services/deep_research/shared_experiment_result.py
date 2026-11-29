@@ -147,7 +147,9 @@ def compile_candidate(record, input_data, aliases):
                   '  涉及状态：'+names(metric['stateIds'])+'；仅对状态实际存在的组计量。']
         if captures := metric.get('fitMemoryCaptures'):
             intervals = '、'.join(f'步骤 {step_numbers[capture["stepId"]]}' for capture in captures)
-            if record.get(MEMORY_REPORT_MARKER) == 1:
+            if record.get(MEMORY_REPORT_MARKER) == 2:
+                lines.append(f'  峰值来自{intervals}，按上述测量口径分实验组和配对重复记录。')
+            elif record.get(MEMORY_REPORT_MARKER) == 1:
                 lines.append(
                     f'  在{intervals}各自的完整拟合窗口记录峰值。按配对重复分开，每组取当次完整窗口中的最大值。'
                 )
