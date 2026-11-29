@@ -77,3 +77,30 @@ def test_benchmark_context_keeps_nms_and_batch_with_their_reported_scope():
         [], unrelated, MATERIAL, query, 3, benchmark_conditions=True)] == [evidence.PLATFORM]
     assert [row['location'][evidence.LOCATION] for row in evidence.include(
         [], pages, MATERIAL, query, 3)] == [evidence.PLATFORM]
+
+
+def test_language_benchmark_context_keeps_formulation_and_submission_from_owned_pdf():
+    ranking = ('For QNLI we adopt a pairwise ranking approach for the test submission. '
+               'RoBERTa results on the test set are ense mbles of single-task models.')
+    pages = [{'page': 8, 'text': ranking}]
+    question = '对照 QNLI 预测形式及单模型或集成'
+    assert not evidence.include([], pages, MATERIAL, question, 3)
+    table = {'sourceId': 'table', 'tableData': {'rows': []}}
+    found = evidence.include([table], pages, MATERIAL, question, 3, prediction_protocol=True)
+    assert table in found
+    assert {row['location'][evidence.LOCATION] for row in found if row is not table} == {
+        evidence.PREDICTION, evidence.SUBMISSION,
+    }
+    for row in found:
+        if row is table:
+            continue
+        source = {**row, 'workId': 'paper', 'ownerMaterialId': 'paper'}
+        assert ranking.startswith(row['text'], row['location']['offset'])
+        assert evidence.owned_literal(source, row['location'], row['text'], [MATERIAL])
+        assert not evidence.owned_literal(source, {**row['location'], 'comparisonContextRevision': 2},
+                                          row['text'], [MATERIAL])
+    assert not evidence.include([], pages, MATERIAL, 'QNLI 测试准确率', 3, prediction_protocol=True)
+    classifier = 'For GLUE, the classiﬁcation layer reads the representation of the first token.'
+    row, = evidence.include([], [{'page': 5, 'text': classifier}], MATERIAL,
+                            'GLUE prediction formulation', 2, prediction_protocol=True)
+    assert row['text'] == classifier and row['location'][evidence.LOCATION] == evidence.PREDICTION

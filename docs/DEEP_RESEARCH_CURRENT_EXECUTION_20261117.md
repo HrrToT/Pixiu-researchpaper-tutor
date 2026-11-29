@@ -4,6 +4,10 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 QNLI 联合写作取证**。在同一首轮原始材料上回放，保留两张测试表，并补齐四段评测设置的原文。BERT 的分类设置来自第 5 页、单模型来自第 6 页，RoBERTa 的 QNLI 排序与测试集成来自第 8 页。四段均通过归属和原文检查，联合输入为 21,137 字节，仍低于 24,000 字节上限。189 项定向检查通过。没有追加模型调用或修改首轮结果。 [联合写作取证](deep-research-evidence/h2-qnli-comparison-context-replay-20261130.json)
+
+- **H2 QNLI 表格全量回归**。单元格及开发集、测试集的归属修复通过 515 个模块、11,002 项检查，保留全部 11,001 项基线。 [全量回归](deep-research-evidence/research-h2-glue-split-cells-full-loopback-20261130.json)
+
 - **H2 QNLI 独立留出题**。BERT v2 与 RoBERTa v1 首轮只运行一次，共 15 次请求、58,238 Token、约 93 秒，保留部分结果判定。两处已发布引文均与固定版本 PDF 匹配。两项分数都进入了写作输入，但缺少结构化单元格，两篇各自的结果均被留空，联合判断也未完整解释设置差别。新版核对原 PDF 绘制列、行和开发集、测试集分段，将 BERT 表1的 92.7 与 RoBERTa 表5测试榜单的 98.9 分别作为结构化取证送入单篇与联合写作，拒绝替换成开发集数值。回放未追加生成或改判，仍须复验设置条件的覆盖与完整交付。 [冻结题](DEEP_RESEARCH_BERT_ROBERTA_QNLI_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h2-bert-roberta-qnli-preflight-20261130.json) · [首轮和表格回放](deep-research-evidence/h2-bert-roberta-qnli-first-and-glue-replay-20261130.json)
 
 - **H5 审核绑定全量回归**。修复因素操作和指标状态的审核绑定后，515 个模块共 11,000 项离线检查通过，保留全部 10,999 项基线。 [全量回归](deep-research-evidence/research-h5-design-bindings-full-loopback-20261130.json)

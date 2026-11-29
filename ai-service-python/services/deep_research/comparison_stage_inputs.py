@@ -432,7 +432,9 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                 if (role and original.get('verification', {}).get('literal') == 'passed'
                         and original.get('accessLevel') == 'fulltext'):
                     context_by_source.setdefault((row['source'], role), eid)
-                if location.get('detectionResultRows') and (row.get('tableData') or row.get('tableDataRef')):
+                glue_context = (include_joint and record.get(comparison_context.MARKER) == 3
+                                and 'GLUE' in location.get('requestedBenchmarkGroups', ()))
+                if (location.get('detectionResultRows') or glue_context) and (row.get('tableData') or row.get('tableDataRef')):
                     table_ids.append(eid)
             if context_by_source or table_ids and record.get('comparisonProtocolColumnsVersion') == 2:
                 context_ids = tuple(context_by_source.values())

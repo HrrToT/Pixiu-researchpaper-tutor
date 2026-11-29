@@ -1,0 +1,57 @@
+{
+  "firstRun": "dr_run_4909b5314a265fc7b8f0de4e27d58592",
+  "firstOutcome": "partial",
+  "rawRunSha256": "a484d9d1ac3ab52e2bbe711deeb81e4684c5b6f4af98af9e9027c43329f8fb15",
+  "replay": [
+    {
+      "version": 2,
+      "jointBytes": 22373,
+      "protocols": [],
+      "tables": [
+        "Table 1",
+        "Table 5"
+      ]
+    },
+    {
+      "version": 3,
+      "jointBytes": 21137,
+      "protocols": [
+        {
+          "owner": "roberta",
+          "page": 8,
+          "role": "benchmark_model_aggregation",
+          "literalVerified": true,
+          "quoteSha256": "c8b5bc10f8e36801635346a3a9aff4a4aa3351ae4f2f24be3bbee2cc31a82fbe"
+        },
+        {
+          "owner": "bert",
+          "page": 5,
+          "role": "benchmark_prediction_formulation",
+          "literalVerified": true,
+          "quoteSha256": "c22ef79e2613b19d45125abd668e8cb16940033d4bf6601afcb982853e690e78"
+        },
+        {
+          "owner": "bert",
+          "page": 6,
+          "role": "benchmark_model_aggregation",
+          "literalVerified": true,
+          "quoteSha256": "b18e91ea44b2679db3e55e632a349543a9088868ba647142649381a3a7b1b836"
+        },
+        {
+          "owner": "roberta",
+          "page": 8,
+          "role": "benchmark_prediction_formulation",
+          "literalVerified": true,
+          "quoteSha256": "0ebf58b877e53e41b437d79e059e7acb44b70dff2d868d8d875c3e30f1c1d861"
+        }
+      ],
+      "tables": [
+        "Table 1",
+        "Table 5"
+      ]
+    }
+  ],
+  "providerCalls": 0,
+  "reportChanged": false,
+  "independentAcceptance": false
+}
