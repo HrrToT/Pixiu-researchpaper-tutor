@@ -35,6 +35,23 @@ def test_number_mismatch_cannot_be_overridden_by_model():
     assert result["rejected"][0]["reason"] == "numeric_mismatch"
 
 
+@pytest.mark.parametrize(('text', 'reason'), [
+    ('arXiv:2401.01234v1 正文第5页 §3.3，连续层共享缓存。', None),
+    ('On page 5 in Section 3.3, consecutive layers share the cache.', None),
+    ('正文第10页 §3.3，连续层共享缓存。', 'uncited_source_locator'),
+    ('正文第5页 §3.2，连续层共享缓存。', 'uncited_source_locator'),
+    ('正文第5页 §3.3，缓存占用降低 50%。', 'numeric_mismatch'),
+])
+def test_explicit_locators_require_the_claims_own_pinned_fulltext(text, reason):
+    paper = {**source(), 'workId': 'arxiv:2401.01234', 'versionId': 'arxiv:2401.01234v1'}
+    quote = '3.3 Sharing the cache. Consecutive layers share the cache. See Section 3.2 and page 10.'
+    ev = make_evidence(paper, quote, quote, location={'page': 5, 'section': '3.3 Sharing the cache'},
+                       obligation_ids=['o1'])
+    result = precheck_claims([claim(ev, text)], [ev], quantity_spelling_version=23)
+    assert [error['reason'] for error in result['rejected']] == ([reason] if reason else [])
+    assert bool(result['candidates']) is (reason is None)
+
+
 @pytest.mark.parametrize('text,quote,enabled,passes', [
     ('每隔8张照片取1张作为测试集', 'Taking every 8th photo for test.', True, True),
     ('每隔8张照片取一张测试', 'Taking every 8th photo for test.', True, True),

@@ -228,6 +228,14 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
             if any(item.get("accessLevel") == "abstract" for item in support) and claim.get("detailLevel") != "abstract":
                 reason = reason or "abstract_only"
             claim_text = claim.get("text", "") + " " + _condition_values_text(claim.get("conditions") or {})
+            if spelling >= 23:
+                from services.deep_research.answer_locators import split_cited_locators
+                claim_text, unsupported_locators = split_cited_locators(claim_text, support)
+                if unsupported_locators and not reason:
+                    rejected.append({'claimId': claim_id, 'reason': 'uncited_source_locator',
+                        'unsupportedLocators': unsupported_locators,
+                        'detail': '页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。'})
+                    continue
             # Numbers in parser-established dataset names are identifiers, not
             # measurements (e.g. Mip-NeRF 360). Remove the entire exact label,
             # not its digits globally; wrong numerical claims still fail.
