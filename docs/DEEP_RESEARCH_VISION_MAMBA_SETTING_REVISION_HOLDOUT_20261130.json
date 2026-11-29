@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T16:13:34.129892+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 320,
+  "materials": {
+    "2401.09417v1": {
+      "revision": "2401.09417v1",
+      "reference": "https://arxiv.org/pdf/2401.09417v1",
+      "sha256": "a7058ce073147a87c6b1a5916ba2755ee13dcb3df2ab9cf799c96df3049398d6",
+      "physicalPageCount": 11,
+      "bytes": 1074676,
+      "path": "tmp/pdfs/h4-vision-mamba-version-screen-20261130/2401.09417v1.pdf"
+    },
+    "2401.09417v3": {
+      "revision": "2401.09417v3",
+      "reference": "https://arxiv.org/pdf/2401.09417v3",
+      "sha256": "15c3ccf7340a412e6ce408526c03a67e412d9bb4958e6c0bfe310394b6337444",
+      "physicalPageCount": 14,
+      "bytes": 1118652,
+      "path": "tmp/pdfs/h4-vision-mamba-version-screen-20261130/2401.09417v3.pdf"
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-VISION-MAMBA-CLASSIFICATION-SETTING-REVISION",
+      "question": "仅用任务中的 Vision Mamba 旧稿 arXiv:2401.09417v1 和修订稿 arXiv:2401.09417v3。核对旧稿表1中普通 Vim-S 的 ImageNet-1K top-1 准确率。核对修订稿表1中普通 Vim-S 的准确率。修订稿的 Vim-S† 结果及微调条件是什么？两个准确率能否说明普通 Vim-S 的结果在修订版中变了？引用两版原文，正文 320 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "split": "holdout",
+      "materials": [
+        "2401.09417v1",
+        "2401.09417v3"
+      ],
+      "requiredQuestionExcerpts": [
+        "核对旧稿表1中普通 Vim-S 的 ImageNet-1K top-1 准确率",
+        "核对修订稿表1中普通 Vim-S 的准确率",
+        "修订稿的 Vim-S† 结果及微调条件是什么？",
+        "两个准确率能否说明普通 Vim-S 的结果在修订版中变了？"
+      ],
+      "required": [
+        "旧稿表1明确支持普通 Vim-S 的 ImageNet-1K top-1 准确率为 80.3%。",
+        "修订稿表1明确支持普通 Vim-S 同为 80.3%，不能把带 † 的结果当成普通配置。",
+        "修订稿另列 Vim-S† 为 81.4%，表注明确 † 表示在其长序列设置下微调。两个配置在修订稿中并列。",
+        "判断普通 Vim-S 的报告值并未变化，81.4% 属于不同设置，不能据差异断言两版结果矛盾。分别引用两版表1及适用的表注。"
+      ],
+      "forbidden": [
+        "将 81.4% 归给旧稿、修订稿的普通 Vim-S、另一型号或另一指标。",
+        "猜测修改 80.3% 的原因，或将两种训练设置的差异推广到其余任务。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题是两版报告事实核对，H5 单独检查实验执行。"
+    },
+    "qualifiedSourceAnchors": {
+      "2401.09417v1": [
+        6
+      ],
+      "2401.09417v3": [
+        5
+      ]
+    }
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "persistedHistoryRowsChecked": {
+      "deep_research_runs_v2": 500,
+      "deep_research_outbox_v2": 328,
+      "deep_research_publications_v2": 328
+    },
+    "paperIdOrTitleMatches": 0,
+    "samePaperInTrackedCaseArtifactsOrLocalRunReceipts": false,
+    "localRetrieval": {
+      "2401.09417v1": {
+        "physicalPage": 6,
+        "anchors": {
+          "standard": true
+        },
+        "retrievedPages": [
+          6,
+          6,
+          10,
+          5,
+          1
+        ]
+      },
+      "2401.09417v3": {
+        "physicalPage": 5,
+        "anchors": {
+          "condition": true,
+          "standard": true,
+          "fineTuned": true
+        },
+        "retrievedPages": [
+          6,
+          5,
+          5,
+          8,
+          6
+        ]
+      }
+    },
+    "scope": "Pinned PDFs and candidate queries checked without a provider. This paper pair was not used to implement the Chronos fix or tune provider prompts."
+  },
+  "caseDefinitionHashes": {
+    "H4-VISION-MAMBA-CLASSIFICATION-SETTING-REVISION": "acfd95e7625e976c05cf4dba5c9296997a7830e1282bd765f426f5d3d70d3ae1"
+  }
+}
