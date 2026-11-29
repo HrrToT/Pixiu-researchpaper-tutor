@@ -9,6 +9,7 @@ import json
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
 from services.deep_research.shared_experiment_generation import enabled, build as build_generation, prepare as prepare_generation, _parse
 from services.deep_research.shared_experiment_plan import EXPLICIT_SEMANTICS_MARKER, GROUPS, validate_bound, _object, _array
+from services.deep_research.shared_experiment_protocol_checks import execution_boundaries_enabled
 
 NODE = 'review_experiment_shared'
 MAX_INPUT = 32000
@@ -38,6 +39,17 @@ SECTIONS = (
     ('analysis', ('/analysis', '/data', '/metrics', '/hypothesis', '/estimand'),
      'Check estimand, loss signs/units, main/conditional effects and interaction, paired repeats and actual independent sampling units. Non-significance is not independence. State operational decision thresholds or descriptive limits; no invented measured effects.'),
 )
+EXECUTION_BOUNDARY_REQUIREMENTS = {
+    'data': ('Verify asset identity, implementable prerequisites, and locked nonempty disjoint splits. '
+             'Held-out pose localization may read fixed training references for evaluation only, unless the question forbids it. '
+             'Reject test-driven initialization or updates of training state, tuning and selection.'),
+    'initialization': ('Check encodings, shapes, initial values, parameterization and executable rules or immutable configured '
+                       'implementations. Bind each artifact to its producer. Pending assets need acquisition, checks and stops before '
+                       'use. Missing executable rules or unspecified dependencies remain unresolved.'),
+    'measurement': ('Check quality scope/reference and separate disk, memory and latency under common settings. Count codebooks, '
+                    'indices and raw attributes where used. Reset before the first included allocation; sync at window end. Report '
+                    'exclusions, incomplete windows, and maximum over the included fit windows.'),
+}
 INSTRUCTIONS = '''Audit every target independently, then check whole-plan coherence. A passed check needs a literal
 plan binding to its actual checked section. Attribution and each passed source-fact target need original evidence
 bindings from THAT fact's declared refs. Evidence text must be an exact substring of the named source
@@ -292,6 +304,10 @@ def targets(record):
         for target in result:
             if target['kind'] == 'initialization':
                 target['requirement'] += ' Match each consumed artifact to the step that actually produces it.'
+    if execution_boundaries_enabled(record):
+        for target in result:
+            if target['kind'] in EXECUTION_BOUNDARY_REQUIREMENTS:
+                target['requirement'] = EXECUTION_BOUNDARY_REQUIREMENTS[target['kind']]
     from services.deep_research.design_drafting import synthesis_obligations
     plan = record['state'].get('plan', [])
     investigations = _supporting_investigations(record, plan)
@@ -586,6 +602,12 @@ def build(record, input_data, aliases, *, required_domains=()):
                     'native budgets. One uninterrupted shared training-prep cap; stop before cloning incomplete state. '
                     'Isolated held-out evaluation preparation can have its own cap.'
                 )
+            if execution_boundaries_enabled(record):
+                scoped_requirements = {target['checkId']: target['requirement'] for target in review_targets
+                                       if target['kind'] in EXECUTION_BOUNDARY_REQUIREMENTS}
+                for row in data['sectionChecks']:
+                    if row[0] in scoped_requirements:
+                        row[1] = scoped_requirements[row[0]]
             for row in evidence:
                 if isinstance(row.get('location'), dict):
                     for key in ('sourcePassageStart', 'sourcePassageEnd'):

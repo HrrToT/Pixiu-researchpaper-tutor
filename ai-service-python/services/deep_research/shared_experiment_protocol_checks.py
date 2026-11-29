@@ -4,6 +4,7 @@ from fractions import Fraction
 import re
 
 MARKER = 'sharedExperimentProtocolPrecheckVersion'
+EXECUTION_BOUNDARIES_MARKER = 'sharedExperimentExecutionBoundariesVersion'
 _RECIPE_FIELDS = ('training_loss', 'renderer_convention', 'sh_convention')
 _PIN_FIELDS = ('fit_implementation_pin', 'fit_entrypoint', 'fit_config')
 RECIPE_PARAMETER_NAMES = frozenset(('fit_recipe_state', *_RECIPE_FIELDS, *_PIN_FIELDS))
@@ -73,6 +74,10 @@ def alpha_fixture_requested(record):
 
 def sparse_recipe_requested(record):
     return record.get(MARKER) in (6, 7) and alpha_fixture_requested(record)
+
+
+def execution_boundaries_enabled(record):
+    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] == 1
 
 
 def fit_recipe_requested(record):

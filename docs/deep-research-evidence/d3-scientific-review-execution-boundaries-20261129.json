@@ -1,0 +1,154 @@
+{
+  "case": "D3",
+  "sourceCommit": "242383f136407fd80aedd416951deab860dc7a3c",
+  "runId": "dr_run_925846ca47d859ce9177da0c91e3ba45",
+  "materialSha256": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 11,
+    "maxModelCalls": 18,
+    "tokens": 70847,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 190.0,
+    "cost": null
+  },
+  "automaticRetry": false,
+  "initialReview": {
+    "reached": true,
+    "decision": "stopped_design_failure",
+    "hardIssues": [],
+    "defect": "Initial active spherical-harmonics degree not explicitly assigned"
+  },
+  "revision": {
+    "status": "awaiting_scientific_review",
+    "format": "shared_experiment_replacements_v1",
+    "baseActiveSHDegreeAfterRepair": 3,
+    "strictScopedRepairBranchExercised": false
+  },
+  "revisionReview": {
+    "status": "checked",
+    "valid": true,
+    "complete": false,
+    "passedChecks": 15,
+    "unresolved": [
+      {
+        "checkId": "section_1",
+        "status": "unresolved",
+        "planBindings": [
+          "/data/trainingSplit",
+          "/data/evaluationSplit",
+          "/data/splitPrecheck",
+          "/data/inputs/@scene_asset/preparation",
+          "/data/inputs/@pose_asset/preparation",
+          "/data/inputs/@fit_asset/preparation",
+          "/steps/1/operation/action",
+          "/steps/2/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E6",
+            "field": "quote"
+          }
+        ],
+        "reason": "拆分、资产核验和失败停止条件具体，但测试相机依赖测试图像配准，违反测试数据不参与初始化或准备的要求；工具及资产也尚未获取验证。"
+      },
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/data/inputs/@fit_asset/preparation",
+          "/data/inputs/@pose_asset/preparation",
+          "/steps/1/operation/action",
+          "/steps/1/operation/parameters/1/value",
+          "/steps/1/operation/parameters/3/value",
+          "/states/@recipe/representation",
+          "/states/@base/representation"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "before"
+          }
+        ],
+        "reason": "模型形状和主要参数化有明确规定，但实现和姿态工具尚未取得；渲染器的可见性、支持范围和裁剪等细节未固定到可验证版本，尚不能保证配方可复现。"
+      },
+      {
+        "checkId": "section_6",
+        "status": "unresolved",
+        "planBindings": [
+          "/metrics/@psnr/procedure",
+          "/steps/10/operation/action",
+          "/steps/3/operation/action",
+          "/steps/9/operation/action",
+          "/states/@base_mem/representation",
+          "/states/@arm_mem/representation"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E6",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "after"
+          }
+        ],
+        "reason": "留出图像 PSNR 和内存峰值窗口、同步及失败标记有定义；但基线窗口称从拟合前初始化开始，却在基线拟合步骤才重置峰值，无法确认覆盖此前初始化。存储和延迟未作为指标，符合质量子问题范围。"
+      }
+    ],
+    "scientificApproval": false
+  },
+  "offlineRubricReplay": {
+    "changedCriteria": [
+      "section_1",
+      "section_2",
+      "section_6"
+    ],
+    "heldOutLocalizationSeparatedFromTraining": true,
+    "priorCandidateAndEvidenceUnchanged": true,
+    "oldReviewPacketBytes": [
+      14812,
+      31457,
+      30729
+    ],
+    "revisionReviewPacketBytes": [
+      14812,
+      31695,
+      30729
+    ],
+    "initialReviewPacketBytes": [
+      14812,
+      31964,
+      31995
+    ],
+    "generationInputBytes": 31994,
+    "focusedTestsPassed": 285,
+    "providerCalls": 0,
+    "newScientificVerdict": false
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-scoped-strict-repair-20261129/run.json": "44a214a0e940edfbc29f46fbe85d8b94ad708c4830808c4bccc41d8e14786a98",
+    "tmp/openai-original-d3-scoped-strict-repair-20261129/result.json": "4f83071c6e361bf80ac2f5db1c1c096f8b250d44a060f82ddc783b0106ed4781",
+    "tmp/openai-original-d3-scoped-strict-repair-20261129/calls.json": "bd223649b9cf2f4a7ccdec47c7cb0e5bc6a5d9dfbe361a064147783fe926fc87",
+    "tmp/openai-original-d3-scoped-strict-repair-20261129/provider.jsonl": "13dd28141d33a272a7c9f436c323a7540d71ba7b386968a8e4822e499b0fbcd5",
+    "tmp/openai-original-d3-scoped-strict-repair-20261129/intent.json": "a90a2a1a50f90047d4d46c8f249ac7d219e44b94f03311dbce1bc3313b53f66a",
+    "tmp/d3-execution-boundaries-final-focus-junit-20261129.xml": "9c66b63c05b731cddb70ec2c0493ffd7f283222d5ace17809c991a26e1b5c8c4",
+    "tmp/replay-d3-execution-boundaries-20261129.py": "95a57984a6c09ce69c42fb5f91b1182559c2cf2db4f9de51a6c7d8acb56c27a0"
+  },
+  "boundary": "The fixed D3 development run reached scientific review and re-review. The software replay shows the actual graph isolates evaluation pose work, and that unmet renderer and memory requirements are still checked. The updated rubric has no new scientific judgment yet."
+}

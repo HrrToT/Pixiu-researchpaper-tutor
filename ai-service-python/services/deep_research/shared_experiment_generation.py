@@ -531,6 +531,11 @@ def instructions(record, *, required_domains=()):
                 'Each references one cumulative native wall-clock cap and stop rule without reset. Use null if unbudgeted.',
                 clock_rule,
             )
+        if version == 8 and fit_protocol.execution_boundaries_enabled(record):
+            prompt = prompt.replace(
+                'Define memory windows and counters; failed peaks are incomplete.',
+                'Reset before included allocations; sync and mark failed peaks.',
+            )
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS

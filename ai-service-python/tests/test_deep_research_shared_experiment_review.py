@@ -1320,6 +1320,23 @@ def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_
     assert protocol.ALPHA_FIXTURE_GUIDANCE in instructions(numeric)
 
 
+def test_evaluation_localization_and_peak_windows_have_separate_review_requirements():
+    from services.deep_research.shared_experiment_protocol_checks import EXECUTION_BOUNDARIES_MARKER
+    from services.deep_research.shared_experiment_review import targets
+
+    record, _, _ = ready()
+    previous = {row['kind']: row for row in targets(record)}
+    current = {row['kind']: row for row in targets({**record, EXECUTION_BOUNDARIES_MARKER: 1})}
+    assert 'Test observations cannot initialize' in previous['data']['requirement']
+    assert 'fixed training references for evaluation only' in current['data']['requirement']
+    assert 'updates of training state, tuning and selection' in current['data']['requirement']
+    assert 'Missing executable rules' in current['initialization']['requirement']
+    assert 'reset before the first included allocation' in current['measurement']['requirement'].lower()
+    assert all(previous[key]['pathPrefixes'] == current[key]['pathPrefixes'] for key in previous)
+    assert all(previous[key] == current[key] for key in previous
+               if key not in ('data', 'initialization', 'measurement'))
+
+
 def test_densification_recipe_requirement_is_frozen_and_reaches_local_review():
     from services.deep_research.design_drafting import synthesis_obligations
     from services.deep_research.shared_experiment_protocol_checks import MARKER, fit_recipe_requested
