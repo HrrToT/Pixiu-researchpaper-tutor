@@ -751,6 +751,10 @@ def test_new_evaluation_guidance_requires_ready_tools_and_fixed_references():
     assert 'create only fixed held-out states' in separate
     assert 'fit must never read evaluation states' in separate
     assert 'Create training states in separate prepare steps' not in prompt
+    isolated = instructions({**current, 'sharedExperimentSplitPreparationVersion': 2})
+    assert 'initialization, clone and fit may not' in isolated
+    assert 'use its same budgetId on each prepare step' in isolated
+    assert 'use its same budgetId on each prepare step' not in separate
 
 
 def test_latest_design_requires_nonempty_splits_and_explicit_tensor_layout():
