@@ -1,0 +1,99 @@
+{
+  "intent": {
+    "sourceCommit": "993e9f6dad854187cb4a579ded7a5fe24fe3d93d",
+    "firstRunId": "dr_run_8bad456773f355719670378c1b648ae0",
+    "originalRunSha256": "394e1d3ebe22acb35589c53a377bb3a9034057972bffe3744b401c64ffd00e4e",
+    "inputBytes": 34141,
+    "inputDigest": "1d0a64bd8242822a8128978cc2e85ca79007e691c27ee2a2e30b8a658d9767f4",
+    "bindingDigest": "cabdc3a1dc396cc922e361a9b47e591e0fc952a8b72d4d0f40cba2e03f3afa5d",
+    "carriedTokens": 73764,
+    "carriedSeconds": 208,
+    "originalProviderRequests": 14,
+    "maxNewProviderRequests": 2,
+    "maxNewGenerationRequests": 1,
+    "scopedChecks": [
+      "section_0",
+      "section_1",
+      "section_2",
+      "section_3",
+      "section_4",
+      "section_5",
+      "section_6",
+      "section_7"
+    ],
+    "independentCredit": 0,
+    "productionWrites": 0,
+    "automaticRetry": false
+  },
+  "outcome": "development_review_incomplete",
+  "firstOutcomeUnchanged": "inconclusive",
+  "independentAcceptance": false,
+  "checksByStatus": {
+    "failed": 1,
+    "passed": 6,
+    "unresolved": 1
+  },
+  "unresolvedChecks": [
+    {
+      "checkId": "section_1",
+      "status": "unresolved",
+      "planBindings": [
+        "/data/inputs/0/preparation",
+        "/data/trainingSplit",
+        "/data/evaluationSplit",
+        "/data/splitPrecheck",
+        "/steps/0/operation/action",
+        "/steps/1/operation/action",
+        "/steps/12/operation/action"
+      ],
+      "evidenceBindings": [
+        {
+          "evidenceId": "E12",
+          "field": "quote"
+        }
+      ],
+      "reason": "获取、计数、哈希和失败停止均有规定，测试集不用于训练或选择；但要求任何跨划分原始图像重复即停止，未提供当前资产证明或可行的预检结果。若官方数据含此类重复，实验将无法进入拟合。"
+    },
+    {
+      "checkId": "section_5",
+      "status": "failed",
+      "planBindings": [
+        "/budgets/0/cap",
+        "/budgets/0/stopRule",
+        "/budgets/1/cap",
+        "/budgets/2/cap",
+        "/budgets/3/cap",
+        "/steps/3/operation/action",
+        "/steps/4/operation/action",
+        "/steps/5/operation/action",
+        "/steps/6/operation/action",
+        "/steps/7/operation/action"
+      ],
+      "evidenceBindings": [
+        {
+          "evidenceId": "E4",
+          "field": "after"
+        },
+        {
+          "evidenceId": "E9",
+          "field": "quote"
+        }
+      ],
+      "reason": "两条后半段各2000步且调度明确，但墙钟停止规则仅覆盖准备和拟合，未明确在freeze期间达到上限时立即中断；克隆条件又要求共享准备完整且在上限内。连续计时与freeze耗尽时的停止规则不一致。"
+    }
+  ],
+  "coherent": false,
+  "generationRequests": 1,
+  "inputCountRequests": 1,
+  "additionalProviderTokens": 10762,
+  "cumulativeProviderTokens": 84526,
+  "activeSeconds": 21.73,
+  "bindingErrors": [],
+  "rawSha256": {
+    "intent.json": "d897337f2ca7a44cbe7a9e4790f385d3bcec57717c3ae751eb659d896084f5cd",
+    "result.json": "7e2ff1b39934e66208430931881efffaba67fd2f78cf5b4effcb5e7163060b38",
+    "provider-result.json": "e009350309c74a8580c758774c14eaebbfcd2c058472dd67119e6aecba936ad4",
+    "calls.json": "d445ea0c82acf9bb671e250e7ba655d43d6060902700e11fa8f83458ba68e93b",
+    "transport.json": "59fc46a9460d8dd7a6193c5a71665f262f56a643bcbee8c4f4662f9f92d4c161"
+  }
+}
