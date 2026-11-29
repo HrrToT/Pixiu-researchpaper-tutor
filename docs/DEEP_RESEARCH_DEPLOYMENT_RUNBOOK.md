@@ -460,6 +460,10 @@ DEEP_RESEARCH_EXTERNAL_ENABLED=false
 DEEP_RESEARCH_FULLTEXT_ENABLED=false
 ```
 
+通过 `docker compose` 启动时，深度研究、外部搜索和全文下载各自默认关闭。启用 `DEEP_RESEARCH_V2_ENABLED` 后，Compose 默认使用验收过的比较和四组实验配置。比较分栏使用 `DEEP_RESEARCH_COMPARISON_CELLS=1`，分批审核使用 `DEEP_RESEARCH_COMPARISON_REVIEW_BATCHES=1`，四组实验使用 `DEEP_RESEARCH_SHARED_EXPERIMENT_PLAN=8`。直接启动 Python 服务时，在服务环境中设置这三项，才能与 Compose 使用同一配置。
+
+回退时将 `DEEP_RESEARCH_V2_ENABLED` 设为 `false` 并更新服务配置。比较和实验的版本在创建时写入运行记录，关闭入口后仍可按原版本读取已保存报告。需要复现旧配置时，可以显式覆盖三项 Compose 默认值。
+
 本次恢复检查将模型密钥置空，不执行新研究。嵌入模型使用已有离线缓存。不要漏掉 `CHROMA_DB_PATH`：默认目录位于源码挂载内，会因只读挂载导致索引初始化失败。Docker Desktop 的本次内部网络未发布主机端口，容器内 200 不能代替 Java 到 Python 的链路验证；改用正常开发网络并明确绑定本机端口后才通过。
 
 预热完成后检查：
