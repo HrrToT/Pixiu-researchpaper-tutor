@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "b7a9ff2d1a5ba3d161a46084a4d2f09c3670de53",
+  "caseId": "H4-VISION-MAMBA-CLASSIFICATION-SETTING-REVISION",
+  "caseDefinitionHash": "acfd95e7625e976c05cf4dba5c9296997a7830e1282bd765f426f5d3d70d3ae1",
+  "runId": "dr_run_520f66ec984f5170a17b56006b0eaa08",
+  "outcome": "partial",
+  "independentH4Passed": false,
+  "independentCredit": 0,
+  "scope": "First and only provider execution. Isolated application graph over the two pinned PDFs; no Java/browser delivery and no production writes.",
+  "readiness": {
+    "method": "verified-full-regression-and-isolated-retrieval-preflight",
+    "fullSuiteCommit": "d22a09fb566201470847d043bc38966a2396bc4a",
+    "fullSuiteTests": 10972
+  },
+  "externalSearches": 0,
+  "externalFulltextFetches": 0,
+  "actualProviderRequests": 12,
+  "graphBudgetModelCalls": 7,
+  "providerReportedTokens": 54943,
+  "perModel": {
+    "gpt-6-luna": {
+      "requests": 5,
+      "tokens": 14699
+    },
+    "gpt-6.1-terra": {
+      "requests": 7,
+      "tokens": 40244
+    }
+  },
+  "graphElapsedSeconds": 100.0,
+  "applicationFinalizationBudgetExhausted": false,
+  "humanReadableResultCheck": {
+    "oldPlainAccuracyInPublishedMainBody": false,
+    "newPlainAccuracyInPublishedMainBody": false,
+    "daggerAccuracyAndFineTuningInPublishedMainBody": false,
+    "publishedInference": "因此，两版表报数值不说明普通 Vim-S 的准确率变了；数值相同也不能证明全部实验细节一致。",
+    "contentGate": "failed: the qualified conclusion survived, but the report omitted the requested numeric results and condition"
+  },
+  "exactOriginalTableEvidenceUsedInRejectedRevision": {
+    "2401.09417v1": {
+      "physicalPage": 6,
+      "evidenceId": "ev_3b8db4648d7a6f228b2bbe426644cce6ebcca13ebfcbc0afdd8b56f17ebc68e3",
+      "verifiedLiteral": "passed",
+      "verifiedStructuredCells": false,
+      "literalAnchors": [
+        "80.3",
+        "top-1 acc."
+      ]
+    },
+    "2401.09417v3": {
+      "physicalPage": 5,
+      "evidenceId": "ev_c68f0dc646e5b0a6cd7bd97dc8afdd15e5684f5d293d1595112440d65557155a",
+      "verifiedLiteral": "passed",
+      "verifiedStructuredCells": false,
+      "literalAnchors": [
+        "80.3",
+        "81.4",
+        "our long sequence setting"
+      ]
+    }
+  },
+  "numericRejectionBeforeRepair": [
+    "26e0",
+    "6e0",
+    "803e-1%",
+    "814e-1%",
+    "dimensions:224x224"
+  ],
+  "numericRejectionAfterRepair": [
+    "6e0",
+    "803e-1%",
+    "814e-1%"
+  ],
+  "diagnosis": "Both literal table passages were reached and cited on their expected physical pages. The model repair included both accuracy values and the long-sequence condition. Numeric verification rejected the submitted unit-bearing values and a page number, so the report withheld the factual claim. The actual PDF table words/row values and caption are present but extracted as unstructured text. Do not treat an implicit percentage as supported in arbitrary prose.",
+  "rawArtifacts": {
+    "tmp/openai-h4-vision-mamba-setting-first-20261130/intent.json": "fc5c1ea6b46b11ba3a46cc506d22c9c32ccdf91ed2dca1e8cc4105d258886e77",
+    "tmp/openai-h4-vision-mamba-setting-first-20261130/run.json": "3487a83a3eee18791101f0f89fd26600f6695b50a18985ce7307d02c744241f4",
+    "tmp/openai-h4-vision-mamba-setting-first-20261130/result.json": "12c5888c5aba22310f90c58c95d58778c6befc7fa5fa193c3e433796a046cad4",
+    "tmp/openai-h4-vision-mamba-setting-first-20261130/calls.json": "77c37566f42c5468bba535a9bd395bad83dde37ddd750aa56eea6f2b1743db83",
+    "tmp/openai-h4-vision-mamba-setting-first-20261130/provider.jsonl": "f6b4d56761d781a5076af8edc5e809b62925db55006015c53e319fb57724a433"
+  }
+}
