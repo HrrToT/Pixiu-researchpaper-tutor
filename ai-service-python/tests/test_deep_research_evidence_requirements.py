@@ -299,3 +299,41 @@ def test_comparison_preserves_measurements_and_joint_scope_when_plan_merges_them
     assert per_paper['obligationId'] == ('dedicated' if mode == 'already_owned' else 'per_paper_result')
     assert per_paper['completionCriteria'] == [
         {'criterionId': 'human_aspect_1', 'requirement': measurement, 'responseType': 'identification'}]
+
+
+@pytest.mark.parametrize('mode', ['recover', 'legacy', 'already_owned'])
+def test_literal_speed_quality_results_survive_grounding_of_a_merged_comparison(mode):
+    from copy import deepcopy
+
+    axis = '渲染速度和画质'
+    joint = '指出能否直接比较，不要拼出跨条件百分比'
+    question = f'比较两篇论文在表示存储、{axis}上的取舍。必须区分各自论文的实验，{joint}。500字以内。'
+    facts = {'criterionId': 'facts', 'requirement': 'Summarize each paper’s speed and image-quality results with their conditions.',
+             'responseType': 'identification'}
+    boundary = {'criterionId': 'scope', 'requirement': 'State which reported results support direct comparison.',
+                'responseType': 'limitation'}
+    merged = {'obligationId': 'mixed', 'question': 'Report the measured results and when they can be compared.',
+        'requestExcerpt': f'{axis}上的取舍。必须区分各自论文的实验，指出能否直接比较',
+        'purpose': 'answer_requirement', 'requiredSources': ['left', 'right'],
+        'comparisonRole': {'kind': 'joint', 'label': 'Comparability', 'requestExcerpt': joint},
+        'completionCriteria': [facts, boundary]}
+    rows = [merged]
+    if mode == 'already_owned':
+        rows.append({**merged, 'obligationId': 'facts', 'requestExcerpt': axis+'上的取舍',
+            'comparisonRole': {'kind': 'per_paper', 'label': axis, 'requestExcerpt': axis},
+            'completionCriteria': [facts]})
+    original = [{'obligations': rows}]
+    before = deepcopy(original)
+    result, changes = normalize_generated_requirements(original, question, literal_questions=True,
+        literal_imperatives=True, comparison_roles=True, joint_comparison_requests=True,
+        per_paper_comparison_requests=True, complete_comparison_clauses=True,
+        retain_joint_paperwise_metrics=mode != 'legacy')
+    assert original == before
+    assert result[0]['obligations'][0]['question'] == joint
+    assert len(result[0]['obligations']) == (1 if mode == 'legacy' else 2)
+    assert any(x['change'] == 'retained_joint_paperwise_metrics' for x in changes) == (mode == 'recover')
+    if mode != 'legacy':
+        recovered = result[0]['obligations'][1]
+        assert recovered['comparisonRole']['requestExcerpt'] == axis
+        assert recovered['completionCriteria'] == [facts]
+        assert recovered['requiredSources'] == ['left', 'right']

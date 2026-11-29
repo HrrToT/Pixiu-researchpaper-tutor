@@ -53,6 +53,11 @@ _PER_SOURCE_RESULT = re.compile(
     r'^(?:(?:并且?|同时|还要|请)\s*)?(?:各自?|分别)\s*(?:引用|列出|提供|给出|报告|选取)\s*'
     r'(?:一|1)\s*(?:条|项|个|组).{0,75}(?:定量结果|原文结果|测量结果|评测结果|数值)')
 _JOINT_RESULT = re.compile(r'比较|对比|对照|共同|排名|排序|可比')
+_METRIC_AXIS = re.compile(r'(?P<axis>(?:表示存储|存储|模型大小|渲染速度|帧率|画质|图像质量)'
+    r'(?:(?:、|和|与|及|以及)(?:表示存储|存储|模型大小|渲染速度|帧率|画质|图像质量))*)'
+    r'(?:上的(?:取舍|差异)|的(?:取舍|差异|结果))?')
+_PAPERWISE_FACTS = re.compile(r'分别|各自|逐篇|\beach\s+(?:paper|study)\b|\bper[- ]paper\b', re.I)
+_DIRECT_COMPARABILITY = re.compile(r'(?:能否|是否)(?:可)?直接比较|\bdirectly comparable\b', re.I)
 
 
 def _outside_examples(text):
@@ -171,7 +176,54 @@ def _split_measurements_from_joint_results(plan, question, human):
     return changes
 
 
-def normalize_generated_requirements(plan, question, *, literal_questions=False,literal_imperatives=False,atomic_dimensions=False,compound_questions=False,comparison_roles=False,joint_comparison_requests=False,per_paper_comparison_requests=False,complete_comparison_clauses=False,correct_per_paper_results=False,split_joined_per_paper_results=False):
+def _retain_metric_facts_from_joint(plan, question, human):
+    """Rescue paper-wise metrics before grounding replaces a joint criterion list."""
+    from services.deep_research.comparison_intent import validate_role
+
+    obligations = [row for item in plan for row in item['obligations']]
+    roles = [(row, validate_role(row, question)) for row in obligations]
+    axes = {role['requestExcerpt'] for _, role in roles if role['kind'] == 'per_paper'}
+    identities = {row['obligationId'] for row in obligations}
+    changes = []
+    for item in plan:
+        for row in list(item['obligations']):
+            role = validate_role(row, question)
+            anchor = role['requestExcerpt']
+            excerpt = row.get('requestExcerpt', '')
+            if (role['kind'] != 'joint' or not _DIRECT_COMPARABILITY.search(anchor)
+                    or len(set(row.get('requiredSources', ()))) < 2):
+                continue
+            first, *rest = _question_parts(excerpt)
+            match = _METRIC_AXIS.fullmatch(first)
+            if (not match or not rest or not any(rest_part and rest_part in anchor for rest_part in rest)
+                    or not any(excerpt in layer and anchor in layer[layer.index(excerpt) + len(first):]
+                               for layer in human)):
+                continue
+            axis = match['axis']
+            # Only an explicitly generated paper-wise result criterion may be
+            # preserved. Never derive conditions or results from the metric name.
+            original = row.get('completionCriteria', [])
+            facts = [entry for entry in original if entry['responseType'] in {'identification', 'explanation'}
+                     and _PAPERWISE_FACTS.search(entry['requirement'])
+                     and not _DIRECT_COMPARABILITY.search(entry['requirement'])]
+            if not facts or len(facts) == len(original) or any(axis in other or other in axis for other in axes):
+                continue
+            oid = row['obligationId'] + '_per_paper'
+            if len(oid) > 128 or oid in identities:
+                continue
+            row['completionCriteria'] = [entry for entry in original if entry not in facts]
+            item['obligations'].append({**deepcopy(row), 'obligationId': oid,
+                'question': ' '.join(entry['requirement'] for entry in facts), 'requestExcerpt': first,
+                'comparisonRole': {'kind': 'per_paper', 'label': axis, 'requestExcerpt': axis},
+                'completionCriteria': facts})
+            axes.add(axis)
+            identities.add(oid)
+            changes.append({'obligationId': oid, 'change': 'retained_joint_paperwise_metrics',
+                            'jointObligationId': row['obligationId']})
+    return changes
+
+
+def normalize_generated_requirements(plan, question, *, literal_questions=False,literal_imperatives=False,atomic_dimensions=False,compound_questions=False,comparison_roles=False,joint_comparison_requests=False,per_paper_comparison_requests=False,complete_comparison_clauses=False,correct_per_paper_results=False,split_joined_per_paper_results=False,retain_joint_paperwise_metrics=False):
     """Change only the initial AI plan, never a saved human plan edit.
 
     Separate literal human questions when one generated criterion merged them.
@@ -183,6 +235,9 @@ def normalize_generated_requirements(plan, question, *, literal_questions=False,
     result, changes = deepcopy(plan), []
     if comparison_roles and split_joined_per_paper_results:
         changes.extend(_split_measurements_from_joint_results(
+            result, question, getattr(question, 'point_instruction_layers', None) or human))
+    if comparison_roles and retain_joint_paperwise_metrics:
+        changes.extend(_retain_metric_facts_from_joint(
             result, question, getattr(question, 'point_instruction_layers', None) or human))
     comparison_obligations = [row for item in result for row in item['obligations']] if (
         joint_comparison_requests or per_paper_comparison_requests) else []
