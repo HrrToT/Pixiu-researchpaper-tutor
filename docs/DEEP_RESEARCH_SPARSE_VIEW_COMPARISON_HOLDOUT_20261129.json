@@ -101,11 +101,13 @@
     "holdoutRule": "原 H2 首次结果保留。新题首轮前禁止用此题调参，首轮结果失败不能经重试获得独立通过。"
   },
   "caseDefinitionHashes": {
-    "H2-SPARSE-VIEW-DEPTH-PRIORS": "8c5e580f3502da6040217f015be268e3de3956ccff5c1812bdebe71936852222"
+    "H2-SPARSE-VIEW-DEPTH-PRIORS": "b37e307d97be7f8cf583b021337b5986c07fb1f2b23b96ec8c6257412cdffc09"
   },
   "preflight": {
     "repositoryAndRunArtifacts": "Exact identifiers, full names and hashes checked against docs/scripts and temporary JSON/Markdown; the survey and ODGS reading extracts have incidental citations, with no full-paper input or prior run found in this scan.",
     "sqliteSnapshot": "Read-only check of the 365-run, 9226-call snapshot with latest run updated 2026-11-12T07:49:23Z; no exact ID, full title or PDF-hash matches.",
+    "readOnlyOriginalStore": "Original stopped service volume: 500 run payloads and 13783 returned call payloads; no exact arXiv identifier, full title or PDF-hash matches.",
+    "definitionDigestCorrection": "Before any execution, replaced the case-only digest with the application seal over the same question, criteria, budget and paper hashes.",
     "limitations": "These checks cover the named artifacts and snapshot, not every historical cache or manual read. Recheck the active deployment before first execution.",
     "providerExecutions": 0
   }
