@@ -1025,6 +1025,40 @@ def test_operation_parameter_list_resolves_to_exact_named_setting_values():
             _resolved_plan_bindings([path], proposal, False, operation_parameters=True)
 
 
+def test_structured_design_review_resolves_factor_operations_and_metric_states():
+    from services.deep_research.shared_experiment_review import _binding_findings, _resolved_plan_bindings
+
+    operation = '/factors/0/onOperation'
+    metric_states = '/metrics/0/stateIds'
+    proposal = {
+        'factors': [{'onOperation': {'action': 'Mask inputs', 'parameters': [
+            {'name': 'width', 'type': 'number', 'value': 16},
+        ]}}],
+        'metrics': [{'stateIds': ['test'], 'procedure': 'Evaluate clean test images'}],
+        'states': [{'id': 'test'}],
+    }
+    options = {'state_arrays': True, 'structured_design_bindings': True}
+    with pytest.raises(ValueError, match='scalar'):
+        _resolved_plan_bindings([operation], proposal, False)
+    assert _resolved_plan_bindings([operation], proposal, False, **options) == [
+        {'path': operation + '/action', 'text': 'Mask inputs'},
+        {'path': operation + '/parameters/0/value', 'text': '16'},
+    ]
+    check = {'checkId': 'metric', 'status': 'passed', 'planBindings': [metric_states], 'evidenceBindings': []}
+    verdict = {'checks': [check], 'issues': []}
+    targets = {'metric': {'kind': 'section', 'pathPrefixes': ['/metrics']}}
+    assert _binding_findings(verdict, proposal, targets, {}, {'metric': set()},
+                             references=True, **options)[0] == ['missing_target_binding']
+    check['planBindings'].append('/metrics/0/procedure')
+    assert not _binding_findings(verdict, proposal, targets, {}, {'metric': set()},
+                                 references=True, **options)[0]
+    proposal['metrics'][0]['stateIds'] = ['unknown']
+    with pytest.raises(ValueError, match='declared states'):
+        _resolved_plan_bindings([metric_states], proposal, False, **options)
+    with pytest.raises((KeyError, ValueError)):
+        _resolved_plan_bindings(['/factors/0'], proposal, False, **options)
+
+
 def test_state_source_binding_accepts_exact_provenance_without_counting_as_design():
     from services.deep_research.shared_experiment_review import _binding_findings, _resolved_plan_bindings
 

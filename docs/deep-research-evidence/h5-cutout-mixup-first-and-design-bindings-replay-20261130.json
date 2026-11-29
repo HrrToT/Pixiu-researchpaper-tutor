@@ -1,0 +1,116 @@
+{
+  "caseId": "H5-CUTOUT-MIXUP-FACTORIAL",
+  "runId": "dr_run_30be207c602b55888f1082620bae5e30",
+  "sourceCommit": "ea75e2042bed94351b216f3eb990dd83bc16fcfe",
+  "caseDefinitionHash": "120d0ab7c98187e5ff24a9f5caf4fee9afbe187c2b293190d5996eb2a5d56ac6",
+  "firstSubmissionCount": 1,
+  "status": "completed",
+  "outcome": "inconclusive",
+  "usage": {
+    "providerRequests": 8,
+    "generationRequests": 8,
+    "models": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 3
+    },
+    "providerReportedTokens": 43370,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360,
+      "reserveModelCalls": 5,
+      "reserveTokens": 50000,
+      "maxExternalSearches": 6,
+      "maxFulltextFetches": 6,
+      "finalizationBudgetVersion": 1,
+      "releasedReserveTokens": 0,
+      "explorationAllocationVersion": 1,
+      "modelCalls": 5,
+      "tokens": 43370,
+      "normalTokens": 17420,
+      "elapsedSeconds": 119.0,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "reservedModelCalls": 3,
+      "exhausted": "",
+      "profile": "standard",
+      "elapsedMeasurement": "wall_clock"
+    }
+  },
+  "reviewStatus": "invalid_response",
+  "modelReturnedBatchVerdicts": [
+    {
+      "count": 9,
+      "reportedPassed": 9
+    },
+    {
+      "count": 8,
+      "reportedPassed": 8
+    }
+  ],
+  "checkpointBudgetModelVerdict": {
+    "checkId": "section_5",
+    "status": "passed",
+    "planBindings": [
+      "/budgets/@prepbudget/cap",
+      "/budgets/@prepbudget/stopRule",
+      "/budgets/@trainbudget/cap",
+      "/budgets/@trainbudget/groups",
+      "/budgets/@trainbudget/matching",
+      "/budgets/@trainbudget/stopRule",
+      "/steps/@assets/budgetId",
+      "/steps/@splits/budgetId",
+      "/steps/@init/budgetId",
+      "/steps/@init/operation",
+      "/steps/@clone/reads",
+      "/steps/@fit/operation",
+      "/steps/@fit/budgetId"
+    ],
+    "evidenceBindings": [
+      {
+        "evidenceId": "E3",
+        "field": "quote"
+      },
+      {
+        "evidenceId": "E1",
+        "field": "quote"
+      }
+    ],
+    "reason": "四臂每种子均为19600步，优化器及50 epoch学习率方案明确且区别于原文。共享准备计时覆盖最终初始化，到期中止当前步骤；仅截止前完整写入并验证的状态可供克隆。"
+  },
+  "rawArtifactHashes": {
+    "run.json": "4c866d13c6f6842a1757bf37d8b0a092c6e4c1ab6f1f37541a54739bf6d72bcc",
+    "result.json": "b42ca00482cf99d3c391be33653b4f026e1af6ddf17f4330afc14534156cc128",
+    "intent.json": "f4b92f0e7c3cdc4ae63e3bfe8aff5081f0123505e09231d04cb7aec05df0ff7f",
+    "transport.json": "46f128232da65df9a7de599bed8906d0f2913bef171cc71c2bf99bdfbd559cd3",
+    "provider.jsonl": "838659cef0672c9c041880ddf8d3f727af70d5508aab1ca78e7dd7922eb134a4",
+    "calls.json": "7ee8ab22552e8fde0248a9b86c874e307d5d3367dd70deedfaacd4604b260839"
+  },
+  "developedReplay": {
+    "runId": "dr_run_30be207c602b55888f1082620bae5e30",
+    "rawRunSha256": "4c866d13c6f6842a1757bf37d8b0a092c6e4c1ab6f1f37541a54739bf6d72bcc",
+    "recordedFirstOutcome": "inconclusive",
+    "priorContract": {
+      "replayedBatches": 2,
+      "status": "invalid_response",
+      "stoppedAfterInvalidBatch": 1
+    },
+    "newContract": {
+      "validHistoricalBatches": 2,
+      "nextUnexecutedChecks": [
+        "requirement_0_0",
+        "requirement_0_1",
+        "requirement_0_2",
+        "requirement_0_3"
+      ],
+      "packetCountReached": 3
+    },
+    "newProviderCalls": 0,
+    "released": false,
+    "independentAcceptance": false,
+    "boundary": "Only the two settled fact and design batches were replayed; requirements and whole-answer review were not executed."
+  },
+  "independentAcceptance": false,
+  "trainingExecuted": false,
+  "productionWrites": 0
+}
