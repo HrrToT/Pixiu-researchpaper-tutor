@@ -123,6 +123,16 @@ def verified_metric_tables(page, text, *, include_preceding_captions=False):
                                  for value in (' '.join(heading), *plain_rows)]}
         packet = verify_table_columns(section, runs, mixed=True)
         caption = _physical_table_caption(section, runs, row_groups=True)
+        if packet and not caption and directions:
+            # Centered tables can be narrower than their caption. Accept a
+            # unique physically drawn first line only if it crosses the table
+            # and exactly matches the extracted caption at its bound baseline.
+            baseline = [line for line in physical_lines if abs(line[0]['y'] - caption_y) <= 1.5]
+            tokens = _tokens(baseline[0]) if len(baseline) == 1 else []
+            printed = ' '.join(token['text'] for token in tokens)
+            if (any(left <= token['x'] <= right for token in tokens)
+                    and compact(printed) == compact(caption_line)):
+                caption = {'number': number, 'text': printed}
         if (not packet or len(packet['rows']) < 2 or not caption or caption['number'] != number
                 or not compact(caption['text']).startswith(compact(caption_line))):
             continue

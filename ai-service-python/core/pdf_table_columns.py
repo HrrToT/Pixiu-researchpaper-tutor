@@ -194,10 +194,18 @@ def _mixed_header_groups(section,inside,metrics,names):
     for row in section.get('tableRows',[]):
         cells.extend(c['text'] for c in row if c['text'].strip())
         if any(compact(n).casefold() in compact(' '.join(c['text'] for c in row)).casefold() for n in names):break
+    resolution_labels = re.compile(r'\d{2,5}×\d{2,5}Resolution', re.I)
+    printed_resolutions = [match.casefold() for cell in cells
+                           for match in resolution_labels.findall(compact(cell))]
+
     def label(tokens):
         value=' '.join(t['text'] for t in tokens);key=compact(value).casefold()
         exact=[c for c in cells if compact(c).casefold()==key]
         if exact:return exact[0]
+        # A flattened text header may contain several printed resolution labels
+        # in a single cell. Geometry still assigns each label to exactly one span.
+        if resolution_labels.fullmatch(key) and printed_resolutions.count(key) == 1:
+            return value
         clipped=[c for c in cells if len(compact(c))>=8 and
                  (key.startswith(compact(c).casefold()) or key.endswith(compact(c).casefold()))]
         return value if len(clipped)==1 else None
@@ -214,7 +222,9 @@ def _mixed_header_groups(section,inside,metrics,names):
     for run in inside:
         if not 1<header_y-run['y']<50:continue
         for token in run.get('tokens') or [run]:
-            if metrics[0]['x']-2<=token['x']<=right and re.search(r'[A-Za-z0-9]',token['text']):
+            if metrics[0]['x']-2<=token['x']<=right and (
+                    re.search(r'[A-Za-z0-9]',token['text'])
+                    or printed_resolutions and token['text'] == '×'):
                 bands.append({**token,'y':run['y']})
     if bands and max(t['y'] for t in bands)-min(t['y'] for t in bands)>1:return None
     for start,end,repeated in spans:

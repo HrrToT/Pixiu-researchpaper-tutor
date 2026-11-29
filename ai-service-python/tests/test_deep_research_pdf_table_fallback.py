@@ -47,6 +47,36 @@ def test_directional_pdf_headers_retain_original_rows_and_remain_searchable():
     assert _include_metric_tables([], [revised], 'PSNR', {'PSNR'}, 2, marked_headers=True) == [revised]
 
 
+def test_split_resolution_groups_and_wider_caption_preserve_physical_column_identity(monkeypatch):
+    labels = [['503', '×', '381', 'Resolution'], ['1006', '×', '762', 'Resolution']]
+    columns = [170, 196, 222, 248, 280, 306, 332, 358]
+    metrics = ['FPS', 'PSNR', 'SSIM', 'LPIPS'] * 2
+    base_values = ['10', '20', '0.6', '0.4', '12', '21', '0.5', '0.5']
+    own_values = ['18', '25', '0.7', '0.3', '16', '24', '0.6', '0.4']
+    runs = [
+        *[draw(token, x, 54) for tokens, start in zip(labels, (174, 284), strict=True)
+          for token, x in zip(tokens, range(start, start + 48, 12), strict=True)],
+        *[draw(metric, x, 61) for metric, x in zip(metrics, columns, strict=True)],
+        draw('Base', 132, 69),
+        *[draw(value, x, 69) for value, x in zip(base_values, columns, strict=True)],
+        draw('Ours', 132, 76),
+        *[draw(value, x, 76) for value, x in zip(own_values, columns, strict=True)],
+        draw('Table 1.', 55, 94), draw('Resolution comparison.', 155, 94),
+    ]
+    monkeypatch.setattr('core.pdf_repeated_metric_tables.drawing_runs', lambda _: runs)
+    monkeypatch.setattr('core.pdf_model_table.horizontal_rules', lambda _: [(130, 390, 45), (130, 390, 85)])
+    text = ('Methods503×381Resolution 1006×762Resolution\n'
+            'FPS↑ PSNR↑ SSIM↑ LPIPS↓ FPS↑ PSNR↑ SSIM↑ LPIPS↓\n'
+            + 'Base ' + ' '.join(base_values) + '\nOurs ' + ' '.join(own_values)
+            + '\nTable 1. Resolution comparison.')
+    table, = verified_metric_tables({}, text)
+    assert table['tableData']['groups'] == [
+        ['503 × 381 Resolution', metrics[:4]], ['1006 × 762 Resolution', metrics[4:]]]
+    assert table['tableData']['rows'][-1] == [3, 'Ours', own_values]
+    assert not verified_metric_tables({}, text.replace('503×381', '503×999'))
+    assert not verified_metric_tables({}, text.replace('Resolution comparison.', 'Unrelated caption.'))
+
+
 def test_preceding_caption_with_mixed_arrows_requires_physical_row_and_column_matches(monkeypatch):
     runs = [draw('Table 1. Comparison.', 132, 34),
             draw('Dataset A', 185, 58), draw('Dataset B', 285, 58),
