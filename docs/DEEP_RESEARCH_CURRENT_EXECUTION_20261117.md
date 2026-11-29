@@ -13,6 +13,8 @@
 
 保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
+与 RoboGSim 首轮使用相同应用源码的 H1 修复版通过 514 个模块的 10,895 项全量离线回归。10,889 项历史基线全部保留，失败、错误和跳过均为零。 [全量回归](deep-research-evidence/research-h1-goal-location-native-full-20261129.json)
+
 ### 固定案例的发布证据
 
 | 案例 | 已查证结果 | 发布前仍需核对 |
