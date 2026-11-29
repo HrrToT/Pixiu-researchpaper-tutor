@@ -936,6 +936,14 @@ def make_read_node(
             if comparison_context.enabled(record):
                 context_sources = [s for s in available if s.get('location', {}).get(comparison_context.LOCATION)
                                    and s.get('accessLevel') == 'fulltext']
+                if record.get('comparisonProtocolColumnsVersion') == 2:
+                    tables_by_owner = {}
+                    for source in available:
+                        if (source.get('location', {}).get('detectionResultRows') and source.get('tableData')
+                                and source.get('accessLevel') == 'fulltext'
+                                and (source['sourceId'], source.get('contentHash')) not in extracted):
+                            tables_by_owner.setdefault(source['workId'], source)
+                    context_sources[:0] = tables_by_owner.values()
                 selected = comparison_context.reserve(selected, context_sources, read_limit, already_read=extracted)
         else:
             selected = balanced_sample(available,

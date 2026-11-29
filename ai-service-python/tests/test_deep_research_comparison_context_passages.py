@@ -56,3 +56,24 @@ def test_platform_and_timing_context_remain_separate_citations():
     }
     assert evidence.include([], [{'page': 6, 'text': PLATFORM.replace('latency', 'memory')}],
                             MATERIAL, 'latency hardware and timing boundaries', 2) == []
+
+
+def test_benchmark_context_keeps_nms_and_batch_with_their_reported_scope():
+    platform = PLATFORM + ' The inference batch size is 1.'
+    exclusion = 'Non-Maximum Suppression (NMS) is not included in the latency calculation.'
+    other_table = 'The latency and FPS in this table are measured without post-processing.'
+    pages = [{'page': 1, 'text': other_table}, {'page': 6, 'text': platform + '\n' + exclusion}]
+    query = 'latency hardware batch and NMS timing boundary'
+    passages = evidence.include([], pages, MATERIAL, query, 3, benchmark_conditions=True)
+    assert {row['location'][evidence.LOCATION]: row['text'] for row in passages} == {
+        evidence.BATCH: platform, evidence.TIMING: exclusion,
+    }
+    for row in passages:
+        assert evidence.owned_literal({**row, 'workId': 'paper', 'ownerMaterialId': 'paper'},
+                                      row['location'], row['text'], [MATERIAL])
+    unrelated = [{'page': 1, 'text': other_table}, {'page': 2, 'text': 'The inference batch size is 8.'},
+                 {'page': 3, 'text': PLATFORM}]
+    assert [row['location'][evidence.LOCATION] for row in evidence.include(
+        [], unrelated, MATERIAL, query, 3, benchmark_conditions=True)] == [evidence.PLATFORM]
+    assert [row['location'][evidence.LOCATION] for row in evidence.include(
+        [], pages, MATERIAL, query, 3)] == [evidence.PLATFORM]

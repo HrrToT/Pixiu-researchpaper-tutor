@@ -530,6 +530,11 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
         from services.deep_research.authored_body import scope_guidance
         body_guidance += '\n' + scope_guidance(5, local_reasoning=reasoning_enabled(record, 'paper_comparison'))
     _, catalog = table_catalog(plan, tables)
+    detection_guidance = ''
+    if record.get('comparisonProtocolColumnsVersion') == 2 and any(
+            metric in ('AP (%)', 'APval (%)') for table in catalog for _, metrics in table['groups'] for metric in metrics):
+        detection_guidance = ('Bind AP/timing cells and their measurement scope. Describe the trade-off in words. '
+                              'Never report calculated deltas as paper facts.\n')
     evidence = [{k: v for k, v in e.items() if k not in {'tableData', 'tableDataRef'}}
                 for e in plan['evidence'].values()]
     data = {'requirements': plan['requirements'], 'sources': plan['sources'],
@@ -992,7 +997,7 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                                   'If alignment is unproved, name the specific setting or metric definition that '
                                   'must be aligned, without claiming the papers have no comparable results.\n')
         return (f'Maximum {max_claims} points; complete answer character limit: {length}.\n'
-                + envelope + policy + short_policy + body_guidance + figure_policy
+                + envelope + policy + short_policy + body_guidance + figure_policy + detection_guidance
                 + (paper_boundary_policy if scoped_joint else '')
                 + f'\nUnverified draftingBasis schema: {json.dumps(DRAFTING_SCHEMA, ensure_ascii=False)}\n'
                 + 'Exact question obligations, source permissions, unchanged quotations/context, and visible typed cells:\n'
@@ -1062,4 +1067,4 @@ Exact question obligations, source permissions, unchanged quotations/context, an
                   'a publication-version label in the human request is not version evidence. '
                   'Missing trustworthy version metadata does not prevent explaining this exact supplied document.\n'
                   + prompt)
-    return prompt
+    return detection_guidance + prompt

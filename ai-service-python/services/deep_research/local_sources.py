@@ -175,7 +175,9 @@ class LocalTaskRetriever:
         from services.deep_research import comparison_context_passages as context
 
         record = self.repo.require_run(self.run_id)
-        if limit < 2 or not context.enabled(record) or not context.requested_roles(query):
+        benchmark_conditions = record.get(context.MARKER) == 2
+        if limit < 2 or not context.enabled(record) or not context.requested_roles(
+                query, benchmark_conditions=benchmark_conditions):
             return rows
         if pages is None:
             try:
@@ -187,7 +189,7 @@ class LocalTaskRetriever:
                 return rows
             except (requests.RequestException, subprocess.TimeoutExpired):
                 return rows
-        return context.include(rows, pages, material, query, limit)
+        return context.include(rows, pages, material, query, limit, benchmark_conditions=benchmark_conditions)
 
     def _experiment_protocol_passages(self, rows, query, pdf_id, limit, *, passages=None, pages=None, material=None):
         from services.deep_research import experiment_protocol_sources as protocol
@@ -502,8 +504,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') in (4, 5) else {}),
                         **({'include_detection_tables':True}
                            if record.get('comparisonPdfTableFallbackVersion') == 5 else {}),
-                        **({'include_comparison_protocol_columns': True}
-                           if record.get('comparisonProtocolColumnsVersion') == 1 else {}),
+                        **({'include_comparison_protocol_columns': record['comparisonProtocolColumnsVersion']}
+                           if record.get('comparisonProtocolColumnsVersion') in (1, 2) else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2) else {}),
                         **({'include_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') == 2 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
@@ -651,7 +653,9 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-efficiency-tables')
     if include_detection_tables:
         args.append('--verified-detection-tables')
-    if include_comparison_protocol_columns:
+    if include_comparison_protocol_columns == 2:
+        args.append('--verified-comparison-protocol-columns-v2')
+    elif include_comparison_protocol_columns:
         args.append('--verified-comparison-protocol-columns')
     if include_triplet_tables:
         args.append('--verified-triplet-tables')

@@ -313,13 +313,19 @@ def _comparison_rows(body, physical, header, rules, *, forward):
 
 def verified_detection_tables(page, text, *, comparison_columns=False):
     protocol_headers = comparison_columns and any(header in _compact(text) for header in (_BATCH_HEADER, _ENGINE_HEADER))
-    if page.get('/Rotate', 0) % 360 or not (protocol_headers or re.search(r'\bModel\s+(?:#Params?\.|Backbone\s+Dataset)', text)):
+    from core import pdf_detection_measurement_tables as measurement
+
+    measurement_header = comparison_columns == 2 and measurement.applies(text)
+    if (page.get('/Rotate', 0) % 360 or not (protocol_headers or measurement_header
+            or re.search(r'\bModel\s+(?:#Params?\.|Backbone\s+Dataset)', text))):
         return []
     plain = [line.strip() for line in text.splitlines() if line.strip()]
     physical = list(_lines(page))
     rules = horizontal_rules(page)
     tables = ([table for batch in (True, False) if (table := _protocol_results(plain, physical, rules, batch))]
               if protocol_headers else [])
+    if measurement_header and (table := measurement.project(plain, physical, rules)):
+        tables.append(table)
     for i, caption in enumerate(plain):
         number = _CAPTION.match(caption)
         if not number:

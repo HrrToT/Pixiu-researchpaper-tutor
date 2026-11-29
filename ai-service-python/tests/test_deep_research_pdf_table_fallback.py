@@ -242,6 +242,58 @@ def test_detection_caption_below_keeps_engine_precision_and_primary_ap(monkeypat
     assert not verified_detection_tables({}, text.replace('FP32 for w/o trt', 'FP16 for w/o trt'), comparison_columns=True)
 
 
+def test_detection_percent_inherits_its_column_unit_and_keeps_the_measured_latency(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+
+    caption = 'Table 3. Detection results on COCO val2017. The speeds are measured in the same environment.'
+    header = 'Model Input shape Params(M) ↓ FLOPs(G) ↓ Latency(ms) ↓ AP(%) ↑ AP50(%) ↑'
+    drawn_header = 'Model Input shape Params(M) # FLOPs(G) # Latency(ms) # AP(%) " AP50(%) "'
+    rows = ['Detector-A 640×640 54.2 77.8 2.19 49.7 68.0', 'Detector-B 640×640 52.3 80.2 2.40 51.5 68.8']
+    xs = [135, 198, 211, 218, 261, 310, 362, 407, 445]
+    drawn = [draw(caption, 50, 75)]
+    for text, positions, y in [
+        (drawn_header, [142, 195, 215, 246, 286, 296, 334, 344, 389, 398, 426, 432, 469], 130),
+        (rows[0].replace('×', ' \x02 '), xs, 150), (rows[1].replace('×', ' \x02 '), xs, 165),
+    ]:
+        drawn.extend(draw(token, x, y) for token, x in zip(text.split(), positions, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(121, 474, y) for y in (134, 180)])
+    text = '\n'.join([caption, header, *rows])
+    result, = verified_detection_tables({}, text, comparison_columns=2)
+    assert result['tableData'] == {'groups': [['COCO val2017', ['Input shape', 'Latency (ms)', 'AP (%)']]],
+                                   'rows': [[2, 'Detector-A', ['640×640', '2.19', '49.7%']],
+                                            [3, 'Detector-B', ['640×640', '2.40', '51.5%']]]}
+    assert not verified_detection_tables({}, text, comparison_columns=True)
+    assert not verified_detection_tables({}, text.replace('2.19 49.7 68.0', '2.19 68.0 49.7'), comparison_columns=2)
+    assert not verified_detection_tables({}, text.replace('AP(%)', 'AP'), comparison_columns=2)
+
+
+def test_detection_fps_header_does_not_supply_an_unprinted_precision(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+
+    caption = 'Table 6: Detection results on COCO 2017 test-dev. All models trained for 300 epochs.'
+    header = 'Method Backbone Size FPS AP (%) AP50 AP75 APS APM APL'
+    labels = 'Method Backbone Size FPS AP (%) AP 50 AP 75 AP S AP M AP L'
+    rows = ['Detector-A RepNet 640 69.0 50.0 68.5 54.5 29.8 54.5 64.4',
+            'Detector-B RepNet 640 57.8 51.2 69.6 55.7 31.2 56.1 66.1']
+    numeric_x = [83, 183, 265, 292, 326, 363, 394, 424, 454, 484]
+    drawn = [draw(caption, 50, 153), draw('(V100)', 293, 94)]
+    for text, positions, y in [
+        (labels, [83, 183, 264, 291, 319, 334, 361, 373, 392, 404, 423, 436, 452, 464, 484, 496], 89),
+        (rows[0], numeric_x, 116), (rows[1], numeric_x, 129),
+    ]:
+        drawn.extend(draw(token, x, y) for token, x in zip(text.split(), positions, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(77, 518, y) for y in (98, 140)])
+    text = '\n'.join([header, '(V100)', *rows, caption])
+    result, = verified_detection_tables({}, text, comparison_columns=2)
+    assert result['tableData'] == {'groups': [['COCO 2017 test-dev', ['Input size', 'FPS V100', 'AP (%)']]],
+                                   'rows': [[2, 'Detector-A', ['640', '69.0', '50.0%']],
+                                            [3, 'Detector-B', ['640', '57.8', '51.2%']]]}
+    drawn[1]['tokens'][0]['x'] = 319
+    assert not verified_detection_tables({}, text, comparison_columns=2)
+
+
 def test_directional_pdf_headers_retain_original_rows_and_remain_searchable():
     from services.deep_research.local_sources import LocalTaskRetriever, _include_metric_tables
 

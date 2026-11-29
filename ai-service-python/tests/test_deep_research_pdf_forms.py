@@ -91,6 +91,22 @@ def test_image_only_child_form_is_skipped_and_nested_text_is_kept(monkeypatch):
     assert text == expected and text.count('evidence 42') == 8
 
 
+def test_pinned_pypdf_keeps_form_text_and_its_traversal_limit(monkeypatch):
+    from dataclasses import replace
+    from pypdf import PdfReader as CurrentReader
+    from pypdf._configuration import get_configuration
+
+    body = document(repeat=3, graphic=True)
+    expected = CurrentReader(io.BytesIO(body)).pages[0].extract_text()
+    assert expected.count('evidence 42') == 27
+    assert parser._extract_page_text(CurrentReader(io.BytesIO(body)).pages[0]) == expected
+    config = replace(get_configuration(), xform_maximum_invocations_per_extraction=9)
+    monkeypatch.setattr('pypdf._page.get_configuration', lambda: config)
+    limited = CurrentReader(io.BytesIO(body)).pages[0].extract_text()
+    assert limited != expected
+    assert parser._extract_page_text(CurrentReader(io.BytesIO(body)).pages[0]) == limited
+
+
 @pytest.mark.parametrize('content', [
     b'BT /F1 12 Tf (ordinary text) Tj ET',
     b"(quote-only text) '",

@@ -369,9 +369,11 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                     context_by_source.setdefault((row['source'], role), eid)
                 if location.get('detectionResultRows') and (row.get('tableData') or row.get('tableDataRef')):
                     table_ids.append(eid)
-            if context_by_source:
+            if context_by_source or table_ids and record.get('comparisonProtocolColumnsVersion') == 2:
                 context_ids = tuple(context_by_source.values())
                 optional_pairs[:0] = [(*table_ids, *context_ids), *((eid,) for eid in context_ids)]
+                if table_ids and record.get('comparisonProtocolColumnsVersion') == 2:
+                    optional_pairs.insert(1, tuple(table_ids))
         def render_stage(selected):
             plan = plan_cells(requirements, sources, selected, **plan_options)
             return render(record, question, plan, tables, character_limit, len(target_ids),

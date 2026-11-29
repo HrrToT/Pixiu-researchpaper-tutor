@@ -72,11 +72,11 @@ def _extract_page_text(page):
     used_bytes = 0
 
     def extract(xform, orientations=(0, 90, 270, 360), space_width=200.0,
-                visitor_operand_before=None, visitor_operand_after=None, visitor_text=None):
+                visitor_operand_before=None, visitor_operand_after=None, visitor_text=None, **traversal):
         nonlocal used_bytes
         if any(v is not None for v in (visitor_operand_before, visitor_operand_after, visitor_text)):
             return original(xform, orientations, space_width, visitor_operand_before,
-                            visitor_operand_after, visitor_text)
+                            visitor_operand_after, visitor_text, **traversal)
         key = (id(xform), tuple(orientations), space_width)
         if key in cache:
             cache.move_to_end(key)
@@ -86,7 +86,11 @@ def _extract_page_text(page):
                                         or _image_only_form(xform, data)):
             text = ''
         else:
-            text = original(xform, orientations, space_width)
+            # New pypdf counts nested invocations and blocks cyclic references
+            # for each call path. Only context-independent leaf text can be cached.
+            if traversal and (not isinstance(data, bytes) or b'Do' in data):
+                return original(xform, orientations, space_width, **traversal)
+            text = original(xform, orientations, space_width, **traversal)
         size = len(text.encode('utf-8'))
         if size <= FORM_CACHE_BYTES:
             while cache and (len(cache) >= FORM_CACHE_ENTRIES or used_bytes + size > FORM_CACHE_BYTES):
@@ -170,7 +174,7 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
 
             try:
                 detection_tables = verified_detection_tables(page, row['text'],
-                    **({'comparison_columns': True} if include_comparison_protocol_columns else {}))
+                    **({'comparison_columns': include_comparison_protocol_columns} if include_comparison_protocol_columns else {}))
             except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
                 detection_tables = []
             if detection_tables:
@@ -219,7 +223,8 @@ def main():
                            include_preceding_table_captions='--verified-preceding-table-captions' in flags,
                            include_efficiency_tables='--verified-efficiency-tables' in flags,
                            include_detection_tables='--verified-detection-tables' in flags,
-                           include_comparison_protocol_columns='--verified-comparison-protocol-columns' in flags,
+                           include_comparison_protocol_columns=(2 if '--verified-comparison-protocol-columns-v2' in flags
+                                                                else '--verified-comparison-protocol-columns' in flags),
                            include_triplet_tables='--verified-triplet-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
