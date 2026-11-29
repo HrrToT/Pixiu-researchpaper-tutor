@@ -1,0 +1,147 @@
+{
+  "case": "H2-YOLO-TRAINING-AND-LATENCY",
+  "definitionHash": "5d8cd51e791cd8f20667cd1b8560031b36e131c709c711cf2350ef695c39a69d",
+  "originalRunId": "dr_run_a6201de96f03559d867c7e02585d0dd5",
+  "originalSourceCommit": "c503ce2167f2f499c817ace8632e7f92c748da5e",
+  "firstExecution": {
+    "status": "failed",
+    "outcome": "none",
+    "errorCode": "invalid_plan_response",
+    "contentAccepted": false,
+    "independentCredit": 0,
+    "providerGenerationCalls": 3,
+    "wallClockSeconds": 22.0,
+    "outerRetries": 0,
+    "externalSearches": 0,
+    "researchEvidenceAcquired": false,
+    "formatCorrection": {
+      "version": 1,
+      "status": "rejected",
+      "originalPromptSha256": "0bc697d8a3f97116ef5023962bcfc36cfd82d4a2f91ba60f812e01df7104dc47",
+      "originalResponseSha256": "f28d3f2ab6d116e8aa2410ba0bff0a265fed6072e962f57611768b4cc9ca2631",
+      "correctionPromptSha256": "90280a99f91ad338e2a59d3ca4710cd073f8e1a3b9d2864f7e678a041cc7ccaa",
+      "reason": "Initial plan request excerpt is not literal",
+      "maximumCorrectionCalls": 1,
+      "scientificApproval": false
+    },
+    "providerTokensTotal": 8074
+  },
+  "applicationPlanReplay": {
+    "sourceCommit": "e0b479b04e5cf7c81aa11c1e286ea5ff7dae2f4e",
+    "acceptedInitialResponse": true,
+    "savedResponsesConsumedBefore": 2,
+    "savedResponsesConsumedAfter": 1,
+    "newModelCalls": 0,
+    "plannedItems": 2,
+    "obligations": 4,
+    "literalChanges": [
+      {
+        "path": [
+          1,
+          "obligations",
+          0,
+          "requestExcerpt"
+        ],
+        "original": "用 YOLOv10 的表 1 比较两者同表的 AP、端到端延迟与纯前向延迟，YOLOv10-B 只用不带 † 的结果。说明……延迟测量的硬件和计时边界",
+        "expanded": "用 YOLOv10 的表 1 比较两者同表的 AP、端到端延迟与纯前向延迟，YOLOv10-B 只用不带 † 的结果。说明两个来源的 YOLOv9-C AP 为什么不能混用，并交代延迟测量的硬件和计时边界",
+        "expandedSpan": [
+          106,
+          208
+        ],
+        "fragmentSpans": [
+          [
+            106,
+            164
+          ],
+          [
+            196,
+            208
+          ]
+        ],
+        "kind": "literal_anchored_fragment_restoration"
+      }
+    ],
+    "requiredSourceCounts": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "independentCredit": 0
+  },
+  "tablePreflight": {
+    "trigger": "Separate offline physical PDF parser check; first live run did not reach acquisition.",
+    "page": 7,
+    "table": "1",
+    "currentVerifiedTablePackets": 0,
+    "publishedAt": [
+      "https://arxiv.org/abs/2402.13616v1",
+      "https://arxiv.org/abs/2405.14458v1"
+    ],
+    "requiredColumns": [
+      "APval",
+      "Latency (ms)",
+      "pure forward latency"
+    ],
+    "remaining": "Verify the two layouts from drawing coordinates, including the explicit dagger alternative, before a new paid validation.",
+    "drawingCoordinateChecks": {
+      "2402.13616v1": {
+        "pdfSha256": "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e",
+        "tableHeader": "Model #Param. (M) FLOPs (G) AP (%) AP (%) AP (%) AP (%) AP (%) AP (%)",
+        "rows": [
+          {
+            "model": "YOLOv9-C (Ours)",
+            "page": 7,
+            "y": 494.711,
+            "cells": {
+              "APval 50:95": "53.0"
+            }
+          }
+        ]
+      },
+      "2405.14458v1": {
+        "pdfSha256": "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478",
+        "tableHeader": "Model #Param.(M) FLOPs(G) AP (%) Latency(ms) Latency (ms)",
+        "rows": [
+          {
+            "model": "YOLOv9-C [59]",
+            "page": 7,
+            "y": 373.35,
+            "cells": {
+              "APval": "52.5",
+              "Latency (ms)": "10.57",
+              "Latencyf (ms)": "6.13"
+            }
+          },
+          {
+            "model": "YOLOv10-B (Ours)",
+            "page": 7,
+            "y": 384.299,
+            "cells": {
+              "APval": "52.5",
+              "Latency (ms)": "5.74",
+              "Latencyf (ms)": "5.67",
+              "APval dagger": "52.7"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "focusedRegression": {
+    "tests": 179,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifacts": {
+    "tmp/openai-h2-yolo-first-20261129/run.json": "41ba01b6be2e64ec6d95f21e91f15d03b9602aeadf2dcf88c0cf4bed5cf3a128",
+    "tmp/openai-h2-yolo-first-20261129/calls.json": "258d3c0e58b59ee9782ca99a4e7e71fe6827e7f23149cc168be2bf09897dbd30",
+    "tmp/openai-h2-yolo-first-20261129/intent.json": "e232d322693d6026ba20385945d1625ea7febffd723c6eca3f4b9e30b3b18203",
+    "tmp/openai-h2-yolo-first-20261129/provider.jsonl": "f3ca7a21ad48fc328a66045ed2e5b564f5e94721e3329023bb3f7ca040ce2f25",
+    "tmp/replay-yolo-h2-initial-plan-20261129.py": "cd6eb342ad65b3b260ee8c1d064d5abdc83a8515587629dc0f46654f2a02f7bc",
+    "tmp/h2-yolo-planning-focused-20261129.xml": "739db9994bedadede9068399fc1a6161065fbd05aaa6d8fdd812770cf2bec13a",
+    "tmp/pdfs/h2-yolo-comparison-20261129/physical-columns.json": "f33d57476d0e50126cae7cab16307788c28acff4a5f32f432f921b187715fdb9",
+    "tmp/probe-yolo-benchmark-columns-20261129.py": "5bcc19e8f73efd7eadf92e584949466d350adbaedbdb12f8be01a8d2d00a9af8"
+  }
+}
