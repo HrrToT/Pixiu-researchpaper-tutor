@@ -122,6 +122,42 @@ def test_uniform_local_and_joint_answers_compile_exact_server_cells_without_appr
     assert 'choice' in draft['unresolvedObligationIds'] and (plan, payload)==before
 
 
+@pytest.mark.parametrize('text, expected', [
+    ('Benchmark 上 Ours-30K 为 134 帧/秒。', True),
+    ('Benchmark 上 Ours-30K 为 1340 帧/秒。', False),
+    ('Benchmark 上 Ours-30K 为 134.5 帧/秒。', False),
+    ('Benchmark 上 Ours-30K 为 134 轮。', False),
+    ('两版的设置见原表。', False),
+])
+def test_short_comparison_preserves_coordinates_and_folds_only_repeated_values(text, expected):
+    from services.deep_research.comparison_presentation import audit_digest
+    from services.deep_research.reporting import render_report, visible_answer_character_count
+
+    plan, _, _ = fixture()
+    claim = {'claimId': 'm', 'kind': 'reported', 'text': text, 'evidenceRefs': ['E1'],
+        'conditions': {'原表测量': 'Benchmark / Ours-30K：FPS 134', '硬件': 'A6000'},
+        'tableBindings': [{'evidenceId': 'E1', 'groupIndex': 0, 'rowNumber': 8, 'metric': 'FPS', 'value': '134'}]}
+    layout = {'version': 3, 'shortProseVersion': 2, 'jointGoals': [], 'sources': plan['sources'],
+              'layout': [{'source': 'P1', 'axisId': 'speed', 'axisTitle': '速度', 'claimIds': ['m']}]}
+    old = {'outputKind': 'paper_comparison', 'presentationVersion': 4, 'characterLimit': 500,
+           'comparisonCells': layout, 'claims': [claim], 'evidence': list(plan['evidence'].values())}
+    new = {**old, 'comparisonCells': {**layout, 'condensedMeasurementsVersion': 1}}
+    assert audit_digest(layout, [claim]) != audit_digest(new['comparisonCells'], [claim])
+    assert audit_digest(new['comparisonCells'], [claim]) != audit_digest(
+        new['comparisonCells'], [{**claim, 'tableBindings': []}])
+    raw = deepcopy(new)
+    body, *references = render_report(new).split('<details>', 1)
+    assert new == raw
+    assert '硬件：A6000' in body
+    assert ('表中口径：FPS · Ours-30K' in body) is expected
+    assert ('原表测量：Benchmark / Ours-30K：FPS 134' in body) is not expected
+    if expected:
+        assert '原表测量：Benchmark / Ours-30K：FPS 134' in references[0]
+        assert visible_answer_character_count(new) < visible_answer_character_count(old)
+    else:
+        assert render_report(new) == render_report(old)
+
+
 def test_joint_example_rejects_a_mixed_table_pair_and_advice_rejects_reported_kind():
     from services.deep_research.comparison_wire import resolve_point
 

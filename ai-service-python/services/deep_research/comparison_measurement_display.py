@@ -3,7 +3,9 @@
 Copies coordinates already selected by the model from the server registry. It
 does not select evidence, infer units, translate metrics or approve a fact.
 """
+from collections import Counter
 from copy import deepcopy
+import re
 
 
 CONDITION = '原表测量'
@@ -153,6 +155,64 @@ def fixed_conditions(claims, evidence):
         if declared == rebuilt:
             result[claim['claimId']] = {CONDITION: declared}
     return result
+
+
+def shorten_repeated_measurements(claim, evidence):
+    """Keep table coordinates in the answer when its measurements are already visible."""
+    from services.deep_research.table_bindings import bound_table_context, dataset_label
+
+    conditions = claim.get('conditions', {})
+    original = conditions.get(CONDITION) if isinstance(conditions, dict) else None
+    bindings = claim.get('tableBindings')
+    if (claim.get('kind') != 'reported' or not isinstance(original, str) or not original
+            or not isinstance(bindings, list) or not bindings
+            or any(not isinstance(b, dict) or not isinstance(b.get('evidenceId'), str) for b in bindings)
+            or claim.get('scopeExpression')):
+        return None
+    # Different citations can carry different benchmark settings, even when the
+    # printed dataset label is identical. Leave these comparisons fully explicit.
+    if len({b.get('evidenceId') for b in bindings}) != 1:
+        return None
+    try:
+        rebuilt = refresh(claim, evidence)['conditions'].get(CONDITION)
+    except ValueError:
+        return None
+    if rebuilt != original:
+        return None
+    cells = bound_table_context(claim, evidence)
+    if len(cells) != len(bindings) or len({c['group'] for c in cells}) != 1:
+        return None
+    text = claim['text']
+    by_method = {}
+    values = Counter()
+    for cell in cells:
+        by_method.setdefault(cell['method'], []).append(cell['metric'])
+        match = re.fullmatch(r'(\d+(?:\.\d+)?)\s*([A-Za-z]*)', cell['value'])
+        if not match:
+            return None
+        metric = cell['metric'].rstrip('↑↓').strip()
+        if (not match[2] and metric.casefold() not in text.casefold()
+                and not (metric.upper() == 'FPS' and re.search(r'帧\s*/\s*秒|帧每秒', text))):
+            return None
+        values[match.groups()] += 1
+    metric_orders = {tuple(order) for order in by_method.values()}
+    if len(metric_orders) != 1:
+        return None
+    # Match each full value, including its printed unit. A value embedded in
+    # a longer number, range or method name does not count as a repeated result.
+    for (number, unit), needed in values.items():
+        token = re.escape(number) + (r'\s*' + re.escape(unit) if unit else '')
+        pattern = r'(?<![A-Za-z0-9.+\-/−–×])' + token + r'(?![A-Za-z0-9/–×-]|\.\d|%|％)'
+        if len(re.findall(pattern, text)) < needed:
+            return None
+    label = dataset_label(cells[0]['group'])
+    bare_label = r'\s*'.join(re.escape(char) for char in label if not char.isspace())
+    visible_dataset = re.search(r'(?<![a-z0-9])' + bare_label + r'(?![a-z0-9_+\-])', text, re.I)
+    metrics, = metric_orders
+    context = ' · '.join([*([label] if not visible_dataset else []), ' / '.join(metrics), '、'.join(by_method)])
+    if len(context) >= len(original):
+        return None
+    return context
 
 
 def restore_conditions(conditions, fixed):

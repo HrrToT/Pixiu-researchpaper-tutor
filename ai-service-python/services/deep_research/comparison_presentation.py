@@ -21,6 +21,8 @@ def audit_view(value, claims):
     if short:
         from services.deep_research.contracts import digest
         fields = ('claimId', 'kind', 'text', 'conditions', 'evidenceRefs')
+        if value.get('condensedMeasurementsVersion') == 1:
+            fields += ('tableBindings', 'scopeExpression')
         table = {'format': 'cited_prose', 'present': False, 'cellsFromAcceptedClaimIds': True,
                  'claimsSha256': digest([{key: claim.get(key) for key in fields} for claim in claims])}
     elif value['version'] == 3:
@@ -42,6 +44,7 @@ def audit_view(value, claims):
                 sort_keys=True,separators=(',',':')).encode()).hexdigest()}
     return {'version': value['version'], 'sources': deepcopy(value['sources']), 'layout': layout,
             **({'shortProseVersion': value['shortProseVersion']} if short else {}),
+            **({'condensedMeasurementsVersion': 1} if value.get('condensedMeasurementsVersion') == 1 else {}),
             'sections': sections(value, claims), 'table': table,
             **({'jointGoals':deepcopy(value['jointGoals'])} if value['version']==3 else {}),
             **({'jointDeliverables':deepcopy(value['jointDeliverables'])} if value.get('jointDeliverables') else {}),
@@ -105,6 +108,7 @@ def metadata(draft):
     if shared: fields += ('axisId', 'axisTitle')
     return {'version': version if shared else 1,
             **({'shortProseVersion': draft['shortProseVersion']} if draft.get('shortProseVersion') in (1, 2) else {}),
+            **({'condensedMeasurementsVersion': 1} if draft.get('condensedMeasurementsVersion') == 1 else {}),
             **({'beginnerLeadClaimId': draft['beginnerLeadClaimId']} if draft.get('beginnerLeadClaimId') else {}),
             **({'checkOutputShapeVersion':1} if version==3
                and type(draft.get('answerWireAudit',{}).get('version')) is int

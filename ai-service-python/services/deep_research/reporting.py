@@ -1,6 +1,7 @@
 """Organize accepted claims; never render unverified model section prose."""
 import json
 import re
+from services.deep_research.comparison_measurement_display import CONDITION as TABLE_MEASUREMENT_CONDITION
 from services.deep_research.synthesis import OUTPUT_KIND_SECTIONS, resolve_output_kind
 
 
@@ -139,12 +140,17 @@ def render_report(payload, *, _counting=False):
         labels['inference'] = '推断：'
     comparison = payload.get('comparisonCells')
     short_attribution = {}
+    condensed_measurements = {}
     if isinstance(comparison, dict) and type(comparison.get('version')) is int and comparison['version'] in (1,2,3):
         from services.deep_research.comparison_presentation import sections as comparison_sections
         sections = comparison_sections(comparison, list(claims.values()))
         if comparison.get('shortProseVersion') in (1, 2):
             from services.deep_research.comparison_presentation import prose_attribution
             short_attribution = prose_attribution(comparison, list(claims.values()), sources, counting=_counting)
+            if limited and comparison.get('condensedMeasurementsVersion') == 1:
+                from services.deep_research.comparison_measurement_display import shorten_repeated_measurements
+                condensed_measurements = {key: context for key, claim in claims.items()
+                                          if (context := shorten_repeated_measurements(claim, list(sources.values())))}
     # This server-compiled answer is already a complete, audited document.
     # Retain its headings/tables and evidence links without a list-item wrapper.
     # Other reports and malformed/missing citation maps keep the legacy path.
@@ -200,7 +206,12 @@ def render_report(payload, *, _counting=False):
             content.append(f"{'' if _counting else '- '}{label}{text} {citations}".rstrip())
             conditions = claim.get("conditions")
             if isinstance(conditions, dict) and conditions:
-                content.append("  适用条件：" + display_conditions(conditions))
+                if key in condensed_measurements:
+                    conditions = {k: v for k, v in conditions.items() if k != TABLE_MEASUREMENT_CONDITION}
+                if conditions:
+                    content.append("  适用条件：" + display_conditions(conditions))
+                if key in condensed_measurements:
+                    content.append("  表中口径：" + condensed_measurements[key])
         if content:
             redundant_heading = (limited and len(sections) == 1
                                  and section['title'] in ('判断', '核心判断', '比较结论'))
@@ -245,6 +256,13 @@ def render_report(payload, *, _counting=False):
             lines.append(f"**[{ref_numbers[ref]}] {title}**" + (f" · 第 {page} 页" if page else "") + access)
             if evidence.get("quote"):
                 lines.extend(["", "> " + evidence["quote"].replace("\n", "\n> "), ""])
+            if condensed_measurements:
+                measurements = dict.fromkeys(claims[key]['conditions'][TABLE_MEASUREMENT_CONDITION]
+                    for key in condensed_measurements
+                    if claims[key]['tableBindings'][0]['evidenceId'] == ref)
+                lines.extend(f"- {TABLE_MEASUREMENT_CONDITION}：{measurement}" for measurement in measurements)
+                if measurements:
+                    lines.append('')
         if compact and payload.get('verificationNotice'):
             lines.extend([payload['verificationNotice'], ''])
         lines.extend(["</details>", ""])
