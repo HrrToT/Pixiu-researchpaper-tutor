@@ -386,6 +386,26 @@ def test_revision_reuses_only_the_original_checked_fact_packet(monkeypatch, chan
         assert replayed == {}
 
 
+def test_preparation_clock_review_includes_nested_fits_and_excludes_later_steps():
+    from services.deep_research.shared_experiment_review import _preparation_clock_guidance
+
+    proposal = {
+        'budgets': [{'id': 'wall', 'allocation': 'shared_preparation_total'}],
+        'steps': [
+            {'id': 'assets', 'kind': 'prepare', 'budgetId': 'wall'},
+            {'id': 'fit_a', 'kind': 'fit', 'budgetId': 'a_budget'},
+            {'id': 'fit_b', 'kind': 'fit', 'budgetId': 'b_budget'},
+            {'id': 'seal', 'kind': 'prepare', 'budgetId': 'wall'},
+            {'id': 'clone', 'kind': 'clone', 'budgetId': None},
+            {'id': 'outside', 'kind': 'fit', 'budgetId': 'outside_budget'},
+        ],
+    }
+    text = _preparation_clock_guidance(proposal)
+    assert 'from assets through seal, including fits fit_a, fit_b' in text
+    assert 'outside' not in text
+    assert 'Check the declared stop rule' in text
+
+
 def test_revision_budget_counts_only_pending_packets():
     from services.deep_research import shared_experiment_review as review
 

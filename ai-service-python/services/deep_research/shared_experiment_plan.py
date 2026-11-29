@@ -137,6 +137,12 @@ def _counted_size(value, serialized_size):
     return serialized_size
 
 
+def shared_preparation_budget_positions(steps, budget_id):
+    """Return the inclusive endpoints of the continuous preparation clock."""
+    positions = [index for index, step in enumerate(steps) if step['budgetId'] == budget_id]
+    return (positions[0], positions[-1]) if positions else None
+
+
 def validate(value, evidence_ids, *, required_domains=(), count_unique_operations=False, shared_prefit_window=False):
     """Check known identities/causality/accounting; prose needs scientific review."""
     from jsonschema import Draft202012Validator
@@ -317,9 +323,9 @@ def validate(value, evidence_ids, *, required_domains=(), count_unique_operation
             issue('plan.budget_scope', f'/budgets/{i}')
         counts = [allocations[(budget['id'], g)] for g in (budget['groups'] if budget['scope'] == 'arm' else ['shared'])]
         if budget.get('allocation') == 'shared_preparation_total':
-            positions = [j for j, step in enumerate(value['steps']) if step['budgetId'] == budget['id']]
-            intervening = [step for step in value['steps'][positions[0]:positions[-1] + 1]
-                           if step['budgetId'] != budget['id']] if positions else []
+            positions = shared_preparation_budget_positions(value['steps'], budget['id'])
+            window = value['steps'][positions[0]:positions[1] + 1] if positions else []
+            intervening = [step for step in window if step['budgetId'] != budget['id']]
             # The elapsed interval is continuous. A shared training fit inside
             # it keeps its own single optimizer-step cap as a second constraint.
             valid_window = not intervening or shared_prefit_window and all(
@@ -329,8 +335,8 @@ def validate(value, evidence_ids, *, required_domains=(), count_unique_operation
                 for step in intervening)
             if (budget['scope'] != 'shared' or budget['unit'] != 'wall_seconds' or budget['matching'] != 'native'
                     or budget['cap'] <= 0 or not positions or not valid_window
-                    or any(value['steps'][j]['kind'] != 'prepare' for j in positions)
-                    or any(step['scope'] != 'shared' for step in value['steps'][:positions[-1] + 1])):
+                    or any(step['kind'] != 'prepare' for step in window if step['budgetId'] == budget['id'])
+                    or any(step['scope'] != 'shared' for step in value['steps'][:positions[1] + 1])):
                 issue('plan.shared_preparation_budget', f'/budgets/{i}')
         elif any(n != 1 for n in counts): issue('plan.budget_allocation', f'/budgets/{i}')
         if budget['scope'] == 'arm' and budget['matching'] == 'equal' and set(budget['groups']) != set(GROUPS):

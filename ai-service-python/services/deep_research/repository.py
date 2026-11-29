@@ -433,6 +433,7 @@ class DeepResearchRepository:
                                      'sharedExperimentDensificationExecutionVersion',
                                      'sharedExperimentEmptyWireFieldsVersion',
                                      'sharedExperimentReviewPlannedPrerequisitesVersion',
+                                     'sharedExperimentReviewClockScopeVersion',
                                      'sharedExperimentReviewCitedPassageScopeVersion',
                                      'sharedExperimentReviewIndexedStatesVersion',
                                      'sharedExperimentReviewHumanEvidenceLimitVersion',

@@ -557,6 +557,27 @@ def _design_failure_before_human_reviews(record, input_data, aliases, saved):
     return {}
 
 
+def _preparation_clock_guidance(proposal):
+    from services.deep_research.shared_experiment_plan import shared_preparation_budget_positions
+
+    steps = proposal['steps']
+    statements = []
+    for budget in proposal['budgets']:
+        if budget.get('allocation') != 'shared_preparation_total':
+            continue
+        positions = shared_preparation_budget_positions(steps, budget['id'])
+        if positions is None:
+            continue
+        first, last = positions
+        fits = [step['id'] for step in steps[first:last + 1] if step['kind'] == 'fit']
+        if fits:
+            statements.append(
+                f"Clock {budget['id']} runs continuously from {steps[first]['id']} through "
+                f"{steps[last]['id']}, including fits {', '.join(fits)}. Their separate step caps still apply. "
+                "Check the declared stop rule and clone prerequisites for exhaustion or incomplete state.")
+    return '\n'.join(statements)
+
+
 def build(record, input_data, aliases, *, required_domains=()):
     from services.deep_research.shared_strings import input_text
     from services.deep_research.experiment_planning import request_identity
@@ -662,7 +683,12 @@ def build(record, input_data, aliases, *, required_domains=()):
     elif _fact_context_enabled(record):
         instructions = instructions.replace('Input:\n',
             'For numbers found in surrounding source context, cite the exact before or after text.\nInput:\n')
+    clock_guidance = (_preparation_clock_guidance(bound['proposal'])
+                      if record.get('sharedExperimentReviewClockScopeVersion') == 1 else '')
+    budget_check_ids = {target['checkId'] for target in review_targets if target['kind'] == 'budgets'}
     def measure(view, policy=instructions):
+        if clock_guidance and any(row[0] in budget_check_ids for row in view.get('sectionChecks', ())):
+            policy = clock_guidance + '\n' + policy
         if record.get(REFERENCE_MARKER) == 4 and (steps := view['proposal'].get('steps')):
             if record.get(INDEXED_STATES_MARKER) in (4, 5, 6, 7):
                 policy = ('Use exact IDs in /steps, /states, /metrics, /factors, /budgets, /groups and /data/inputs, '
