@@ -1,0 +1,79 @@
+{
+  "caseId": "H4-S4-WIKITEXT-RETRAINING-REVISION",
+  "runId": "dr_run_82f70c0cc4bc587fb3cbbb867bb78422",
+  "sourceCommit": "320c0f38453d4004f236afa18274813ab359ea6e",
+  "firstSubmissionCount": 1,
+  "firstOutcome": "partial",
+  "firstStatus": "completed",
+  "independentAcceptance": false,
+  "deliveryComplete": false,
+  "reportBeforeCitationDetails": "本回答引用：全文片段。\n\n- 旧稿表8报告，WikiText-103 的 S4 测试困惑度为21.28。   \n- 修订稿报告重训后测试困惑度为20.95：批大小由8改为1，上下文大小由1024改为8192；模型其余部分基本相同。",
+  "coverage": {
+    "v1-perplexity": "covered",
+    "v3-perplexity": "covered",
+    "training-settings-changes": "covered",
+    "attribution-limit": "partial",
+    "answer_scope": "partial"
+  },
+  "reportedNumbers": {
+    "v1": {
+      "testPerplexity": 21.28,
+      "page": 10
+    },
+    "v3": {
+      "testPerplexity": 20.95,
+      "retrainingPage": 31,
+      "batchSize": [
+        8,
+        1
+      ],
+      "contextLength": [
+        1024,
+        8192
+      ]
+    }
+  },
+  "providerRequests": 11,
+  "requestsByModel": {
+    "gpt-6-luna": 4,
+    "gpt-6.1-terra": 7
+  },
+  "providerReportedTotalTokens": 43397,
+  "rawArtifactHashes": {
+    "run.json": "f0de68caa0d27ccca5af47dfad66b066f69e5d558d341eae990f6fa6ad6ce65f",
+    "result.json": "11ea4a9dbf2c59ef80a5f4c28b429b77e09eded01b1c3d1bce0940af1135cc84",
+    "calls.json": "75931d2979a0de3c9584741921caacbece1c01b2c24efe280e29b65d01a98c64",
+    "provider.jsonl": "f670a2fb8e85a1e4928cd6c6b8d65473707c3a84d71d2e65d58f52639a6c0822"
+  },
+  "offlineReplay": {
+    "modelCalls": 0,
+    "providerResponseCallId": "c1e4d4d35d8b89013ba907654461ac92",
+    "check": "numeric diagnostic binding only",
+    "sourcePage": 31,
+    "sourceRevision": "v3",
+    "baseline": {
+      "version": 1,
+      "reportedStatus": "passed",
+      "reasonSha256": "0c56dc1c4bcb21c84b275d7985f843a60506ea8cb2aa03ca1cbdcf05fec261af",
+      "bindingCount": 1,
+      "newNumberCount": 1,
+      "unboundNewNumberCount": 1,
+      "errors": [
+        "new_diagnostic_numbers_not_bound"
+      ],
+      "sourceParameterIdentityContractVersion": 5
+    },
+    "updated": {
+      "version": 1,
+      "reportedStatus": "passed",
+      "reasonSha256": "0c56dc1c4bcb21c84b275d7985f843a60506ea8cb2aa03ca1cbdcf05fec261af",
+      "bindingCount": 1,
+      "newNumberCount": 0,
+      "unboundNewNumberCount": 0,
+      "errors": [],
+      "sourceParameterIdentityContractVersion": 5
+    },
+    "unboundTotalRunCountRejected": true,
+    "focusedTestsPassed": 179
+  }
+}

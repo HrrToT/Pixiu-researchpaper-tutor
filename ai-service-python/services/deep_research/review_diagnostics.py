@@ -15,6 +15,11 @@ _NUMBERED_REFERENCE = re.compile(
 _BRACKETED_LABEL = re.compile(r'\[\s*([1-9][0-9]{0,3})\s*\]')
 _NEXT_TOKEN = re.compile(r'下一个(?=\s*(?:核验|验证|经核验的|已核验的)?\s*(?:token\b|词元))', re.I)
 _SOURCE_NEXT_TOKEN = re.compile(r'\bnext\s+(?:(?:verified|validated)\s+)?token\b', re.I)
+_TRAINING_PAIR_REFERENCE = re.compile(
+    r'(?<![第零一二两三四五六七八九十百千万亿0-9.])两次训练(?=的批(?:量)?大小(?:也|均|同时)?(?:发生变化|不同))')
+_RETRAINING_BATCH_SIZES = re.compile(
+    r'\boriginal (?:version|training)\b[^\n.]*?\bbatch size (?:of )?(\d+)\b'
+    r'.*?\bretrained\b[^.]*?\bbatch size (?:of )?(\d+)\b', re.I | re.S)
 _QUALIFIED_SCENE_COUNT = re.compile(
     r'\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)'
     r'(?:\s+(?:real[- ]world|large[- ]scale|synthetic|indoor|outdoor)){1,3}(?=\s+scenes?\b)', re.I)
@@ -134,6 +139,13 @@ def bind(verdict, claim, evidence, reverse=None, *, source_parameter_ids=False,t
         if _SOURCE_NEXT_TOKEN.search(excerpt):
             # "Next" orders decoding steps. Leave actual token counts intact.
             cleaned = _NEXT_TOKEN.sub('后续的', statement)
+            numeric_reason = numeric_reason.replace(statement, cleaned)
+            statement = cleaned
+        batch_sizes = _RETRAINING_BATCH_SIZES.search(excerpt)
+        if batch_sizes and batch_sizes[1] != batch_sizes[2]:
+            # The phrase refers to the bound original and retrained configurations.
+            # Any assertion about how many runs occurred still needs numeric support.
+            cleaned = _TRAINING_PAIR_REFERENCE.sub('原训练和重训', statement)
             numeric_reason = numeric_reason.replace(statement, cleaned)
             statement = cleaned
         if bound_citation_labels:

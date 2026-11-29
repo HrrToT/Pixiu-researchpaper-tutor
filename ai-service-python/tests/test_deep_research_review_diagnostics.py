@@ -103,6 +103,29 @@ def test_diagnostic_distinguishes_a_bound_next_token_from_an_unbound_count(extra
     assert verdict['reviewDiagnosticAudit']['unboundNewNumberCount'] == bool(extra)
 
 
+@pytest.mark.parametrize(('reason', 'source', 'bound', 'accepted'), [
+    ('两次训练的批量大小也发生变化', 'changed', True, True),
+    ('两次训练的批量大小也发生变化', 'unchanged', True, False),
+    ('两次训练的批量大小也发生变化', 'single', True, False),
+    ('两次训练的批量大小也发生变化', 'changed', False, False),
+    ('两次训练的批量大小也发生变化，作者共训练两次', 'changed', True, False),
+    ('两次训练的批量大小也发生变化，作者使用批大小32', 'changed', True, False),
+])
+def test_bound_retraining_pair_is_distinct_from_a_claim_about_run_count(reason, source, bound, accepted):
+    original = 'The original version used a model with batch size 8, context size 1024.'
+    if source != 'single':
+        batch_size = 1 if source == 'changed' else 8
+        original += f' It was later retrained with a\nbatch size of {batch_size} and context size 8192.'
+    rows = evidence()
+    rows[0]['quote'] = original
+    reference = '两次训练的批量大小也发生变化'
+    verdict = bind({'status': 'passed', 'reason': reason,
+                    'diagnosticFacts': [fact(reference, original)] if bound else []},
+                   target(), rows, {'E1': 'own'})
+    assert verdict['status'] == ('passed' if accepted else 'failed')
+    assert verdict['reviewDiagnosticAudit']['unboundNewNumberCount'] == int(not accepted)
+
+
 def test_scientific_notation_number_binding_uses_exact_equivalent_spelling():
     claim={**target(),'text':'The initial condition is unspecified.'}
     raw={'status':'failed','reason':'The source uses 0.1.','diagnosticFacts':[fact('The source uses 0.1.','1e-1')]}
