@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "caseId": "H3-COLBERT-LATE-INTERACTION",
+  "codeCommit": "31f97caf588985dc3b18bcc16e9514425d0e4806",
+  "definitionHash": "6a8fe3c2c01abfc16adc4ba762c6cec7ab588c1c17ef262e700e86c671da7f3d",
+  "runId": "dr_run_7b07b1502ed056cb8a46e08ae12771ae",
+  "questionRubricExcerptsVerified": true,
+  "materialCount": 0,
+  "coldCache": true,
+  "usingSystemProxy": true,
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "rawEvidenceHashes": {
+    "intent.json": "dcaa9516aa41b8a38f451ddd1c905acb96a32353415d0e8974be2b8294b2e949",
+    "run.json": "48bb827f882321d39bccd8142566cb1ce1be12466f0032edde02b46d4ff38927",
+    "calls.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "external.json": "6069a951f8328428d25e4f59cc8952b03c91439a9d2b4e0a77f8e5457107c4f0"
+  }
+}
