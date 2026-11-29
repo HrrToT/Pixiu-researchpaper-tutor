@@ -69,6 +69,15 @@
     "exactNumericCells": 9
   },
   "focusedTestsPassed": 276,
+  "linuxParserSmoke": {
+    "sourceCommit": "57daedfc3f842b11d4417a06084293a5642df219",
+    "imageId": "sha256:db9a6032bed0ba758353d9e29d2a83a091d2080b701f899329a6a7f207ba945a",
+    "pypdf": "6.21.4",
+    "light": {"physicalPage": 6, "table": "1", "group": "Mip-NeRF 360 Datasets", "row": "Ours", "metric": "Size↓", "value": "45MB"},
+    "original": {"physicalPage": 8, "table": "1", "group": "Mip-NeRF360", "row": "Ours-30K", "metric": "Mem", "value": "734MB"},
+    "network": false,
+    "productionVolumes": false
+  },
   "boundary": "Live verification confirmed the new original-paper storage draft used its own Mem column. It did not produce a coherent report. The local replacement draft checks size, references and exact cells only. The fixed case, independent holdouts and production delivery remain open.",
   "artifacts": {
     "tmp/openai-original-d2-storage-table-guidance-20261129/run.json": "6316990a60a15e5b668ebeff4ae0860914148a038b02439de489dfa32e40d45c",
@@ -79,6 +88,8 @@
     "tmp/d2-protocol-qualification-replay-20261129.json": "c7b45383ce6adbe26655418f18ba7f382b9dbf7cadc1e7497e2bfc11239968f7",
     "tmp/d2-protocol-qualification-draft-pdf-audit-20261129.json": "9efbc4a573ce498ee61f626b861c49267be45dd3cea01d7998235873b69ce569",
     "tmp/d2-protocol-qualification-focus-v3-20261129.xml": "3cc3dc1bf4f87916f3a576d21490c0bb6f8f4230da7ace00e0f4ad8dd4552532",
-    "tmp/replay-d2-protocol-qualification-20261129.py": "f95e4f0626d7f2b2ef29b5ce5b3e5e3839c49c8ef44298c794e0cdb41c8ef590"
+    "tmp/replay-d2-protocol-qualification-20261129.py": "f95e4f0626d7f2b2ef29b5ce5b3e5e3839c49c8ef44298c794e0cdb41c8ef590",
+    "tmp/d2-protocol-linux-parser-smoke-20261129.json": "2b4f07511dc0c8897e0d9c766182e38151368d4cf31926a846828993bac20fb6",
+    "tmp/verify-d2-protocol-linux-parser-20261129.py": "31921c760c8ce5914665f31406d44b755e7fb4fa9acf755a8770d80de24d9730"
   }
 }
