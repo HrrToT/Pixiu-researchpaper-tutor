@@ -18,7 +18,7 @@
 | 案例 | 已查证结果 | 发布前仍需核对 |
 | --- | --- | --- |
 | D1 | 历史聚焦题通过内容核查。 [原报告](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 候选版本的研究边界与引文继续纳入回归。 |
-| D2 | 最新部分报告符合字数限制。规划曾把取舍和可比性合并，生成遗漏取舍；可比性核验因指称数字误判被拦截。本轮修复在原冻结题的计划及未修改的审核响应上回放。 [真实结果与回放](deep-research-evidence/d2-short-publication-and-joint-routing-20261129.json) | 真实首次生成两个独立结论后，核对条件和引文并验证完整发布。 |
+| D2 | 最新部分报告符合字数限制。新版在原计划、未修改的审核响应及已保存证据上回放。联合阶段保留两个独立目标，22,514 字节在 24,000 字节上限内。新版全量离线回归 10,874 项通过。 [真实结果与回放](deep-research-evidence/d2-short-publication-and-joint-routing-20261129.json) · [全量回归](deep-research-evidence/research-d2-joint-scope-full-20261129.json) | 核对两个真实结论的科学条件和引文，验证完整发布。 |
 | D3 | 原冻结题完整产出四组实验方案，科学与整答审核通过。已核对四组及损失、主效应与交互权重，交付后重启找回正文。 [实测与交付](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) | 这是固定开发案例的结果。H5 独立留出、正式上线与回退仍按原设计验收。 |
 | D4 | 历史固定题内容核查通过，保留泛化证据不足。 [案例记录](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 候选版本继续验证未知边界和预算停止。 |
 | D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |

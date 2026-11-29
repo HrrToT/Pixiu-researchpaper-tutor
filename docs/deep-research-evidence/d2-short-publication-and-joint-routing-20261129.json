@@ -92,7 +92,21 @@
     "storedReviewResponsesReused": 2,
     "targetedOfflineTestsPassed": 292,
     "comparabilityPassedOriginalResponses": true,
-    "completeScientificReportPublished": false
+    "completeScientificReportPublished": false,
+    "stageAdmissionReplay": {
+      "sourceRunId": "dr_run_d4a97591eb3a57a8bbb711ea8ff4401a",
+      "providerCalls": 0,
+      "jointStageBytes": 22514,
+      "maxStageBytes": 24000,
+      "targetIds": [
+        "joint_requested_direct_comparison",
+        "joint_requested_tradeoff"
+      ],
+      "tradeoffTableCellCandidates": 180,
+      "originalRemainingCallsAtStageAdmission": 13,
+      "estimatedMinimumCalls": 9,
+      "boundary": "Rebuild from frozen saved rows, tables and admission call capacity; no reconstruction of retrieval bundles, model inference, or scientific approval."
+    }
   },
   "h2StoreReadOnlyPreflight": {
     "runtime": "academic_dr_runtime_20261012",
