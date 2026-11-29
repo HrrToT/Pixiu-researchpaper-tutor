@@ -1,0 +1,33 @@
+{
+  "providerCalls": 0,
+  "promptBytes": 23886,
+  "retained": [
+    {
+      "revision": "arxiv:2110.02178v1",
+      "table": "3",
+      "page": 9,
+      "literalBytes": 240,
+      "sourceId": "src_f3189cbb62c87dd804e443fdfcc07933bca329ed21927073eebac0a2e94c05c2",
+      "evidenceId": "ev_6f0baac8b46cd48f2821cae26ad123cea2bbb0497acd0c19f897dcf31d069cdf"
+    },
+    {
+      "revision": "arxiv:2110.02178v2",
+      "table": "3",
+      "page": 9,
+      "literalBytes": 275,
+      "sourceId": "src_b15918404b61d19bc0f6b3bb1540177401847f7f2d604b602d540cfb7b8ecd5f",
+      "evidenceId": "ev_a69018e67dfb763abda556a05358f2e391f0c98d495917829e965527fcd39de4"
+    },
+    {
+      "revision": "arxiv:2110.02178v2",
+      "table": "11",
+      "page": 19,
+      "literalBytes": 976,
+      "sourceId": "src_3ecd4eccd4c042ed1259045258232fa61b6520af1a3715a59dce94ffa6a23a9b",
+      "evidenceId": "ev_97cd4b74a606ede651cdb44f96bd668a0ed9f10dcb7b007b0334a09624ce673d"
+    }
+  ],
+  "basis": "Saved MobileViT source plan with the verified shorthand scope applied",
+  "path": "LocalTaskRetriever, literal extraction, physical-page resolution, existing synthesis allocator",
+  "boundary": "Stopped before generation. No answer quality, semantic review or release credit."
+}

@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H4 多表取证回放**。版本简称绑定修复通过 515 个模块、11,015 项全量离线回归，保留全部 11,006 个基线用例。再查 MobileViT 首轮发现，v2 表 3 目标行在读取窗口后方被截断，v2 表 11 的批大小及实现脚注进入了证据池但未随数值进入综合。新版在已验证的论文版本中优先保留用户明确点名的原表、表注及同页连续说明。用原规划回放本地读取、字面提取、物理页定位和综合入参，保留两版第 9 页表 3 及 v2 第 19 页表 11，入参 23,886 字节。回放停在模型调用前，科学内容与独立 H4 仍待验收。 [简称绑定全量回归](deep-research-evidence/research-h4-shorthand-revisions-preserved-full-20261130.json) · [正式取证入口回放](deep-research-evidence/h4-mobilevit-multiple-table-window-replay-20261130.json)
+
 - **H5 划分隔离定向复测**。整合两项修复的 11,006 项离线回归通过，随后复用首轮的五次常规请求，只新增一次 Terra 生成（12,136 Token，约 52 秒）。新草稿先取得材料并分开训练与测试态，但初始化仍引用测试态，且评估准备占用独立计时，切断共享准备预算，故结构检查失败。离线删除该初始化依赖、将评估准备纳入同一连续截止时间后，保留原因素与训练步骤，通过硬检查。故意恢复测试态引用仍被拒绝。更新的生成指令明确两条边界，重建输入为 31,814 字节，未再次调用模型。 [全量回归](deep-research-evidence/research-imagenet-score-h5-split-full-loopback-20261130.json) · [单次复测与回放](deep-research-evidence/h5-stochastic-depth-dropblock-split-recheck-20261130.json)
 
 - **H4 MobileViT 两版测量条件**。首轮只提交一次，13 次模型请求、52,811 Token，账本墙钟 116 秒，无外部文献搜索。部分报告核实 v1 表 3 的 7.28 ms，未完成 v2 的表 3 和表 11 数值、测量条件及矛盾判断。原文核对确认两版表 3 时间一致，v2 表 11 的设备时间差异来自不同的测试条件。离线用原规划复现仅要求 v2 的表 11 子问题被分给两版的错误。更新后，用户写出的版本简称与查询的完整版本一致时绑定修订稿，另外两个联合子问题仍使用两版。规划回放无模型调用，修复后的最终答案仍待验证；本题已用于诊断修复，退出独立验收集。 [冻结题](DEEP_RESEARCH_MOBILEVIT_DEVICE_LATENCY_HOLDOUT_20261130.json) · [首轮与绑定回放](deep-research-evidence/h4-mobilevit-device-latency-first-and-binding-replay-20261130.json)
