@@ -1,0 +1,170 @@
+{
+  "caseCandidate": "NeRF fixed v1 and v2",
+  "byMaterial": {
+    "fb60e4b1ebb135029764076cab8a7afe3b56302185744aa359821cfb939e60ab.pdf": {
+      "revision": "2003.08934v1",
+      "pdfPage": 10,
+      "literalRowsConfirmed": true,
+      "extraction": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "reason": "unreadable_glyphs",
+        "originalControlCount": 8
+      },
+      "namedPacketFromParser": true,
+      "retrievedPages": [
+        10,
+        10,
+        21,
+        19,
+        12
+      ],
+      "packets": [
+        {
+          "tableData": {
+            "groups": [
+              [
+                "Real Forward-Facing",
+                [
+                  "PSNR",
+                  "SSIM",
+                  "LPIPS"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                4,
+                "LLFF",
+                [
+                  "24.13",
+                  "0.909",
+                  "0.212"
+                ]
+              ],
+              [
+                5,
+                "Ours",
+                [
+                  "26.50",
+                  "0.935",
+                  "0.250"
+                ]
+              ]
+            ]
+          },
+          "publicationIdentity": {
+            "scheme": "arxiv",
+            "workId": "arxiv:2003.08934",
+            "revision": "v1",
+            "displayId": "arxiv:2003.08934v1",
+            "contentHash": "fb60e4b1ebb135029764076cab8a7afe3b56302185744aa359821cfb939e60ab",
+            "physicalPage": 1,
+            "literalStamp": "arXiv:2003.08934v1",
+            "origin": "owned_pdf_header"
+          },
+          "location": {
+            "page": 10,
+            "pageIndex": 9,
+            "pageResolution": "exact",
+            "section": "Table 1",
+            "table": "pdf-page-10-table-1",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              4,
+              5
+            ],
+            "requestedBenchmarkGroups": [
+              "Real Forward-Facing"
+            ]
+          }
+        }
+      ]
+    },
+    "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727.pdf": {
+      "revision": "2003.08934v2",
+      "pdfPage": 10,
+      "literalRowsConfirmed": true,
+      "extraction": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "reason": "unreadable_glyphs",
+        "originalControlCount": 8
+      },
+      "namedPacketFromParser": true,
+      "retrievedPages": [
+        10,
+        10,
+        24,
+        23,
+        12
+      ],
+      "packets": [
+        {
+          "tableData": {
+            "groups": [
+              [
+                "Real Forward-Facing",
+                [
+                  "PSNR",
+                  "SSIM",
+                  "LPIPS"
+                ]
+              ]
+            ],
+            "rows": [
+              [
+                4,
+                "LLFF",
+                [
+                  "24.13",
+                  "0.798",
+                  "0.212"
+                ]
+              ],
+              [
+                5,
+                "Ours",
+                [
+                  "26.50",
+                  "0.811",
+                  "0.250"
+                ]
+              ]
+            ]
+          },
+          "publicationIdentity": {
+            "scheme": "arxiv",
+            "workId": "arxiv:2003.08934",
+            "revision": "v2",
+            "displayId": "arxiv:2003.08934v2",
+            "contentHash": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727",
+            "physicalPage": 1,
+            "literalStamp": "arXiv:2003.08934v2",
+            "origin": "owned_pdf_header"
+          },
+          "location": {
+            "page": 10,
+            "pageIndex": 9,
+            "pageResolution": "exact",
+            "section": "Table 1",
+            "table": "pdf-page-10-table-1",
+            "tableColumnMappingUnverified": false,
+            "requestedBenchmarkRows": [
+              4,
+              5
+            ],
+            "requestedBenchmarkGroups": [
+              "Real Forward-Facing"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "decision": "NeRF is development input for this layout and is ineligible as independent H4 acceptance.",
+  "sourceCommit": "56b71a98fb932ad92b90adfdc9cde17bf62f00a3",
+  "independentAcceptance": false
+}
