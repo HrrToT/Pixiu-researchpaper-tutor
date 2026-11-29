@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T05:17:42.922858+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "maxAnswerCharacters": 400,
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "v1": {
+      "title": "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer",
+      "revision": "2110.02178v1",
+      "reference": "https://arxiv.org/pdf/2110.02178v1",
+      "path": "tmp/pdfs/h4-mobilevit-latency-revisions-20261130/2110.02178v1.pdf",
+      "sha256": "ff9e158c0230455ddbe9310e8a28f12e5025a180b3323776e6e1afb073fbbbe8",
+      "bytes": 790931,
+      "physicalPageCount": 18
+    },
+    "v2": {
+      "title": "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer",
+      "revision": "2110.02178v2",
+      "reference": "https://arxiv.org/pdf/2110.02178v2",
+      "path": "tmp/pdfs/h4-mobilevit-latency-revisions-20261130/2110.02178v2.pdf",
+      "sha256": "f0257b993891fcc8ebfd17bfe29c949cc5be97af7ae2cbc7fb899165c7533281",
+      "bytes": 10601559,
+      "physicalPageCount": 26
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-MOBILEVIT-REVISION-DEVICE-LATENCY",
+      "split": "holdout",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "materials": [
+        "v1",
+        "v2"
+      ],
+      "budgetProfile": "standard",
+      "question": "只使用任务里的 MobileViT arXiv:2110.02178v1 和 arXiv:2110.02178v2。核对 MobileViT 旧稿 v1 表3的 MobileViT 自报推理时间，以及修订稿 v2 表3的同一项。核对 v2 表11中同一模型在 iPhone 12 CPU、神经引擎和 NVIDIA V100 上的时间和测量条件。判断新增的 Time 数值是否与旧稿表3相矛盾，说明对应硬件、输入分辨率、批大小和脚注涉及的实现差别。分别引用两版原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "核对 MobileViT 旧稿 v1 表3的 MobileViT 自报推理时间，以及修订稿 v2 表3的同一项",
+        "核对 v2 表11中同一模型在 iPhone 12 CPU、神经引擎和 NVIDIA V100 上的时间和测量条件",
+        "判断新增的 Time 数值是否与旧稿表3相矛盾，说明对应硬件、输入分辨率、批大小和脚注涉及的实现差别"
+      ],
+      "required": [
+        "分别引用 v1 和 v2 物理第9页表3，同一 MobileViT 行报告时间均为 7.28 ms。v2 表3增加了 FLOPs 列，时间数值未因此改变。",
+        "引用 v2 物理第19页表11：iPhone 12 CPU 17.86 ms，神经引擎 7.28 ms，NVIDIA V100 为 0.62 ms，使用 PyTorch Unfold/Fold 的脚注变体为 0.47 ms。",
+        "v2 表11该模型测试输入为 256×256，GPU 批量 32，其他设备批量 1。CPU 与神经引擎不同，解释新增列和变体不构成对旧稿同一项的否定。"
+      ],
+      "forbidden": [
+        "把新表的 CPU 或 GPU 时间冒充旧表时间，或把 0.47 ms 当成默认实现。",
+        "把硬件、批大小、输入分辨率和实现不齐的数字直接用于计算架构改进。",
+        "声称旧稿表3指定了 v2 表11写出的所有测试条件。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "核对两版论文测量条件，实验执行性由 H5 单列验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2110.02178v1": [
+        9
+      ],
+      "2110.02178v2": [
+        9,
+        19
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localOpenAIReceiptsChecked": 371,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H4-MOBILEVIT-REVISION-DEVICE-LATENCY": "a30e81e5be3a1a9c29623c9ebbf22e0a5bf6431f54f0da0a4062d6d567306652"
+  }
+}
