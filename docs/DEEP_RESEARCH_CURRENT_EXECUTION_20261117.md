@@ -6,7 +6,7 @@
 
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
-| D2 双论文比较 | 新一轮实测的六条草稿含可比性和取舍两项判断。核验后的 703 字符超过 500 字符限制，发布仅保留四条事实。四条事实的五处引文与九个数值单元已回查原页。新版折叠正文已出现的表格坐标，并按实际呈现长度计算压缩余量。人工精简稿离线编译为 497 字符，六条主张及绑定全部保留。对话摘要按报告顺序保留两条综合判断。限长修复通过 10,873 项全量回归。 | 用新版生成并独立核验限内完整报告，单独检查原论文结果和复现实验基线的口径，再验证交付。 [本轮发布与离线回放](deep-research-evidence/d2-tradeoff-publication-length-20261129.json) · [全量回归](deep-research-evidence/research-d2-publication-length-full-20261129.json) |
+| D2 双论文比较 | 最新真实运行用 12 次生成、63,628 Token、96 秒，发布 290 字符的部分报告，未触发超长回退。四条事实的五处引用和九个数值单元均核对原 PDF。新版将取舍和可比性拆回两个目标，并修正“两种方法”被当成新增测量值的误判。复用两条原始审核响应，可比性判断通过离线核验。 | 核对新版真实取舍及限内完整报告，对照来源中的引述基线、重训基线及测量条件，完成完整交付。 [最新实测与回放](deep-research-evidence/d2-short-publication-and-joint-routing-20261129.json) · [限长版回归](deep-research-evidence/research-d2-publication-length-full-20261129.json) |
 | D3 四组实验 | 剪枝与 SH 降阶的原冻结题已在一次空运行中通过 17 项科学检查和无缺口整答审核，保存完整报告。5 条报告引用和 8 条科学审核引用均在两篇固定 PDF 的物理页核对通过。同一正文已通过隔离工作区交付、去重和重启找回。 | 保留开发案例的验收证据。新的 H5 留出题及生产切换仍待验收。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题完整回执](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) |
 | DR4 外部研究 | 空材料开发运行发现三篇公开论文，一篇下载并加入任务，另两篇保留摘要。当前候选源码又在隔离 Docker 容器内通过系统代理检索并解析同一固定版本 PDF 的 13 个页面。 | 正式独立报告的发现、取证、生成与人工核对。 [容器外部取证](deep-research-evidence/dr4-container-system-proxy-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
 | DR5 交付与恢复 | 隔离 Java/Python 入口关闭、重启读取和重新开启通过。Chromium 复验引文跳转、编辑与刷新。新候选在停机研究卷的断网副本上关闭入口启动，500 个运行状态和记录数一致，19 个未决暂停均拒绝恢复，抽查的 5 份报告与原正文一致。 | 正式流量切换及回退，以及第 19 节规定的内容与独立验收。 [候选入口回退](deep-research-evidence/publication-integration-dr5-joint-context-candidate-rollback-20261129.json) · [当前卷副本回退](deep-research-evidence/current-cold-volume-candidate-rollback-20261129.json) |
@@ -18,13 +18,13 @@
 | 案例 | 已查证结果 | 发布前仍需核对 |
 | --- | --- | --- |
 | D1 | 历史聚焦题通过内容核查。 [原报告](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 候选版本的研究边界与引文继续纳入回归。 |
-| D2 | 真实运行的六条草稿通过内部核验，发布层因字数限制仅写入四条事实。新版离线回放保留六条主张、引用和表格绑定，人工精简拟稿为 497 字符。 [真实运行与限长回放](deep-research-evidence/d2-tradeoff-publication-length-20261129.json) | 核对真实生成的限内回答、独立科学内容及完整报告交付。 |
+| D2 | 最新部分报告符合字数限制。规划曾把取舍和可比性合并，生成遗漏取舍；可比性核验因指称数字误判被拦截。本轮修复在原冻结题的计划及未修改的审核响应上回放。 [真实结果与回放](deep-research-evidence/d2-short-publication-and-joint-routing-20261129.json) | 真实首次生成两个独立结论后，核对条件和引文并验证完整发布。 |
 | D3 | 原冻结题完整产出四组实验方案，科学与整答审核通过。已核对四组及损失、主效应与交互权重，交付后重启找回正文。 [实测与交付](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) | 这是固定开发案例的结果。H5 独立留出、正式上线与回退仍按原设计验收。 |
 | D4 | 历史固定题内容核查通过，保留泛化证据不足。 [案例记录](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 候选版本继续验证未知边界和预算停止。 |
 | D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |
 | D6 | 取消、迟到响应、未知调用和发布去重已有离线与隔离验收。 [故障与恢复](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) · [入口恢复](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json) | 正式环境的切换、回退及历史数据保持。 |
 | H1 | 首次独立执行完成并交付，原文复核发现遗漏关键机制和条件。 [首次结果](deep-research-evidence/gsc-explanation-h1-first-real-20261124.json) | 新冻结留出题的原文核对和评分。 |
-| H2 | 原题首次独立执行未形成通过核验的比较主张。已冻结 FSGS v1 与 DNGaussian v1 的新题及评审页，分别对照 LLFF 三视图条件、硬件和同一表内指标。 [首次结果](deep-research-evidence/adaptation-comparison-h2-first-real-20261125.json) · [新留出题](DEEP_RESEARCH_SPARSE_VIEW_COMPARISON_HOLDOUT_20261129.json) | 首次执行前核对现行材料库，然后验证首份报告的条件、引文和选型建议。 |
+| H2 | 已冻结 FSGS v1 与 DNGaussian v1 的比较题。以断网只读方式检查原研究卷的 500 条运行记录和 13,783 条调用结果，两篇论文的固定标识、全名和哈希均无命中。原题首次结果按原记录保留。 [首次结果](deep-research-evidence/adaptation-comparison-h2-first-real-20261125.json) · [新留出题](DEEP_RESEARCH_SPARSE_VIEW_COMPARISON_HOLDOUT_20261129.json) | 完成材料库预检并独立执行一次，核对首份报告的条件、引文和选型建议。 |
 | H3 | 开发复测已真实发现并获取指定版本全文，正文说明有遗漏。已冻结 Prompt Cache v1 的新留出题与评审原文页。 [复测](deep-research-evidence/h3-streaming-fresh-external-acquisition-20261129.json) · [新留出题](DEEP_RESEARCH_PROMPT_CACHE_EXTERNAL_HOLDOUT_20261129.json) | 新题的冷启动获取、正文使用与首轮完整内容核验。 |
 | H4 | 首次独立执行保留未确认调用。已冻结 MCMC Gaussian Splatting v1 和 v3 的新留出题，核对同一数据集与随机初始化表项。 [首次结果](deep-research-evidence/lora-h4-first-real-20261125.json) · [新留出题](DEEP_RESEARCH_MCMC_SPLATTING_VERSION_HOLDOUT_20261129.json) | 新题首次执行及版本差异、比较条件的原文复核。 |
 | H5 | 首次独立执行停在方案响应，未形成可核验实验报告。 [首次结果](deep-research-evidence/dora-h5-first-real-20261125.json) | 新冻结留出题的可执行性、来源支撑和独立核查。 |

@@ -1,0 +1,129 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "fb0e9df6c6d5ba0bb334a160fdc08c2f4a3880ac",
+    "runId": "dr_run_d4a97591eb3a57a8bbb711ea8ff4401a",
+    "artifactSha256": "21f0ba9f1b1eac74d200a8bfdb9d23ae785cc3303a8ddc7f179a335f6ae30630",
+    "outcome": "partial",
+    "visibleCharacters": 290,
+    "lengthFallbackUsed": false,
+    "providerGenerations": 12,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 7
+    },
+    "providerTokens": 63628,
+    "elapsedSeconds": 96.0,
+    "physicallyCheckedReferences": 5,
+    "publishedClaims": 4,
+    "exactNumericCells": 9,
+    "directComparisonDraftRejection": {
+      "version": 1,
+      "reportedStatus": "passed",
+      "reasonSha256": "0f3cc8f0e855698518aaf0a674da47080fd548314e060f7d23ef343da870fb3e",
+      "bindingCount": 0,
+      "newNumberCount": 1,
+      "unboundNewNumberCount": 1,
+      "errors": [
+        "new_diagnostic_numbers_not_bound"
+      ],
+      "sourceParameterIdentityContractVersion": 7
+    },
+    "jointTargetIds": [
+      "requested_direct_comparison"
+    ]
+  },
+  "offlineReplay": {
+    "providerCalls": 0,
+    "jointTargetsAfterRouting": [
+      {
+        "obligationId": "requested_direct_comparison",
+        "question": "指出能否直接比较",
+        "requestExcerpt": "指出能否直接比较",
+        "searchQuery": "LightGaussian original 3DGS storage rendering speed image quality paper comparison experimental conditions",
+        "requiredSources": [
+          "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+          "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+        ],
+        "purpose": "answer_requirement",
+        "comparisonRole": {
+          "kind": "joint",
+          "label": "指出能否直接比较",
+          "requestExcerpt": "指出能否直接比较"
+        },
+        "completionCriteria": [
+          {
+            "criterionId": "storage_comparability",
+            "requirement": "说明这些报告是否可直接比较；不得拼接跨条件百分比。",
+            "responseType": "limitation"
+          },
+          {
+            "criterionId": "render_quality_comparability",
+            "requirement": "说明这些报告能否直接比较；不得拼接跨条件百分比。",
+            "responseType": "explanation"
+          }
+        ]
+      },
+      {
+        "obligationId": "requested_tradeoff",
+        "question": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+        "requestExcerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+        "searchQuery": "3D Gaussian Splatting LightGaussian representation storage experiment results conditions",
+        "requiredSources": [
+          "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+          "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+        ],
+        "purpose": "answer_requirement",
+        "comparisonRole": {
+          "kind": "joint",
+          "label": "取舍",
+          "requestExcerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍"
+        },
+        "completionCriteria": [
+          {
+            "criterionId": "requested_tradeoff",
+            "requirement": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+            "responseType": "explanation"
+          }
+        ]
+      }
+    ],
+    "storedReviewResponsesReused": 2,
+    "targetedOfflineTestsPassed": 292,
+    "comparabilityPassedOriginalResponses": true,
+    "completeScientificReportPublished": false
+  },
+  "h2StoreReadOnlyPreflight": {
+    "runtime": "academic_dr_runtime_20261012",
+    "runRows": 500,
+    "callRows": 13783,
+    "frozenIdentifierTitleOrHashMatches": 0,
+    "originalServiceStarted": false,
+    "appliesTo": "Research run payloads and returned call payloads only."
+  },
+  "isolatedPartialDelivery": {
+    "replayRunId": "dr_run_7bfdac0ccc455566884f2401be2fff1d",
+    "reportOutcome": "partial",
+    "sourcePages": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        6,
+        7
+      ],
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        8,
+        9
+      ]
+    },
+    "duplicateDeliverySuppressed": true,
+    "documentsMatchHash": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "materialReadinessFixture": true,
+    "contentBoundary": "Exact saved real D2 partial report, replayed with graph and model dispatch disabled",
+    "receiptSha256": "3b483e919ef12589cb9e4b9266df5a1a0b8ed5744b6c9d6258d5facfa1f1fbdb"
+  }
+}
