@@ -1,0 +1,161 @@
+{
+  "runId": "dr_run_8bad456773f355719670378c1b648ae0",
+  "caseId": "H5-SWA-SGDR-CHECKPOINT-FACTORIAL",
+  "sourceCommit": "4c79b01437b4f9e8cf306fee54a534efad9a4b73",
+  "caseDefinitionHash": "784b1242c82d2a83f4fe90835b740010de69c708fb63b76e1b58b0ecd89cf156",
+  "firstSubmissionCount": 1,
+  "status": "completed",
+  "outcome": "inconclusive",
+  "independentAcceptance": false,
+  "trainingExecuted": false,
+  "productionWrites": 0,
+  "providerRequests": 14,
+  "providerReportedTokens": 73764,
+  "generationRequestsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 6
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 4062,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 6,
+    "tokens": 73764,
+    "normalTokens": 27826,
+    "elapsedSeconds": 208.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "initialDraftStatus": "awaiting_scientific_review",
+  "sharedFitAllocations": [
+    {
+      "id": "prefix",
+      "scope": "shared",
+      "budgetId": "prebudget"
+    },
+    {
+      "id": "fitcos",
+      "scope": "shared",
+      "budgetId": "cosbudget"
+    },
+    {
+      "id": "fitrestart",
+      "scope": "shared",
+      "budgetId": "restartbudget"
+    }
+  ],
+  "initialReviewStatus": "stopped_design_failure",
+  "revisedChecksByStatus": {
+    "passed": 16,
+    "failed": 1
+  },
+  "clockCheck": {
+    "checkId": "section_5",
+    "status": "failed",
+    "planBindings": [
+      "/budgets/0/cap",
+      "/budgets/0/stopRule",
+      "/budgets/1/cap",
+      "/budgets/2/cap",
+      "/budgets/3/cap",
+      "/steps/3/operation/action",
+      "/steps/4/operation/action",
+      "/steps/5/operation/action",
+      "/steps/7/operation/action"
+    ],
+    "evidenceBindings": [
+      {
+        "evidenceId": "E4",
+        "field": "quote"
+      },
+      {
+        "evidenceId": "E4",
+        "field": "after"
+      },
+      {
+        "evidenceId": "E9",
+        "field": "quote"
+      }
+    ],
+    "reason": "更新次数和日程匹配，但连续墙钟规则只明确覆盖克隆前共享准备和拟合；克隆在两条后半程完成后才发生，未明确后半程超时立即中断及停止克隆，故无法保证共同上限。"
+  },
+  "actualDeclaredClockStopRule": "每个种子块从首次覆盖的共享准备步骤开始连续计时，覆盖克隆前全部共享准备和拟合；环境和数据准备可跨块复用，但其耗时计入每块。达到86400秒立即中断正在进行的准备或拟合，不启动后续步骤；状态不完整或超时均在克隆前停止整个种子块。",
+  "offlineReplay": {
+    "runId": "dr_run_8bad456773f355719670378c1b648ae0",
+    "providerCalls": 0,
+    "archivedRequestUnchanged": true,
+    "revisedProposalUnchanged": true,
+    "suppliedEvidenceUnchanged": true,
+    "batches": [
+      {
+        "checkIds": [
+          "fact_0",
+          "fact_1",
+          "fact_2",
+          "fact_3",
+          "fact_4"
+        ],
+        "inputBytesBefore": 12328,
+        "inputBytesAfter": 12328,
+        "clockScopeIncluded": false
+      },
+      {
+        "checkIds": [
+          "section_0",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "section_6",
+          "section_7"
+        ],
+        "inputBytesBefore": 33914,
+        "inputBytesAfter": 34141,
+        "clockScopeIncluded": true
+      },
+      {
+        "checkIds": [
+          "requirement_0_0",
+          "requirement_0_1",
+          "requirement_0_2",
+          "requirement_0_3"
+        ],
+        "inputBytesBefore": 32949,
+        "inputBytesAfter": 32949,
+        "clockScopeIncluded": false
+      }
+    ],
+    "coveredFitIds": [
+      "prefix",
+      "fitcos",
+      "fitrestart"
+    ],
+    "clockFrom": "assets",
+    "clockThrough": "freeze",
+    "qualification": "Reviewer input only; no new scientific judgment."
+  },
+  "focusedRegression": {
+    "passed": 228,
+    "junitSha256": "250875b6f58b85ad196269c26390fa1a9acae7914087886e7d8d182132d87118"
+  },
+  "rawArtifactSha256": {
+    "intent.json": "65dfdcbd0a51e0b8b498c170f003aea379699d5c9bab1c2a909ec0e98ae3c14c",
+    "run.json": "394e1d3ebe22acb35589c53a377bb3a9034057972bffe3744b401c64ffd00e4e",
+    "result.json": "3dde923615f4791f3fbd750be1897a8d490f98519edabf17e4bab7cfd21e86ce",
+    "calls.json": "15c01fb17f9e48a77fbbb742a1e2d0a8d91af62adef0f6e97515b4d54bfcd757",
+    "provider.jsonl": "85cd7aa05801387e3faf7ee4667746080cd44e42908886d14dd99c0b7209128a",
+    "transport.json": "c0c47f31bdbc4244e535decfaab172d54948fb540f3b814d4ac2d1e0ed2dd654"
+  }
+}
