@@ -25,7 +25,7 @@ _PATTERNS = {'duration': _DURATION, 'factor': _FACTOR, 'hardware': _GPU, 'softwa
 def _targets(record, question):
     """Use literal human excerpts to decide which sources and result types are requested."""
     request = current_request(question)
-    if (record.get(MARKER) != 2 or record.get('sourcePolicy', {}).get('mode') != 'task_only'
+    if (record.get(MARKER) not in (2, 3) or record.get('sourcePolicy', {}).get('mode') != 'task_only'
             or not _JOINT_REQUEST.search(request)):
         return {}, None
     state = record.get('state', {})

@@ -358,7 +358,7 @@ class ResearchFacade:
             **({'namedTablePdfFallbackVersion': 4} if named_table_verification else {}),
             **({'namedImageNetAccuracyTableVersion': 1} if named_table_verification else {}),
             **({'literalDatasetTableNavigationVersion': 1} if named_table_verification else {}),
-            **({'ownedRevisionPlanningVersion': 2} if output_kind == 'claim_verification' else {}),
+            **({'ownedRevisionPlanningVersion': 3} if output_kind == 'claim_verification' else {}),
             **({'qualifiedRevisionLocatorsVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'verifiedPercentageDecimalRecoveryVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'namedTableIndexedPageVersion': 1} if named_table_verification else {}),

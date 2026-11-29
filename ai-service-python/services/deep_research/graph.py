@@ -479,7 +479,9 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                                     except ValueError:
                                         pass
                         obligation["requiredSources"] = [sid for sid in requested if sid in allowed] + external_ids or required_default
-            owned_revision_changes = owned_revision_planning.bind_obligations(validated, question, owned_revisions)
+            owned_revision_changes = owned_revision_planning.bind_obligations(
+                validated, question, owned_revisions,
+                allow_short_revisions=record.get(owned_revision_planning.MARKER) == 3)
             # Each comparison must inspect every selected paper, while paper-specific
             # obligations should not require irrelevant evidence from all other papers.
             if output_kind == "paper_comparison":
@@ -1517,7 +1519,7 @@ def make_synthesize_node(
         from services.deep_research.claim_check import enabled as claim_check_enabled,prioritize_results
         if premise_mode and claim_check_enabled(record) and record['claimCheckContractVersion'] in (2,3,4,5,6,7,8,9):
             candidates,premise_bundles=prioritize_results(candidates,premise_bundles,question)
-        if premise_mode and record.get('ownedRevisionPlanningVersion') == 2:
+        if premise_mode and record.get('ownedRevisionPlanningVersion') in (2, 3):
             from services.deep_research.owned_revision_runtime_premises import prioritize as prioritize_revision_runtime
             candidates, premise_bundles = prioritize_revision_runtime(
                 literal_candidates, candidates, premise_bundles, record, question)

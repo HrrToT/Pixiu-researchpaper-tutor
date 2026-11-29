@@ -94,11 +94,14 @@ def test_local_material_identity_is_never_relabelled_as_a_public_revision():
 
 
 @pytest.mark.parametrize('valid_header_hash', [True, False])
-def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligation(tmp_path, valid_header_hash):
+@pytest.mark.parametrize('short_revision', [False, True])
+def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligation(
+        tmp_path, valid_header_hash, short_revision):
     from services.deep_research.publication_identity import from_verified_pages
 
+    updated_request = 'v3 的加速范围' if short_revision else '更新稿的加速范围'
     question = ('只读旧稿 arXiv:2308.04079v1 和更新稿 arXiv:2308.04079v3。'
-                '解释旧稿的训练条件和更新稿的加速范围，两者是否矛盾？')
+                f'解释旧稿的训练条件和{updated_request}，两者是否矛盾？')
     materials = [{'materialId': digest + '.pdf', 'contentHash': digest, 'title': 'Same title',
                   'fileName': 'conflicting-name.pdf'} for digest in ('a' * 64, 'b' * 64)]
     versions = ['arxiv:2308.04079v1', 'arxiv:2308.04079v3']
@@ -111,14 +114,15 @@ def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligatio
                   'obligations': [
                       {'obligationId': 'old', 'question': '解释旧稿的训练条件',
                        'requestExcerpt': '解释旧稿的训练条件', 'searchQuery': versions[0], 'requiredSources': owners},
-                      {'obligationId': 'new', 'question': '解释更新稿的加速范围',
-                       'requestExcerpt': '更新稿的加速范围', 'searchQuery': versions[1], 'requiredSources': owners},
+                      {'obligationId': 'new', 'question': f'解释{updated_request}',
+                       'requestExcerpt': updated_request, 'searchQuery': versions[1], 'requiredSources': owners},
                       {'obligationId': 'joint', 'question': '两者是否矛盾',
                        'requestExcerpt': '两者是否矛盾', 'requiredSources': owners},
                   ]}]
     repo = DeepResearchRepository(tmp_path / 'r.sqlite3')
     repo.initialize()
-    repo.create_run({'runId': 'r', 'taskId': 't', 'question': question, 'ownedRevisionPlanningVersion': 1,
+    repo.create_run({'runId': 'r', 'taskId': 't', 'question': question,
+                     'ownedRevisionPlanningVersion': 3 if short_revision else 1,
                      'sourcePolicy': {'mode': 'task_only'}, 'materials': materials,
                      'state': {'outputKind': 'claim_verification'}})
     repo.begin_execution('r')
@@ -136,6 +140,32 @@ def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligatio
     assert ('Verified owned PDF revisions' in invoke.call_args.args[2]) is valid_header_hash
     assert ('planOwnedRevisionBinding' in saved) is valid_header_hash
     assert retrieve.call_count == 2
+
+
+@pytest.mark.parametrize(('version', 'excerpt', 'query_versions', 'expected'), [
+    (2, '核对 v3 表11的设备时延', (1,), False),
+    (3, '核对 v3 表11的设备时延', (1,), True),
+    (3, '核对 v3 表11的 NVIDIA V100 设备时延', (1,), True),
+    (3, '核对 v3 表11的设备时延', (), False),
+    (3, '核对 v3 表11的设备时延', (0, 1), False),
+    (3, '核对 v3 与 v1 的设备时延', (1,), False),
+    (3, '核对 v3 与 v5 的设备时延', (1,), False),
+])
+def test_owned_revision_binding_requires_unambiguous_query_for_standalone_revision(
+        version, excerpt, query_versions, expected):
+    from services.deep_research.owned_revision_planning import bind_obligations
+
+    revisions = ['arxiv:2308.04079v1', 'arxiv:2308.04079v3']
+    bindings = dict(zip(revisions, ['old.pdf', 'new.pdf'], strict=True))
+    owners = list(bindings.values())
+    question = f'只使用 {revisions[0]} 与 {revisions[1]}。{excerpt}。'
+    obligation = {'obligationId': 'latency', 'question': excerpt, 'requestExcerpt': excerpt,
+                  'searchQuery': ' '.join(revisions[index] for index in query_versions),
+                  'requiredSources': owners}
+    changes = bind_obligations([{'obligations': [obligation]}], question, bindings,
+                               allow_short_revisions=version == 3)
+    assert bool(changes) is expected
+    assert obligation['requiredSources'] == (['new.pdf'] if expected else owners)
 
 
 @pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])

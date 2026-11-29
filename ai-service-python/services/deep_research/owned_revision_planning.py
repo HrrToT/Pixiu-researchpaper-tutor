@@ -12,6 +12,8 @@ _ROLE_BINDING = re.compile(
     re.I,
 )
 _JOINT = re.compile(r'两(?:份|篇|版|者)|二者|彼此|共同|\bboth\b|\bbetween\b|\bacross\b', re.I)
+# arXiv shorthand uses lowercase v; capital V also appears in names such as NVIDIA V100.
+_SHORT_REVISION = re.compile(r'(?<![A-Za-z0-9])v([1-9]\d*)(?![A-Za-z0-9]|\.\d)')
 
 
 def _revisions(text):
@@ -25,7 +27,7 @@ def current_request(question):
 
 def resolve(record, question, retrieve, scope_validator):
     """Use tracked local retrieval to prove the mapping. An incomplete map grants no narrowing."""
-    if (record.get(MARKER) not in (1, 2) or record.get('sourcePolicy', {}).get('mode') != 'task_only'
+    if (record.get(MARKER) not in (1, 2, 3) or record.get('sourcePolicy', {}).get('mode') != 'task_only'
             or record.get('state', {}).get('outputKind') != 'claim_verification'
             or retrieve is None or scope_validator is None):
         return {}
@@ -65,7 +67,7 @@ def guidance(bindings):
             'relevant revision. Put the exact identifier in the scoped search query.\n')
 
 
-def bind_obligations(plan, question, bindings):
+def bind_obligations(plan, question, bindings, *, allow_short_revisions=False):
     if not bindings:
         return []
     request = current_request(question)
@@ -73,6 +75,9 @@ def bind_obligations(plan, question, bindings):
     for match in _ROLE_BINDING.finditer(request):
         for revision in _revisions(match['revision']):
             aliases.setdefault(match['role'].casefold(), set()).add(revision)
+    work_ids = {revision.rsplit('v', 1)[0] for revision in bindings}
+    short_revisions = ({revision.rsplit('v', 1)[1]: revision for revision in bindings}
+                       if allow_short_revisions and len(work_ids) == 1 else {})
 
     def mentioned(text):
         revisions = _revisions(text)
@@ -81,6 +86,11 @@ def bind_obligations(plan, question, bindings):
                 revisions.update(targets)
         return revisions
 
+    def mentioned_short(text):
+        if not short_revisions:
+            return set()
+        return {short_revisions.get(number, '') for number in _SHORT_REVISION.findall(text)}
+
     changes = []
     for item in plan:
         for obligation in item['obligations']:
@@ -88,15 +98,21 @@ def bind_obligations(plan, question, bindings):
             if not excerpt or excerpt not in request or _JOINT.search(excerpt):
                 continue
             revisions = mentioned(excerpt)
+            query_revisions = _revisions(obligation.get('searchQuery', ''))
+            if short_revisions:
+                shorthand = mentioned_short(excerpt)
+                if shorthand and shorthand != query_revisions:
+                    continue
+                revisions.update(shorthand)
             if len(revisions) != 1:
                 continue
             revision, = revisions
             owner = bindings.get(revision)
-            query_revisions = _revisions(obligation.get('searchQuery', ''))
             requirements = '\n'.join([obligation.get('question', ''), *(
                 criterion.get('requirement', '') for criterion in obligation.get('completionCriteria', []))])
             if (not owner or (query_revisions and query_revisions != revisions)
-                    or _JOINT.search(requirements) or mentioned(requirements) - revisions):
+                    or _JOINT.search(requirements)
+                    or (mentioned(requirements) | mentioned_short(requirements)) - revisions):
                 continue
             previous = obligation['requiredSources']
             if previous != [owner]:
