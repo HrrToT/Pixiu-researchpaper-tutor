@@ -1,6 +1,6 @@
 """Recover strictly framed metric tables when only original PDF text is available."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import takewhile
 import re
 import unicodedata
@@ -14,6 +14,83 @@ _METRIC_NAME = re.compile(r'FPS|Size|Mem|Train|PSNR|SSIM|LPIPS', re.I)
 _METRIC_LABEL = re.compile(r'(FPS|Size|Mem|Train|PSNR|SSIM|LPIPS)\s*[↑↓]?', re.I)
 _METHOD_HEADER = re.compile(r'^Method\s*\|\s*Metric\s*', re.I)
 _MEASUREMENT = re.compile(r'(?:\d+(?:\.\d+)?(?:[KMG]B)?|\d+h(?:\d+m)?(?:\d+s)?|\d+m(?:\d+s)?|\d+s|[-–—])', re.I)
+_QUALITY_METRIC = re.compile(r'(PSNR|LPIPS|SSIM)\s*([↑↓])', re.I)
+_EFFICIENCY_HEADER = re.compile(r'^Method\s+FPS\s+Time\s+GPU\s*Mem\s+', re.I)
+_DECIMAL = r'\d+(?:\.\d+)?'
+_EFFICIENCY_ROW = re.compile(
+    rf'([A-Za-z]\S*(?:\s+\S+)*?)\s+({_DECIMAL})\s+'
+    rf'({_DECIMAL}\s*(?:ms|min|h|s))\s+({_DECIMAL}\s*(?:KB|MB|GB|TB))\s+'
+    rf'({_DECIMAL})\s+({_DECIMAL})\s+({_DECIMAL})', re.I)
+
+
+def _efficiency_candidates(lines):
+    for index, header in enumerate(lines):
+        prefix = _EFFICIENCY_HEADER.match(header)
+        if not prefix:
+            continue
+        tail = header[prefix.end():]
+        quality = _QUALITY_METRIC.findall(tail)
+        if (len(quality) != 3 or len({name.casefold() for name, _ in quality}) != 3
+                or _QUALITY_METRIC.sub('', tail).strip()):
+            continue
+        metrics = ['FPS', 'Time', 'GPU Mem', *(name.upper() + arrow for name, arrow in quality)]
+        for end in range(index + 2, min(index + 34, len(lines))):
+            if caption := _CAPTION.match(lines[end]):
+                yield caption[1], lines[end], compact(header), metrics, lines[index + 1:end]
+                break
+
+
+def _verified_efficiency_tables(candidates, physical_lines, rules, captions, tokens_for):
+    """Bind complete single-line rows in ruled tables with labelled time and GPU memory."""
+    tables = []
+    for number, caption, header, metrics, raw_rows in candidates:
+        if len(captions[number]) != 1:
+            continue
+        caption_y, = captions[number]
+        stops = [rule for rule in rules if 0 < caption_y - rule[2] <= 24]
+        if not stops:
+            continue
+        left, right, bottom = max(stops, key=lambda rule: rule[2])
+        bounded = [(line[0]['y'], [t for t in tokens_for(line) if left - 3 <= t['x'] <= right + 3])
+                   for line in physical_lines if bottom - 250 <= line[0]['y'] <= caption_y + 1.5]
+        literal = lambda tokens: compact(''.join(t['text'] for t in tokens))
+        headers = [(y, tokens) for y, tokens in bounded if y < bottom
+                   and literal(tokens).casefold() == header.casefold()]
+        if len(headers) != 1 or not any(abs(y - caption_y) <= 1.5 and literal(tokens) == compact(caption)
+                                       for y, tokens in bounded):
+            continue
+        header_y, tokens = headers[0]
+        if not any(4 <= header_y - y <= 18 for x1, x2, y in rules
+                   if abs(x1 - left) <= 2 and abs(x2 - right) <= 2):
+            continue
+        # Each cell must agree with both the text layer and its own physical
+        # column. Superscripts or multi-line rows are deliberately left as prose.
+        starts = [t['x'] for t in tokens if t['text'].casefold() in
+                  {'method', 'fps', 'time', 'gpu', 'psnr', 'lpips', 'ssim'}]
+        if len(starts) != 7 or any(b - a < 8 for a, b in zip(starts, starts[1:])):
+            continue
+        splits = [(a + b) / 2 for a, b in zip(starts, starts[1:])]
+        rows = []
+        text_counts = Counter(map(compact, raw_rows))
+        for ordinal, raw in enumerate(raw_rows, 2):
+            parsed = _EFFICIENCY_ROW.fullmatch(raw)
+            if not parsed or text_counts[compact(raw)] != 1:
+                continue
+            values = parsed.groups()
+            matches = []
+            for y, tokens in bounded:
+                if not header_y + 3 < y < bottom or literal(tokens) != compact(raw):
+                    continue
+                columns = [[] for _ in values]
+                for token in tokens:
+                    columns[sum(token['x'] >= split for split in splits)].append(token['text'])
+                if [compact(''.join(column)) for column in columns] == list(map(compact, values)):
+                    matches.append(y)
+            if len(matches) == 1:
+                rows.append([ordinal, values[0], list(values[1:])])
+        if rows:
+            tables.append({'number': number, 'caption': caption, 'tableData': {'groups': [['', metrics]], 'rows': rows}})
+    return tables
 
 
 def _preceding_captions(lines):
@@ -43,7 +120,7 @@ def _preceding_captions(lines):
             yield number, label, metrics, (), lines[index - 1:index + 1], rows
 
 
-def verified_metric_tables(page, text, *, include_preceding_captions=False):
+def verified_metric_tables(page, text, *, include_preceding_captions=False, include_efficiency=False):
     """Use text for candidate rows, and PDF coordinates to establish columns."""
     if page.get('/Rotate', 0) % 360:
         return []
@@ -62,7 +139,8 @@ def verified_metric_tables(page, text, *, include_preceding_captions=False):
                                    lines[max(0, index - 2):index + 1], lines[index + 1:tail]))
                 break
     preceding = list(_preceding_captions(lines)) if include_preceding_captions else []
-    if not (candidates or preceding) or len(candidates) + len(preceding) > 4:
+    efficiency = list(_efficiency_candidates(lines)) if include_efficiency else []
+    if not (candidates or preceding or efficiency) or len(candidates) + len(preceding) + len(efficiency) > 4:
         return []
 
     from core.pdf_benchmark_columns import _line_groups, _tokens
@@ -153,4 +231,7 @@ def verified_metric_tables(page, text, *, include_preceding_captions=False):
         if directions and tuple(metric.casefold() for _, group in packet['groups'] for metric in group) == metrics:
             table['metricDirections'] = directions
         tables.append(table)
+    recognized = {table['number'] for table in tables}
+    tables.extend(table for table in _verified_efficiency_tables(efficiency, physical_lines, rules, captions, _tokens)
+                  if table['number'] not in recognized)
     return tables

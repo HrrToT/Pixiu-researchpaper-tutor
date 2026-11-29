@@ -39,9 +39,11 @@ _PROTOCOL = re.compile(
     r'\b(?:on|using|with|at)\b[^.!?。]{0,80}\b(?:GPU|hardware|platform|resolution)\b'
     r'|(?:评估|测量|测试|渲染)[^。！？]{0,65}(?:显卡|GPU|硬件|分辨率)', re.I)
 _REPORTED_PLATFORM = re.compile(
-    r'\b(?:results?|evaluations?|experiments?|benchmarks?)\s+(?:are|were)\s+'
-    r'(?:reported|conducted|run|measured|evaluated)\b[^.!?。]{0,120}'
-    r'\b(?:on|using|with)\b[^.!?。]{0,80}\b(?:GPU|hardware|platform)\b', re.I)
+    r'\b(?:(?:results?|evaluations?|experiments?|benchmarks?)\s+(?:are|were)\s+'
+    r'(?:reported|conducted|run|measured|evaluated|obtained)|'
+    r'we\s+(?:further\s+)?conduct(?:ed)?\s+an?\s+(?:efficiency|runtime|performance)\s+'
+    r'(?:study|evaluation|benchmark))\b[^.!?。]{0,120}'
+    r'\b(?:on|using|with)\b[^.!?。]{0,80}\b(?:GPUs?|hardware|platform)\b', re.I)
 _REQUESTED_PROTOCOL = re.compile(r'硬件|口径|适用条件|测量条件|\b(?:hardware|protocols?|conditions?|settings?)\b', re.I)
 _BOUNDED_RESULT = re.compile(
     r'\b(?:achiev\w*|outperform\w*|perform\w*|obtain\w*|improv\w*|reduc\w*)\b'
@@ -150,8 +152,14 @@ def speed_comparison_protocol_rank(row):
 
 def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_hash, limit):
     """Keep a reported evaluation setting in the scoped speed query's hits."""
+    includes_speed_table = record.get('comparisonPdfTableFallbackVersion') == 4 and any(
+        metric.rstrip('↑↓').strip().casefold() == 'fps'
+        for row in rows if row.get('pdfId') == pdf_id and row.get('contentHash') == content_hash
+        and (row.get('tableData') or {}).get('rows')
+        for _, metrics in (row.get('tableData') or {}).get('groups', []) for metric in metrics)
     if (record.get('comparisonEvaluationProtocolVersion') not in (3, 4, 5, 6, 7, 8, 9, 10, 11) or not content_hash
-            or limit < 2 or len(rows) > limit or not _SPEED.search(query) or not _REQUESTED_PROTOCOL.search(query)):
+            or limit < 2 or len(rows) > limit or not _SPEED.search(query)
+            or not (includes_speed_table or _REQUESTED_PROTOCOL.search(query))):
         return rows
 
     def score(row):

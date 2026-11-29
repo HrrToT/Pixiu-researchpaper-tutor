@@ -134,7 +134,7 @@ class LocalTaskRetriever:
             if len(matching) == 1:
                 table, = matching
                 found = [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:min(limit, 5)]
-        if record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3) and limit >= 2:
+        if record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3, 4) and limit >= 2:
             metrics = _requested_metrics(query)
             if not metrics and re.search(r'\bbaseline\b|基线', query, re.I) and re.search(r'\bbenchmark\b|对照', query, re.I):
                 metrics = {'FPS', 'SIZE', 'PSNR', 'SSIM', 'LPIPS'}
@@ -319,7 +319,8 @@ class LocalTaskRetriever:
                         [group, [metric + next(arrows) for metric in metrics]]
                         for group, metrics in packet['groups']
                     ]}
-                header = ' | '.join(f'{group} / {metric}' for group, metrics in packet['groups'] for metric in metrics)
+                header = ' | '.join(f'{group} / {metric}' if group else metric
+                                    for group, metrics in packet['groups'] for metric in metrics)
                 lines = [f"Table caption: {table['caption']}", f'Table row 1: Method | {header}']
                 lines.extend(f'Table row {n}: ' + ' | '.join([label, *values]) for n, label, values in packet['rows'])
                 location = {'page': page['page'], 'pageIndex': page['page'] - 1, 'pageResolution': 'exact',
@@ -354,7 +355,7 @@ class LocalTaskRetriever:
             representation = representation_read_requested(record, query, pdf_id)
             runtime_tradeoff = _read_runtime_tradeoff(record, query)
             metric_tables = set()
-            if (limit >= 2 and record.get('comparisonPdfTableFallbackVersion') == 3
+            if (limit >= 2 and record.get('comparisonPdfTableFallbackVersion') in (3, 4)
                     and not qualitative_query(record, query, pdf_id)):
                 metrics = _requested_metrics(query)
                 if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
@@ -442,9 +443,11 @@ class LocalTaskRetriever:
                     self.pages[key] = self.parse(body)
                 else:
                     self.pages[key] = _parse_pdf(
-                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3),
+                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3, 4),
                         **({'include_preceding_table_captions':True}
-                           if record.get('comparisonPdfTableFallbackVersion') == 3 else {}),
+                           if record.get('comparisonPdfTableFallbackVersion') in (3, 4) else {}),
+                        **({'include_efficiency_tables':True}
+                           if record.get('comparisonPdfTableFallbackVersion') == 4 else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') == 1 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
@@ -545,7 +548,8 @@ def _bm25(query, documents):
 
 
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
-               include_threshold_tables=False, include_preceding_table_captions=False):
+               include_threshold_tables=False, include_preceding_table_captions=False,
+               include_efficiency_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -557,6 +561,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-threshold-tables')
     if include_preceding_table_captions:
         args.append('--verified-preceding-table-captions')
+    if include_efficiency_tables:
+        args.append('--verified-efficiency-tables')
     process = subprocess.run(args,
         cwd=str(Path(__file__).resolve().parents[2]), input=body, capture_output=True, timeout=20, check=False)
     if process.returncode or len(process.stdout) > 13_000_000:

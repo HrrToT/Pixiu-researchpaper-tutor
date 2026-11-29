@@ -1387,6 +1387,23 @@ def test_requested_tradeoff_gets_a_distinct_joint_target_with_shared_draft_conte
     assert place_requested_tradeoff(split, record['question'], owners, split_mixed=True) == (split, [])
 
 
+def test_paper_result_priority_uses_the_named_table_and_respects_target_permissions():
+    from services.deep_research.comparison_stage_inputs import _paper_result_table
+
+    def measurement(eid, benchmark):
+        return {'evidenceId': eid, 'accessLevel': 'fulltext', 'source': 'P1',
+                'quote': f'Table caption: Table 1. {benchmark} results.\nTable row 2: Ours | 300 | 19.12',
+                'tableData': {'groups': [['', ['FPS', 'PSNR↑']]], 'rows': [[2, 'Ours', ['300', '19.12']]]}}
+
+    rows = [measurement('E1', 'Other'), measurement('E2', 'LLFF')]
+    target = {'question': '画质与速度', 'allowedObligationIds': ['o2'], 'evidenceIds': ['E1', 'E2']}
+    query = 'LLFF image quality and rendering speed results'
+    question = '分别比较 LLFF 三视图的渲染速度和画质。'
+    assert _paper_result_table(rows, [target], {'o2': query}, question) == 'E2'
+    assert _paper_result_table(rows, [{**target, 'evidenceIds': ['E1']}], {'o2': query}, question) == 'E1'
+    assert _paper_result_table(rows, [target], {'o2': 'depth regularization'}, question) is None
+
+
 def test_received_stages_survive_real_sqlite_reopen_without_any_new_dispatch(tmp_path):
     from services.deep_research.repository import DeepResearchRepository
     r,snapshot=prepared()

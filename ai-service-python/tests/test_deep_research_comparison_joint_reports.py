@@ -296,6 +296,22 @@ def test_speed_retrieval_retains_protocol_only_from_the_same_pdf_snapshot():
         rows, candidates, {'comparisonEvaluationProtocolVersion': 2},
         'FPS evaluation hardware', 'left', 'current', 2) == rows
 
+    speed_table = {**table, 'tableData': {'groups': [['', ['FPS', 'GPU Mem', 'PSNR↑']]],
+                                         'rows': [[2, 'Ours', ['300', '2 GB', '19.12']]]}}
+    speed_rows = [generic, speed_table]
+    explicit_study = {**protocol, 'text': 'We conduct an efficiency study on a three-view split with RTX 3090 Ti GPUs.'}
+    version_four = {**current, 'comparisonPdfTableFallbackVersion': 4}
+    assert retain_evaluation_protocol(
+        speed_rows, [explicit_study], version_four, 'rendering speed', 'left', 'current', 2
+    ) == [explicit_study, speed_table]
+    assert retain_evaluation_protocol(
+        speed_rows, [explicit_study], current, 'rendering speed', 'left', 'current', 2
+    ) == speed_rows
+    assert retain_evaluation_protocol(
+        speed_rows, [{**explicit_study, 'contentHash': 'old'}], version_four,
+        'rendering speed', 'left', 'current', 2
+    ) == speed_rows
+
 
 def test_optional_speed_premise_requires_a_source_local_comparison_sentence():
     from services.deep_research.comparison_joint_reports import preferred_speed_result

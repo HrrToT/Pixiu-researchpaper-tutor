@@ -5,6 +5,7 @@ scientific approval, provider token estimate or end-to-end latency guarantee.
 """
 from copy import deepcopy
 from math import ceil
+import re
 
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
 from services.deep_research.comparison_cells import plan_cells
@@ -19,6 +20,30 @@ from services.deep_research.synthesis_evidence import fit_premises
 
 
 JOINT_DRAFT_CONTEXT_BYTES = 1450
+
+
+def _paper_result_table(rows, targets, plan_queries, question):
+    from services.deep_research.local_sources import _requested_metrics
+    from services.deep_research.measurement_table_navigation import requested_threshold_benchmarks, row_priority, score
+
+    ranked = []
+    for target in targets:
+        for obligation in target['allowedObligationIds']:
+            query = plan_queries.get(obligation) or target['question']
+            if 'FPS' not in _requested_metrics(query):
+                continue
+            request = {'role': 'result', 'query': query}
+            benchmarks = requested_threshold_benchmarks(question, query)
+            for row in rows:
+                if row['evidenceId'] not in target['evidenceIds']:
+                    continue
+                source = {**row, 'text': row['quote']}
+                matched = score(source, request)
+                if matched:
+                    caption = row['quote'].split('\n', 1)[0] if row['quote'].startswith('Table caption:') else ''
+                    names = {name.casefold() for name in re.findall(r'[A-Za-z][A-Za-z0-9-]+', caption)}
+                    ranked.append((len(names & benchmarks), matched, row_priority(source, request), row['evidenceId']))
+    return max(ranked, key=lambda item: item[:3])[3] if ranked else None
 
 
 def enabled(record):
@@ -261,6 +286,21 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             from services.deep_research.pdf_benchmark_protocol import synthesis_metric_bundles
             optional_pairs = [*synthesis_metric_bundles(record.get('state', {}).get('evidence', []), own, aliases),
                               *optional_pairs]
+        if not include_joint and record.get('comparisonPdfTableFallbackVersion') == 4:
+            from services.deep_research.comparison_joint_reports import comparison_protocol_priority
+            settings = comparison_protocol_priority(own, all_targets, reported_platform=True,
+                                                     local_comparability_sources=members)
+            setting_ids = tuple(row['evidenceId'] for row in own if row['evidenceId'] in settings)
+            local_targets = [target for target in all_targets if target['targetId'] in target_ids]
+            table_rows = [{**row, 'tableData': tables[row['tableDataRef']]['tableData']}
+                          if row.get('tableDataRef') in tables and not row.get('tableDataOmitted') else row
+                          for row in own]
+            queries = {goal['obligationId']: goal.get('searchQuery') for step in record.get('state', {}).get('plan', [])
+                       for goal in step['obligations']}
+            table_id = _paper_result_table(table_rows, local_targets, queries, question)
+            if table_id:
+                optional_pairs = [tuple(dict.fromkeys((table_id, *setting_ids))), (table_id,), *optional_pairs]
+            optional_pairs = [(eid,) for eid in setting_ids] + optional_pairs
         if not include_joint and record.get('comparisonPdfPassageBoundaryVersion') == 2:
             from services.deep_research.comparison_joint_reports import preferred_speed_result
             needs_timing = (record.get('comparisonIterationTimingContractVersion') == 2

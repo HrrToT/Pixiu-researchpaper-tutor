@@ -107,7 +107,7 @@ def _extract_page_text(page):
 
 def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_named_tables=False,
               include_declared_arrows=False, include_threshold_tables=False,
-              include_preceding_table_captions=False) -> list[dict]:
+              include_preceding_table_captions=False, include_efficiency_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -150,7 +150,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
             from core.pdf_repeated_metric_tables import verified_metric_tables
             from core.pdf_benchmark_columns import verified_percentage_tables, verified_ruled_two_tier_tables
             try:
-                tables = (verified_metric_tables(page, text, include_preceding_captions=include_preceding_table_captions)
+                tables = (verified_metric_tables(page, text, include_preceding_captions=include_preceding_table_captions,
+                                                 include_efficiency=include_efficiency_tables)
                           if include_tables else [])
                 if include_named_tables:
                     recognized = {table['number'] for table in tables}
@@ -191,7 +192,8 @@ def main():
                            include_named_tables='--verified-percentage-tables' in flags,
                            include_declared_arrows='--declared-font-arrows' in flags,
                            include_threshold_tables='--verified-threshold-tables' in flags,
-                           include_preceding_table_captions='--verified-preceding-table-captions' in flags)
+                           include_preceding_table_captions='--verified-preceding-table-captions' in flags,
+                           include_efficiency_tables='--verified-efficiency-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:

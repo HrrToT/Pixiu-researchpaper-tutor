@@ -77,6 +77,35 @@ def test_split_resolution_groups_and_wider_caption_preserve_physical_column_iden
     assert not verified_metric_tables({}, text.replace('Resolution comparison.', 'Unrelated caption.'))
 
 
+def test_efficiency_table_keeps_only_complete_physically_bound_rows(monkeypatch):
+    header = 'Method FPS Time GPU Mem PSNR↑ LPIPS↓ SSIM↑'
+    caption = 'Table 3. Runtime measurements.'
+    complete = 'Ours 300 3.5 min 2 GB 19.12 0.294 0.591'
+    incomplete = '24 GB 19.71 0.322 0.603'
+    runs = [
+        *[draw(token, x, 80) for token, x in zip(
+            ('Method', 'FPS', 'Time', 'GPU', 'Mem', 'PSNR', '↑', 'LPIPS', '↓', 'SSIM', '↑'),
+            (55, 115, 143, 169, 184, 206, 222, 234, 251, 262, 277), strict=True)],
+        *[draw(token, x, 94) for token, x in zip(
+            ('24', 'GB', '19.71', '0.322', '0.603'), (174, 183, 208, 236, 264), strict=True)],
+        *[draw(token, x, 105) for token, x in zip(
+            complete.split(), (55, 116, 140, 150, 176, 181, 208, 236, 264), strict=True)],
+        draw(caption, 52, 124),
+    ]
+    monkeypatch.setattr('core.pdf_repeated_metric_tables.drawing_runs', lambda _: runs)
+    monkeypatch.setattr('core.pdf_model_table.horizontal_rules', lambda _: [(50, 285, 72), (50, 285, 110)])
+    text = '\n'.join((header, incomplete, complete, caption))
+    assert not verified_metric_tables({}, text)
+    table, = verified_metric_tables({}, text, include_efficiency=True)
+    assert table == {'number': '3', 'caption': caption, 'tableData': {
+        'groups': [['', ['FPS', 'Time', 'GPU Mem', 'PSNR↑', 'LPIPS↓', 'SSIM↑']]],
+        'rows': [[3, 'Ours', ['300', '3.5 min', '2 GB', '19.12', '0.294', '0.591']]],
+    }}
+    assert not verified_metric_tables({}, text.replace('300 3.5 min', '3.5 min 300'), include_efficiency=True)
+    assert not verified_metric_tables({}, text.replace(caption, 'Table 3. Unrelated.'), include_efficiency=True)
+    assert not verified_metric_tables({}, text.replace(complete, complete + '\n' + complete), include_efficiency=True)
+
+
 def test_preceding_caption_with_mixed_arrows_requires_physical_row_and_column_matches(monkeypatch):
     runs = [draw('Table 1. Comparison.', 132, 34),
             draw('Dataset A', 185, 58), draw('Dataset B', 285, 58),
