@@ -10,7 +10,9 @@
 
 NeRF v1/v2 用于开发版的版本对照取证。第 10 页表 1 的单线表头布局已可从 PDF 验证。通过正常任务检索回放，两版均返回 Real Forward-Facing 的 LLFF 和 Ours 两行，绑定到对应版本、文件哈希及表号。PSNR 和 LPIPS 维持原值，Ours 的 SSIM 从 0.935 变为 0.811，LLFF 从 0.909 变为 0.798。43 项定向检查通过，零模型调用。H4 独立留出题仍待验收。 [修复前取证预检](deep-research-evidence/h4-nerf-version-table-admission-20261129.json) · [修复后取证回放](deep-research-evidence/h4-nerf-versions-plain-triplet-dev-20261129.json)
 
-K-Planes 两版的开发回放验证了带数据集分组的效率表。表 3 中同名方法按原 PDF 分组边界限定，NeRF 静态合成数据集的两行保持各自的 PSNR、SSIM、训练时间、参数量、表号及版本。新版通过 515 个模块的 10,927 项全量离线回归，保留 10,925 项基线。新的 H4 留出题冻结 NerfAcc 的旧稿与更新稿，核对实验对象、硬件和报告范围。只读查重及正常应用取证预检通过，独立首轮尚未执行。 [开发回放](deep-research-evidence/h4-kplanes-sectioned-efficiency-dev-20261129.json) · [全量回归](deep-research-evidence/research-h4-sectioned-efficiency-native-full-20261129.json) · [独立题冻结](DEEP_RESEARCH_NERFACC_CONDITIONS_HOLDOUT_20261129.json)
+K-Planes 两版的开发回放验证了带数据集分组的效率表。表 3 中同名方法按原 PDF 分组边界限定，NeRF 静态合成数据集的两行保持各自的 PSNR、SSIM、训练时间、参数量、表号及版本。新版通过 515 个模块的 10,927 项全量离线回归，保留 10,925 项基线。 [开发回放](deep-research-evidence/h4-kplanes-sectioned-efficiency-dev-20261129.json) · [全量回归](deep-research-evidence/research-h4-sectioned-efficiency-native-full-20261129.json)
+
+NerfAcc 独立 H4 题只执行一次，12 次生成、49,992 Token、98 秒，返回部分结果。六处已发布引文分别在两份原稿的第 4 页和第 11 页逐字核对。答复缺少更新稿摘要的总体加速范围和实验硬件、论文与软件版本的区分，以及两项说法的可比性判断。原计划将两个单稿取证子问题都要求两份稿件提供证据，首稿核验还将两个 arXiv 标识误判为实验数值。保留首次未通过判定，按保存的计划和证据复现两个问题，无需重发本题。 [独立题冻结](DEEP_RESEARCH_NERFACC_CONDITIONS_HOLDOUT_20261129.json) · [首轮结果和原文审核](deep-research-evidence/h4-nerfacc-conditions-first-live-20261129.json)
 
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
