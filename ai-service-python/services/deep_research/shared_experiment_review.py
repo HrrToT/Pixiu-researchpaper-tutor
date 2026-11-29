@@ -866,7 +866,7 @@ def _prechecks(record, aliases, input_data):
     if protocol.enabled(record):
         issues.extend(protocol.detect(_generation(record)['boundProposal']['proposal'],
                                       require_fit_recipe=protocol.fit_recipe_requested(record),
-                                      require_initialization=record.get(protocol.MARKER) in (3, 4, 5, 6),
+                                      require_initialization=record.get(protocol.MARKER) in (3, 4, 5, 6, 7),
                                       require_render_details=protocol.render_details_requested(record),
                                       require_alpha_fixture=protocol.alpha_fixture_requested(record),
                                       allow_labeled_alpha=protocol.sparse_recipe_requested(record)))

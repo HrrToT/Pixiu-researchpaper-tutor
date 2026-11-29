@@ -13,6 +13,25 @@
 
 保留 D1-v27 与 D5-v14 的原范围通过结论。H6 的五项故障验证是隔离运行的工程证据。独立题沿用首次结果，已知样例的后续复测保留开发验证身份，继续用第 19 节核对发布。 [D1-v27](deep-research-evidence/D1-v27-diagnostic-20261018.json) · [D5-v14](deep-research-evidence/D5-v14-diagnostic-20261018.json) · [H6](deep-research-evidence/h6-fault-chain-first-20261112.json) · [独立结果示例](deep-research-evidence/dmc-h3-real-audit-publication-and-handoff-20261128.json)
 
+### 固定案例的发布证据
+
+| 案例 | 已查证结果 | 发布前仍需核对 |
+| --- | --- | --- |
+| D1 | 历史聚焦题通过内容核查。 [原报告](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 候选版本的研究边界与引文继续纳入回归。 |
+| D2 | 开发复测为部分完成，离线候选的 11 条主张已逐页核对。 [复测](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) · [原页核对](deep-research-evidence/d2-replay-candidate-original-page-check-20261129.json) | 独立核查修订后剩余主张、预算内整答审核、最终发布报告。 |
+| D3 | 四组结构与共享预算已通过，实际方案仍有未决项。 [复测](deep-research-evidence/d3-labeled-vector-and-sparse-recipe-20261129.json) | 可复现的实验步骤、对照与交互效应、独立科学审核和报告。 |
+| D4 | 历史固定题内容核查通过，保留泛化证据不足。 [案例记录](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 候选版本继续验证未知边界和预算停止。 |
+| D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |
+| D6 | 取消、迟到响应、未知调用和发布去重已有离线与隔离验收。 [故障与恢复](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) · [入口恢复](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json) | 正式环境的切换、回退及历史数据保持。 |
+| H1 | 首次独立执行完成并交付，原文复核发现遗漏关键机制和条件。 [首次结果](deep-research-evidence/gsc-explanation-h1-first-real-20261124.json) | 新冻结留出题的原文核对和评分。 |
+| H2 | 首次独立执行结论未定，未形成通过核验的比较主张。 [首次结果](deep-research-evidence/adaptation-comparison-h2-first-real-20261125.json) | 新冻结留出题的比较条件和逐条引文核对。 |
+| H3 | 开发复测已真实发现并获取指定版本全文，正文说明有遗漏。 [复测](deep-research-evidence/h3-streaming-fresh-external-acquisition-20261129.json) | 新冻结留出题的冷启动获取、正文使用及完整内容核验。 |
+| H4 | 首次独立执行保留未确认调用，已核对两版论文原表。 [首次结果](deep-research-evidence/lora-h4-first-real-20261125.json) | 新冻结留出题中版本差异与证据条件的判断。 |
+| H5 | 首次独立执行停在方案响应，未形成可核验实验报告。 [首次结果](deep-research-evidence/dora-h5-first-real-20261125.json) | 新冻结留出题的可执行性、来源支撑和独立核查。 |
+| H6 | 冻结的五条工程故障链通过。 [故障矩阵](deep-research-evidence/h6-fault-chain-first-20261112.json) | 发布候选的隔离回归与正式回退核对。 |
+
+§19 的人工内容评分、真实来源边界和正式发布回退仍按各自证据判断。首次独立结果保留原结论，后续若用作调试，应按设计另冻结新题。
+
 共享训练配方候选 `ff8c599b9` 的全量离线复验覆盖 514 个模块，10,840 项全部通过，保留 10,833 项基线用例。失败、错误和跳过均为零，排除了 `live_llm` 用例。 [全量回归记录](deep-research-evidence/research-gaussian-recipe-full-20261129.json)
 
 原冻结 D3 在 `ff8c599b9` 的真实运行中，模型正常结束但返回的 JSON 缺少 8 个必填部分，结构校验拒绝了草稿。新版 `c46c661bd` 为新建的 OpenAI 共享方案启用严格响应结构，本地仍执行完整结构和语义检查。先用合成数据验证真实接口接受该结构，共用 1,987 Token。 [失败回执](deep-research-evidence/d3-shared-recipe-incomplete-response-20261129.json) · [格式验证](deep-research-evidence/d3-openai-strict-transport-smoke-20261129.json)
@@ -32,6 +51,10 @@ OpenAI 已接受新版预算结构，单次合成请求返回了累计共享时�
 数值预检版 `6dac349d5` 的 514 个模块、10,842 项离线测试全部通过，保留了全部基线用例。前一轮的 PDF 缓存失败用例在这次全量复验通过。 [数值预检版全量回归](deep-research-evidence/research-d3-alpha-fixture-full-20261129.json)
 
 `6dac349d5` 的固定 D3 复测通过四组结构和共享预算校验。预检拦下五条内部来源代号，还把计算正确的带标签 alpha 向量判为格式错误。随后局部修订保留了这些代号，并新增两个未授权参数，结果为「未定」。共 7 次生成、35,106 Token、133 秒。新版允许准确的带标签输入，且局部配方修订只接收指定参数，合并时保留其他设置。离线回放验证了只修来源及同时修算术的两条路径，283 项相关测试通过。 [D3 复测与回放](deep-research-evidence/d3-labeled-vector-and-sparse-recipe-20261129.json)
+
+`09ffa087a` 单次复测仍通过四组结构。预检检出迭代次数表述及配方字段问题，局部修订又尝试新增未获准参数，结果为「未定」。共 7 次生成、32,758 Token、123 秒。新版把可改路径、参数名和参数值类型写入 OpenAI 严格响应结构，同时继续执行原本的本地校验。回放真实回复时，新结构拒绝越界参数，合成修订通过本地预检，333 项相关测试通过。真实接口兼容性和科学审核仍待验证。 [复测与严格结构回放](deep-research-evidence/d3-sparse-recipe-strict-repair-20261129.json)
+
+局部修订版 `09ffa087a` 全量离线回归通过 514 个模块、10,843 项检查，保留全部 10,842 项基线用例。 [全量回归](deep-research-evidence/research-d3-sparse-recipe-full-20261129.json)
 
 隔离 Java 与 Python 服务验证了研究入口开启、关闭和再次开启。关闭期间，新请求被拒绝且任务内容保持一致。重新开启后，同一请求成功登记，重复提交未创建额外运行，原报告和用户编辑均能找回。演练使用合成报告和独立数据库，未调用模型。正式环境的切换仍需验收。 [隔离开关演练](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json)
 

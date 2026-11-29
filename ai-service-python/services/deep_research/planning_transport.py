@@ -42,7 +42,9 @@ def descriptor():
 
 
 def descriptor_for(record, node, initialization_target='component', *, metadata_edits=False, revision_source_refs=None, fit_edits=False,
-                   review_check_ids=None):
+                   review_check_ids=None, scoped_repair_paths=None):
+    if scoped_repair_paths is not None and node != 'repair_experiment_shared':
+        raise ValueError('Scoped replacements belong to the shared experiment revision')
     from services.deep_research.shared_experiment_generation import (
         DERIVED_ANALYSIS_MARKER, EVALUATION_PREPARATION_MARKER, NODE as SHARED_NODE,
         descriptor as shared_descriptor, enabled as shared_enabled,
@@ -69,7 +71,7 @@ def descriptor_for(record, node, initialization_target='component', *, metadata_
         if metadata_edits or revision_source_refs is not None or fit_edits:
             raise ValueError('Invalid shared replacement transport mode')
         from services.deep_research.shared_experiment_revision import descriptor as revision_descriptor
-        return revision_descriptor(record)
+        return revision_descriptor(record, scoped_paths=scoped_repair_paths)
     from services.deep_research import workflow_representation_stage as representation
     from services.deep_research import workflow_fit_edits as fits
     if type(fit_edits) is not bool: raise ValueError('Invalid fit edit mode')
@@ -197,6 +199,10 @@ def options_for_record(record,node,options):
     """Own transport selection; caller/source options cannot inject an adapter."""
     if API_KEY in options:raise ValueError('Transport selection is server-owned')
     from services.deep_research.shared_experiment_review import CHECK_IDS_OPTION, NODE as REVIEW_NODE, reference_review_enabled
+    from services.deep_research.shared_experiment_revision import SCOPED_PATHS_OPTION
+    if SCOPED_PATHS_OPTION in options and (node != 'repair_experiment_shared'
+                                         or not enabled(record, node) or options[SCOPED_PATHS_OPTION] is None):
+        raise ValueError('Scoped replacement paths are server-owned')
     if CHECK_IDS_OPTION in options and (node != REVIEW_NODE or not reference_review_enabled(record)
                                         or options[CHECK_IDS_OPTION] is None or not enabled(record, node)):
         raise ValueError('Review check scope is server-owned and versioned')
@@ -216,6 +222,8 @@ def options_for_record(record,node,options):
     allowed={'response_format','thinking','reasoning_effort','max_tokens','temperature','timeout_seconds'}
     if CHECK_IDS_OPTION in options:
         allowed.add(CHECK_IDS_OPTION)
+    if SCOPED_PATHS_OPTION in options:
+        allowed.add(SCOPED_PATHS_OPTION)
     if shared_init:
         representation.bound(record, options[representation.OPTION])
         allowed.add(representation.OPTION)
@@ -271,7 +279,7 @@ def options_for_record(record,node,options):
     return {**options,API_KEY:'responses','response_format':descriptor_for(
         record,node,options.get(TARGET_OPTION, 'component'),metadata_edits=options.get(EDIT_OPTION,False),
         revision_source_refs=options.get(sources.OPTION),fit_edits=options.get(fits.OPTION,False),
-        review_check_ids=options.get(CHECK_IDS_OPTION))}
+        review_check_ids=options.get(CHECK_IDS_OPTION), scoped_repair_paths=options.get(SCOPED_PATHS_OPTION))}
 
 
 def validate_options(record,node,options):
@@ -299,7 +307,9 @@ def overhead_bytes(record,node,options=None):
     from services.deep_research.workflow_revision_sources import OPTION as SOURCE_OPTION
     from services.deep_research.workflow_fit_edits import OPTION as FIT_OPTION
     from services.deep_research.shared_experiment_review import CHECK_IDS_OPTION
+    from services.deep_research.shared_experiment_revision import SCOPED_PATHS_OPTION
     return len(json.dumps({API_KEY:'responses','response_format':descriptor_for(
         record,node,target,metadata_edits=(options or {}).get(OPTION,False),revision_source_refs=(options or {}).get(SOURCE_OPTION),
-        fit_edits=(options or {}).get(FIT_OPTION,False),review_check_ids=(options or {}).get(CHECK_IDS_OPTION))},
+        fit_edits=(options or {}).get(FIT_OPTION,False),review_check_ids=(options or {}).get(CHECK_IDS_OPTION),
+        scoped_repair_paths=(options or {}).get(SCOPED_PATHS_OPTION))},
         ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf8'))

@@ -17,6 +17,7 @@ from services.deep_research.shared_experiment_plan import (
 )
 
 NODE='repair_experiment_shared'
+SCOPED_PATHS_OPTION = '_shared_scoped_repair_paths'
 PATH_MARKER = 'sharedExperimentRevisionPathsVersion'
 COMPACT_SCIENCE_MARKER = 'sharedExperimentCompactScienceRevisionVersion'
 BOUND_DIGEST_MARKER = 'sharedExperimentRevisionDigestSchemaVersion'
@@ -138,7 +139,7 @@ def fact_reference_candidates(record, aliases, facts, issues):
     return choices
 
 
-def descriptor(record=None):
+def descriptor(record=None, *, scoped_paths=None):
     text={'type':'string','minLength':1}
     digest_field = {'type': 'string', 'pattern': '^[0-9a-f]{64}$'}
     if record is not None and record.get(BOUND_DIGEST_MARKER) in (1, 2, 3):
@@ -146,10 +147,45 @@ def descriptor(record=None):
         if not isinstance(base_digest, str) or re.fullmatch(r'[0-9a-f]{64}', base_digest) is None:
             raise ValueError('Invalid bound revision base digest')
         digest_field = {'enum': [base_digest]}
+    if scoped_paths is not None:
+        return _scoped_descriptor(record, scoped_paths, text, digest_field)
     return {'type':'json_schema','name':'shared_experiment_replacements_v1','schema':_object({
         'baseDigest':digest_field,
         'edits':_array(_object({'path':text,'value':{}}),maximum=32),
         'unresolved':_array(text,maximum=16)})}
+
+
+def _scoped_descriptor(record, paths, text, digest_field):
+    from llm.openai_research import SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT
+    from services.deep_research.shared_experiment_protocol_checks import (
+        INITIALIZATION_FIELD, MARKER, RECIPE_PARAMETER_NAMES, RENDER_FIELDS,
+    )
+
+    if (record.get(MARKER) != 7 or not record.get('openaiResearchModels') or not isinstance(paths, list)
+            or not 1 <= len(paths) <= 72 or not all(isinstance(path, str) for path in paths)
+            or len(set(paths)) != len(paths)):
+        raise ValueError('Invalid scoped experiment repair paths')
+    types = (
+        (r'/sourceFacts/[0-9]+/text', text),
+        (r'/sourceFacts/[0-9]+/evidenceRefs', _array(text, minimum=1, maximum=20)),
+        (r'/steps/[0-9]+/operation/parameters', _array(_object({
+            'name': {'type': 'string', 'enum': sorted(RECIPE_PARAMETER_NAMES | {INITIALIZATION_FIELD, *RENDER_FIELDS})},
+            'type': {'type': 'string', 'enum': ['choice']},
+            'value': text,
+        }), minimum=1, maximum=24)),
+    )
+    alternatives = []
+    for expression, schema in types:
+        matching = [path for path in paths if re.fullmatch(expression, path)]
+        if matching:
+            alternatives.append(_object({'path': {'type': 'string', 'enum': matching}, 'value': schema}))
+    if sum(len(branch['properties']['path']['enum']) for branch in alternatives) != len(paths):
+        raise ValueError('A scoped experiment repair path is not editable')
+    return {'type': 'json_schema', 'name': SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT, 'schema': _object({
+        'baseDigest': {'type': 'string', **digest_field},
+        'edits': _array({'anyOf': alternatives}, minimum=1, maximum=32),
+        'unresolved': _array(text, maximum=16),
+    })}
 
 
 def _apply_recipe_parameter_patch(original, replacement, allowed_names):
@@ -459,13 +495,18 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     fact_only = record.get(PATH_MARKER) in (2, 3, 4) and bool(paths) and all(
         'factId' in issue for issue in hard_issues)
     recipe_slots = []
-    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4, 5, 6)
+    if (record.get('sharedExperimentProtocolPrecheckVersion') in (2, 3, 4, 5, 6, 7)
             and any(issue['reason'] == 'shared_training_recipe_missing' for issue in hard_issues)
             and all(issue['reason'] == 'shared_training_recipe_missing'
                     or record.get(PATH_MARKER) == 4 and issue.get('factId') in paths for issue in hard_issues)):
         from services.deep_research import shared_experiment_protocol_checks as protocol
         recipe_slots = protocol.existing_recipe_slots(proposal, allow_neutral=protocol.alpha_fixture_requested(record))
     scoped_fact_edit = fact_only or bool(recipe_slots and paths)
+    scoped_transport_paths = []
+    if record.get('sharedExperimentProtocolPrecheckVersion') == 7 and record.get('openaiResearchModels'):
+        if scoped_fact_edit:
+            scoped_transport_paths.extend(path for pair in paths.values() for path in pair.values())
+        scoped_transport_paths.extend(slot['parameterPath'] for slot in recipe_slots)
     if not fact_only and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4, 5):
         instructions = instructions.replace(
             'If unresolved prerequisites remain, list them honestly.',
@@ -538,7 +579,10 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
         if not fact_only and record.get(EXPLICIT_SEMANTICS_MARKER) == 4:
             guidance = TRAINING_PROTOCOL_GUIDANCE + guidance
         prompt=guidance+input_text({**context,'baseDigest':base['bindingDigest'],**fields})
-        req=request_identity(record,NODE,prompt,{'temperature':0.0,'max_tokens':output_tokens,'timeout_seconds':90})
+        options = {'temperature': 0.0, 'max_tokens': output_tokens, 'timeout_seconds': 90}
+        if scoped_transport_paths:
+            options[SCOPED_PATHS_OPTION] = scoped_transport_paths
+        req=request_identity(record,NODE,prompt,options)
         return req, len(prompt.encode('utf-8'))+overhead_bytes(record,NODE,req['extra'])
     supply = {}
     scoped = input_data
@@ -555,7 +599,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             'Use explicit proposed rules; do not invent a released implementation or claim paper adoption. '
             'Echo baseDigest and unresolved unchanged. Return only baseDigest, edits and unresolved.\n'
         )
-        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4, 5, 6):
+        if record.get('sharedExperimentProtocolPrecheckVersion') in (3, 4, 5, 6, 7):
             supply['requireRecipeInitialization'] = True
             recipe_guidance = ('Also supply model_initialization: exact initial values, trainable opacity '
                                'activation, scale/covariance mapping and neighbor selection.\n' + recipe_guidance)

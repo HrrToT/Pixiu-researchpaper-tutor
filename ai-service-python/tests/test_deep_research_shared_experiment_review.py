@@ -1267,6 +1267,37 @@ def test_sparse_recipe_patch_preserves_original_settings_and_rejects_unrelated_p
             _apply_recipe_parameter_patch(original, patch, allowed)
 
 
+def test_scoped_repair_transport_uses_exact_paths_and_recipe_names():
+    from jsonschema import Draft202012Validator
+    from llm.openai_research import OpenAIResearchLLM
+    from services.deep_research.planning_transport import options_for_record
+    from services.deep_research.shared_experiment_protocol_checks import MARKER
+    from services.deep_research.shared_experiment_revision import NODE, SCOPED_PATHS_OPTION
+
+    record, _, _ = context()
+    record.update({MARKER: 7, 'openaiResearchModels': ['test', 'test']})
+    paths = ['/steps/1/operation/parameters', '/sourceFacts/2/text', '/sourceFacts/2/evidenceRefs']
+    options = options_for_record(record, NODE, {SCOPED_PATHS_OPTION: paths, 'max_tokens': 1024})
+    provider = OpenAIResearchLLM(model='fixture', api_key='fixture', timeout_seconds=3)
+    wire = provider.adapt_payload(provider.build_responses_payload(
+        [{'role': 'user', 'content': 'fixture'}], options), responses_mode=True)['text']['format']
+    assert wire['strict']
+    Draft202012Validator.check_schema(wire['schema'])
+    validator = Draft202012Validator(wire['schema'])
+    edit = {'path': paths[0], 'value': [{'name': 'render_test_vector', 'type': 'choice', 'value': '0.5,1,0,0.5'}]}
+    output = {'baseDigest': 'a' * 64, 'edits': [edit], 'unresolved': []}
+    assert validator.is_valid(output)
+    assert not validator.is_valid({**output, 'edits': [{**edit, 'path': '/steps/0/operation/parameters'}]})
+    assert not validator.is_valid({**output, 'edits': [{**edit, 'value': [
+        {'name': 'data_split_and_scoring', 'type': 'choice', 'value': 'undesignated'},
+    ]}]})
+    assert validator.is_valid({**output, 'edits': [{'path': paths[1], 'value': 'Grounded fact'}]})
+    assert validator.is_valid({**output, 'edits': [{'path': paths[2], 'value': ['E1']}]})
+    assert not validator.is_valid({**output, 'edits': [{'path': paths[2], 'value': 'E1'}]})
+    with pytest.raises(ValueError):
+        options_for_record({**record, MARKER: 6}, NODE, {SCOPED_PATHS_OPTION: paths, 'max_tokens': 1024})
+
+
 def test_gaussian_pruning_and_sh_ablation_selects_the_new_shared_recipe_without_affecting_other_fields():
     from services.deep_research import shared_experiment_protocol_checks as protocol
     from services.deep_research.shared_experiment_generation import MARKER, instructions

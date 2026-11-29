@@ -144,7 +144,7 @@ def fact_boundary_enabled(record):
 
 def instructions(record, *, required_domains=()):
     version = record.get(MARKER)
-    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4, 5, 6)
+    gaussian_recipe = (version == 8 and record.get(fit_protocol.MARKER) in (3, 4, 5, 6, 7)
                        and fit_protocol.fit_recipe_requested(record))
     if version in (5, 6, 7, 8):
         prompt = OWNED_STATES_INSTRUCTIONS.replace(

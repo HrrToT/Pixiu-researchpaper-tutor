@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
 SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT = "shared_binary_factorial_strict_v2"
+SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT = "shared_experiment_scoped_replacements_v2"
 
 
 def _shared_experiment_openai_schema(schema):
@@ -140,8 +141,8 @@ class OpenAIResearchLLM(CompletionHTTPClient):
             if format_spec == {"type": "json_object"}:
                 return payload
             strict_budgets = format_spec["name"] == SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT
-            strict = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT or strict_budgets
-            if strict:
+            strict_plan = format_spec["name"] == SHARED_EXPERIMENT_STRICT_FORMAT or strict_budgets
+            if strict_plan:
                 schema = _shared_experiment_openai_schema(format_spec["schema"])
                 if strict_budgets:
                     _constrain_shared_preparation_budget(schema)
@@ -152,7 +153,8 @@ class OpenAIResearchLLM(CompletionHTTPClient):
                 "input": payload["input"],
                 "max_output_tokens": payload["max_output_tokens"],
                 "reasoning": {"effort": "high" if effort == "max" else effort},
-                "text": {"format": {**format_spec, "strict": strict}},
+                "text": {"format": {**format_spec, "strict": (strict_plan or
+                                     format_spec["name"] == SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT)}},
                 "store": False,
             }
 

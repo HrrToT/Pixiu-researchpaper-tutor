@@ -53,7 +53,7 @@ _QUOTED_OR_REJECTED = re.compile(r'\b(?:not|never|incorrect\w*|wrong\w*|mislead\
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4, 5, 6)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4, 5, 6, 7)
 
 
 def _gaussian_pruning_and_sh(record):
@@ -64,21 +64,21 @@ def _gaussian_pruning_and_sh(record):
 
 
 def render_details_requested(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (4, 5, 6) and _gaussian_pruning_and_sh(record)
+    return type(record.get(MARKER)) is int and record[MARKER] in (4, 5, 6, 7) and _gaussian_pruning_and_sh(record)
 
 
 def alpha_fixture_requested(record):
-    return record.get(MARKER) in (5, 6) and render_details_requested(record)
+    return record.get(MARKER) in (5, 6, 7) and render_details_requested(record)
 
 
 def sparse_recipe_requested(record):
-    return record.get(MARKER) == 6 and alpha_fixture_requested(record)
+    return record.get(MARKER) in (6, 7) and alpha_fixture_requested(record)
 
 
 def fit_recipe_requested(record):
-    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4, 5, 6):
+    if type(record.get(MARKER)) is not int or record[MARKER] not in (2, 3, 4, 5, 6, 7):
         return False
-    if record[MARKER] in (3, 4, 5, 6) and _gaussian_pruning_and_sh(record):
+    if record[MARKER] in (3, 4, 5, 6, 7) and _gaussian_pruning_and_sh(record):
         return True
     from services.deep_research.experiment_protocol_sources import DENSIFICATION, roles
     return any(DENSIFICATION in roles(obligation, densification=True)
