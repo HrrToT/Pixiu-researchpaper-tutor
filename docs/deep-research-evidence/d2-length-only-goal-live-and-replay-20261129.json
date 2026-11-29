@@ -48,6 +48,26 @@
       "visibleCharacters": 735,
       "characterLimit": 500,
       "publication": false
+    },
+    "substantiveDraftReplay": {
+      "case": "D2",
+      "sourceRunId": "dr_run_8d8e54ae64d55d80b743219f3a81bbef",
+      "sourceArtifactSha256": "ca7f3b45a33b03c34ca09bf6c025bda611cbf438b791842a5be56516e079d3e8",
+      "unverifiedDraftClaims": 5,
+      "renderedCharacters": 482,
+      "limit": 500,
+      "comparisonStages": [
+        "P1",
+        "P2",
+        "joint"
+      ],
+      "retainedTrueJointTarget": [
+        "joint_direct_comparability"
+      ],
+      "providerCalls": 0,
+      "publication": false,
+      "evidenceAliasIdentityChecked": true,
+      "boundary": "Replayed stored substantive answers only, after dropping a formatting-only target. No factual or whole-answer approval was produced."
     }
   },
   "artifacts": {
@@ -58,6 +78,8 @@
     "tmp/openai-original-d2-condensed-measurements-20261129/provider.jsonl": "750781c06128640ccab4ed07407868fe570e3d7d37183054140b509cb0c03e6b",
     "tmp/d2-format-gate-recheck-20261129.xml": "ec70cf82d2be82ed3162d94fbec73c864454a93517653ae9d700f3b409fa3be1",
     "tmp/replay-d2-format-only-goal-20261129.py": "07f768c0e328fb44c9c778880a04b52fba68197f60cbd4a68dad90247f2d045f",
-    "tmp/replay-d2-preserve-draft-at-length-overhead-20261129.py": "b7268e8b7bb9af046547bf2e59da62f2837b8fd9b94391907f58a889a6cf4b3d"
+    "tmp/replay-d2-preserve-draft-at-length-overhead-20261129.py": "b7268e8b7bb9af046547bf2e59da62f2837b8fd9b94391907f58a889a6cf4b3d",
+    "tmp/d2-substantive-draft-without-format-replay-20261129.json": "a8de8edb15148ad223fa6225885685bca1f86e96192d1bedf831eded358db10d",
+    "tmp/d2-replay-substantive-draft-without-format-goal-20261129.py": "22bca01b06d11869bd9945a402e87563c1383c86f5e0c996a96463c1d2a94b7f"
   }
 }
