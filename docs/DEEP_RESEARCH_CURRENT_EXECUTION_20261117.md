@@ -20,6 +20,10 @@ NerfAcc 独立 H4 题只执行一次，12 次生成、49,992 Token、98 秒，�
 
 Zip-NeRF v1 与 v3 的独立首轮只执行一次，9 次生成、33,024 Token、126 秒，结果未定。综合请求的 23,913 字节中包含两版第 7 页的训练段落，草稿正确写出相对于 mip-NeRF 360 的 22 倍和 24 倍。硬核验误把引文页码当成测量值，也未解析原文连写的 `trains22×`。两条原始草稿陈述在隔离原型中通过数值预检，替换成错误页码或倍数时仍被拒绝。原型尚未接入，跨版本判断的语义审核和发布未通过，保留首次结果。 [Zip-NeRF 冻结题](DEEP_RESEARCH_ZIPNERF_REVISION_RATIO_HOLDOUT_20261129.json) · [首轮结果和原文回放](deep-research-evidence/h4-zipnerf-ratio-first-live-20261129.json)
 
+跨版次证据分配通过 10,941 项完整离线回归。其后的引用核验修复已接入应用，通过 246 项定向回归。Zip-NeRF 首轮两条事实陈述进入语义核验的确定性检查，错误页码、版次、倍率或伪造 PDF 版本戳仍被拒绝。重放第三条的原始审核响应时，“两次测量条件是否相同”按两版引文之间的条件对照处理，新增“论文进行了两次测量”的无依据数量仍被拦截。零模型调用，未补做两条事实的语义核验或报告发布，首轮保持原判。 [证据分配全量回归](deep-research-evidence/research-h4-revision-runtime-packet-native-full-20261129.json) · [校验与审核回放](deep-research-evidence/h4-zipnerf-production-locator-diagnostic-replay-20261129.json)
+
+新的 H3 留出题已冻结 LazyLLM v1 的 §3.2。从空任务查找正文，用第 4 至 6 页解释剪掉的 token 怎样重新参与解码，以及普通 KV 缓存和 Aux Cache 各自保存与复用什么。原始 PDF、内容哈希和历史查重已核对，评审件仅供离线核查，应用尚未发起真实检索或生成。 [LazyLLM 冻结题](DEEP_RESEARCH_LAZYLLM_AUX_CACHE_HOLDOUT_20261129.json)
+
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
 带实际版本和嵌套章节定位的源码通过 10,920 项全量离线回归。随后冻结的 LayerSkip v1 从空任务取得哈希一致的全文。首轮 11 次 OpenAI 请求，37,815 Token，用时约 63 秒，结果仍为部分报告。正文第 8 页的两处引文核对一致，并正确解释草稿与核验所用的层。不一致处理未发布。原初稿给出了版本、页码及该处理规则，但新手改写删掉页码并声称未提供页码，审核说明又将“下一个核验 token”当成新增数量。修复后用同一草稿、改写和审核响应离线回放，保留已核对的定位，两条结论通过硬核验，原不一致处理的审核返回通过。127 项定向测试通过。此次未追加模型调用，未改判 H3。 [冻结题](DEEP_RESEARCH_LAYERSKIP_EXTERNAL_HOLDOUT_20261129.json) · [全量回归](deep-research-evidence/research-h3-source-coordinates-native-full-20261129.json) · [真实首轮及修复回放](deep-research-evidence/h3-layerskip-first-live-20261129.json)

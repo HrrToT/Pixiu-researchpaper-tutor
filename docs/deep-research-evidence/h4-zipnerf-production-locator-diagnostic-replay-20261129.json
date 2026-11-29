@@ -1,0 +1,76 @@
+{
+  "historicalRunId": "dr_run_dd0e78e54cda57eb91510ff940013e1c",
+  "historicalRunSha256": "a49900b68f68d0ed99fb2ee6c28931953244434a617fd93f100fbbb8ab128353",
+  "historicalOutcome": "inconclusive",
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "draftFactsPassedDeterministicCheck": [
+    "c1",
+    "c2"
+  ],
+  "negativeChecks": {
+    "wrongPage": [
+      {
+        "claimId": "c1",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "第9页"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "第9页"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      }
+    ],
+    "wrongRevision": [
+      {
+        "claimId": "c1",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "v9，"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "v9，"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      }
+    ],
+    "wrongRatio": [
+      {
+        "claimId": "c1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "25e0x"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：25x。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "27e0x"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：27x。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    ]
+  },
+  "invalidOwnedStampRejected": true,
+  "exactSavedNonEntailmentReview": "passed",
+  "unsupportedMeasurementCountRejected": [
+    "new_diagnostic_numbers_not_bound"
+  ],
+  "boundary": "The deterministic checks reprocess the two original draft facts. The scope reviewer consumes the original settled response for the third claim. Neither missing fact-level reviews nor publication is simulated or credited.",
+  "sourceCommit": "ce918625f098bf34a123778596361f9323fbcb1d",
+  "targetedTestsPassed": 246,
+  "targetedJUnitSha256": "46488d643f0735953a626d908d510cad2a6afacbe9e2d152a2677f8cb2790066"
+}
