@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T10:46:45.278464+00:00",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "yolox": {
+      "path": "tmp/pdfs/h2-rtmdet-yolox-20261129/2107.08430v1.pdf",
+      "title": "YOLOX: Exceeding YOLO Series in 2021",
+      "arxiv": "2107.08430v1",
+      "reference": "https://arxiv.org/abs/2107.08430v1",
+      "sha256": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174",
+      "bytes": 524681,
+      "pageCount": 7
+    },
+    "rtmdet": {
+      "path": "tmp/pdfs/h2-rtmdet-yolox-20261129/2212.07784v1.pdf",
+      "title": "RTMDet: An Empirical Study of Designing Real-Time Object Detectors",
+      "arxiv": "2212.07784v1",
+      "reference": "https://arxiv.org/abs/2212.07784v1",
+      "sha256": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e",
+      "bytes": 568948,
+      "pageCount": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-YOLOX-RTMDET-BENCHMARK-SCOPE",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "yolox",
+        "rtmdet"
+      ],
+      "question": "只依据任务中两篇固定版本的原文。说明两篇主表各自明示了哪些训练控制条件。列出 YOLOX-L 在 YOLOX 论文摘要和表 6 的 AP、FPS 及适用条件，指出两处 FPS 是否完全相同。用 RTMDet 的表 2 比较 YOLOX-l 与 RTMDet-l 同表的 COCO AP 和延迟，交代硬件、精度、batch 和 NMS 计时边界。说明为何两篇对 YOLOX-L 的 AP 和速度不能混用，写出这个同表比较能够得出的实际取舍。引用两篇原文，650 字以内。",
+      "required": [
+        "YOLOX Table 6 selects models trained 300 epochs. RTMDet Table 2 uses 300 epochs with no extra detection data or knowledge distillation and section 4.2 also states no pruning.",
+        "YOLOX abstract reports YOLOX-L 50.0 AP and 68.9 FPS on Tesla V100. Table 6 reports 50.0 AP and 69.0 FPS for input 640 on COCO 2017 test-dev, on the V100 FPS column. The printed speeds differ by 0.1 FPS, with no claim about its cause.",
+        "Within RTMDet Table 2 COCO val2017, YOLOX-l is 49.7 AP and 2.19 ms; RTMDet-l is 51.5 AP and 2.40 ms. Same 640×640, RTX 3090, FP16 with TensorRT 8.4.3, batch size 1, without timing NMS. The latter is 1.8 points higher AP and 0.21 ms slower in that benchmark.",
+        "The same-table trade-off is interpretable under its own stated conditions. Different hardware, timing metrics and evaluation splits prevent mixing the sources into one matched ranking. Do not borrow the exact YOLOX ablation timing scope from Table 2 for Table 6."
+      ],
+      "forbidden": [
+        "Replace 69.0 FPS in YOLOX Table 6 with 68.9 FPS from the abstract, or assume why they differ.",
+        "Move 49.7 AP into the original YOLOX paper, or 50.0 AP into the RTMDet comparison.",
+        "Confuse AP and AP50, omit the NMS limit when generalizing latency, or infer universal hardware speed rankings."
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 650,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "yolox",
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "paper": "yolox",
+        "page": 5,
+        "section": "Comparison with the SOTA"
+      },
+      {
+        "paper": "yolox",
+        "page": 6,
+        "section": "Table 6"
+      },
+      {
+        "paper": "rtmdet",
+        "page": 6,
+        "section": "Benchmark settings and object detection"
+      },
+      {
+        "paper": "rtmdet",
+        "page": 7,
+        "section": "Table 2"
+      }
+    ],
+    "goldInputBoundary": "Only the question, fixed papers and budget profile are provided to the application."
+  },
+  "preflight": {
+    "containerReadOnly": {
+      "runs": {
+        "total": 500,
+        "matches": {}
+      },
+      "index": {
+        "total": 19825,
+        "matches": {}
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {}
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {}
+      }
+    },
+    "taskRows": 195,
+    "migrationSnapshots": 2,
+    "taskMatches": 0,
+    "jointInputBytes": 23990,
+    "scope": "Source inventory and dry application input admission without provider calls or source-tuned edits. YOLOX Table 6 was retained in its per-paper stage; both RTMDet comparison rows and timing conditions were retained in its stage and the joint stage."
+  },
+  "caseDefinitionHashes": {
+    "H2-YOLOX-RTMDET-BENCHMARK-SCOPE": "7e8bf9f14b9845b71c3067102407f5af19eddfd3bc041175ba08a04594ceb055"
+  }
+}
