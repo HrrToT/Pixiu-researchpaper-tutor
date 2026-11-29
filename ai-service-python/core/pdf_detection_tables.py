@@ -28,6 +28,137 @@ _AP_RANGE_ROW = re.compile(rf'(?P<label>\S.{{0,85}}?)\s+{_CELL}\s+{_CELL}'
 _FORWARD_ROW = re.compile(
     rf'(?P<label>\S.{{0,85}}?)\s+{_CELL}\s+{_CELL}\s+(?P<ap>{_CELL})'
     rf'(?:\s*/\s*(?P<marked>\d+(?:\.\d+)?)\s*†)?\s*(?P<total>{_CELL})\s+(?P<forward>{_CELL})')
+_BATCH_HEADER = 'MethodInputSizeAPvalAPval50FPSFPSLatencyParamsFLOPs(bs=1)(bs=32)(bs=1)'
+_ENGINE_HEADER = 'MethodBackboneSizeFPS(v100)APAP50AP75APSAPMAPLw/oTRTwithTRT'
+_BATCH_TITLES = ('Method', 'Input', 'Size', 'AP', 'AP', 'FPS', 'FPS', 'Latency', 'Params', 'FLOPs')
+_ENGINE_TITLES = ('Method', 'Backbone', 'Size', 'AP', 'AP', '50', 'AP', '75', 'AP', 'S', 'AP', 'M', 'AP', 'L')
+_PERCENT = r'\d+(?:\.\d+)?%'
+_BATCH_AP = rf'(?:{_PERCENT}(?:‡|\s*/\s*{_PERCENT}‡)?|-)'
+_BATCH_ROW = re.compile(rf'.+?\s+\d+\s+(?P<ap>{_BATCH_AP})\s+(?P<ap50>{_BATCH_AP})\s+')
+_ENGINE_AP = re.compile(rf'(?:{_PERCENT}|-)')
+
+
+def _protocol_header(physical, batch):
+    titles = _BATCH_TITLES if batch else _ENGINE_TITLES
+    matches = [(y, tokens) for y, tokens, _ in physical if tuple(t['text'] for t in tokens) == titles]
+    if len(matches) != 1:
+        return None
+    y, tokens = matches[0]
+    x = [t['x'] for t in tokens]
+    annotations = [(text, [t['x'] for t in line]) for yy, line, text in physical if y < yy < y + 6]
+    if batch:
+        groups = [positions for text, positions in annotations if text == '(bs=1) (bs=32) (bs=1)']
+        subscripts = [[t['x'] for t in line] for yy, line, text in physical if 0 < y - yy < 6 and text == 'val val']
+        ap50 = [line[0]['x'] for yy, line, text in physical if 0 < yy - y < 6 and text == '50']
+        if (len(groups) != 1 or len(subscripts) != 1
+                or len(ap50) != 1 or not x[4] < ap50[0] < x[5]
+                or not all(left < position < right for position, left, right in zip(groups[0], x[5:8], x[6:9]))
+                or not all(left < position < right for position, left, right in zip(subscripts[0], x[3:5], x[4:6]))):
+            return None
+        return y, [x[0], (x[1] + x[2]) / 2, *x[3:]]
+    groups = [positions for text, positions in annotations if text == 'w/o TRT with TRT']
+    engines = [line for yy, line, text in physical if 0 < y - yy < 6 and text == 'FPS (v100)']
+    if len(groups) != 1 or len(engines) != 1:
+        return None
+    without, trt_left, with_engine, trt_right = groups[0]
+    if not (x[2] < without < trt_left < engines[0][0]['x'] < engines[0][1]['x']
+            < with_engine < trt_right < x[3]):
+        return None
+    return y, [*x[:3], (without + trt_left) / 2, (with_engine + trt_right) / 2, x[3], *x[4::2]]
+
+
+def _protocol_cells(tokens, centers, batch):
+    boundaries = [(left + right) / 2 for left, right in zip(centers, centers[1:])]
+    boundaries[0] = centers[1] - (13 if batch else 4)
+    if not batch:
+        boundaries[1] = centers[2] - 11
+    cells = [[] for _ in centers]
+    for token in tokens:
+        index = sum(token['x'] >= boundary for boundary in boundaries)
+        cells[index].append(token['text'])
+    return [' '.join(cell) for cell in cells]
+
+
+def _batch_results(values, raw):
+    size, ap, ap50, fps1, fps32, latency, params, flops = values
+    literal = _BATCH_ROW.match(raw)
+    if (not size.isdecimal() or not literal
+            or any(_compact(literal[key].replace('‡', '')) != _compact(cell)
+                   for key, cell in (('ap', ap), ('ap50', ap50)))
+            or not all(_NUMBER.fullmatch(v) or v == '-' for v in (fps1, fps32))
+            or not re.fullmatch(rf'(?:{_NUMBER.pattern} ms|-)', latency)
+            or not re.fullmatch(rf'{_NUMBER.pattern} M', params) or not re.fullmatch(rf'{_NUMBER.pattern} G', flops)):
+        return None
+    # The plain layer preserves the superscript even when the drawing layer
+    # emits its font glyph separately. Its AP values already match by column.
+    first, sep, second = literal['ap'].removesuffix('‡').partition('/')
+    if sep:
+        ap, distilled = first.strip(), second.strip()
+    elif literal['ap'].endswith('‡'):
+        ap, distilled = '-', first
+    else:
+        ap, distilled = first, '-'
+    return [ap, distilled, fps1, fps32, latency.removesuffix(' ms')]
+
+
+def _engine_results(values):
+    backbone, size, without, with_engine, ap, *specific_ap = values
+    if (not backbone or not size.isdecimal() or not all(_ENGINE_AP.fullmatch(v) for v in (ap, *specific_ap))
+            or not all(_NUMBER.fullmatch(v) or v == '-' for v in (without, with_engine))):
+        return None
+    return [ap, without, with_engine]
+
+
+def _protocol_results(plain, physical, rules, batch):
+    signature = _BATCH_HEADER if batch else _ENGINE_HEADER
+    indices = [i for i, line in enumerate(plain) if _compact(line) == signature]
+    header = _protocol_header(physical, batch)
+    if len(indices) != 1 or header is None:
+        return None
+    start, = indices
+    header_y, centers = header
+    end = next((i for i in range(start + 1, len(plain)) if _CAPTION.match(plain[i])), None)
+    if end is None:
+        return None
+    caption_positions = [y for y, _, text in physical if _compact(text) == _compact(plain[end])]
+    if len(caption_positions) != 1:
+        return None
+    caption_y, = caption_positions
+    spans = sorted(y for x1, x2, y in rules if x1 <= centers[0] < centers[-1] <= x2)
+    top = next((y for y in spans if header_y < y <= header_y + 15), None)
+    bottom = next((y for y in reversed(spans) if 0 < caption_y - y <= 26), None)
+    if top is None or bottom is None or bottom <= top:
+        return None
+    caption = ' '.join(plain[end:end + 5])
+    protocol = (('COCO2017val', 'TeslaT4', 'FP16-precision', 'TensorRT', 'self-distillation') if batch else
+                ('COCO2017test-dev', 'FP32forw/otrt', 'FP16forwithtrt'))
+    if not all(term in _compact(caption) for term in protocol):
+        return None
+    eligible = {}
+    for y, tokens, text in physical:
+        if top < y < bottom and abs(tokens[0]['x'] - centers[0]) <= 3:
+            eligible.setdefault(_compact(text), []).append((y, tokens))
+    rows = []
+    previous_y = top
+    for number, raw in enumerate(plain[start + 1:end], 2):
+        matches = eligible.get(_compact(raw.replace('‡', '') if batch else raw), ())
+        if len(matches) != 1:
+            continue
+        y, tokens = matches[0]
+        if y <= previous_y:
+            return None
+        previous_y = y
+        label, *values = _protocol_cells(tokens, centers, batch)
+        result = _batch_results(values, raw) if batch else _engine_results(values)
+        if result:
+            label = re.sub(r'\[\s*(\d+)\s*\]$', r'[\1]', label)
+            rows.append([number, label, result])
+    if len(rows) < 2:
+        return None
+    metrics = (['APval (%)', 'APval (%) with self-distillation', 'FPS bs=1', 'FPS bs=32', 'Latency (ms) bs=1'] if batch
+               else ['AP (%)', 'FPS V100 without TensorRT (FP32)', 'FPS V100 with TensorRT (FP16)'])
+    return {'number': _CAPTION.match(plain[end])[1], 'caption': caption, 'detectionProjection': True,
+            'comparisonProtocolProjection': True, 'tableData': {'groups': [['', metrics]], 'rows': rows}}
 
 
 def _lines(page):
@@ -181,12 +312,14 @@ def _comparison_rows(body, physical, header, rules, *, forward):
 
 
 def verified_detection_tables(page, text, *, comparison_columns=False):
-    if page.get('/Rotate', 0) % 360 or not re.search(r'\bModel\s+(?:#Params?\.|Backbone\s+Dataset)', text):
+    protocol_headers = comparison_columns and any(header in _compact(text) for header in (_BATCH_HEADER, _ENGINE_HEADER))
+    if page.get('/Rotate', 0) % 360 or not (protocol_headers or re.search(r'\bModel\s+(?:#Params?\.|Backbone\s+Dataset)', text)):
         return []
     plain = [line.strip() for line in text.splitlines() if line.strip()]
     physical = list(_lines(page))
     rules = horizontal_rules(page)
-    tables = []
+    tables = ([table for batch in (True, False) if (table := _protocol_results(plain, physical, rules, batch))]
+              if protocol_headers else [])
     for i, caption in enumerate(plain):
         number = _CAPTION.match(caption)
         if not number:

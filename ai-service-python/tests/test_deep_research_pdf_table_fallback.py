@@ -171,6 +171,77 @@ def test_detection_table_verifies_the_primary_ap_range_against_its_subscript(mon
     assert not verified_detection_tables({}, text, comparison_columns=True)
 
 
+def test_detection_caption_below_keeps_batch_and_self_distillation_columns(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+    from services.deep_research.local_sources import LocalTaskRetriever
+
+    caption = ('Table 2: Comparisons on COCO 2017val. FPS and latency are measured in FP16-precision '
+               'on a Tesla T4 with TensorRT. ‡ represents self-distillation.')
+    header = 'Method Input Size APval APval50 FPS FPS Latency Params FLOPs(bs=1) (bs=32) (bs=1)'
+    titles = 'Method Input Size AP AP FPS FPS Latency Params FLOPs'
+    rows = ['Detector-A 640 51.8% / 52.8%‡ 69.2% / 70.3%‡ 98 116 10.3 ms 59.6 M 150.7 G',
+            'Detector-B 640 51.4% 68.6% 101 127 10.1 ms 52.2 M 110.1 G']
+    drawn = [draw(caption, 50, 152), draw('50', 308, 89)]
+    for text, xs, y in [
+        (titles, [94, 170, 192, 233, 297, 344, 370, 396, 436, 475], 87),
+        ('val val', [244, 308], 84), ('(bs=1) (bs=32) (bs=1)', [346, 371, 405], 92),
+        (rows[0].replace('‡', ''), [94, 182, 217, 241, 245, 280, 304, 309, 347, 371, 397, 414, 437, 454, 474, 495], 111),
+        (rows[1], [94, 182, 233, 296, 345, 371, 397, 414, 437, 454, 474, 495], 125),
+    ]:
+        drawn.extend(draw(token, x, y) for token, x in zip(text.split(), xs, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(89, 506, y) for y in (73, 97, 137)])
+    text = '\n'.join([header, *rows, caption])
+    table, = verified_detection_tables({}, text, comparison_columns=True)
+    assert table['tableData'] == {
+        'groups': [['', ['APval (%)', 'APval (%) with self-distillation', 'FPS bs=1', 'FPS bs=32', 'Latency (ms) bs=1']]],
+        'rows': [[2, 'Detector-A', ['51.8%', '52.8%', '98', '116', '10.3']],
+                 [3, 'Detector-B', ['51.4%', '-', '101', '127', '10.1']]],
+    }
+    material = {'contentHash': 'hash', 'versionId': 'v1'}
+    evidence, = LocalTaskRetriever._pdf_passages('paper', material, [{'page': 4, 'verifiedTables': [table]}],
+                                                  record={'question': 'Detector-A 的 AP 与两个 batch 的测速是多少？'})
+    assert evidence['location']['table'] == 'pdf-page-4-table-2'
+    assert evidence['tableData']['rows'] == table['tableData']['rows'][:1]
+    assert not verified_detection_tables({}, text)
+    assert not verified_detection_tables({}, text.replace('98 116', '116 98'), comparison_columns=True)
+    drawn[:] = [row for row in drawn if row['text'] != '50']
+    assert not verified_detection_tables({}, text, comparison_columns=True)
+
+
+def test_detection_caption_below_keeps_engine_precision_and_primary_ap(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+    from services.deep_research.local_sources import _include_metric_tables
+
+    caption = ('Table 4: Results on COCO 2017 test-dev. '
+               'The default precision of speed is FP32 for w/o trt and FP16 for with trt.')
+    header = 'Method Backbone Size FPS (v100) AP AP 50 AP75 APS APM APLw/o TRT with TRT'
+    labels = 'Method Backbone Size AP AP 50 AP 75 AP S AP M AP L'
+    rows = ['Detector-A RepNet 640 78.1 149.2 51.4% 68.9% 55.6% 31.4% 55.3% 66.1%',
+            'Detector-B RepNet 640 45.0 95.2 52.2% 69.9% 56.3% 33.3% 56.5% 67.0%']
+    drawn = [draw(caption, 50, 150)]
+    numeric_x = [57, 143, 235, 275, 325, 360, 392, 423, 454, 485, 516]
+    for text, xs, y in [
+        ('FPS (v100)', [285, 301], 79), ('w/o TRT with TRT', [268, 282, 318, 334], 88),
+        (labels, [57, 143, 234, 366, 394, 404, 425, 436, 457, 468, 487, 498, 520, 530], 84),
+        (rows[0], numeric_x, 110), (rows[1], numeric_x, 120),
+    ]:
+        drawn.extend(draw(token, x, y) for token, x in zip(text.split(), xs, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(52, 543, y) for y in (72, 92, 137)])
+    text = '\n'.join([header, *rows, caption])
+    table, = verified_detection_tables({}, text, comparison_columns=True)
+    assert table['tableData'] == {
+        'groups': [['', ['AP (%)', 'FPS V100 without TensorRT (FP32)', 'FPS V100 with TensorRT (FP16)']]],
+        'rows': [[2, 'Detector-A', ['51.4%', '78.1', '149.2']], [3, 'Detector-B', ['52.2%', '45.0', '95.2']]],
+    }
+    source = {'sourceId': 'table', 'text': 'Detector-A AP', 'tableData': table['tableData'],
+              'location': {'detectionResultRows': [2, 3]}}
+    assert _include_metric_tables([], [source], 'Detector-A AP', {'AP'}, 3) == [source]
+    assert not verified_detection_tables({}, text.replace('78.1 149.2', '149.2 78.1'), comparison_columns=True)
+    assert not verified_detection_tables({}, text.replace('FP32 for w/o trt', 'FP16 for w/o trt'), comparison_columns=True)
+
+
 def test_directional_pdf_headers_retain_original_rows_and_remain_searchable():
     from services.deep_research.local_sources import LocalTaskRetriever, _include_metric_tables
 

@@ -571,7 +571,7 @@ def _include_metric_tables(indexed, tables, query, metrics, limit, *, marked_hea
         if headers & {'MEM', 'MEMORY', 'STORAGE'}:
             headers.add('SIZE')
         if row.get('location', {}).get('detectionResultRows'):
-            headers.update(alias for prefix, alias in [('FPS ', 'FPS'), ('APVAL', 'AP'), ('LATENCY ', 'LATENCY')]
+            headers.update(alias for prefix, alias in [('FPS ', 'FPS'), ('APVAL', 'AP'), ('AP (', 'AP'), ('LATENCY ', 'LATENCY')]
                            if any(header.startswith(prefix) for header in headers))
         overlap = len(headers & metrics)
         if not overlap:
