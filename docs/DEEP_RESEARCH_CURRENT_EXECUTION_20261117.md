@@ -32,6 +32,8 @@ LazyLLM 的原始综合稿已写出缓存机制，查阅过程的断言来自新
 
 HyDE 独立首轮从空任务实际检索并下载固定版本全文，8 次生成、28,557 Token、62 秒。报告正文 186 字符，两条结论通过应用的语义和覆盖审核，两处引文与 PDF 第 3、4 页一致。报告解释了假想文档的作用、向量检索和为什么生成文字不能作事实证据。独立冻结评分另有一项要求解释有损编码的作用及边界，正文引文已包含这段机制，但发给应用的题面未明确要求解释编码损失，报告也未覆盖。应用结果记为完整，独立首轮保留部分通过；不因隐藏评分项追加重跑或修改通用规划。 [HyDE 首轮证据](deep-research-evidence/h3-hyde-provenance-first-live-20261129.json)
 
+新的 H2 留出题固定 MobileNetV2 v4 表 4 与 MobileNetV3 v5 表 3。题面明确要求各自的 Top-1、Pixel 1 延迟与实验设置，并要求根据 V3 同表判断取舍。已逐项核对评分要求有题面原句、两份评审 PDF 与历史查重，以及仅有这两份材料的隔离任务预检。预检未调用模型。 [H2 冻结题](DEEP_RESEARCH_MOBILENET_MATCHED_LATENCY_HOLDOUT_20261129.json) · [隔离预检](deep-research-evidence/h2-mobilenet-matched-latency-preflight-20261129.json)
+
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
 带实际版本和嵌套章节定位的源码通过 10,920 项全量离线回归。随后冻结的 LayerSkip v1 从空任务取得哈希一致的全文。首轮 11 次 OpenAI 请求，37,815 Token，用时约 63 秒，结果仍为部分报告。正文第 8 页的两处引文核对一致，并正确解释草稿与核验所用的层。不一致处理未发布。原初稿给出了版本、页码及该处理规则，但新手改写删掉页码并声称未提供页码，审核说明又将“下一个核验 token”当成新增数量。修复后用同一草稿、改写和审核响应离线回放，保留已核对的定位，两条结论通过硬核验，原不一致处理的审核返回通过。127 项定向测试通过。此次未追加模型调用，未改判 H3。 [冻结题](DEEP_RESEARCH_LAYERSKIP_EXTERNAL_HOLDOUT_20261129.json) · [全量回归](deep-research-evidence/research-h3-source-coordinates-native-full-20261129.json) · [真实首轮及修复回放](deep-research-evidence/h3-layerskip-first-live-20261129.json)
