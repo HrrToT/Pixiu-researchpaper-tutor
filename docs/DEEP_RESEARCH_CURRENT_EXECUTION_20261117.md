@@ -6,7 +6,7 @@
 
 - **H5 划分隔离定向复测**。整合两项修复的 11,006 项离线回归通过，随后复用首轮的五次常规请求，只新增一次 Terra 生成（12,136 Token，约 52 秒）。新草稿先取得材料并分开训练与测试态，但初始化仍引用测试态，且评估准备占用独立计时，切断共享准备预算，故结构检查失败。离线删除该初始化依赖、将评估准备纳入同一连续截止时间后，保留原因素与训练步骤，通过硬检查。故意恢复测试态引用仍被拒绝。更新的生成指令明确两条边界，重建输入为 31,814 字节，未再次调用模型。 [全量回归](deep-research-evidence/research-imagenet-score-h5-split-full-loopback-20261130.json) · [单次复测与回放](deep-research-evidence/h5-stochastic-depth-dropblock-split-recheck-20261130.json)
 
-- **H4 MobileViT 两版测量条件**。固定 v1 和 v2 材料、问题与核对项。应用离线取证通过，两版物理第 9 页表 3 均保留相同报告值，修订稿物理第 19 页另报告不同硬件和实现的数值。材料按各自版本与哈希分开，已核对输入、批量和实现原文。尚未进行真实首轮验收。 [冻结题](DEEP_RESEARCH_MOBILEVIT_DEVICE_LATENCY_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h4-mobilevit-device-latency-runtime-preflight-20261130.json)
+- **H4 MobileViT 两版测量条件**。首轮只提交一次，13 次模型请求、52,811 Token，账本墙钟 116 秒，无外部文献搜索。部分报告核实 v1 表 3 的 7.28 ms，未完成 v2 的表 3 和表 11 数值、测量条件及矛盾判断。原文核对确认两版表 3 时间一致，v2 表 11 的设备时间差异来自不同的测试条件。离线用原规划复现仅要求 v2 的表 11 子问题被分给两版的错误。更新后，用户写出的版本简称与查询的完整版本一致时绑定修订稿，另外两个联合子问题仍使用两版。规划回放无模型调用，修复后的最终答案仍待验证；本题已用于诊断修复，退出独立验收集。 [冻结题](DEEP_RESEARCH_MOBILEVIT_DEVICE_LATENCY_HOLDOUT_20261130.json) · [首轮与绑定回放](deep-research-evidence/h4-mobilevit-device-latency-first-and-binding-replay-20261130.json)
 
 - **H5 随机深度与 DropBlock 独立首轮**。只提交一次，6 次模型请求、29,251 Token、账本墙钟 102 秒。草稿将尚未取得的压缩包直接交给评估准备，同一步还创建训练和测试两个固定态，导致初始化与训练读取被标为评估专用的状态，运行在结构检查停止。离线将压缩包获取、训练态准备、测试态准备拆开，原因素、预算和后续步骤保留，新夹具通过硬检查，故意让训练读测试态仍被拒绝。新版生成指令明确三步的依赖关系，原始证据和传输模式保持一致，输入 31,786 字节，低于 32,000 上限。未重发，首轮仍失败，无独立验收通过。 [冻结题](DEEP_RESEARCH_STOCHASTIC_DEPTH_DROPBLOCK_HOLDOUT_20261130.json) · [首轮与划分回放](deep-research-evidence/h5-stochastic-depth-dropblock-first-and-split-replay-20261130.json)
 
