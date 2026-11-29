@@ -1,0 +1,47 @@
+{
+  "case": "D2",
+  "providerCalls": 0,
+  "page": 8,
+  "sourceId": "src_83569eb27fab526bfc4c9034d2e00e0bc56cf0cbee68bcb8c0c07c0eb239d967",
+  "stages": {
+    "P1": {
+      "inputBytes": 23352,
+      "cells": {
+        "cell_0_0": 90,
+        "cell_1_0": 90,
+        "cell_2_0": 90
+      }
+    },
+    "P2": {
+      "inputBytes": 23830,
+      "cells": {
+        "cell_0_1": 90,
+        "cell_1_1": 90,
+        "cell_2_1": 90
+      }
+    },
+    "joint": {
+      "inputBytes": 23911,
+      "cells": {
+        "joint_obl-direct-comparison": 180
+      }
+    }
+  },
+  "previousOriginalNumericCells": 0,
+  "sourceCommit": "523428badc0ec7d36ac719218628b721e258c017",
+  "replayedPaper": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+  "replayedMaterialHash": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+  "reopenedPhysicalTable": "Table 1",
+  "synthesisInputLimit": 24000,
+  "scopeCheck": "523MB and 734MB appear in original-paper P2 under printed Mem; 523MB absent in LightGaussian P1",
+  "matchingQueries": [
+    "obl-storage",
+    "obl-speed"
+  ],
+  "boundary": "Offline storage/speed retrieval and synthesis admission using unchanged previous-run plan and other evidence. Image quality was available through the admitted shared original table. No generated report or science approval.",
+  "artifacts": {
+    "tmp/d2-preceding-table-synthesis-preflight-20261129.json": "f54dc5db584cabbaee027a0ab8be8afb2ffaf73e71a6020c930b68872933cfa8",
+    "tmp/preflight-d2-preceding-table-synthesis-20261129.py": "0ef942681e8cac4e1bcf4ba98d099749279c6b176199d220b2767d580a4efd6e",
+    "tmp/openai-original-d2-current-20261129/run.json": "913b3474fd3fe243b2d9c31a49d40833d5caffc96bcdd16ca76e4cb5707194d5"
+  }
+}
