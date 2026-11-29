@@ -1877,7 +1877,7 @@ space with unsupported global absence or incidental iteration/performance values
                 revision_display = record.get('revisionTableMultipleRowsVersion')
                 prompt += '\n' + {2:JUDGEMENT_GUIDANCE, 3:JUDGEMENT_GUIDANCE, 4:JUDGEMENT_GUIDANCE,
                                    5:REQUESTED_FINDINGS_GUIDANCE}.get(revision_display, GUIDANCE)
-            if record.get('namedTablePdfFallbackVersion') == 2:
+            if record.get('namedTablePdfFallbackVersion') in (2, 3):
                 prompt += (
                     '\nReport verified table values as factual claims on their own. Keep missing '
                     'rows or unverifiable cross-version explanations in the answer gaps. '

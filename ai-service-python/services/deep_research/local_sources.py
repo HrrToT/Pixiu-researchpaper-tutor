@@ -395,7 +395,7 @@ class LocalTaskRetriever:
             representation = representation_read_requested(record, query, pdf_id)
             runtime_tradeoff = _read_runtime_tradeoff(record, query)
             named_fallback = False
-            if limit >= 2 and record.get('namedTablePdfFallbackVersion') == 2:
+            if limit >= 2 and record.get('namedTablePdfFallbackVersion') in (2, 3):
                 from services.deep_research.named_table_scope import requested_number
                 from services.deep_research.request_context import effective_question
 
@@ -506,8 +506,9 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') == 5 else {}),
                         **({'include_comparison_protocol_columns': record['comparisonProtocolColumnsVersion']}
                            if record.get('comparisonProtocolColumnsVersion') in (1, 2) else {}),
-                        **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2) else {}),
-                        **({'include_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') == 2 else {}),
+                        **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2, 3) else {}),
+                        **({'include_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') in (2, 3) else {}),
+                        **({'include_plain_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') == 3 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
                     )
@@ -534,7 +535,7 @@ def _named_table_candidates(passages, record):
 
 
 def _prefer_named_pdf_table(found, passages, record, limit):
-    if record.get('namedTablePdfFallbackVersion') not in (1, 2) or limit <= 0:
+    if record.get('namedTablePdfFallbackVersion') not in (1, 2, 3) or limit <= 0:
         return found
     matching = _named_table_candidates(passages, record)
     if len(matching) != 1:
@@ -637,6 +638,7 @@ def _bm25(query, documents):
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
                include_threshold_tables=False, include_preceding_table_captions=False,
                include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False,
+               include_plain_triplet_tables=False,
                include_comparison_protocol_columns=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
@@ -657,6 +659,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-comparison-protocol-columns-v2')
     elif include_comparison_protocol_columns:
         args.append('--verified-comparison-protocol-columns')
+    if include_plain_triplet_tables:
+        args.append('--verified-plain-triplet-tables')
     if include_triplet_tables:
         args.append('--verified-triplet-tables')
     process = subprocess.run(args,

@@ -13,11 +13,20 @@ def compact(text):
     return re.sub(r'\s+', '', str(text)).replace('∗', '*')
 
 
-def drawing_runs(page, *, named_glyphs=None):
-    from PyPDF2._cmap import build_char_map
+def drawing_runs(page, *, named_glyphs=None, modern_encoding=False):
+    font_resources = page['/Resources']['/Font']
+    if modern_encoding:
+        from pypdf._cmap import get_encoding
 
-    fonts = {name: build_char_map(name, 200, page)[2:5]
-             for name in page['/Resources']['/Font']}
+        fonts = {}
+        for name, resource in font_resources.items():
+            font = resource.get_object()
+            encoding, cmap = get_encoding(font)
+            fonts[name] = (encoding, cmap, font)
+    else:
+        from PyPDF2._cmap import build_char_map
+
+        fonts = {name: build_char_map(name, 200, page)[2:5] for name in font_resources}
     glyph_slots = {}
     if named_glyphs:
         from core.pdf_type1_encoding import declared_slots

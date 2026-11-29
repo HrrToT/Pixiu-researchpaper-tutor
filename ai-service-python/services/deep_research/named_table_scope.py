@@ -76,6 +76,10 @@ def triplet_request_packet(packet, record):
     question = human_row_question(record)
     models = {label.split(' / ', 1)[0] for _, label, _ in packet['rows']}
     named = _requested_models(models, question)
+    if record.get('namedTablePdfFallbackVersion') == 3:
+        literal_rows = requested_row_numbers(packet, question)
+        named.update(label for number, label, _ in packet['rows']
+                     if number in literal_rows and label.casefold() in {'ours', 'our method'})
     if re.search(r"作者(?:的)?方法|本文方法|\b(?:author(?:s['’]?|['’]s)? method|their method)\b", question, re.I):
         named.update(model for model in models if model.casefold() in {'ours', 'our method'})
     random = bool(re.search(r'随机初始化|\brandom initi\w*\b', question, re.I))

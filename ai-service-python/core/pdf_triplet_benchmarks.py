@@ -123,3 +123,84 @@ def verified_triplet_tables(page, text):
                            'tableData':{'groups':[[name,['PSNR','SSIM','LPIPS']] for name in names], 'rows':rows}})
     counts = Counter(table['number'] for table in tables)
     return [table for table in tables if counts[table['number']] == 1]
+
+
+_COMPACT_METRIC_HEADER = re.compile(r'^Method((?:PSNR↑SSIM↑LPIPS↓){2,6})$')
+_CLEAN_CELL = re.compile(r'(?:\d+\.\d+|[-–—])')
+
+
+def _table_with_trailing_caption(plain, index, count, lines, rules):
+    """Require a named caption, header separator, matching groups and every complete row."""
+    if index == 0:
+        return None
+    captions = [row for row in range(index + 3, min(index + 24, len(plain))) if _CAPTION.match(plain[row])]
+    headers = [(y, tokens) for y, tokens, text in lines if text == _compact(plain[index])]
+    if len(headers) != 1 or len(captions) != 1:
+        return None
+    caption_index, = captions
+    header_y, tokens = headers[0]
+    caption = plain[caption_index]
+    caption_measures = [y for y, _, text in lines if text == _compact(caption) and 0 < y - header_y < 235]
+    if len(caption_measures) != 1:
+        return None
+    caption_y, = caption_measures
+    metric_tokens = [t for t in tokens if t['text'] in ('PSNR', 'SSIM', 'LPIPS')]
+    xs = [t['x'] for t in metric_tokens]
+    if len(xs) != 3 * count or any(b - a < 10 for a,b in zip(xs, xs[1:])):
+        return None
+    stops = [(left, right, y) for left, right, y in rules if 0 < y - header_y <= 7 and left < xs[0] and right > xs[-1]]
+    if len(stops) != 1:
+        return None
+    left, right, separator = stops[0]
+    limits = [xs[0] - 4, *((a+b)/2 for a,b in zip(xs, xs[1:])), right + 1]
+    down_arrows = [token['x'] for token in tokens if token['text'] == '↓']
+    if len(down_arrows) != count or any(
+        not xs[index * 3 - 1] < arrow < xs[index * 3]
+        for index, arrow in enumerate(down_arrows[:-1], 1)
+    ):
+        return None
+    bands = [limits[0], *((arrow + xs[index * 3]) / 2
+                          for index, arrow in enumerate(down_arrows[:-1], 1)), limits[-1]]
+    heads = sorted((t for y, tokens, _ in lines if 4 < header_y - y <= 17
+                    for t in tokens if limits[0] <= t['x'] < limits[-1]), key=lambda t:t['x'])
+    if _compact(''.join(t['text'] for t in heads)) != _compact(plain[index - 1]):
+        return None
+    groups = [' '.join(t['text'] for t in heads if a <= t['x'] < b) for a, b in zip(bands, bands[1:])]
+    groups = [_dataset(name.replace(" ◦", "◦")) for name in groups]
+    if len(groups) != count or len(set(groups)) != count or not all(groups):
+        return None
+    drawn = [(tokens, text) for y, tokens, text in lines if separator < y < caption_y]
+    literals = list(map(_compact,plain[index + 1:caption_index]))
+    if len(set(literals)) != len(literals) or [text for _, text in drawn] != literals:
+        return None
+    rows = []
+    for ordinal, (tokens, _) in enumerate(drawn, 2):
+        if any(t['x'] < left - 2 or t['x'] >= limits[-1] for t in tokens):
+            return None
+        label = _dataset(' '.join(t['text'] for t in tokens if t['x'] < limits[0]))
+        values = [''.join(t['text'] for t in tokens if a <= t['x'] < b) for a, b in zip(limits, limits[1:])]
+        if not label or not all(_CLEAN_CELL.fullmatch(v) for v in values):
+            return None
+        rows.append([ordinal, label, values])
+    if not rows or len({row[1] for row in rows}) != len(rows):
+        return None
+    return {'number': _CAPTION.match(caption)[1], 'caption': caption, 'tripletProjection': True,
+            'tableData': {'groups': [[name, ['PSNR', 'SSIM', 'LPIPS']] for name in groups], 'rows': rows}}
+
+
+def verified_plain_triplet_tables(page, text):
+    """Verify individually drawn triplets with a separator and a trailing caption."""
+    if page.get('/Rotate', 0) % 360:
+        return []
+    plain = [line.strip() for line in text.splitlines() if line.strip()]
+    candidates = [(i, len(match[1]) // len('PSNR↑SSIM↑LPIPS↓')) for i, line in enumerate(plain)
+                if (match := _COMPACT_METRIC_HEADER.fullmatch(_compact(line)))]
+    if not candidates or len(candidates) > 4:
+        return []
+    lines = [(line[0]['y'], tokens, _compact(''.join(t['text'] for t in tokens)))
+           for line in _line_groups(drawing_runs(page, modern_encoding=True)) if (tokens := _tokens(line))]
+    rules = horizontal_rules(page)
+    tables = [table for i, count in candidates
+              if (table := _table_with_trailing_caption(plain, i, count, lines, rules))]
+    counts = Counter(table['number'] for table in tables)
+    return [t for t in tables if counts[t['number']] == 1]

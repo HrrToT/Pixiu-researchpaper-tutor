@@ -6,6 +6,48 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_individual_triplet_columns_require_matching_rows_and_a_trailing_caption(monkeypatch):
+    from core.pdf_triplet_benchmarks import verified_plain_triplet_tables
+    from services.deep_research.named_table_scope import triplet_request_packet
+
+    caption = 'Table 1: Benchmark results.'
+    header = 'Method PSNR ↑ SSIM ↑ LPIPS ↓ PSNR ↑ SSIM ↑ LPIPS ↓'
+    drawn = [draw('Synthetic 360', 108, 40), draw('◦', 173, 37),
+             draw('Forward-Facing', 203, 40), draw(caption, 30, 110)]
+    for x, token in zip((30, 100, 117, 130, 147, 160, 180, 200, 217, 230, 247, 260, 280),
+                        header.split(), strict=True):
+        drawn.append(draw(token, x, 50))
+    for y, row in ((72, 'LLFF 24.13 0.909 0.212 22.10 0.811 0.310'),
+                   (88, 'Ours 26.50 0.935 0.250 24.01 0.899 0.255')):
+        for x, token in zip((30, 104, 134, 164, 204, 234, 264), row.split(), strict=True):
+            drawn.append(draw(token, x, y))
+    monkeypatch.setattr('core.pdf_triplet_benchmarks.drawing_runs',
+                        lambda _, *, modern_encoding: drawn if modern_encoding else [])
+    monkeypatch.setattr('core.pdf_triplet_benchmarks.horizontal_rules', lambda _: [(28, 300, 54)])
+    text = '\n'.join(['Synthetic 360 ◦ Forward-Facing', header,
+                      'LLFF 24.13 0.909 0.212 22.10 0.811 0.310',
+                      'Ours 26.50 0 .935 0.250 24.01 0.899 0.255', caption])
+    table, = verified_plain_triplet_tables({}, text)
+    assert table['tableData'] == {
+        'groups': [['Synthetic 360◦', ['PSNR', 'SSIM', 'LPIPS']],
+                   ['Forward-Facing', ['PSNR', 'SSIM', 'LPIPS']]],
+        'rows': [[2, 'LLFF', ['24.13', '0.909', '0.212', '22.10', '0.811', '0.310']],
+                 [3, 'Ours', ['26.50', '0.935', '0.250', '24.01', '0.899', '0.255']]],
+    }
+    assert verified_plain_triplet_tables({}, text.replace('0 .935', '0 .953')) == []
+    assert verified_plain_triplet_tables({}, text.removesuffix(caption)) == []
+    assert verified_plain_triplet_tables({}, text.replace('Synthetic 360', 'Wrong group')) == []
+    selection = triplet_request_packet(table['tableData'], {
+        'question': '核对表 1 的 Forward-Facing，比较 Ours 和 LLFF。',
+        'namedTablePdfFallbackVersion': 3,
+    })
+    assert selection == {
+        'groups': [['Forward-Facing', ['PSNR', 'SSIM', 'LPIPS']]],
+        'rows': [[2, 'LLFF', ['22.10', '0.811', '0.310']],
+                 [3, 'Ours', ['24.01', '0.899', '0.255']]],
+    }
+
+
 def test_triplet_table_checks_each_dataset_and_row_against_the_original_drawing(monkeypatch):
     from core.pdf_triplet_benchmarks import verified_triplet_tables
     from services.deep_research.named_table_scope import triplet_request_packet
