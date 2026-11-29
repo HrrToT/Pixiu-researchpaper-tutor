@@ -1,0 +1,31 @@
+{
+  "runId": "dr_run_30be207c602b55888f1082620bae5e30",
+  "originalRunSha256": "4c866d13c6f6842a1757bf37d8b0a092c6e4c1ab6f1f37541a54739bf6d72bcc",
+  "originalOutcome": "inconclusive",
+  "fullBatches": 390,
+  "tailSamples": 80,
+  "epochs": 50,
+  "reportedBatchesPerEpoch": 392,
+  "expectedBatchesPerEpoch": 391,
+  "originalOptimizerSteps": 19600,
+  "expectedOptimizerSteps": 19550,
+  "rejectedTypedProjection": [
+    {
+      "code": "plan.fixed_epoch_budget",
+      "path": "/budgets/1/cap"
+    }
+  ],
+  "correctedTypedFixturePassed": true,
+  "generationBytesBefore": 31799,
+  "generationBytesAfter": 31988,
+  "correctedFixtureReviewPacketBytes": [
+    15472,
+    31840,
+    30742
+  ],
+  "reviewTargetsAndEvidencePreserved": true,
+  "providerCalls": 0,
+  "trainingExecuted": false,
+  "independentAcceptance": false,
+  "boundary": "Typed settings transcribed from the archived draft for development only; no changes to the draft or release."
+}

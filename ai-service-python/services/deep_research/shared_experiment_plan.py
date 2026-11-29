@@ -143,6 +143,38 @@ def shared_preparation_budget_positions(steps, budget_id):
     return (positions[0], positions[-1]) if positions else None
 
 
+def fixed_epoch_budget_issues(proposal):
+    """Validate explicit full-dataset schedules with one optimizer update per batch."""
+    fields = {'train_samples', 'batch_size', 'epochs', 'last_batch'}
+    budgets = {budget['id']: (index, budget) for index, budget in enumerate(proposal['budgets'])}
+    issues = []
+    for index, step in enumerate(proposal['steps']):
+        if step['kind'] != 'fit':
+            continue
+        settings = {param['name']: param['value'] for param in step['operation']['parameters']}
+        # last_batch opts this fit into full-pass arithmetic. Other training plans
+        # can use partial passes, replacement sampling or gradient accumulation.
+        if 'last_batch' not in settings:
+            continue
+        path = f'/steps/{index}/operation/parameters'
+        if (not fields <= settings.keys() or settings['last_batch'] not in ('keep', 'drop')
+                or any(type(settings[key]) is not int or settings[key] <= 0
+                       for key in ('train_samples', 'batch_size', 'epochs'))):
+            issues.append({'code': 'plan.fixed_epoch_inputs', 'path': path})
+            continue
+        batches, remainder = divmod(settings['train_samples'], settings['batch_size'])
+        if settings['last_batch'] == 'keep' and remainder:
+            batches += 1
+        budget_index, budget = budgets[step['budgetId']]
+        if batches == 0:
+            issues.append({'code': 'plan.fixed_epoch_empty', 'path': path})
+        elif budget['unit'] == 'optimizer_steps' and budget['cap'] != batches * settings['epochs']:
+            issues.append({'code': 'plan.fixed_epoch_budget', 'path': f'/budgets/{budget_index}/cap'})
+        elif budget['unit'] == 'epochs' and budget['cap'] != settings['epochs']:
+            issues.append({'code': 'plan.fixed_epoch_budget', 'path': f'/budgets/{budget_index}/cap'})
+    return issues
+
+
 def validate(value, evidence_ids, *, required_domains=(), count_unique_operations=False, shared_prefit_window=False):
     """Check known identities/causality/accounting; prose needs scientific review."""
     from jsonschema import Draft202012Validator

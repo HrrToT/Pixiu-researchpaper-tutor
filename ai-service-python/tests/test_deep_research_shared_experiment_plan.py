@@ -17,6 +17,38 @@ def operation(action, value=4):
     return {'action': action, 'parameters': [{'name': 'setting', 'type': 'number', 'value': value}]}
 
 
+def test_fixed_epoch_budget_counts_kept_and_dropped_tail_batches():
+    from services.deep_research.shared_experiment_plan import fixed_epoch_budget_issues
+
+    settings = [
+        {'name': 'train_samples', 'type': 'number', 'value': 50_000},
+        {'name': 'batch_size', 'type': 'number', 'value': 128},
+        {'name': 'epochs', 'type': 'number', 'value': 50},
+        {'name': 'last_batch', 'type': 'choice', 'value': 'keep'},
+    ]
+    budget = {'id': 'training', 'unit': 'optimizer_steps', 'cap': 19_600}
+    fit = {'kind': 'fit', 'budgetId': 'training', 'operation': {'parameters': settings}}
+    plan = {'steps': [fit], 'budgets': [budget]}
+    mismatch = [{'code': 'plan.fixed_epoch_budget', 'path': '/budgets/0/cap'}]
+    assert fixed_epoch_budget_issues(plan) == mismatch
+    budget['cap'] = 19_550
+    assert not fixed_epoch_budget_issues(plan)
+    settings[-1]['value'] = 'drop'
+    assert fixed_epoch_budget_issues(plan) == mismatch
+    budget['cap'] = 19_500
+    assert not fixed_epoch_budget_issues(plan)
+    budget.update(unit='epochs', cap=50)
+    assert not fixed_epoch_budget_issues(plan)
+    budget['cap'] = 49
+    assert fixed_epoch_budget_issues(plan) == mismatch
+    settings[0]['value'] = 80
+    assert fixed_epoch_budget_issues(plan)[0]['code'] == 'plan.fixed_epoch_empty'
+    del settings[1]
+    assert fixed_epoch_budget_issues(plan)[0]['code'] == 'plan.fixed_epoch_inputs'
+    fit['operation']['parameters'] = settings[:-1]
+    assert not fixed_epoch_budget_issues(plan)
+
+
 def proposal(method='compression'):
     # Handwritten interface fixtures, never real model output/scientific acceptance.
     meanings = ('SH coefficients', 'scale and rotation') if method == 'compression' else ('index precision', 'cache policy')

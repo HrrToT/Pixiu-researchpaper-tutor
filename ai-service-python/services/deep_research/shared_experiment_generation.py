@@ -13,7 +13,7 @@ from services.deep_research import shared_experiment_protocol_checks as fit_prot
 from services.deep_research.shared_experiment_plan import (
     EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
     NORMALIZATION_GUIDANCE, OPERATION_CAPACITY_MARKER, SHARED_PREFIT_WINDOW_MARKER, TRAINING_PROTOCOL_GUIDANCE,
-    bind_for_review, schema, validate, validate_bound,
+    bind_for_review, fixed_epoch_budget_issues, schema, validate, validate_bound,
 )
 
 MARKER = 'experimentSharedPlanContractVersion'
@@ -21,6 +21,10 @@ CLONE_SCOPE_MARKER = 'sharedExperimentCloneScopeVersion'
 EXECUTION_READINESS_MARKER = 'sharedExperimentExecutionReadinessVersion'
 PREPARED_ASSET_IDENTITY_MARKER = 'sharedExperimentPreparedAssetIdentityVersion'
 FIT_BUDGET_SCOPE_MARKER = 'sharedExperimentFitBudgetScopeVersion'
+FIXED_EPOCH_GUIDANCE = (
+    'For full passes with one update per batch, type train_samples, batch_size, epochs and last_batch '
+    '(keep/drop) in the fit parameters. Match the cap to the epoch count or exact total updates.'
+)
 CLONE_LAYOUT_MARKER = 'experimentArmCloneLayoutVersion'
 NODE = 'plan_experiment_shared'
 FACT_BOUNDARY_MARKER = 'sharedExperimentFactBoundaryVersion'
@@ -577,7 +581,7 @@ def instructions(record, *, required_domains=()):
             prompt = ('For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
                       'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
                       'A generic instruction to obtain any usable asset leaves the design unresolved.\n' + prompt)
-        if version == 8 and type(record.get(FIT_BUDGET_SCOPE_MARKER)) is int and record[FIT_BUDGET_SCOPE_MARKER] == 1:
+        if version == 8 and type(record.get(FIT_BUDGET_SCOPE_MARKER)) is int and record[FIT_BUDGET_SCOPE_MARKER] in (1, 2):
             from services.deep_research.request_context import effective_question
 
             prompt = ('Give distinct fits distinct single budget IDs even when caps match. '
@@ -588,6 +592,8 @@ def instructions(record, *, required_domains=()):
                 prompt = ('For reused checkpoints, run shared fits per independent unit and upstream condition '
                           'with separate budgets. Each arm selects the correct fixed checkpoint by factor level; '
                           'no mutation or refit.\n' + prompt)
+            if record[FIT_BUDGET_SCOPE_MARKER] == 2:
+                prompt = FIXED_EPOCH_GUIDANCE + '\n' + prompt
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
@@ -741,6 +747,8 @@ def build(record, input_data, aliases, *, required_domains=()):
         output_policy[CLONE_SCOPE_MARKER] = 1
     if record.get(MARKER) == 8 and record.get('sharedExperimentEmptyWireFieldsVersion') == 1:
         output_policy['sharedExperimentEmptyWireFieldsVersion'] = 1
+    if record.get(MARKER) == 8 and record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
+        output_policy[FIT_BUDGET_SCOPE_MARKER] = 2
     return {'request': request, 'contextDigest': context_digest, 'allowedEvidenceIds': sorted(supplied),
             'requiredDomains': sorted(set(required_domains)), 'inputBytes': len(prompt.encode('utf-8')) + overhead,
             'promptBytes': len(prompt.encode('utf-8')), 'transportOverheadBytes': overhead,
@@ -812,6 +820,8 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
                                      derive_clone_scope=built.get(CLONE_SCOPE_MARKER) == 1)
     else:
         issues = validate(value, evidence_ids, required_domains=domains)
+    if not issues and built.get(FIT_BUDGET_SCOPE_MARKER) == 2:
+        issues = fixed_epoch_budget_issues(value)
     if not complete:
         issues = [{'code': 'plan.incomplete_response', 'path': '/'}]
     return value, issues

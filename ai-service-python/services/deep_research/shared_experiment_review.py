@@ -7,7 +7,9 @@ from copy import deepcopy
 import json
 
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
-from services.deep_research.shared_experiment_generation import enabled, build as build_generation, prepare as prepare_generation, _parse
+from services.deep_research.shared_experiment_generation import (
+    FIT_BUDGET_SCOPE_MARKER, enabled, build as build_generation, prepare as prepare_generation, _parse,
+)
 from services.deep_research.shared_experiment_plan import (
     CONDITIONAL_EFFECTS_REPORT, EXPLICIT_SEMANTICS_MARKER, GROUPS, PROVENANCE_REPORT_MARKER, validate_bound, _object, _array,
 )
@@ -694,6 +696,12 @@ def build(record, input_data, aliases, *, required_domains=()):
         bound['proposal'], check_deadline=clock_version == 2)
         if clock_version in (1, 2) else '')
     budget_check_ids = {target['checkId'] for target in review_targets if target['kind'] == 'budgets'}
+    if record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
+        for row in data.get('sectionChecks', ()):
+            if row[0] in budget_check_ids:
+                row[1] = ('Check optimizer, rates, stops and matched vs native budgets. Recompute steps from samples, '
+                          'batch, tail, accumulation and epochs. One continuous train-prep cap; clone complete '
+                          'state only. Held-out prep may have its own cap.')
     def measure(view, policy=instructions):
         if clock_guidance and any(row[0] in budget_check_ids for row in view.get('sectionChecks', ())):
             policy = clock_guidance + '\n' + policy

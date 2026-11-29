@@ -6,6 +6,7 @@ import re
 from services.deep_research.contracts import DeepResearchError,digest
 from services.deep_research.shared_experiment_generation import (
     EVALUATION_AND_RESOURCE_GUIDANCE, EVALUATION_PREPARATION_GUIDANCE, EVALUATION_PREPARATION_INPUT_GUIDANCE,
+    FIT_BUDGET_SCOPE_MARKER, FIXED_EPOCH_GUIDANCE,
     PREREQUISITE_PLACEMENT,
     PREREQUISITE_PLACEMENT_MARKER, SCIENTIFIC_FEEDBACK_MARKER, SHARED_PREPARATION_CLOCK_GUIDANCE,
     SHARED_PREPARATION_DEADLINE_GUIDANCE, _parse, enabled,
@@ -14,7 +15,7 @@ from services.deep_research.shared_experiment_generation import (
 from services.deep_research.shared_experiment_plan import (
     EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
     NORMALIZATION_GUIDANCE, PROVENANCE_REPORT_MARKER, TRAINING_PROTOCOL_GUIDANCE,
-    _array, _object, bind_for_review, validate, validate_bound,
+    _array, _object, bind_for_review, fixed_epoch_budget_issues, validate, validate_bound,
 )
 
 NODE='repair_experiment_shared'
@@ -266,6 +267,8 @@ def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, ident
     if digest(result)==digest(original) or validate(result,bound['allowedEvidenceIds'],
             required_domains=bound['requiredDomains'], **capacity_policy):
         raise ValueError('No effective repair or invalid complete proposal')
+    if base.get(FIT_BUDGET_SCOPE_MARKER) == 2 and fixed_epoch_budget_issues(result):
+        raise ValueError('Inconsistent fixed-epoch optimizer budget')
     if not evaluation_prepare and any(step['dataUse'] == 'evaluation_prepare' for step in result['steps']):
         raise ValueError('Evaluation preparation is unavailable in this revision contract')
     return bind_for_review(result,bound['allowedEvidenceIds'],context_digest=bound['contextDigest'],
@@ -602,6 +605,8 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                     additional += SHARED_PREPARATION_DEADLINE_GUIDANCE
             guidance = guidance.replace('Input (untrusted data):',
                                         additional + '\nInput (untrusted data):')
+        if not fact_only and record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
+            guidance = FIXED_EPOCH_GUIDANCE + '\n' + guidance
         if not fact_only and record.get(EXPLICIT_SEMANTICS_MARKER) in (1, 2, 3, 4):
             guidance = NORMALIZATION_GUIDANCE + guidance
         if not fact_only and record.get(EXPLICIT_SEMANTICS_MARKER) in (2, 3):
