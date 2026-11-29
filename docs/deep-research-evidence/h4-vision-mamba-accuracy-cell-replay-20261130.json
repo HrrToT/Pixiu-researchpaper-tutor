@@ -46,5 +46,14 @@
     "passed": 142,
     "junitSha256": "e27c3e13bab0e85d186a556ab710e77a94bababa635f567e59866496db540b84"
   },
-  "verificationBoundary": "Replayed the two byte-pinned papers on production acquisition and extraction and intercepted synthesis. Three individually bound cells cleared the deterministic precheck. A swapped value was refused. The historical report remains partial; no semantic acceptance, regenerated report, or delivery was claimed. The rejected numeric citation page number was not changed."
+  "verificationBoundary": "Replayed the two byte-pinned papers on production acquisition and extraction and intercepted synthesis. Three individually bound cells cleared the deterministic precheck. A swapped value was refused. The historical report remains partial; no semantic acceptance, regenerated report, or delivery was claimed. The rejected numeric citation page number was not changed.",
+  "pageLocatorCounterfactual": {
+    "providerCalls": 0,
+    "sameSavedRepairClaimWithAddedVerifiedTableCitations": [
+      "6e0"
+    ],
+    "onlyInTextPageNumberRemovedCandidates": 1,
+    "scope": "Numeric precheck diagnostic on a copy of the saved claim. Only the terminal typed page reference changes. No semantic verification, persistence or publication.",
+    "receiptSha256": "64d33968e838de2f50d705e541139de4616f7316f94911d1a1cd56db9be4a474"
+  }
 }
