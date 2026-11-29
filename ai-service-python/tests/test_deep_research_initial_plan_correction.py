@@ -312,3 +312,40 @@ def test_policy_is_server_owned_immutable_and_absent_for_old_runs(tmp_path):
         for rid in (r['runId'],'old'):
             with pytest.raises(ValueError,match='Immutable'):repo.update_run(rid,lambda v:{**v,KEY:2})
     finally:facade.shutdown()
+
+
+@pytest.mark.parametrize('quote,accepted', [
+    ('用表格比较模型的端到端延迟和纯前向延迟。说明……延迟测量的硬件和计时边界', True),
+    ('用表格比较模型的端到端延迟和纯前向延迟。说明延迟测量的硬件和计时边界', True),
+    ('用表格比较模型的端到端延迟和纯前向延迟。说明延迟测量的硬件和功耗边界', False),
+    ('说明延迟测量的硬件和计时边界。用表格比较模型的端到端延迟和纯前向延迟', False),
+])
+def test_grounded_fragments_are_restored_only_in_the_original_order(quote, accepted):
+    question = '用表格比较模型的端到端延迟和纯前向延迟。说明各项报告为什么不同，并交代延迟测量的硬件和计时边界。'
+    value = plan()
+    goal = value[0]['obligations'][0]
+    goal.update(requestExcerpt=quote, purpose='answer_requirement',
+                comparisonRole={'kind': 'joint', 'label': '延迟对比', 'requestExcerpt': '端到端延迟和纯前向延迟'})
+    before = deepcopy(value)
+    restored, audit = normalize_request_excerpts({**run_record(), 'initialPlanExcerptSpanVersion': 3}, value, question)
+    assert value == before
+    if accepted:
+        assert restored[0]['obligations'][0] == {**goal, 'requestExcerpt': question[:-1]}
+        assert audit[0]['expandedSpan'] == [0, len(question) - 1]
+        assert audit[0]['kind'] == 'literal_anchored_fragment_restoration'
+    else:
+        assert restored == before and not audit
+    assert normalize_request_excerpts({**run_record(), 'initialPlanExcerptSpanVersion': 2}, value, question) == (value, [])
+
+
+def test_unique_literal_role_binds_omitted_question_connective():
+    question = '请说明两篇论文的相同模型 AP 为什么不能替换。'
+    value = plan()
+    goal = value[0]['obligations'][0]
+    goal.update(requestExcerpt='两篇论文的相同模型 AP 不能替换', purpose='answer_requirement',
+                comparisonRole={'kind': 'joint', 'label': '结果归属', 'requestExcerpt': '两篇论文的相同模型 AP'})
+    r = {**run_record(), 'initialPlanExcerptSpanVersion': 3}
+    restored, audit = normalize_request_excerpts(r, value, question)
+    assert restored[0]['obligations'][0]['requestExcerpt'] == '两篇论文的相同模型 AP 为什么不能替换'
+    assert len(audit) == 1
+    assert normalize_request_excerpts(r, value, question + question) == (value, [])

@@ -8,6 +8,9 @@ KEY='initialPlanCorrectionContractVersion'
 SPAN_KEY='initialPlanExcerptSpanVersion'
 AUDIT='initialPlanFormatCorrection'
 _SEPARATORS = str.maketrans({character: ',' for character in ',，;；'})
+_FRAGMENT_BREAKS = re.compile(r'[。！？；;…]+')
+_EXPLANATION_PREFIX = re.compile(r'^(?:请)?(?:说明|解释|交代)(?:\s|：|:)*')
+_QUESTION_CONNECTIVE = re.compile(r'为什么|为何')
 
 
 def enabled(record):
@@ -47,6 +50,51 @@ def _restore_separator_quote(row, path, question):
             'expanded': literal, 'expandedSpan': [left, end], 'kind': 'literal_separator_restoration'}
 
 
+def _restore_anchored_fragments(obligation, path, question):
+    """Recover exact user wording when the model joined attributable fragments."""
+    role = obligation.get('comparisonRole')
+    quote = obligation.get('requestExcerpt')
+    anchor = role.get('requestExcerpt') if isinstance(role, dict) else None
+    if (obligation.get('purpose') != 'answer_requirement' or not isinstance(quote, str)
+            or quote in question or len(quote) > 280 or not isinstance(anchor, str)
+            or len(anchor.strip()) < 8 or anchor not in quote or question.count(anchor) != 1):
+        return None
+
+    # Ignore only question connectives in the source, never numeric or
+    # scientific tokens. Keep offsets so the published span is always literal.
+    ignored = {i for match in _QUESTION_CONNECTIVE.finditer(question) for i in range(*match.span())}
+    offsets = [i for i in range(len(question)) if i not in ignored]
+    projection = ''.join(question[i] for i in offsets)
+    spans = []
+    for fragment in _FRAGMENT_BREAKS.split(quote):
+        fragment = fragment.strip()
+        if not fragment or _EXPLANATION_PREFIX.fullmatch(fragment):
+            continue
+        if fragment not in projection and not fragment.startswith(anchor):
+            fragment = _EXPLANATION_PREFIX.sub('', fragment).strip()
+        if not fragment:
+            continue
+        if len(fragment) < 8:
+            return None
+        left = projection.find(fragment)
+        if left < 0 or projection.find(fragment, left + 1) >= 0:
+            return None
+        span = offsets[left], offsets[left + len(fragment) - 1] + 1
+        if spans and not 0 <= span[0] - spans[-1][1] <= 96:
+            return None
+        spans.append(span)
+    if not spans:
+        return None
+    left, end = spans[0][0], spans[-1][1]
+    literal = question[left:end]
+    if anchor not in literal or len(literal) > 280:
+        return None
+    obligation['requestExcerpt'] = literal
+    return {'path': [*path, 'requestExcerpt'], 'original': quote,
+            'expanded': literal, 'expandedSpan': [left, end], 'fragmentSpans': spans,
+            'kind': 'literal_anchored_fragment_restoration'}
+
+
 def finish(repo_update,run_id,status):
     def update(record):
         state=record.get('state') or {};audit=state.get(AUDIT)
@@ -69,7 +117,7 @@ def normalize_request_excerpts(record,plan,question):
         if not isinstance(item,dict) or not isinstance(item.get('obligations'),list):continue
         for j,o in enumerate(item['obligations']):
             if not isinstance(o,dict):continue
-            if record.get(SPAN_KEY) == 2:
+            if record.get(SPAN_KEY) in (2, 3):
                 prefix = [i, 'obligations', j]
                 if change := _restore_separator_quote(o, prefix, question):
                     changes.append(change)
@@ -78,13 +126,17 @@ def normalize_request_excerpts(record,plan,question):
                     changes.append(change)
             quote=o.get('requestExcerpt')
             if not isinstance(quote,str) or quote!=quote.strip():continue
-            if record.get(SPAN_KEY) in (1, 2) and quote not in question:
+            if record.get(SPAN_KEY) in (1, 2, 3) and quote not in question:
                 span = _unique_list_span(question, quote)
                 if span is not None:
                     left, end = span
                     o['requestExcerpt'] = question[left:end]
                     changes.append({'path':[i,'obligations',j,'requestExcerpt'],'original':quote,
                                     'expanded':question[left:end],'expandedSpan':[left,end]})
+                    continue
+            if record.get(SPAN_KEY) == 3:
+                if change := _restore_anchored_fragments(o, [i, 'obligations', j], question):
+                    changes.append(change)
                     continue
             if not 4<=len(quote)<8:continue
             start=question.find(quote)
