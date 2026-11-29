@@ -122,18 +122,7 @@ class LocalTaskRetriever:
         scores = _bm25(query, [value['text'] for value in passages])
         ranked = sorted(zip(scores, passages), key=lambda value: -value[0])
         found = [value for score, value in ranked[:min(max(int(limit), 0), 5)] if score > 0]
-        if record.get('namedTablePdfFallbackVersion') == 1 and limit > 0:
-            from services.deep_research.named_table_scope import requested_number, requested_row_numbers
-            from services.deep_research.request_context import effective_question
-            question = effective_question(record)
-            number = requested_number(question)
-            matching = [row for row in passages if row.get('tableData') and number
-                        and row['location'].get('section') == f'Table {number}'
-                        and requested_row_numbers(row['tableData'], question,
-                                                  grouped_rows=record.get('namedTableGroupedRowsVersion') == 1)]
-            if len(matching) == 1:
-                table, = matching
-                found = [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:min(limit, 5)]
+        found = _prefer_named_pdf_table(found, passages, record, min(limit, 5))
         table_version = record.get('comparisonPdfTableFallbackVersion')
         if table_version in (1, 2, 3, 4, 5) and limit >= 2:
             metrics = _requested_metrics(query, detection=table_version == 5)
@@ -311,6 +300,12 @@ class LocalTaskRetriever:
                         'title': material.get('title', pdf_id), 'accessLevel': 'fulltext', 'retrievalMode': 'pdf_lexical_fallback'})
             for table in page.get('verifiedTables', []):
                 number, packet = table['number'], table['tableData']
+                if table.get('tripletProjection') is True:
+                    from services.deep_research.named_table_scope import triplet_request_packet
+
+                    packet = triplet_request_packet(packet, record or {})
+                    if not packet:
+                        continue
                 if table.get('detectionProjection'):
                     from services.deep_research.requested_table_rows import human_row_question, match_priority
 
@@ -343,6 +338,9 @@ class LocalTaskRetriever:
                     location['thresholdColumnsVerified'] = True
                 if table.get('detectionProjection') is True:
                     location['detectionResultRows'] = [number for number, _, _ in packet['rows']]
+                if table.get('tripletProjection') is True:
+                    location['requestedBenchmarkRows'] = [row_number for row_number, _, _ in packet['rows']]
+                    location['requestedBenchmarkGroups'] = [label for label, _ in packet['groups']]
                 identity = hashlib.sha256(f"{pdf_id}:{material['contentHash']}:{location}".encode()).hexdigest()
                 passages.append({'sourceId': 'src_' + identity, 'pdfId': pdf_id, 'text': '\n'.join(lines),
                     'location': location, 'contentHash': material['contentHash'], 'versionId': material.get('versionId'),
@@ -369,6 +367,17 @@ class LocalTaskRetriever:
             missing = missing_measurements(indexed,query)
             representation = representation_read_requested(record, query, pdf_id)
             runtime_tradeoff = _read_runtime_tradeoff(record, query)
+            named_fallback = False
+            if limit >= 2 and record.get('namedTablePdfFallbackVersion') == 2:
+                from services.deep_research.named_table_scope import requested_number
+                from services.deep_research.request_context import effective_question
+
+                question = effective_question(record)
+                if requested_number(question):
+                    candidates = _named_table_candidates(indexed, record)
+                    target_triplets = len(_requested_metrics(question) & {'PSNR', 'SSIM', 'LPIPS'}) >= 2
+                    named_fallback = not candidates or target_triplets and not any(
+                        row['location'].get('requestedBenchmarkRows') for row in candidates)
             metric_tables = set()
             table_version = record.get('comparisonPdfTableFallbackVersion')
             if (limit >= 2 and table_version in (3, 4, 5)
@@ -376,7 +385,7 @@ class LocalTaskRetriever:
                 metrics = _requested_metrics(query, detection=table_version == 5)
                 if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
                     metric_tables = metrics
-            if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables):
+            if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables or named_fallback):
                 return indexed
             key = (pdf_id,material['contentHash'])
             failure = self._measurement_read_failures.get(key) if key not in self.pages else None
@@ -402,7 +411,7 @@ class LocalTaskRetriever:
                 if not (missing or benchmarks or metric_tables):
                     return indexed
                 return [{**row,**({'pdfMeasurementRead':failure} if i == 0 else {})} for i,row in enumerate(indexed)]
-            if not (missing or benchmarks or runtime_tradeoff or metric_tables):
+            if not (missing or benchmarks or runtime_tradeoff or metric_tables or named_fallback):
                 return include_pdf_representation(indexed, self.pages[key], material, limit)
             passages = self._pdf_passages(pdf_id,material,self.pages[key],record=record)
             # An original PDF has a document hash/version, not an index version.
@@ -412,6 +421,8 @@ class LocalTaskRetriever:
             found = retain_threshold_table(found, passages, benchmarks, limit)
             if metric_tables:
                 found = _include_metric_tables(found, passages, query, metric_tables, limit, marked_headers=True)
+            if named_fallback:
+                found = _prefer_named_pdf_table(found, passages, record, limit)
             if record.get('comparisonNamedBenchmarkProtocolVersion') in (1, 2):
                 from services.deep_research.pdf_benchmark_protocol import include_protocol
                 found = include_protocol(found, self.pages[key], material, benchmarks, limit,
@@ -466,7 +477,8 @@ class LocalTaskRetriever:
                            if record.get('comparisonPdfTableFallbackVersion') in (4, 5) else {}),
                         **({'include_detection_tables':True}
                            if record.get('comparisonPdfTableFallbackVersion') == 5 else {}),
-                        **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') == 1 else {}),
+                        **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') in (1, 2) else {}),
+                        **({'include_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') == 2 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
                     )
@@ -478,6 +490,28 @@ def _read_runtime_tradeoff(record, query):
     from services.deep_research.verification import quantity_spelling_for_record
 
     return quantity_spelling_for_record(record) == 28 and tradeoff_requested(query)
+
+
+def _named_table_candidates(passages, record):
+    from services.deep_research.named_table_scope import requested_number, requested_row_numbers
+    from services.deep_research.request_context import effective_question
+
+    question = effective_question(record)
+    number = requested_number(question)
+    return [row for row in passages if row.get('tableData') and number
+            and row['location'].get('section') == f'Table {number}'
+            and requested_row_numbers(row['tableData'], question,
+                                      grouped_rows=record.get('namedTableGroupedRowsVersion') == 1)]
+
+
+def _prefer_named_pdf_table(found, passages, record, limit):
+    if record.get('namedTablePdfFallbackVersion') not in (1, 2) or limit <= 0:
+        return found
+    matching = _named_table_candidates(passages, record)
+    if len(matching) != 1:
+        return found
+    table, = matching
+    return [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:limit]
 
 
 def _requested_metrics(query, *, detection=False):
@@ -573,7 +607,7 @@ def _bm25(query, documents):
 
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
                include_threshold_tables=False, include_preceding_table_captions=False,
-               include_efficiency_tables=False, include_detection_tables=False):
+               include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -589,6 +623,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-efficiency-tables')
     if include_detection_tables:
         args.append('--verified-detection-tables')
+    if include_triplet_tables:
+        args.append('--verified-triplet-tables')
     process = subprocess.run(args,
         cwd=str(Path(__file__).resolve().parents[2]), input=body, capture_output=True, timeout=20, check=False)
     if process.returncode or len(process.stdout) > 13_000_000:

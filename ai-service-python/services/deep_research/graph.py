@@ -1848,6 +1848,12 @@ space with unsupported global absence or incidental iteration/performance values
                 revision_display = record.get('revisionTableMultipleRowsVersion')
                 prompt += '\n' + {2:JUDGEMENT_GUIDANCE, 3:JUDGEMENT_GUIDANCE, 4:JUDGEMENT_GUIDANCE,
                                    5:REQUESTED_FINDINGS_GUIDANCE}.get(revision_display, GUIDANCE)
+            if record.get('namedTablePdfFallbackVersion') == 2:
+                prompt += (
+                    '\nReport verified table values as factual claims on their own. Keep missing '
+                    'rows or unverifiable cross-version explanations in the answer gaps. '
+                    'When a requested row is missing for one revision, still report the verified '
+                    'row from the other revision with its own source and scope.\n')
         if premise_mode and external_explanation.enabled(record, output_kind):
             prompt = external_explanation.prompt(record, question=question, limit=requested_limit, claim_limit=claim_limit,
                 sections=section_templates, obligations=draft_obligations, sources=source_registry,

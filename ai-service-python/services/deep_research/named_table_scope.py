@@ -69,6 +69,39 @@ def requested_row_numbers(packet, question, *, grouped_rows=False):
     return numbers
 
 
+def triplet_request_packet(packet, record):
+    """Select only human-requested configurations and datasets from a verified packet."""
+    from services.deep_research.requested_table_rows import human_row_question, match_priority
+
+    question = human_row_question(record)
+    models = {label.split(' / ', 1)[0] for _, label, _ in packet['rows']}
+    named = _requested_models(models, question)
+    if re.search(r"作者(?:的)?方法|本文方法|\b(?:author(?:s['’]?|['’]s)? method|their method)\b", question, re.I):
+        named.update(model for model in models if model.casefold() in {'ours', 'our method'})
+    random = bool(re.search(r'随机初始化|\brandom initi\w*\b', question, re.I))
+    sfm = bool(re.search(r'\bSfM\b|运动恢复结构', question, re.I))
+    rows = []
+    for index, label, values in packet['rows']:
+        model, _, variant = label.partition(' / ')
+        if model not in named or (random != sfm and variant != ('random' if random else 'sfm')):
+            continue
+        rows.append([index, label, values])
+    if not rows or len(rows) > 8:
+        return None
+    selected = {i for i, (name, _) in enumerate(packet['groups']) if match_priority(name, question)}
+    if not selected:
+        return {**packet, 'rows': rows}
+    groups, columns, offset = [], [], 0
+    for i, group in enumerate(packet['groups']):
+        width = len(group[1])
+        if i in selected:
+            groups.append(group)
+            columns.extend(range(offset, offset + width))
+        offset += width
+    return {'groups': groups, 'rows': [[index, label, [values[j] for j in columns]]
+                                       for index, label, values in rows]}
+
+
 def include_indexed_rows(rows, candidates, record, owner, limit):
     """Use existing retrieval slots for explicitly named verified rows of one table."""
     from services.deep_research.request_context import effective_question

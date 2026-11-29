@@ -108,7 +108,7 @@ def _extract_page_text(page):
 def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_named_tables=False,
               include_declared_arrows=False, include_threshold_tables=False,
               include_preceding_table_captions=False, include_efficiency_tables=False,
-              include_detection_tables=False) -> list[dict]:
+              include_detection_tables=False, include_triplet_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -187,6 +187,17 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                 tables = row.setdefault('verifiedTables', [])
                 recognized = {table['number'] for table in tables}
                 tables.extend(table for table in threshold_tables if table['number'] not in recognized)
+        if include_triplet_tables:
+            from core.pdf_triplet_benchmarks import verified_triplet_tables
+
+            try:
+                triplet_tables = verified_triplet_tables(page, row['text'])
+            except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
+                triplet_tables = []
+            if triplet_tables:
+                tables = row.setdefault('verifiedTables', [])
+                recognized = {table['number'] for table in tables}
+                tables.extend(table for table in triplet_tables if table['number'] not in recognized)
         pages.append(row)
     return pages
 
@@ -206,7 +217,8 @@ def main():
                            include_threshold_tables='--verified-threshold-tables' in flags,
                            include_preceding_table_captions='--verified-preceding-table-captions' in flags,
                            include_efficiency_tables='--verified-efficiency-tables' in flags,
-                           include_detection_tables='--verified-detection-tables' in flags)
+                           include_detection_tables='--verified-detection-tables' in flags,
+                           include_triplet_tables='--verified-triplet-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:

@@ -49,7 +49,7 @@ def located_evidence_factory(repo, run_id, local, *, cache_failed_batches=False)
             # A parser-serialized table cannot be matched against prose.
             from services.deep_research.table_evidence import visible_table_packet
             verified_pdf_tables = (record.get('comparisonPdfTableFallbackVersion') in (2, 3, 4, 5)
-                                   or record.get('namedTablePdfFallbackVersion') == 1)
+                                   or record.get('namedTablePdfFallbackVersion') in (1, 2))
             indexed_table_pages = record.get('namedTableIndexedPageVersion') == 1
             table_row = False
             for item in record.get('state', {}).get('sources', []):

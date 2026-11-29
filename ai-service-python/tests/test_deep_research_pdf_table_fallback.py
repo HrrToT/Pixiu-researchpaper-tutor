@@ -6,6 +6,38 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_triplet_table_checks_each_dataset_and_row_against_the_original_drawing(monkeypatch):
+    from core.pdf_triplet_benchmarks import verified_triplet_tables
+    from services.deep_research.named_table_scope import triplet_request_packet
+
+    caption = 'Table 1: Results with the same number of Gaussians.'
+    header = ['PSNR', '↑', '/', 'SSIM', '↑', '/', 'LPIPS', '↓']
+    rows = [
+        ['3DGS', '[9]-Random.', '33.42', '/', '0.97', '/', '0.04', '27.89', '/', '0.84', '/', '0.26'],
+        ['Ours', '(Random)', '33.85', '/', '0.97', '/', '0.04', '29.58', '/', '0.89', '/', '0.19'],
+        ['Ours', '(SfM)', '33.90', '/', '0.97', '/', '0.03', '29.83', '/', '0.89', '/', '0.19'],
+    ]
+    drawn = [draw(caption, 23, 27), draw('NeRF Synthetic [1]', 93, 60), draw('MipNeRF 360 [2]', 172, 60)]
+    for offset in (0, 80):
+        drawn.extend(draw(token, 100 + offset + 7*i, 70) for i, token in enumerate(header))
+    xs = [30, 50, 95, 107, 116, 130, 142, 175, 187, 196, 210, 222]
+    for y, row in zip((83, 93, 103), rows, strict=True):
+        drawn.extend(draw(token, x, y) for x, token in zip(xs, row, strict=True))
+    monkeypatch.setattr('core.pdf_triplet_benchmarks.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_triplet_benchmarks.horizontal_rules', lambda _: [(29, 250, y) for y in (50, 75, 109)])
+    text = '\n'.join([caption, 'NeRF Synthetic [1] MipNeRF 360 [2]', ' '.join(header * 2),
+                      *(' '.join(row) for row in rows)])
+    table, = verified_triplet_tables({}, text)
+    projected = triplet_request_packet(table['tableData'], {
+        'question': '核对表 1 的 MipNeRF 360，原始 3DGS 和作者方法随机初始化的 PSNR 与 LPIPS。'})
+    assert projected == {'groups': [['MipNeRF 360', ['PSNR', 'SSIM', 'LPIPS']]], 'rows': [
+        [2, '3DGS / random', ['27.89', '0.84', '0.26']], [3, 'Ours / random', ['29.58', '0.89', '0.19']],
+    ]}
+    altered, = verified_triplet_tables({}, text.replace('29.58', '29.72'))
+    assert not any(row[1] == 'Ours / random' for row in altered['tableData']['rows'])
+    assert not verified_triplet_tables({}, text.replace('MipNeRF 360 [2]', 'Another Dataset [2]'))
+
+
 def test_detection_table_retains_primary_ap_and_printed_training_groups(monkeypatch):
     from core.pdf_detection_tables import verified_detection_tables
 
