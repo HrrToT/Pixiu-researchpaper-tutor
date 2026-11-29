@@ -188,7 +188,7 @@ def _scoped_descriptor(record, paths, text, digest_field):
     })}
 
 
-def _apply_recipe_parameter_patch(original, replacement, allowed_names):
+def _apply_recipe_parameter_patch(original, replacement, allowed_names, *, preserve_alpha_fixture=False):
     if not isinstance(replacement, list) or not replacement:
         raise ValueError('Recipe parameter patch must be a nonempty list')
     updates = {}
@@ -198,12 +198,22 @@ def _apply_recipe_parameter_patch(original, replacement, allowed_names):
                 or row['name'] in updates):
             raise ValueError('Recipe parameter patch contains a duplicate or unrelated field')
         updates[row['name']] = row
+    if preserve_alpha_fixture and (updated := updates.get('render_test_vector')):
+        from services.deep_research.shared_experiment_protocol_checks import _alpha_fixture_issue
+        prior = next((row for row in original if row['name'] == 'render_test_vector'), None)
+        if (prior and prior['type'] == updated['type'] == 'choice'
+                and isinstance(prior['value'], str) and isinstance(updated['value'], str)):
+            old_fixture = prior['value'].strip()
+            annotated = re.split('[;；]', updated['value'], maxsplit=1)
+            if (len(annotated) == 2 and annotated[0].strip() == old_fixture
+                    and _alpha_fixture_issue(old_fixture, allow_labeled=True) is None):
+                del updates['render_test_vector']
     merged = [updates.pop(row['name'], row) for row in original]
     return [*merged, *updates.values()]
 
 
 def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, identical_unresolved_echo=False,
-          empty_action_parameters=False, recipe_parameter_patches=None):
+          empty_action_parameters=False, recipe_parameter_patches=None, preserve_alpha_fixture=False):
     from jsonschema import Draft202012Validator
     from services.deep_research.shared_experiment_review import _pointer
     if (not isinstance(response,dict) or response.get('finishReason',response.get('finish_reason'))!='stop'):
@@ -244,7 +254,8 @@ def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, ident
         replacement = edit['value']
         if recipe_parameter_patches and edit['path'] in recipe_parameter_patches:
             replacement = _apply_recipe_parameter_patch(
-                parent[key], replacement, recipe_parameter_patches[edit['path']])
+                parent[key], replacement, recipe_parameter_patches[edit['path']],
+                preserve_alpha_fixture=preserve_alpha_fixture)
         parent[key]=deepcopy(replacement)
     # The root unresolved list is an explicit author choice, never silently cleared.
     result['unresolved']=deepcopy(edits['unresolved'])
@@ -278,6 +289,8 @@ def _input_digest(base, saved):
             scope['requireRecipeAlphaFixture'] = True
         if saved.get('sparseRecipeParameterEdits') is True:
             scope['sparseRecipeParameterEdits'] = True
+        if saved.get('preserveValidatedAlphaFixture') is True:
+            scope['preserveValidatedAlphaFixture'] = True
     if saved.get('preserveSourceFacts') is True:
         scope['preserveSourceFacts'] = True
     if saved.get('omitLockedFactEvidence') is True:
@@ -333,7 +346,8 @@ def _apply_scoped(base, saved):
                   evaluation_prepare=saved.get(EVALUATION_PREPARATION_MARKER) == 1,
                   identical_unresolved_echo=saved.get(BOUND_DIGEST_MARKER) in (2, 3),
                   empty_action_parameters=saved.get(BOUND_DIGEST_MARKER) == 3,
-                  recipe_parameter_patches=parameter_patches)
+                  recipe_parameter_patches=parameter_patches,
+                  preserve_alpha_fixture=saved.get('preserveValidatedAlphaFixture') is True)
     if (saved.get('preserveSourceFacts') is True
             and bound['proposal']['sourceFacts'] != base['boundProposal']['proposal']['sourceFacts']):
         raise ValueError('A design-only repair cannot change checked source facts')
@@ -617,6 +631,11 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                 recipe_guidance = recipe_guidance.replace('Retain unrelated parameters verbatim. ', '').replace(
                     'Replace one parameterPath with its full parameter array.',
                     'At one parameterPath, send only changed named recipe parameters; the server keeps the rest.')
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 3:
+                    supply['preserveValidatedAlphaFixture'] = True
+                    recipe_guidance = ('Omit an unchanged render_test_vector. A changed vector must contain only '
+                                       'the four numbers or their four labels and values, with no prose.\n'
+                                       + recipe_guidance)
             recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)
         recipe_context = {'question': input_data['question']}

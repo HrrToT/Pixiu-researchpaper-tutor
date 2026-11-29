@@ -77,11 +77,11 @@ def sparse_recipe_requested(record):
 
 
 def execution_boundaries_enabled(record):
-    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2)
+    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2, 3)
 
 
 def state_source_binding_enabled(record):
-    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] == 2
+    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] in (2, 3)
 
 
 def fit_recipe_requested(record):

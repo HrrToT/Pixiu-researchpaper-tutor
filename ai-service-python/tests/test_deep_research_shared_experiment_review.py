@@ -1278,6 +1278,22 @@ def test_training_fits_read_one_locked_recipe(variant):
         assert detect(p, **numeric)
 
 
+def test_sparse_recipe_patch_keeps_valid_existing_alpha_fixture_on_exact_annotated_echo():
+    from services.deep_research.shared_experiment_protocol_checks import _alpha_fixture_issue
+    from services.deep_research.shared_experiment_revision import _apply_recipe_parameter_patch
+
+    fixture = {'name': 'render_test_vector', 'type': 'choice', 'value': 'alpha=0.25,fg=0.8,bg=0.2,out=0.35'}
+    recipe = {'name': 'training_loss', 'type': 'choice', 'value': 'Mean absolute RGB error.'}
+    annotated = {**fixture, 'value': f"{fixture['value']}；check the alpha compositing formula"}
+    allowed = {fixture['name'], recipe['name']}
+    assert _apply_recipe_parameter_patch([fixture], [recipe, annotated], allowed) == [annotated, recipe]
+    assert _apply_recipe_parameter_patch([fixture], [recipe, annotated], allowed,
+                                         preserve_alpha_fixture=True) == [fixture, recipe]
+    wrong = {**annotated, 'value': annotated['value'].replace('out=0.35', 'out=0.75')}
+    changed = _apply_recipe_parameter_patch([fixture], [recipe, wrong], allowed, preserve_alpha_fixture=True)
+    assert changed[0] == wrong and _alpha_fixture_issue(changed[0]['value'], allow_labeled=True)
+
+
 def test_sparse_recipe_patch_preserves_original_settings_and_rejects_unrelated_parameters():
     from services.deep_research.shared_experiment_revision import _apply_recipe_parameter_patch
 
