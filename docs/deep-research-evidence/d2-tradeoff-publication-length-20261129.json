@@ -74,6 +74,14 @@
     ],
     "scientificallyAccepted": false,
     "published": false,
-    "draftWithFoldedCoordinates": 610
-  }
+    "draftWithFoldedCoordinates": 610,
+    "conversationSummary": {
+      "beforeCharacters": 486,
+      "candidateCharacters": 461,
+      "tradeoffAndComparabilityRetained": true,
+      "providerCalls": 0,
+      "targetedOfflineTestsPassed": 101
+    }
+  },
+  "fullOfflineRegressionBeforeSummaryChange": "research-d2-publication-length-full-20261129.json"
 }
