@@ -2206,6 +2206,12 @@ space with unsupported global absence or incidental iteration/performance values
                 'unexpectedEcho':parsed.pop('designBasis',None)}
         from services.deep_research.answer_constraints import compact_answer, resolve_evidence_aliases
         parsed = resolve_evidence_aliases(parsed, evidence_aliases)
+        if comparison_cell_draft is not None and record.get('comparisonImageNetScoreSpellingVersion') == 1:
+            from services.deep_research.comparison_measurement_display import preserve_imagenet_score_spelling
+
+            edits = preserve_imagenet_score_spelling(parsed, evidence)
+            if edits:
+                comparison_cell_draft['scoreSpellingEdits'] = edits
         scope_expression_audit = []
         draft_validation_audit = None
         if scope_expression_enabled(record) and output_kind != 'experiment_design':

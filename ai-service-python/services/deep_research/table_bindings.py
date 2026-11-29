@@ -5,7 +5,10 @@ from decimal import Decimal
 from services.deep_research.table_evidence import visible_table_packet
 
 _VALUE = r'\d+(?:\.\d+)?'
-_METRIC = re.compile(rf'(?<![A-Za-z])(FPS|PSNR|SSIM|LPIPS|Size|Mem)\s*[↑↓:=：]?\s*({_VALUE})', re.I)
+# An input shape such as "Input size 224×224" is not a scalar Size observation.
+_SIZE = rf'Size(?!(?<=Input Size)\s*(?:[:=：]|为|是|is)?\s*{_VALUE}\s*[×x]\s*{_VALUE})'
+_METRIC_LABELS = rf'(FPS|PSNR|SSIM|LPIPS|{_SIZE}|Mem)'
+_METRIC = re.compile(rf'(?<![A-Za-z]){_METRIC_LABELS}\s*[↑↓:=：]?\s*({_VALUE})', re.I)
 _UNIT = re.compile(rf'({_VALUE})\s*(FPS|[KMG]i?B|dB)(?![A-Za-z])', re.I)
 _DURATION_LABELS = {
     'train': ('训练时间','训练耗时'), 'training': ('训练时间','训练耗时'),
@@ -181,8 +184,7 @@ def validate_comparison_measurements(claim, evidence, **options):
     conversion, table selection, rewritten claim or semantic approval occurs.
     """
     text = str(claim.get('text', ''))
-    labels = r'(FPS|PSNR|SSIM|LPIPS|Size|Mem)'
-    first = rf'(?<![A-Za-z]){labels}\s*(?:[↑↓:=：]|为|是|从|由|of|is|from)?\s*({_VALUE})'
+    first = rf'(?<![A-Za-z]){_METRIC_LABELS}\s*(?:[↑↓:=：]|为|是|从|由|of|is|from)?\s*({_VALUE})'
     continuation = re.compile(rf'\s*(?:下降到|下降至|降低至|提高至|提升至|降至|升至|到|至|→|->|to|versus|vs\.?|and|与|和|、|/)\s*({_VALUE})', re.I)
     measurements = []
     for match in re.finditer(first, text, re.I):

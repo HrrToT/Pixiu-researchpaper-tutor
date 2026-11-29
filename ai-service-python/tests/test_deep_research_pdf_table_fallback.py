@@ -72,6 +72,35 @@ def test_imagenet_validation_columns_keep_quoted_accuracy_error_and_evaluation_s
     assert table['groups'][-1] == ['ImageNet-1K', ['Top-1 accuracy']]
     assert table['rows'] == [[2, 'First-S', ['22M', '224×224', '940.4', '79.8']]]
 
+    from copy import deepcopy
+    from services.deep_research.authored_body import decode
+    from services.deep_research.comparison_measurement_display import preserve_imagenet_score_spelling
+    from services.deep_research.table_bindings import validate_comparison_measurements
+    from services.deep_research.verification import precheck_claims
+
+    passage, = [item for item in passages if item.get('tableData')]
+    evidence = [{**passage, 'evidenceId': 'e1', 'quote': passage['text'],
+                 'sourceWorkId': 'owned', 'sourceVersionId': 'v1', 'verification': {'literal': 'passed'}}]
+    bindings = [{'evidenceId': 'e1', 'rowNumber': 2, 'groupIndex': group, 'metric': metric, 'value': value}
+                for group, metric, value in ((0, 'Input size', '224×224'), (1, 'Top-1 accuracy', '79.8'))]
+    report = {'claims': [{'claimId': 'a', 'kind': 'reported', 'detailLevel': 'fulltext',
+                          'evidenceRefs': ['e1'], 'tableBindings': bindings,
+                          'body': {'prose': {'text': 'First-S 的 top-1准确率为79.8%。',
+                                            'conditions': {'原表测量': 'Input size 224×224；ImageNet-1K / First-S：Top-1 accuracy 79.8'}}}}],
+              'comparisonCells': {'layout': [{'source': 'P1', 'axisTitle': '分类准确率', 'claimIds': ['a']}],
+                                  'sources': {'P1': {'workId': 'owned', 'versionId': 'v1'}}}}
+    initial = deepcopy(report)
+    assert preserve_imagenet_score_spelling(deepcopy(report), [{**evidence[0], 'sourceVersionId': 'v2'}]) == []
+    audit, = preserve_imagenet_score_spelling(report, evidence)
+    assert audit['original'] == 'top-1准确率为79.8%' and audit['replacement'] == 'top-1准确率为79.8'
+    assert initial['claims'][0]['body']['prose']['text'].endswith('79.8%。')
+    claim, = report['claims']
+    assert claim['tableBindings'] == bindings and claim['evidenceRefs'] == ['e1']
+    decoded = decode(claim)
+    assert precheck_claims([decoded], evidence, table_references_version=4)['candidates']
+    assert validate_comparison_measurements(
+        {**decoded, 'text': decoded['text'] + '模型 Size 224MB。'}, evidence) == 'unbound_table_measurement'
+
     title = 'Table 2: Image classification performance on the ImageNet validation set. Input scale is 224 × 224.'
     heading = ('Method', '#Param(M)', 'GFLOPs', 'Top-1Err(%)')
     body = [('Small (ours)', '24.5', '3.8', '20.2'), ('Large (ours)', '61.4', '9.8', '18.3')]

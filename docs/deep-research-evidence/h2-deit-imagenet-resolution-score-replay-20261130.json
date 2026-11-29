@@ -1,0 +1,40 @@
+{
+  "previousRunId": "dr_run_0eb2fd8efdf2530fa3e6055edb26baf3",
+  "previousRunSha256": "19ae64c0960dc5d495494444da8f2362060e217bf66eedda34bba43a2a4dec7b",
+  "previousOutcome": "partial",
+  "fixtureScoreSpellingEdit": {
+    "claimId": "cmp_0_0",
+    "original": "top-1准确率为79.8%",
+    "replacement": "top-1准确率为79.8",
+    "tableBinding": {
+      "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+      "rowNumber": 25,
+      "groupIndex": 1,
+      "metric": "Top-1 accuracy",
+      "value": "79.8"
+    },
+    "scientificApproval": false
+  },
+  "retainedBindings": [
+    {
+      "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+      "rowNumber": 25,
+      "groupIndex": 1,
+      "metric": "Top-1 accuracy",
+      "value": "79.8"
+    },
+    {
+      "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+      "rowNumber": 25,
+      "groupIndex": 0,
+      "metric": "Input size",
+      "value": "224×224"
+    }
+  ],
+  "providerResponsePreserved": true,
+  "hardCheckPassed": true,
+  "foreignCellRejected": true,
+  "providerCalls": 0,
+  "semanticReviewPerformed": false,
+  "independentCredit": 0
+}

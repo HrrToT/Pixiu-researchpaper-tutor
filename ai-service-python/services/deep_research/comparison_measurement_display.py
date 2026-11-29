@@ -84,6 +84,55 @@ def preserve_numeric_example(record):
     return enabled(record) and record['comparisonAuthoringContractVersion'] == 16
 
 
+def preserve_imagenet_score_spelling(report, evidence):
+    """Use the exact bound score's spelling in an unverified paper draft."""
+    from services.deep_research.repair_premises import comparison_scope
+    from services.deep_research.table_bindings import bound_table_context
+
+    audit = []
+    for claim in report['claims']:
+        body = claim.get('body')
+        if claim['kind'] != 'reported' or claim.get('scopeExpression'):
+            continue
+        prose = body.get('prose') if isinstance(body, dict) and set(body) == {'prose'} else claim
+        if not isinstance(prose.get('text'), str):
+            continue
+        bindings = claim.get('tableBindings', [])
+        score_cells = [b for b in bindings if b['metric'] == 'Top-1 accuracy']
+        if len(score_cells) != 1 or len({(b['evidenceId'], b['rowNumber']) for b in bindings}) != 1:
+            continue
+        binding, = score_cells
+        cited = [row for row in evidence if row['evidenceId'] in claim['evidenceRefs']]
+        if any(row.get('accessLevel') != 'fulltext'
+               or row.get('verification', {}).get('literal') != 'passed' for row in cited):
+            continue
+        try:
+            scope = comparison_scope(claim, report['comparisonCells'], cited)
+        except ValueError:
+            continue
+        cells = bound_table_context(claim, cited)
+        if scope is None or len(cells) != len(bindings):
+            continue
+        score = binding['value']
+        cell = cells[bindings.index(binding)]
+        if cell['group'] != 'ImageNet-1K' or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', score):
+            continue
+        percent = re.escape(score) + r'\s*[%％]'
+        if any(re.search(r'(?<![\d.])' + percent, row['quote']) for row in cited):
+            continue
+        pattern = re.compile(r'(?<![A-Za-z0-9_])(?P<literal>top-1\s*(?:accuracy|准确率)\s*'
+                             r'(?:为|是|is|[:：])?\s*' + re.escape(score)
+                             + r')\s*[%％](?=\s*(?:[；;。。，,）)]|$))', re.I)
+        matches = list(pattern.finditer(prose['text']))
+        if len(matches) != 1:
+            continue
+        match, = matches
+        prose['text'] = prose['text'][:match.start()] + match['literal'] + prose['text'][match.end():]
+        audit.append({'claimId': claim['claimId'], 'original': match[0], 'replacement': match['literal'],
+                      'tableBinding': dict(binding), 'scientificApproval': False})
+    return audit
+
+
 def attach(point, selected):
     """Add visible conditions only to an explicit prose branch, without edits.
 

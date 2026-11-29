@@ -409,7 +409,8 @@ class ResearchFacade:
                and output_kind == 'paper_comparison' else {}),
             "comparisonCrossPaperBoundaryContractVersion": 11 if self._comparison_cells_version == 1 else 0,
             "comparisonRepairFlowContractVersion": 3 if self._comparison_cells_version == 1 else 0,
-            **({'comparisonLocalFutureWorkRepairVersion': 1, 'comparisonLiteralScoreRepairVersion': 1}
+            **({'comparisonLocalFutureWorkRepairVersion': 1, 'comparisonLiteralScoreRepairVersion': 1,
+                'comparisonImageNetScoreSpellingVersion': 1}
                if self._comparison_cells_version == 1 and output_kind == 'paper_comparison' else {}),
             "comparisonStageAbstentionContractVersion": 1 if self._comparison_cells_version == 1 else 0,
             **({'comparisonPaperWordingContractVersion': 6, 'comparisonQualitativeTableFallbackContractVersion': 1,
