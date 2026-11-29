@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T09:20:23.154606+00:00",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "gaussnav_v3": {
+      "path": "D:/3DGS/paper/GaussNav_2403.11625v3.pdf",
+      "title": "GaussNav: Gaussian Splatting for Visual Navigation",
+      "arxiv": "2403.11625v3",
+      "sha256": "25890f238b02faed2f0ad02ea228d4287d60ebbdd4c6fe1ed72f94342334ca9b",
+      "bytes": 4659552,
+      "pageCount": 14
+    }
+  },
+  "cases": [
+    {
+      "id": "H1-GAUSSNAV",
+      "split": "holdout",
+      "materials": [
+        "gaussnav_v3"
+      ],
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "question": "只依据当前 GaussNav v3 论文，用不超过 300 字给初学者解释：房间里有几把同类椅子时，机器人怎样从一张目标照片认出对应的那把椅子？认出后又怎样得到导航目标位置？引用原文，不用外部资料。",
+      "required": [
+        "先从目标照片预测语义类别，在语义高斯地图中检索同类候选实例。类别只用于筛选。",
+        "从候选实例合成或补充不同视角，与目标图匹配关键点；按各实例所有视角中的最高匹配数选实例。",
+        "用 DBSCAN 在地图中聚类去除语义分割误差造成的离群点，定位所选实例，将任务转化为 PointGoal。"
+      ],
+      "forbidden": [
+        "用类别标签直接认定具体椅子。",
+        "按所有视角的平均匹配数选择。",
+        "把 DBSCAN 描述成目标照片分类器或跨图匹配器。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "解释已有算法。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "page": 5,
+        "section": "IV-D",
+        "checks": "从类别找候选并渲染描述性图像。"
+      },
+      {
+        "page": 6,
+        "section": "IV-D, Eq. (11)–(12)",
+        "checks": "视角匹配的最大关键点数，DBSCAN 去离群点及 PointGoal。"
+      }
+    ],
+    "goldInputBoundary": "Only the fixed question, document and standard budget are provided to the application."
+  },
+  "caseDefinitionHashes": {
+    "H1-GAUSSNAV": "d0bacc37431b4805143a46353d3875fbdb39e941b293555a3a95466f48aef12b"
+  }
+}
