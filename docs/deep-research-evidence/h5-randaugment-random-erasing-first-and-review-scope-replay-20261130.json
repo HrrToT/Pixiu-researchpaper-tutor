@@ -71,6 +71,14 @@
     "oldDesignIssuePathsResolve": true,
     "oldIssueRowsAllowedByDesignPacketSchema": true,
     "schemaControlWithFactRowsOnlyAccepted": true,
+    "syntheticReviewFlow": {
+      "packetsReached": 3,
+      "originalDesignIssuesRetainedInDesignPacket": 2,
+      "status": "checked",
+      "valid": true,
+      "complete": false,
+      "scientificApproval": false
+    },
     "focusedTestsPassed": 218,
     "generatedReviewResponse": false,
     "scientificApproval": false
