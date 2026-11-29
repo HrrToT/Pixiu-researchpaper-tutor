@@ -19,6 +19,8 @@ YOLOv9 与 YOLOv10 的取证修复版 `17df8a5ea` 通过 515 个模块的 10,905
 
 下置表题版本 `448917cdb` 通过 515 个模块的 10,907 项离线回归，保留全部 10,905 项基线。新的 YOLOX v1 与 RTMDet v1 独立题只执行一次，真实模型调用 16 次、79,490 Token、约 123 秒，保存为部分结果。9 处已发布引文均核对到固定版本的物理页。报告保留了训练控制和摘要中的 FPS，遗漏了 YOLOX 主表对应数据以及 RTMDet 同表的完整取舍。联合输入有 RTMDet 两行数值，但遗漏了 NMS 不计时的段落。原始草稿中的两项差值被当作直接报告数字，原表 AP 的单位仅在表头出现，四个数字在核验时被拒绝。保留首次未通过判定，待离线验证同表列单位、推导数字与计时边界能否一起流转。 [新版全量回归](deep-research-evidence/research-h2-captioned-protocols-native-full-20261129.json) · [新冻结题](DEEP_RESEARCH_RTMDET_YOLOX_BENCHMARK_HOLDOUT_20261129.json) · [独立首轮回执](deep-research-evidence/h2-rtmdet-yolox-first-live-20261129.json)
 
+在 `8723ec991` 用首次运行留存的真实计划和两份固定 PDF 回放取证。物理页表头为 RTMDet 的 AP 数值建立了百分比单位，YOLOX 表 6 保留独立的 V100 测速列。两张原表和单独引用的 batch=1、NMS 不计时原文一起进入 23,994 字节的联合综合输入。手写核验探针以四个原表单元格和计时引用通过确定性预检，另一个把可复算差值写成作者报告数据的探针被拒绝。补齐了当前 pypdf 版本的 Form 参数转发，覆盖图文嵌套与遍历上限。218 项相关回归通过，调整最后的生成提示后重跑 66 项相关用例通过。此次未调用模型，H2 首次结论保持未通过。 [表格与计时回放](deep-research-evidence/h2-first-benchmark-structure-replay-20261129.json)
+
 ### 固定案例的发布证据
 
 | 案例 | 已查证结果 | 发布前仍需核对 |
