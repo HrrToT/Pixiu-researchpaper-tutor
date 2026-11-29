@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 评测设置真实复测**。新版 515 个模块共 11,004 项全量回归通过。用原题只执行一次，13 次请求（Luna 5 次、Terra 8 次），56,683 Token，约 80 秒。两项分数分别绑定表 1 和表 5，三段草稿均生成。发布时保留了 RoBERTa 单篇和涵盖两种设置的联合判断。BERT 单篇草稿为表 1 的 92.7 添加了百分号，数值核验拦下，修订未生成候选。保存的同一草稿以原表得分 92.7 重放，硬检查通过，改成 92.8 仍被拒绝。结果保持部分完成，无新增独立验收通过。 [全量回归](deep-research-evidence/research-h2-owned-benchmark-settings-full-loopback-20261130.json) · [真实复测与数值回放](deep-research-evidence/h2-qnli-owned-boundary-live-recheck-20261130.json)
+
 - **H2 评测设置归属**。对明确要求比较预测形式和单模型或集成的联合目标，沿用两篇论文的归属校验。用 QNLI 首轮材料和可追溯的本地草稿夹具验证，两条单篇结果与一条联合结论均通过编译，正文 246 字。故意把一个设置换成另一篇论文的引用时，联合结论被隔离，两条有效单篇结果仍保留。主工作区定向回归 197 项通过，回放未调用模型。独立首轮仍为部分结果。 [归属校验回放](deep-research-evidence/h2-qnli-owned-boundary-replay-20261130.json)
 
 - **H2 联合取证全量回归**。515 个模块共 11,003 项离线检查通过，保留全部 11,002 项基线。 [全量回归](deep-research-evidence/research-h2-classification-context-full-loopback-20261130.json)
