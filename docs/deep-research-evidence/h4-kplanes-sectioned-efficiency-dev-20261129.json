@@ -1,0 +1,144 @@
+{
+  "caseCandidate": "K-Planes fixed v1 and v2",
+  "byMaterial": {
+    "fcdb255219f6719e24390bece1ec530f96a3e3b924fb31e0efede18e6223053d.pdf": {
+      "revision": "2301.10241v1",
+      "pdfPage": 8,
+      "verifiedTable": 3,
+      "packet": {
+        "tableData": {
+          "groups": [
+            [
+              "",
+              [
+                "PSNR",
+                "SSIM",
+                "Train Time",
+                "# Params"
+              ]
+            ]
+          ],
+          "rows": [
+            [
+              3,
+              "Ours-explicit / NeRF [24] (static, synthetic)",
+              [
+                "33.13",
+                "0.964",
+                "38 min",
+                "34M"
+              ]
+            ],
+            [
+              4,
+              "Ours-hybrid / NeRF [24] (static, synthetic)",
+              [
+                "33.62",
+                "0.967",
+                "38 min",
+                "34M"
+              ]
+            ]
+          ]
+        },
+        "publicationIdentity": {
+          "scheme": "arxiv",
+          "workId": "arxiv:2301.10241",
+          "revision": "v1",
+          "displayId": "arxiv:2301.10241v1",
+          "contentHash": "fcdb255219f6719e24390bece1ec530f96a3e3b924fb31e0efede18e6223053d",
+          "physicalPage": 1,
+          "literalStamp": "arXiv:2301.10241v1",
+          "origin": "owned_pdf_header"
+        },
+        "location": {
+          "page": 8,
+          "pageIndex": 7,
+          "pageResolution": "exact",
+          "section": "Table 3",
+          "table": "pdf-page-8-table-3",
+          "tableColumnMappingUnverified": false,
+          "requestedBenchmarkRows": [
+            3,
+            4
+          ],
+          "requestedBenchmarkGroups": [
+            "NeRF [24] (static, synthetic)"
+          ]
+        }
+      }
+    },
+    "b22d2f4a594418c2bbdd96833bb6f1fe4ce338d1ff1bde542f5557712de55351.pdf": {
+      "revision": "2301.10241v2",
+      "pdfPage": 7,
+      "verifiedTable": 3,
+      "packet": {
+        "tableData": {
+          "groups": [
+            [
+              "",
+              [
+                "PSNR",
+                "SSIM",
+                "Train Time",
+                "# Params"
+              ]
+            ]
+          ],
+          "rows": [
+            [
+              3,
+              "Ours-explicit / NeRF [24] (static, synthetic)",
+              [
+                "32.21",
+                "0.960",
+                "38 min",
+                "33M"
+              ]
+            ],
+            [
+              4,
+              "Ours-hybrid / NeRF [24] (static, synthetic)",
+              [
+                "32.36",
+                "0.962",
+                "38 min",
+                "33M"
+              ]
+            ]
+          ]
+        },
+        "publicationIdentity": {
+          "scheme": "arxiv",
+          "workId": "arxiv:2301.10241",
+          "revision": "v2",
+          "displayId": "arxiv:2301.10241v2",
+          "contentHash": "b22d2f4a594418c2bbdd96833bb6f1fe4ce338d1ff1bde542f5557712de55351",
+          "physicalPage": 1,
+          "literalStamp": "arXiv:2301.10241v2",
+          "origin": "owned_pdf_header"
+        },
+        "location": {
+          "page": 7,
+          "pageIndex": 6,
+          "pageResolution": "exact",
+          "section": "Table 3",
+          "table": "pdf-page-7-table-3",
+          "tableColumnMappingUnverified": false,
+          "requestedBenchmarkRows": [
+            3,
+            4
+          ],
+          "requestedBenchmarkGroups": [
+            "NeRF [24] (static, synthetic)"
+          ]
+        }
+      }
+    }
+  },
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "decision": "K-Planes is development input for this layout and is ineligible as independent H4 acceptance.",
+  "sourceCommit": "8e9b0c086c9cfd240940b5e86737592b2d2dd787",
+  "independentAcceptance": false
+}
