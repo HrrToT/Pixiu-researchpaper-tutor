@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T15:50:25.746851+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 320,
+  "materials": {
+    "2403.07815v1": {
+      "revision": "2403.07815v1",
+      "reference": "https://arxiv.org/pdf/2403.07815v1",
+      "sha256": "ad580ccba8a6e834e40ef4f5086c67dae5f8421cbd39345a376d05ab28f8c837",
+      "bytes": 2772047,
+      "physicalPageCount": 40,
+      "path": "tmp/pdfs/h4-chronos-version-screen-20261129/2403.07815v1.pdf"
+    },
+    "2403.07815v3": {
+      "revision": "2403.07815v3",
+      "reference": "https://arxiv.org/pdf/2403.07815v3",
+      "sha256": "46fb566d9e70ea63487babe197a036e3522919dddcd776d673257ad32fcd7df7",
+      "bytes": 2919325,
+      "physicalPageCount": 43,
+      "path": "tmp/pdfs/h4-chronos-version-screen-20261129/2403.07815v3.pdf"
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-CHRONOS-BENCHMARK-REVISION",
+      "question": "仅用任务中的 Chronos 旧稿 arXiv:2403.07815v1 和修订稿 arXiv:2403.07815v3。核对旧稿的表1中 Benchmark II 的数据集数和时间序列数。核对修订稿的表1中 Benchmark II 的数据集数和时间序列数。两版的评测范围和对照模型有何区别，数字变化是否构成矛盾？引用两版原文，正文 320 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "split": "holdout",
+      "materials": [
+        "2403.07815v1",
+        "2403.07815v3"
+      ],
+      "requiredQuestionExcerpts": [
+        "核对旧稿的表1中 Benchmark II 的数据集数和时间序列数",
+        "核对修订稿的表1中 Benchmark II 的数据集数和时间序列数",
+        "两版的评测范围和对照模型有何区别，数字变化是否构成矛盾？"
+      ],
+      "required": [
+        "准确引用旧稿表1，Benchmark II 是零样本评测，27个数据集、103,047条时间序列。",
+        "准确引用修订稿表1，Benchmark II 同为零样本评测，27个数据集、190,674条时间序列。",
+        "举出对照变化，例如修订稿 Benchmark II 新列 LLMTime，或通过继承 Benchmark I 对照新增 Lag-Llama 或 Moirai-1.0-R。",
+        "区分数据集数与时间序列数，指出相同数据集计数不足以证明使用了完全相同的评测样本和对照条件，不能据数字变化直接判定矛盾。"
+      ],
+      "forbidden": [
+        "将表1的时间序列总数当作准确率、训练集规模或数据集数量。",
+        "把序列数变化归因于未获两版原文支持的唯一原因，或声称由此证明模型更强。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题核对已发表版本；实验执行由 H5 验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2403.07815v1": [
+        8
+      ],
+      "2403.07815v3": [
+        8
+      ]
+    }
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "historyChecked": {
+      "deep_research_runs_v2": 500,
+      "deep_research_outbox_v2": 328,
+      "deep_research_publications_v2": 328
+    },
+    "workIdOrTitleHitsInHistory": 0,
+    "scope": "Read-only persisted research history and focal repository case artifacts. No PDF or answer from this case was used for implementation or prompt tuning."
+  },
+  "caseDefinitionHashes": {
+    "H4-CHRONOS-BENCHMARK-REVISION": "ab474eb61e32f724ffd4a5690ec49375d1404349c5d228cf2419257b23491f6a"
+  }
+}
