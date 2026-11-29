@@ -1,0 +1,103 @@
+{
+  "case": "D3",
+  "sourceCommit": "efd70bb20c9f28d7e915baf0f4af36522e24ee90",
+  "runId": "dr_run_45e1cc2735595a1181b4fa758e6fe86c",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "budget": {
+    "modelGenerations": 11,
+    "inputCountRequests": 1,
+    "tokens": 74708,
+    "wallClockSeconds": 179.0,
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "externalSearches": 0,
+    "fulltextFetches": 0
+  },
+  "initialReview": {
+    "passedChecks": 16,
+    "checks": 17,
+    "executionBoundaryChecks": [
+      {
+        "checkId": "section_1",
+        "status": "passed",
+        "planBindings": [
+          "/data/inputs/0/preparation",
+          "/data/trainingSplit",
+          "/data/evaluationSplit",
+          "/data/splitPrecheck",
+          "/data/selectionUses",
+          "/steps/1/operation/action",
+          "/steps/4/operation/action"
+        ],
+        "evidenceBindings": [],
+        "reason": "核验场景及清单，预检非空和互斥；仅训练图像重建及评分，测试图像只用于固定点云上的相机定位与最终评测。"
+      },
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/data/inputs/1/preparation",
+          "/data/inputs/2/preparation",
+          "/steps/0/operation/action",
+          "/steps/0/operation/parameters/1/value",
+          "/steps/2/operation/action",
+          "/steps/3/operation/action",
+          "/states/5/representation"
+        ],
+        "evidenceBindings": [],
+        "reason": "资产与工具有获取、自测及停止条件，但SfM实现和关键配置、投影协方差及可见性等渲染细节尚未固定；取得实现并锁定哈希只是未来步骤，现有规则不足以唯一执行。"
+      },
+      {
+        "checkId": "section_6",
+        "status": "passed",
+        "planBindings": [
+          "/metrics/0/procedure",
+          "/steps/11/operation/action",
+          "/data/evaluationSplit",
+          "/steps/3/operation/action",
+          "/steps/10/operation/action",
+          "/states/6/representation",
+          "/states/12/representation"
+        ],
+        "evidenceBindings": [],
+        "reason": "所请求的图像质量以测试真值逐图PSNR测量；方案未声称磁盘、时延或总体内存比较，额外记录的拟合峰值窗口有重置、同步及失败标记。"
+      }
+    ]
+  },
+  "revisionReview": {
+    "status": "invalid_response",
+    "stoppedAfterInvalidBatch": 1,
+    "providerSection2Status": "passed",
+    "requiredFinalBatchReceived": false,
+    "binding": "/states/@fitrecipe/source",
+    "resolvedPath": "/states/2/source",
+    "failure": "Review pointer must name a scalar",
+    "scientificApproval": false
+  },
+  "localValidation": {
+    "previousValidatorRejected": true,
+    "strictStateSourceValidationAcceptedBatch": true,
+    "otherBatchBindingsPassed": true,
+    "fullReviewStillIncomplete": true,
+    "providerCalls": 0,
+    "scientificApproval": false,
+    "reviewRequestsUnchanged": true,
+    "focusedChecks": 179
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-execution-boundaries-20261129/intent.json": "9e837287223a9726a6244068ff92c853be2a9ee9b4a0ff0ae4b1f7b7464936d5",
+    "tmp/openai-original-d3-execution-boundaries-20261129/run.json": "8eadcff7859f3a8473ac4a75918cec60206a94451036ebb2f1d586eab6ac3c30",
+    "tmp/openai-original-d3-execution-boundaries-20261129/result.json": "11709c83ecca08926787b4f9bac14411aadeee3488abfa5a435beee89cd43c31",
+    "tmp/openai-original-d3-execution-boundaries-20261129/calls.json": "83c0a6b658c42bc5158106f288ea38f356fa229dbdd762f57669781ea26a4919",
+    "tmp/openai-original-d3-execution-boundaries-20261129/provider.jsonl": "e6dae481cdc52c537ef155fcb8b696b235484e06bcadfc7aa37309f89a467c66",
+    "tmp/d3-state-src-final-focus-junit-20261129.xml": "65f55164224e631ce41a16cf3e40eaf1239024f64be35dcc9d86a13ba8520774"
+  },
+  "boundary": "The updated real review passed evaluation isolation and measurement scope. A saved revision-review packet passed local binding replay after the typed source change. The final review batch was never received, so the original outcome and scientific acceptance remain unchanged."
+}

@@ -981,6 +981,31 @@ def test_fit_capture_binding_expands_only_declared_records_and_needs_measurement
                                 fit_capture_array=True)[0]
 
 
+def test_state_source_binding_accepts_exact_provenance_without_counting_as_design():
+    from services.deep_research.shared_experiment_review import _binding_findings, _resolved_plan_bindings
+
+    path = '/states/0/source'
+    state = {'source': {'kind': 'step', 'id': 'acquire'},
+             'representation': 'Renderer configuration and covariance convention.'}
+    proposal = {'states': [state]}
+    with pytest.raises(ValueError, match='scalar'):
+        _resolved_plan_bindings([path], proposal, False)
+    check = {'checkId': 'section_2', 'status': 'passed', 'planBindings': [path], 'evidenceBindings': []}
+    verdict = {'checks': [check], 'issues': []}
+    expected = {'section_2': {'kind': 'section', 'pathPrefixes': ['/states']}}
+    scopes = {'section_2': set()}
+    assert _binding_findings(verdict, proposal, expected, {}, scopes, references=True,
+                            state_source=True)[0] == ['missing_target_binding']
+    check['planBindings'] = [f'{path}/kind']
+    assert _binding_findings(verdict, proposal, expected, {}, scopes, references=True,
+                            state_source=True)[0] == ['missing_target_binding']
+    check['planBindings'] = [path]
+    check['planBindings'].append('/states/0/representation')
+    assert not _binding_findings(verdict, proposal, expected, {}, scopes, references=True, state_source=True)[0]
+    with pytest.raises(ValueError, match='declared input or step'):
+        _resolved_plan_bindings([path], {'states': [{'source': {'kind': 'step'}}]}, False, state_source=True)
+
+
 @pytest.mark.parametrize('path', ['/sourceFacts/F1/text', '/sourceFacts/0/text'])
 def test_indexed_review_checks_saved_bindings_before_dispatching_next_batch(monkeypatch, path):
     from services.deep_research import shared_experiment_review as review
