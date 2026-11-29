@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 审核绑定全量回归**。修复因素操作和指标状态的审核绑定后，515 个模块共 11,000 项离线检查通过，保留全部 10,999 项基线。 [全量回归](deep-research-evidence/research-h5-design-bindings-full-loopback-20261130.json)
+
 - **H5 独立留出题**。冻结 Cutout v2 与 mixup v2 的 CIFAR-10 四组实验设计。题面明确双开组的增强次序和标签、配对预算、效应与判据。隔离应用从各自原 PDF 取到 Cutout 第 4 页的训练遮罩和 mixup 第 3 页的同权重插值及批内配对。真实首轮只执行一次，8 次请求、43,370 Token、约 120 秒。事实批通过，设计批的模型返回八项通过，但五处绑定使用了整个因素操作或指标状态列表，被旧版硬检查拒绝。首轮保持未定。新版只展开声明过的操作和参数，指标状态列表仅能作为辅助绑定，仍需提供实质设计字段。原始两批离线重放通过，已到达未执行的要求审核批，未追加模型调用。 [冻结题](DEEP_RESEARCH_CUTOUT_MIXUP_FACTORIAL_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h5-cutout-mixup-preflight-20261130.json) · [首轮和审核回放](deep-research-evidence/h5-cutout-mixup-first-and-design-bindings-replay-20261130.json)
 
 - **H2 全量离线回归**。CIFAR 分类错误率取证修复通过 515 个模块、10,999 项检查，上一版 10,998 项全部保留。尚需一次独立的真实比较验证。 [全量回归](deep-research-evidence/research-h2-cifar-classification-columns-full-loopback-20261130.json)
