@@ -386,6 +386,7 @@ class DeepResearchRepository:
                                      'sharedExperimentProtocolPrecheckVersion',
                                      'sharedExperimentExecutionBoundariesVersion',
                                      'sharedExperimentOpenAIStrictFormatVersion',
+                                     'sharedExperimentSourceAliasPresentationVersion',
                                      'comparisonMechanismReadContractVersion', 'comparisonFigureCountSynthesisVersion',
                                      'comparisonSupervisionPremisesVersion', 'comparisonGroupedProseVersion',
                                      'comparisonLengthFinalizationVersion', 'comparisonPerPaperResultRolesVersion',

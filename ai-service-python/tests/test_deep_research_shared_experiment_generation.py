@@ -55,6 +55,51 @@ def harness(r):
     return current, states, checkpoint
 
 
+@pytest.mark.parametrize(('original', 'normalized'), [
+    ('P1《Fixture publication》指出该设置。', '《Fixture publication》指出该设置。'),
+    ('P1 的实验使用该设置。', '《Fixture publication》的实验使用该设置。'),
+    ('P1《Incorrect title》指出该设置。', None),
+    ('P2 的实验使用该设置。', None),
+    ('P1的比率是测量值。', None),
+])
+def test_shared_fact_paper_alias_preserves_response_and_source(original, normalized):
+    from services.deep_research.shared_experiment_generation import SOURCE_ALIAS_PRESENTATION_MARKER
+
+    record, data, aliases = context()
+    record[SOURCE_ALIAS_PRESENTATION_MARKER] = 1
+    record['state']['evidence'][0]['sourceTitle'] = 'Fixture publication'
+    draft = proposal()
+    draft['sourceFacts'][0]['text'] = original
+    current, _, checkpoint = harness(record)
+    raw = response(draft)
+    invoke = Mock(return_value=raw)
+    saved = prepare(current, data, aliases, invoke=invoke, checkpoint=checkpoint)
+    assert saved['response'] == raw and saved['responseDigest'] == digest(raw)
+    assert saved['boundProposal']['proposal']['sourceFacts'][0] == {
+        **draft['sourceFacts'][0], 'text': normalized or original,
+    }
+    assert bool(saved.get('sourceAliasEdits')) == bool(normalized)
+    assert prepare(current, data, aliases, invoke=invoke, checkpoint=checkpoint) == saved
+    invoke.assert_called_once()
+
+
+def test_shared_fact_paper_alias_retains_actual_source_symbols_and_mixed_citations():
+    from services.deep_research.citation_presentation import normalize_shared_fact_attributions
+
+    fact = {'id': 'F1', 'text': 'P1 的实验使用该设置。', 'evidenceRefs': ['E1', 'E2']}
+    draft = {'sourceFacts': [fact]}
+    data = {'sources': {'P1': {'title': 'Fixture publication'}}, 'evidence': [
+        {'evidenceId': 'E1', 'source': 'P1', 'quote': 'Reported outcome', 'sourceContext': {'before': 'P1 means protocol.'}},
+        {'evidenceId': 'E2', 'source': 'P2', 'quote': 'Other outcome', 'sourceContext': {}},
+    ]}
+    stored = {'E1': {'sourceTitle': 'Fixture publication'}, 'E2': {'sourceTitle': 'Other publication'}}
+    assert normalize_shared_fact_attributions(draft, data, stored) == []
+    data['evidence'][0]['sourceContext'] = {}
+    assert normalize_shared_fact_attributions(draft, data, stored) == []
+    fact['evidenceRefs'] = ['E1']
+    assert normalize_shared_fact_attributions(draft, data, stored)[0]['factId'] == 'F1'
+
+
 @pytest.mark.parametrize('version', [None, 0, True, '1', 2, 3, 4, 5, 6, 7, 8, 9])
 def test_legacy_and_invalid_policy_do_not_select_new_transport(version):
     from services.deep_research.planning_transport import enabled as transport_enabled

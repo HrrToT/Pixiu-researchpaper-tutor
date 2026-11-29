@@ -477,6 +477,7 @@ class ResearchFacade:
             **({"sharedExperimentExecutionBoundariesVersion": 6} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentOpenAIStrictFormatVersion": 3}
                if shared_experiment_profile == 8 and self._openai_research_models else {}),
+            **({"sharedExperimentSourceAliasPresentationVersion": 1} if shared_experiment_profile == 8 else {}),
             "sharedExperimentHttpObservationContractVersion": self._shared_experiment_http_observation_version,
             "reportingOwnershipContractVersion": 1,
             "draftValidationContractVersion": 1,

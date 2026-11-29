@@ -34,6 +34,42 @@ _LOCATOR_CONTENT = re.compile(
     rf'{_LOCATOR}(?:\s*及\s*[\u4e00-\u9fff]{{1,14}}(?:模块|小节))?\s*', re.I)
 _PAPER_PAGE_CONTENT = re.compile(
     r'\s*(?P<paper>P[1-9]\d*)\s*[,，]\s*第\s*(?P<pages>[1-9]\d*(?:\s*[、,，]\s*[1-9]\d*)*)\s*页\s*')
+_LEADING_PAPER_ALIAS = re.compile(r'^(P[1-9]\d*)[^\S\n]*(?=《|的(?:实验|研究|作者|结果|方法|原文))')
+
+
+def normalize_shared_fact_attributions(proposal, input_data, evidence):
+    """Resolve a leading paper alias only against the fact's own verified citations."""
+    citations = {row['evidenceId']: row for row in input_data['evidence']}
+    edits = []
+    for fact in proposal['sourceFacts']:
+        match = _LEADING_PAPER_ALIAS.match(fact['text'])
+        if match is None:
+            continue
+        alias = match[1]
+        title = input_data['sources'].get(alias, {}).get('title')
+        if (not isinstance(title, str) or not re.fullmatch(r'[^《》\r\n]{1,300}', title)
+                or not fact['evidenceRefs']):
+            continue
+        symbol = re.compile(r'(?<![A-Za-z0-9_])' + alias + r'(?![A-Za-z0-9_])')
+        if not all(
+            citations[ref]['source'] == alias and evidence[ref].get('sourceTitle') == title
+            and not any(symbol.search(text) for text in (
+                citations[ref]['quote'], evidence[ref].get('sourceContext'),
+                *citations[ref]['sourceContext'].values(),
+            ) if isinstance(text, str))
+            for ref in fact['evidenceRefs']
+        ):
+            continue
+        remainder = fact['text'][match.end():]
+        quoted_title = f'《{title}》'
+        if remainder.startswith('《') and not remainder.startswith(quoted_title):
+            continue
+        text = remainder if remainder.startswith(quoted_title) else quoted_title + remainder
+        if len(text) > 1600:
+            continue
+        fact['text'] = text
+        edits.append({'factId': fact['id'], 'paperAlias': alias, 'title': title})
+    return edits
 
 
 def normalize_source_locators(claim, *, paper_pages=None):

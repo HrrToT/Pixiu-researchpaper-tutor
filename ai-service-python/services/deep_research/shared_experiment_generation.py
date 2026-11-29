@@ -17,6 +17,7 @@ from services.deep_research.shared_experiment_plan import (
 )
 
 MARKER = 'experimentSharedPlanContractVersion'
+SOURCE_ALIAS_PRESENTATION_MARKER = 'sharedExperimentSourceAliasPresentationVersion'
 CLONE_SCOPE_MARKER = 'sharedExperimentCloneScopeVersion'
 EXECUTION_READINESS_MARKER = 'sharedExperimentExecutionReadinessVersion'
 PREPARED_ASSET_IDENTITY_MARKER = 'sharedExperimentPreparedAssetIdentityVersion'
@@ -847,6 +848,8 @@ def build(record, input_data, aliases, *, required_domains=()):
         output_policy['sharedExperimentEmptyWireFieldsVersion'] = 1
     if record.get(MARKER) == 8 and record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
         output_policy[FIT_BUDGET_SCOPE_MARKER] = 2
+    if record.get(SOURCE_ALIAS_PRESENTATION_MARKER) == 1:
+        output_policy[SOURCE_ALIAS_PRESENTATION_MARKER] = 1
     return {'request': request, 'contextDigest': context_digest, 'allowedEvidenceIds': sorted(supplied),
             'requiredDomains': sorted(set(required_domains)), 'inputBytes': len(prompt.encode('utf-8')) + overhead,
             'promptBytes': len(prompt.encode('utf-8')), 'transportOverheadBytes': overhead,
@@ -987,8 +990,15 @@ def prepare(record, input_data, aliases, *, invoke, checkpoint, required_domains
         raise DeepResearchError('invalid_shared_experiment_response', '共享方案未通过检查；原始响应已保存，不自动重试。')
     response = saved['response']
     discarded_fields = []
+    alias_edits = []
     try:
         value, issues = _validate_response(response, record[MARKER], built, discarded_fields=discarded_fields)
+        if not issues and built.get(SOURCE_ALIAS_PRESENTATION_MARKER) == 1:
+            from services.deep_research.citation_presentation import normalize_shared_fact_attributions
+
+            stored = {row['evidenceId']: row for row in record['state']['evidence']}
+            alias_edits = normalize_shared_fact_attributions(
+                value, input_data, {alias: stored[eid] for alias, eid in aliases.items()})
         bound = (None if issues else bind_for_review(value, built['allowedEvidenceIds'],
                   context_digest=built['contextDigest'], required_domains=built['requiredDomains'],
                   count_unique_operations=built.get(OPERATION_CAPACITY_MARKER) == 1,
@@ -1001,11 +1011,14 @@ def prepare(record, input_data, aliases, *, invoke, checkpoint, required_domains
         raise DeepResearchError('invalid_shared_experiment_response', '共享方案未通过检查；原始响应已保存，不自动重试。')
     if saved['status'] == 'awaiting_scientific_review':
         if (saved.get('boundProposal') != bound or not validate_bound(bound, expected_digest=saved['bindingDigest'])
-                or saved.get('discardedEmptyWireFields', []) != discarded_fields):
+                or saved.get('discardedEmptyWireFields', []) != discarded_fields
+                or saved.get('sourceAliasEdits', []) != alias_edits):
             raise DeepResearchError('invalid_shared_experiment_state', '共享方案或核验绑定已改变。')
     else:
         if discarded_fields:
             saved['discardedEmptyWireFields'] = discarded_fields
+        if alias_edits:
+            saved['sourceAliasEdits'] = alias_edits
         saved.update(status='awaiting_scientific_review', boundProposal=bound, bindingDigest=bound['bindingDigest'])
         checkpoint(deepcopy(saved))
     return saved
