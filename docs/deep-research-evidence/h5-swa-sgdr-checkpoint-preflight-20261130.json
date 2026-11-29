@@ -1,0 +1,48 @@
+{
+  "definitionHash": "784b1242c82d2a83f4fe90835b740010de69c708fb63b76e1b58b0ecd89cf156",
+  "sourceCommit": "22d415a3e22bc9c0f77831516cbf3273f17c303e",
+  "scientificGrade": null,
+  "anchors": {
+    "swa:4": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "minimumvaluesofthelearningrate": true,
+        "averagetheweightsofall": true
+      },
+      "inRankedPassages": {
+        "minimumvaluesofthelearningrate": true,
+        "averagetheweightsofall": true
+      }
+    },
+    "swa:5": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "computebatchnormstatistics": true,
+        "additionalpassoverthedata": true
+      },
+      "inRankedPassages": {
+        "computebatchnormstatistics": true,
+        "additionalpassoverthedata": true
+      }
+    },
+    "sgdr:4": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "notperformedfromscratch": true,
+        "cosineannealing": true
+      },
+      "inRankedPassages": {
+        "notperformedfromscratch": true,
+        "cosineannealing": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "fitBudgetScopeVersion": 1,
+  "modelCalls": 0,
+  "productionWrites": 0
+}
