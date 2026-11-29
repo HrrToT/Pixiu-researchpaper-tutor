@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "c1040fcbffdae2223cbcbeea21ea0376af3be169",
+  "passed": true,
+  "requests": [
+    {
+      "host": "export.arxiv.org",
+      "bytes": 8799,
+      "mime": "application/atom+xml",
+      "sha256": "17ed169950e1ae4c02f02acd2f54889b87b6a2b0cc78e105660f3d54106ef08c"
+    },
+    {
+      "host": "arxiv.org",
+      "bytes": 24830200,
+      "mime": "application/pdf",
+      "sha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7"
+    }
+  ],
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "discovered": [
+    "2407.09510v5",
+    "2403.17888v3",
+    "2506.13508v1"
+  ],
+  "fulltextPages": 13,
+  "versionPinned": true,
+  "cacheStatus": "stored",
+  "composeConfiguration": {
+    "proxyEnvironment": "PIXIU_DOCKER_RESEARCH_HTTP_PROXY",
+    "operatorUsedCurrentSystemProxy": true,
+    "featureGatesRemainOptIn": true,
+    "activeContainersRecreated": false
+  },
+  "boundary": "Used the current application client inside an isolated container with a known parser image and no model or production data. This verifies public discovery and pinned full-text parsing via the actual host proxy; independent research and production routing remain release gates.",
+  "artifacts": {
+    "tmp/dr4-container-system-proxy-20261129.json": "f59cdcbb22f7ebacce5bf40ac7c15136aacdbaf622b331f344dcbe06ba37de45",
+    "tmp/probe-dr4-container-system-proxy-20261129.py": "747fb51b1f38c496f8d7e5284fb94dbfe7f524def812119ed871783b7f164048"
+  }
+}

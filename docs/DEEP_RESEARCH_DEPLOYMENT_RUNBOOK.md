@@ -398,6 +398,12 @@ H2F实际八次检索指纹已核对：只有FPS子问题包含FPS，不存在�
 
 适用：当前 Java/H2 + Python/SQLite + Chroma 单实例部署。2026-10-13 已在本机完成配套恢复演练；不是多实例、生产高可用或在线热备方案。质量发布门槛仍以实施记录和固定案例为准。
 
+## 容器内的学术出站代理
+
+Docker Compose 优先使用本机 `.env` 中的 `PIXIU_DOCKER_RESEARCH_HTTP_PROXY`，并把它交给学术客户端的 `DEEP_RESEARCH_HTTP_PROXY`。Windows 代理监听在本机时，容器可用 `http://host.docker.internal:<当前端口>`。本地 Python 进程继续使用自己的 `DEEP_RESEARCH_HTTP_PROXY`，两种运行方式可以选择各自可达的地址。
+
+端口随系统代理配置调整。可先在隔离容器内用公开 arXiv 查询和固定 PDF 版本核对出口，再按发布步骤启用外部检索与全文获取。学术客户端继续验证目标域名、公开地址、TLS 和响应大小。 [系统代理容器实测](deep-research-evidence/dr4-container-system-proxy-20261129.json)
+
 ## 备份边界
 
 必须一起保存：
