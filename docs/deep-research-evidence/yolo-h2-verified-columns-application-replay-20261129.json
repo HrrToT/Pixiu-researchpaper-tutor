@@ -1,0 +1,152 @@
+{
+  "case": "H2-YOLO-TRAINING-AND-LATENCY",
+  "appProviderCalls": 0,
+  "archiveHeldOutResultUnchanged": true,
+  "baselineTableEvidence": 0,
+  "newTableEvidence": [
+    {
+      "sourceWorkId": "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf",
+      "evidenceId": "ev_bf179937eb4284962664f21bd96fa257d51fe8284ce8885f09b1df8fdb8f53a6",
+      "location": {
+        "page": 7,
+        "pageIndex": 6,
+        "pageResolution": "exact",
+        "section": "Table 1",
+        "table": "pdf-page-7-table-1",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          24,
+          25
+        ],
+        "sourcePassageStart": 199,
+        "sourcePassageEnd": 571
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "APval",
+              "Latency (ms)",
+              "Latencyf (ms)"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            24,
+            "YOLOv9-C [59]",
+            [
+              "52.5",
+              "10.57",
+              "6.13"
+            ]
+          ],
+          [
+            25,
+            "YOLOv10-B (Ours)",
+            [
+              "52.5",
+              "5.74",
+              "5.67"
+            ]
+          ]
+        ]
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      }
+    },
+    {
+      "sourceWorkId": "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf",
+      "evidenceId": "ev_4a2cd3109b8a5dfd496b35e9c70d6c6809b03a8c800537ed7a457f116a89633e",
+      "location": {
+        "page": 7,
+        "pageIndex": 6,
+        "pageResolution": "exact",
+        "section": "Table 1",
+        "table": "pdf-page-7-table-1",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          38
+        ],
+        "sourcePassageStart": 0,
+        "sourcePassageEnd": 147
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "APval"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            38,
+            "YOLOv9-C (Ours)",
+            [
+              "53.0"
+            ]
+          ]
+        ]
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "P1",
+      "inputBytes": 23978,
+      "retained": {
+        "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf": "E8"
+      }
+    },
+    {
+      "stage": "P2",
+      "inputBytes": 23984,
+      "retained": {
+        "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf": "E17"
+      }
+    },
+    {
+      "stage": "joint",
+      "inputBytes": 23988,
+      "retained": {
+        "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf": "E17",
+        "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf": "E8"
+      }
+    }
+  ],
+  "validatedAgainstPhysicalColumns": true,
+  "boundary": "Application retrieval, read, literal extraction and comparison stage inputs. Model dispatch intercepted. Content quality, training mechanism and full timing scope remain to be verified.",
+  "sourceCommit": "002429f75421afc5780098407438f4e0519780f3",
+  "focusedRegression": {
+    "tests": 290,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independentCredit": 0,
+  "retainedTimingHardware": {
+    "paper": "YOLOv10 v1",
+    "page": 6,
+    "scope": "T4 GPU and TensorRT FP16"
+  },
+  "unverifiedSynthesisPremises": [
+    "YOLOv9 PGI and inference branch details",
+    "YOLOv10 training and inference branches",
+    "YOLOv10 page 15 I/O exclusion and post-processing timing"
+  ],
+  "artifacts": {
+    "tmp/pdfs/h2-yolo-comparison-20261129/application-replay.json": "c366f9bcadb163e484448fb3eabe2f51bfcb2873f6921f149da25dd93a68a118",
+    "tmp/openai-h2-yolo-first-20261129/run.json": "41ba01b6be2e64ec6d95f21e91f15d03b9602aeadf2dcf88c0cf4bed5cf3a128",
+    "tmp/h2-yolo-column-final-focused-20261129.xml": "2d7c80f4be07f0d4bbd44e4f3487210290ece0a536eb31aef508e927e02d4414",
+    "tmp/replay-yolo-h2-table-pipeline-20261129.py": "5e2580e10f45cafea35506ad56622341fa953606d4ec1ebe8dcd5d6129b963a0"
+  }
+}
