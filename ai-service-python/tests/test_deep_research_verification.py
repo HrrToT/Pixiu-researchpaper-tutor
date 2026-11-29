@@ -52,6 +52,18 @@ def test_explicit_locators_require_the_claims_own_pinned_fulltext(text, reason):
     assert bool(result['candidates']) is (reason is None)
 
 
+def test_cited_nested_section_uses_the_parser_heading_path():
+    paper = {**source(), 'workId': 'arxiv:2401.01234', 'versionId': 'arxiv:2401.01234v1'}
+    quote = 'The verifier continues computing the remaining layers.'
+    ev = make_evidence(paper, quote, quote, location={'page': 8, 'section': '4.3 Decoding / 4.3.2 Verification'},
+                       obligation_ids=['o1'])
+    verified = claim(ev, '正文第8页 §4.3.2，核验继续计算剩余的层。')
+    misplaced = {**verified, 'claimId': 'c2', 'text': '正文第8页 §4.3.1，核验继续计算剩余的层。'}
+    result = precheck_claims([verified, misplaced], [ev], quantity_spelling_version=23)
+    assert result['candidates'] == [verified]
+    assert result['rejected'][0]['unsupportedLocators'] == ['§4.3.1']
+
+
 @pytest.mark.parametrize('text,quote,enabled,passes', [
     ('每隔8张照片取1张作为测试集', 'Taking every 8th photo for test.', True, True),
     ('每隔8张照片取一张测试', 'Taking every 8th photo for test.', True, True),

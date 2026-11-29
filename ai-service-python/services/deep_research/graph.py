@@ -1406,6 +1406,8 @@ def make_synthesize_node(
         source_registry = {}
         from services.deep_research.synthesis_evidence import enabled as premise_enabled,order_premises,result_role,fit_premises
         from services.deep_research import external_explanation
+        from services.deep_research.external_sections import pinned_scope, prioritize_pinned_evidence
+        pinned_external_sections = pinned_scope(record)
         from services.deep_research.mechanism_sources import enabled as mechanism_premises
         from services.deep_research.section_premises import requested as requested_sections, priority_enabled as section_priority
         premise_mode=premise_enabled(record)
@@ -1495,10 +1497,9 @@ def make_synthesize_node(
                     include_selection_unit=record.get(external_explanation.MARKER) in (5, 6, 7, 8),
                     include_head_identification=record.get(external_explanation.MARKER) in (7, 8),
                     include_wait_stage=record.get('accessRequestProjectionContractVersion') == 4)
-            from services.deep_research.external_sections import pinned_scope, prioritize_pinned_evidence
-            if scope := pinned_scope(record):
+            if pinned_external_sections:
                 candidates, premise_bundles = prioritize_pinned_evidence(
-                    literal_candidates, candidates, premise_bundles, brief_state.get('plan', []), scope)
+                    literal_candidates, candidates, premise_bundles, brief_state.get('plan', []), pinned_external_sections)
         elif output_kind == 'paper_comparison':
             candidates = comparison_evidence_order(candidates, paper_titles)
         elif output_kind == 'experiment_design':
@@ -1519,7 +1520,7 @@ def make_synthesize_node(
             premise_bundles = [*protocol_bundles, *premise_bundles]
         selected_candidates=candidates if premise_mode else balanced_sample(candidates,
             lambda item:(item.get('sourceWorkId',''),tuple(item.get('obligationIds',[]))),20)
-        versioned_sources = cell_mode or requested_table is not None
+        versioned_sources = cell_mode or requested_table is not None or bool(pinned_external_sections)
         for ev in selected_candidates:
             alias = f"E{len(evidence_aliases) + 1}"
             evidence_aliases[alias] = ev['evidenceId']
@@ -1886,7 +1887,8 @@ space with unsupported global absence or incidental iteration/performance values
             prompt = external_explanation.prompt(record, question=question, limit=requested_limit, claim_limit=claim_limit,
                 sections=section_templates, obligations=draft_obligations, sources=source_registry,
                 evidence_marker=evidence_marker, table_marker=table_marker, claim_fields=claim_fields,
-                scope_enabled=scope_expression_enabled(record), compact_evidence_wire=compact_evidence_wire)
+                scope_enabled=scope_expression_enabled(record), compact_evidence_wire=compact_evidence_wire,
+                pinned_locators=bool(pinned_external_sections))
         from services.deep_research.audience_schedule import (
             DIRECT_READER_GUIDANCE, READER_EVIDENCE_GAP_GUIDANCE, READER_OPERATION_GUIDANCE, direct_reader_candidate,
         )

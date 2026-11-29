@@ -125,7 +125,7 @@ def prioritize(rows, ordered, bundles, plan, *, include_selection_rule=False, in
 
 
 def prompt(record, *, question, limit, claim_limit, sections, obligations, sources, evidence_marker, table_marker,
-           claim_fields, scope_enabled, compact_evidence_wire):
+           claim_fields, scope_enabled, compact_evidence_wire, pinned_locators=False):
     from services.deep_research.access_disclosure import GUIDANCE as access_guidance, access_only
     from services.deep_research.evidence_wire import SHORT_LEGEND
     from services.deep_research.request_context import separate_clarification
@@ -181,4 +181,8 @@ Access is derived from verified citations. Omit unrelated metrics, background an
     if projected:
         output += ('\nAnswer each requested scientific point separately. Leave conditional full-text '
                    'notices to the application. Do not append retrieval or access status to a scientific claim.\n')
+    if pinned_locators:
+        output += ('When requested, use the cited source versionId and each cited row’s location.page. '
+                   'These are PDF coordinates, not measured values. Only give locators of that claim’s '
+                   'own citations and keep each requested section with its own method claim.\n')
     return output + access_guidance

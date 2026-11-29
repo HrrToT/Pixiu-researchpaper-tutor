@@ -22,7 +22,8 @@ def split_cited_locators(text, support):
     pages = {str(location['page']) for location in locations
              if type(location.get('page')) is int and location['page'] > 0}
     sections = {match[1] for location in locations
-                if (match := _SECTION_HEADING.match(location.get('section') or ''))}
+                for heading in (location.get('section') or '').split(' / ')
+                if (match := _SECTION_HEADING.match(heading))}
     unsupported = []
 
     def remove_locator(match, known):

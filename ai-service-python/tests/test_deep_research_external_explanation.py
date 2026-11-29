@@ -91,3 +91,19 @@ def test_wait_stage_prefers_fulltext_with_distinct_first_and_later_token_behavio
     selected, bundles = prioritize([abstract, result], [], [], plan, include_wait_stage=True)
     assert selected == [result] and bundles[0]['evidenceIds'] == ['P']
     assert prioritize([result], [], [], plan) == ([], [])
+
+
+
+def test_pinned_explanation_uses_supplied_revision_and_page_for_requested_locators():
+    from services.deep_research.external_explanation import prompt
+
+    options = {'question': '解释 §3.2 并标明版本与正文页。', 'limit': 350, 'claim_limit': 4,
+               'sections': [], 'obligations': [],
+               'sources': {'P1': {'workId': 'arxiv:2401.01234', 'versionId': 'arxiv:2401.01234v1'}},
+               'evidence_marker': 'EVIDENCE', 'table_marker': 'TABLES', 'claim_fields': 'text',
+               'scope_enabled': False, 'compact_evidence_wire': True}
+    pinned = prompt({MARKER: 8}, **options, pinned_locators=True)
+    assert 'arxiv:2401.01234v1' in pinned
+    assert 'cited source versionId' in pinned and 'location.page' in pinned
+    assert 'only give locators' in pinned.lower() and 'own citations' in pinned
+    assert 'location.page' not in prompt({MARKER: 8}, **options)
