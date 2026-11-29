@@ -758,7 +758,8 @@ def test_latest_design_requires_nonempty_splits_and_explicit_tensor_layout():
 
 def test_new_shared_preparation_clock_explains_nested_fit_limit():
     from services.deep_research.shared_experiment_generation import (
-        EVALUATION_PREPARATION_MARKER, PREREQUISITE_PLACEMENT_MARKER, SHARED_PREPARATION_CLOCK_GUIDANCE, instructions,
+        EVALUATION_PREPARATION_MARKER, PREREQUISITE_PLACEMENT_MARKER, SHARED_PREPARATION_CLOCK_GUIDANCE,
+        SHARED_PREPARATION_DEADLINE_GUIDANCE, instructions,
     )
 
     older = {MARKER: 8, EVALUATION_PREPARATION_MARKER: 1, PREREQUISITE_PLACEMENT_MARKER: 4,
@@ -766,6 +767,8 @@ def test_new_shared_preparation_clock_explains_nested_fit_limit():
     current = {**older, PREREQUISITE_PLACEMENT_MARKER: 5}
     assert SHARED_PREPARATION_CLOCK_GUIDANCE in instructions(current)
     assert SHARED_PREPARATION_CLOCK_GUIDANCE not in instructions(older)
+    assert SHARED_PREPARATION_DEADLINE_GUIDANCE not in instructions(current)
+    assert SHARED_PREPARATION_DEADLINE_GUIDANCE in instructions({**current, PREREQUISITE_PLACEMENT_MARKER: 6})
 
 
 def test_densification_draft_shares_fit_rules_within_the_schema_limits():

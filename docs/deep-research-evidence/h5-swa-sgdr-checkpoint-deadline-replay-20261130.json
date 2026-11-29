@@ -1,0 +1,49 @@
+{
+  "archivedRunId": "dr_run_8bad456773f355719670378c1b648ae0",
+  "archivedRunSha256": "394e1d3ebe22acb35589c53a377bb3a9034057972bffe3744b401c64ffd00e4e",
+  "batches": [
+    {
+      "checkIds": [
+        "fact_0",
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ],
+      "previousInputBytes": 12328,
+      "currentInputBytes": 12328,
+      "checkpointDeadlineGuidanceIncluded": false
+    },
+    {
+      "checkIds": [
+        "section_0",
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7"
+      ],
+      "previousInputBytes": 34141,
+      "currentInputBytes": 34301,
+      "checkpointDeadlineGuidanceIncluded": true
+    },
+    {
+      "checkIds": [
+        "requirement_0_0",
+        "requirement_0_1",
+        "requirement_0_2",
+        "requirement_0_3"
+      ],
+      "previousInputBytes": 32949,
+      "currentInputBytes": 32949,
+      "checkpointDeadlineGuidanceIncluded": false
+    }
+  ],
+  "coveredFinalStepId": "freeze",
+  "providerCalls": 0,
+  "publishedReportChanged": false,
+  "independentAcceptance": false,
+  "scope": "Production review packet replay only. Does not validate the design or run training."
+}

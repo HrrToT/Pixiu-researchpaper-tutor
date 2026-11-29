@@ -557,7 +557,7 @@ def _design_failure_before_human_reviews(record, input_data, aliases, saved):
     return {}
 
 
-def _preparation_clock_guidance(proposal):
+def _preparation_clock_guidance(proposal, *, check_deadline=False):
     from services.deep_research.shared_experiment_plan import shared_preparation_budget_positions
 
     steps = proposal['steps']
@@ -575,6 +575,11 @@ def _preparation_clock_guidance(proposal):
                 f"Clock {budget['id']} runs continuously from {steps[first]['id']} through "
                 f"{steps[last]['id']}, including fits {', '.join(fits)}. Their separate step caps still apply. "
                 "Check the declared stop rule and clone prerequisites for exhaustion or incomplete state.")
+        if check_deadline:
+            statements.append(
+                f"Check that clock {budget['id']} aborts any covered step on expiry, including "
+                f"the final step {steps[last]['id']}. Check that cloning requires a complete state "
+                "committed before expiry.")
     return '\n'.join(statements)
 
 
@@ -683,8 +688,10 @@ def build(record, input_data, aliases, *, required_domains=()):
     elif _fact_context_enabled(record):
         instructions = instructions.replace('Input:\n',
             'For numbers found in surrounding source context, cite the exact before or after text.\nInput:\n')
-    clock_guidance = (_preparation_clock_guidance(bound['proposal'])
-                      if record.get('sharedExperimentReviewClockScopeVersion') == 1 else '')
+    clock_version = record.get('sharedExperimentReviewClockScopeVersion')
+    clock_guidance = (_preparation_clock_guidance(
+        bound['proposal'], check_deadline=clock_version == 2)
+        if clock_version in (1, 2) else '')
     budget_check_ids = {target['checkId'] for target in review_targets if target['kind'] == 'budgets'}
     def measure(view, policy=instructions):
         if clock_guidance and any(row[0] in budget_check_ids for row in view.get('sectionChecks', ())):

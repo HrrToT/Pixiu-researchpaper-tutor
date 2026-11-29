@@ -404,6 +404,11 @@ def test_preparation_clock_review_includes_nested_fits_and_excludes_later_steps(
     assert 'from assets through seal, including fits fit_a, fit_b' in text
     assert 'outside' not in text
     assert 'Check the declared stop rule' in text
+    assert 'aborts any covered step' not in text
+    current = _preparation_clock_guidance(proposal, check_deadline=True)
+    assert 'the final step seal' in current
+    assert 'committed before expiry' in current
+    assert 'outside' not in current
 
 
 def test_revision_budget_counts_only_pending_packets():
