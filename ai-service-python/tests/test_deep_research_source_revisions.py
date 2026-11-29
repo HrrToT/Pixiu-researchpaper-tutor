@@ -199,6 +199,25 @@ def test_multi_table_revision_windows_preserve_requested_row_caption_and_protoco
     assert not include([], [*pages, {**pages[0], 'page': 20}], material, {'3'}, 4)
 
 
+@pytest.mark.parametrize(('header', 'expected_start'), [
+    ('ModelEval Param FLOPs GPU', 'ModelEval Param FLOPs GPU'),
+    ('description of corrup-Model #Params #FLOPs Clean', 'Model #Params #FLOPs Clean'),
+    ('ordinary sentence about corrup-Model variables', None),
+    ('ModelEvaluation is discussed here', None),
+])
+def test_revision_table_window_recognizes_glued_headers_without_promoting_prose(header, expected_start):
+    from services.deep_research.owned_revision_table_windows import table_windows
+
+    text = f'{header}\nCompactNet 2.3 M 0.45 G 12.3 ms\nTable 3: Device timing.\n'
+    windows = table_windows([{'page': 4, 'text': text}], {'3'})
+    if expected_start is None:
+        assert windows == []
+    else:
+        window, = windows
+        assert window['quote'].splitlines()[0] == expected_start
+        assert text[window['offset']:].startswith(window['quote'])
+
+
 @pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])
 def test_revision_runtime_premises_keep_both_sources_without_filling_missing_evidence(mode):
     from services.deep_research.owned_revision_runtime_premises import prioritize

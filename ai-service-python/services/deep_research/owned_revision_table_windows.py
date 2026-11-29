@@ -5,7 +5,12 @@ import re
 from services.deep_research.named_table_scope import literal_captions, requested_numbers
 
 
-_HEADER = re.compile(r'^[ \t]*(?:Model|Method|Architecture|Network)\b[^\n]{0,110}$', re.I | re.M)
+# Text extraction can join adjacent PDF regions without a space or line break.
+_HEADER = re.compile(
+    r'^[ \t]*(?:Model|Method|Architecture|Network)(?:\b|(?=Eval[ \t]+Param\b))[^\n]{0,110}$'
+    r'|(?<=[A-Za-z]-)(?:Model|Method)[ \t]+#[ \t]*Params?[ \t]+#[ \t]*FLOPs\b[^\n]{0,110}$',
+    re.I | re.M,
+)
 _NEXT_BLOCK = re.compile(r'^[ \t]*(?:Figure[ \t]+\d+[.:]|\d+(?:\.\d+)*[ \t]+[A-Za-z]|Discussion\.)', re.M)
 MARKER = 'ownedRevisionTableWindowVersion'
 LOCATION = 'ownedRevisionTableWindow'
