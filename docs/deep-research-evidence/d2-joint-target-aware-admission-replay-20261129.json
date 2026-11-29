@@ -1,0 +1,71 @@
+{
+  "case": "D2",
+  "sourceArtifactSha256": "5ca3300ee197b074e2fc15d6a9af26876342cd5c86f3c4a41c488cba023c8c9e",
+  "providerCalls": 0,
+  "result": "All three exact comparison stages reached the model-dispatch boundary with their mandatory evidence. Dispatch was stopped by the offline replay.",
+  "before": {
+    "fixedJointBytes": 9296,
+    "missingBundles": [
+      "tradeoff_synthesis"
+    ]
+  },
+  "after": {
+    "fixedJointBytes": 8352,
+    "stageInputs": [
+      {
+        "stageId": "P1",
+        "inputBytes": 23998,
+        "targetIds": [
+          "cell_1_0"
+        ],
+        "requiredEvidenceIds": [
+          "E1",
+          "E2",
+          "E7",
+          "E8"
+        ]
+      },
+      {
+        "stageId": "P2",
+        "inputBytes": 23960,
+        "targetIds": [
+          "cell_0_1"
+        ],
+        "requiredEvidenceIds": [
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ]
+      },
+      {
+        "stageId": "joint",
+        "inputBytes": 23985,
+        "targetIds": [
+          "joint_comparability",
+          "joint_tradeoff_synthesis"
+        ],
+        "requiredEvidenceIds": [
+          "E1",
+          "E10",
+          "E11",
+          "E12",
+          "E2",
+          "E3",
+          "E4",
+          "E7",
+          "E9"
+        ]
+      }
+    ],
+    "jointWindowBytes": 24000,
+    "allRequiredEvidenceIdsPreserved": true,
+    "requiredContextsUnchanged": true,
+    "retiredOnlyInactivePromptGuidance": true
+  },
+  "replayArtifact": {
+    "path": "tmp/openai-original-d2-release-20261129/offline-synthesis-admission-fixed.json",
+    "sha256": "ec51c5e44d4110c4a7f6d5532d23b1d63a98b8f4b414afa816bb0f8b466d3551"
+  },
+  "scientificContentAccepted": false
+}

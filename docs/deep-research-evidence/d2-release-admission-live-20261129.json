@@ -1,0 +1,79 @@
+{
+  "case": "D2",
+  "caseDefinitionHash": "8c0edb8264cd584edb1a92e2c7a9337b860a0317f95962b971ec10a27ad09e1f",
+  "sourceCommit": "05980058176516ea86c99de8dfe6c66bc226a82d",
+  "regressionReadiness": {
+    "method": "comparison-focused-suite",
+    "focusedTests": 340,
+    "focusedJUnitSha256": "1943272fe62204cf10965cb9cafbc1ac8c6aa9b9d370b1e1ee73dc0bc627e930",
+    "priorFullSuiteCommit": "92ef5c846a26e2f87f13b5426e7d2ef8c99e6cc4"
+  },
+  "runId": "dr_run_ab60b99d6367571bbc00491ecc7e2bea",
+  "status": "failed",
+  "outcome": "none",
+  "firstIndependentCase": false,
+  "originalFrozenDevelopmentCase": true,
+  "errorCode": "comparison_stage_evidence_capacity",
+  "generations": 5,
+  "generationsByModel": {
+    "gpt-6-luna": 5
+  },
+  "providerTokens": 17148,
+  "wallSeconds": 53.06,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 0,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 5,
+    "tokens": 17148,
+    "normalTokens": 17148,
+    "elapsedSeconds": 50.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 0,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "synthesisProviderCalls": 0,
+  "automaticRetry": false,
+  "physicalTablesRetrieved": [
+    {
+      "page": 8,
+      "table": "pdf-page-8-table-1"
+    },
+    {
+      "page": 6,
+      "table": "pdf-page-6-table-1"
+    }
+  ],
+  "replay": {
+    "fixedBytesBefore": 9296,
+    "fixedBytesPrototype": 8273,
+    "originalMissing": [
+      "tradeoff_synthesis"
+    ],
+    "prototypeMissing": [],
+    "measuredJointStageBytes": 23942,
+    "windowBytes": 24000,
+    "allMandatoryBundlesUnchanged": true
+  },
+  "artifacts": {
+    "tmp/openai-original-d2-release-20261129/intent.json": "106c0a154d267fcec2511bc457a722d4a407bfc6fd58e3cbf48dcbec4576c7af",
+    "tmp/openai-original-d2-release-20261129/calls.json": "b497545f059556525d07b780b309aa7a2101fbb50fb7b95bbb86518174005f36",
+    "tmp/openai-original-d2-release-20261129/run.json": "5ca3300ee197b074e2fc15d6a9af26876342cd5c86f3c4a41c488cba023c8c9e",
+    "tmp/openai-original-d2-release-20261129/result.json": "6251b35557059e765595543ee20c960c56589d741a0a66dc726638090901e39c",
+    "tmp/openai-original-d2-release-20261129/provider.jsonl": "d4de71995b68d40581970e4fbde269870f380761b00da581d61b79acf9e4b9f1",
+    "tmp/openai-original-d2-release-20261129/offline-synthesis-admission-diagnostic.json": "8697d487a49839db04d4997e0fad1656d6da5e4c874ce08287605935e637e522",
+    "tmp/openai-original-d2-release-20261129/offline-synthesis-admission-prototype.json": "d0cdd21cda78a62faaf26c4b549bbc2fbb54f63a47a005095ea3d5721e3ed28c"
+  },
+  "scientificContentAccepted": false,
+  "boundary": "A first live run of the same development case on this candidate. Structural capacity failure before synthesis. The prototype changed guidance only and made no model calls."
+}
