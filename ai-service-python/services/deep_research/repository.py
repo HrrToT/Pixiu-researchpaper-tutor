@@ -377,6 +377,7 @@ class DeepResearchRepository:
                                      'sharedExperimentMetricScopeVersion',
                                      'sharedExperimentReportProvenanceVersion',
                                      'sharedExperimentPreparedAssetIdentityVersion',
+                                     'sharedExperimentFitBudgetScopeVersion',
                                      'sharedExperimentTestSamplingVersion',
                                      'sharedExperimentProtocolEvidenceVersion',
                                      'sharedExperimentBaselineConfigVersion',

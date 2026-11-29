@@ -1,0 +1,108 @@
+{
+  "caseId": "H5-TEACHER-SMOOTHING-DISTILLATION-TEMPERATURE",
+  "runId": "dr_run_29cd0791f0eb5057a5efd3e1ea653515",
+  "intent": {
+    "runId": "dr_run_29cd0791f0eb5057a5efd3e1ea653515",
+    "case": "H5-TEACHER-SMOOTHING-DISTILLATION-TEMPERATURE",
+    "materials": [
+      "isolated-distillation",
+      "isolated-smoothing"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "sharedExperimentProfile": 8,
+    "automaticRetry": false,
+    "sourceCommit": "25190497502a384a41dca60af6342486252ca054",
+    "definitionHash": "c86167b39188a97a0b2b32e29206030dc4cf6d1fc0e6a07ec3086d1b82086a0f",
+    "fullOfflinePassed": 10996,
+    "networkSources": 0,
+    "productionWrites": 0,
+    "reusedStageReceipts": 0
+  },
+  "status": "failed",
+  "outcome": "none",
+  "errorCode": "invalid_shared_experiment_response",
+  "usage": {
+    "providerRequests": 6,
+    "generationRequests": 6,
+    "models": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 1
+    },
+    "providerReportedTokens": 27811,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360,
+      "reserveModelCalls": 5,
+      "reserveTokens": 50000,
+      "maxExternalSearches": 6,
+      "maxFulltextFetches": 6,
+      "finalizationBudgetVersion": 1,
+      "releasedReserveTokens": 0,
+      "explorationAllocationVersion": 1,
+      "modelCalls": 5,
+      "tokens": 27811,
+      "normalTokens": 16808,
+      "elapsedSeconds": 82.0,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "reservedModelCalls": 1,
+      "exhausted": "",
+      "profile": "standard",
+      "elapsedMeasurement": "wall_clock"
+    }
+  },
+  "references": [],
+  "coverage": {},
+  "rejectedClaims": [],
+  "rawSha256": {
+    "run.json": "5b7ec9337e1b61f2114e9f3e84128eb8cf24f9aaf92f34947a06f80c811a5832",
+    "result.json": "4ef9b02981f0f323f1422b0a6dd2abad605eff130e2db77b0c0ca991826cab5a",
+    "intent.json": "1ec7408a6586309f8b0980150439a04479fadaa96c1efcc3f57024df4a072388",
+    "transport.json": "567d491467797b34ac6ed0a2bb44f81125bb93c3972e564072102905690ec942",
+    "provider.jsonl": "0c4b04a5e5b4ce8b541e70f364fd90e49301666ec68c191896d790966d2f1faa",
+    "calls.json": "32ea5fae363e70c76c78d858d9226a839a86bb6b2a789d9440984dc0ccdcde15"
+  },
+  "firstSubmissionCount": 1,
+  "initialIndependentAcceptance": false,
+  "scientificReviewAttempted": false,
+  "trainingExecuted": false,
+  "offlineReplay": {
+    "runId": "dr_run_29cd0791f0eb5057a5efd3e1ea653515",
+    "modelCalls": 0,
+    "legacyRequestUnchanged": true,
+    "sourceContextUnchanged": true,
+    "preservedEvidenceCount": 13,
+    "transportInputBytesBefore": 31625,
+    "transportInputBytesAfter": 31937,
+    "limitBytes": 32000,
+    "recordedIssuesStillEnforced": [
+      {
+        "code": "plan.budget_allocation",
+        "path": "/budgets/0"
+      }
+    ],
+    "duplicateAllocation": {
+      "budgetId": "fitbudget",
+      "stepIds": [
+        "teacher",
+        "student"
+      ],
+      "coveredArms": [
+        "00",
+        "10",
+        "01",
+        "11"
+      ],
+      "stepCap": 4000
+    },
+    "qualification": "Generation input and deterministic schema gate only; no revised scientific verdict."
+  },
+  "focusedRegression": {
+    "testsPassed": 209,
+    "junitSha256": "ad81158aada0a6e70c005385d916d9d92ca5c9108deac3d4081980b2f9539974"
+  }
+}

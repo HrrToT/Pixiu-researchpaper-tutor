@@ -29,6 +29,21 @@ def context():
     return r, data, {'E1':ev['evidenceId']}
 
 
+def test_fit_budget_prompt_distinguishes_shared_checkpoints_from_arm_fit():
+    from services.deep_research.shared_experiment_generation import FIT_BUDGET_SCOPE_MARKER, instructions
+
+    record, _, _ = context()
+    record.update({MARKER: 8, 'question': '设计四组实验，说明哪些检查点可以复用。'})
+    past = instructions(record)
+    active = instructions({**record, FIT_BUDGET_SCOPE_MARKER: 1})
+    ordinary = instructions({**record, FIT_BUDGET_SCOPE_MARKER: 1, 'question': '设计四组实验。'})
+
+    assert 'distinct single budget IDs' not in past
+    assert 'distinct single budget IDs' in active and 'distinct single budget IDs' in ordinary
+    assert 'selects the correct fixed checkpoint by factor level' in active
+    assert 'selects the correct fixed checkpoint by factor level' not in ordinary
+
+
 def response(value=None, **kwargs):
     return {'content':json.dumps(proposal() if value is None else value), 'finishReason':'stop', **kwargs}
 

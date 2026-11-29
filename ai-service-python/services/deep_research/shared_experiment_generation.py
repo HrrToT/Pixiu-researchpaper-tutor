@@ -20,6 +20,7 @@ MARKER = 'experimentSharedPlanContractVersion'
 CLONE_SCOPE_MARKER = 'sharedExperimentCloneScopeVersion'
 EXECUTION_READINESS_MARKER = 'sharedExperimentExecutionReadinessVersion'
 PREPARED_ASSET_IDENTITY_MARKER = 'sharedExperimentPreparedAssetIdentityVersion'
+FIT_BUDGET_SCOPE_MARKER = 'sharedExperimentFitBudgetScopeVersion'
 CLONE_LAYOUT_MARKER = 'experimentArmCloneLayoutVersion'
 NODE = 'plan_experiment_shared'
 FACT_BOUNDARY_MARKER = 'sharedExperimentFactBoundaryVersion'
@@ -568,6 +569,17 @@ def instructions(record, *, required_domains=()):
             prompt = ('For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
                       'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
                       'A generic instruction to obtain any usable asset leaves the design unresolved.\n' + prompt)
+        if version == 8 and type(record.get(FIT_BUDGET_SCOPE_MARKER)) is int and record[FIT_BUDGET_SCOPE_MARKER] == 1:
+            from services.deep_research.request_context import effective_question
+
+            prompt = ('Give distinct fits distinct single budget IDs even when caps match. '
+                      'Use each ID once per covered arm or once if shared.\n' + prompt)
+            question = effective_question(record)
+            if (re.search(r'checkpoint|检查点', question, re.I)
+                    and re.search(r'\b(?:reus\w*|shar(?:e|ed|es|ing))\b|复用|共享', question, re.I)):
+                prompt = ('For reused checkpoints, run shared fits per independent unit and upstream condition '
+                          'with separate budgets. Each arm selects the correct fixed checkpoint by factor level; '
+                          'no mutation or refit.\n' + prompt)
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
