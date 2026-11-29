@@ -92,6 +92,32 @@ def test_cited_nested_section_uses_the_parser_heading_path():
     assert result['rejected'][0]['unsupportedLocators'] == ['§4.3.1']
 
 
+@pytest.mark.parametrize('revision,page,factor,reason', [
+    ('v2', 7, 22, None),
+    ('v3', 7, 22, 'uncited_source_locator'),
+    ('v2', 9, 22, 'uncited_source_locator'),
+    ('v2', 7, 25, 'numeric_mismatch'),
+])
+def test_owned_pdf_checks_edition_and_physical_page_separately_from_joined_training_factor(
+        revision, page, factor, reason):
+    from services.deep_research.publication_identity import from_verified_pages
+
+    digest = 'a' * 64
+    owner = digest + '.pdf'
+    publication = from_verified_pages({'contentHash': digest}, [{'page': 1, 'text': 'arXiv:2410.12345v2'}])
+    citations = []
+    for text, chunk_hash in [('The model trains22× faster than the baseline.', 'b' * 64),
+                             ('The comparison uses the test split.', 'c' * 64)]:
+        ev = make_evidence({**source(), 'workId': owner, 'versionId': digest, 'contentHash': chunk_hash},
+                           text, text, location={'page': 7, 'pageResolution': 'exact'}, obligation_ids=[])
+        citations.append({**ev, 'ownerMaterialId': owner, 'sourcePublicationIdentity': publication})
+    draft = claim(citations[0], f'训练比基线快{factor}倍（{revision}，第{page}页）。',
+                  evidenceRefs=[item['evidenceId'] for item in citations])
+    result = precheck_claims([draft], citations, quantity_spelling_version=23)
+    assert [error['reason'] for error in result['rejected']] == ([reason] if reason else [])
+    assert bool(result['candidates']) is (reason is None)
+
+
 @pytest.mark.parametrize('text,quote,enabled,passes', [
     ('每隔8张照片取1张作为测试集', 'Taking every 8th photo for test.', True, True),
     ('每隔8张照片取一张测试', 'Taking every 8th photo for test.', True, True),

@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 from services.deep_research.owned_revision_planning import MARKER, current_request
+from services.deep_research.measurement_numbers import unfold_training_factor
 from services.deep_research.publication_identity import owned_evidence_publication
 
 _ABSOLUTE_REQUEST = re.compile(
@@ -90,7 +91,7 @@ def prioritize(literal, candidates, bundles, record, question):
         publication = owned_evidence_publication(row)
         if not publication or publication['displayId'] != revision:
             continue
-        text = ' '.join(unicodedata.normalize('NFKC', row['quote']).split())
+        text = unfold_training_factor(' '.join(unicodedata.normalize('NFKC', row['quote']).split()))
         for role in sorted(roles):
             if not _PATTERNS[role].search(text) or (role in ('duration', 'factor') and not _TRAINING.search(text)):
                 continue

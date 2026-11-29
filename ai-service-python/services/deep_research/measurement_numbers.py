@@ -20,6 +20,15 @@ _VALID_NUMBER = re.compile(
     r'(?P<sign>[-+]?)(?P<integer>\d+|\d{1,3}(?:,\d{3})+)'
     r'(?:\.(?P<fraction>\d+))?(?:[eE](?P<exponent>[-+]?\d+))?\Z')
 _ENGLISH_FACTOR_SUFFIX = re.compile(r'(?<=\d)\s+times(?=\s+(?:smaller|larger|higher|lower|wider|narrower)\b)', re.I)
+_JOINED_TRAINING_FACTOR = re.compile(
+    r'\b(train(?:s|ed|ing)?)(?=[0-9]+(?:\.[0-9]+)?\s*[×x]\s+(?:faster|slower)\b)', re.I)
+
+
+def unfold_training_factor(text):
+    """Restore a missing PDF word boundary in an explicit training-speed comparison."""
+    return _JOINED_TRAINING_FACTOR.sub(r'\1 ', text)
+
+
 _ENGLISH_UPSAMPLE_SCHEDULE = re.compile(
     r'\b(upsampl(?:e|es|ed|ing)\s+)twice(?=\s+after\s+\d+\s+and\s+\d+\s+iterations?\b)', re.I)
 _DISTRIBUTED_UPSAMPLE_SCHEDULE = re.compile(
@@ -442,6 +451,7 @@ def measurement_numbers(text: str, *, word_counts=False, relative_references=Fal
     Opt-in count words recognize directly written zero-to-twelve quantities
     beside count nouns. They do not infer remaining counts or evaluate sums.
     """
+    text = unfold_training_factor(text)
     if conceptual_articles is True:
         text = without_conceptual_articles(text)
     if collection_articles is True:

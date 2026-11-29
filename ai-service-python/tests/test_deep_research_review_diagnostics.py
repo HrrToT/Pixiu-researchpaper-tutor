@@ -57,6 +57,39 @@ def test_repeating_questioned_number_is_not_a_new_source_correction():
     assert result['status']=='failed'
 
 
+@pytest.mark.parametrize('pair_is_owned,reason,accepted', [
+    (True, '引文缺少足以核对两次测量条件是否相同的对应数据。', True),
+    (False, '引文缺少足以核对两次测量条件是否相同的对应数据。', False),
+    (True, '作者进行了两次测量。', False),
+])
+def test_condition_comparison_reference_is_not_a_measurement_count(pair_is_owned, reason, accepted):
+    from services.deep_research.comparison_sufficiency import proposition
+    from services.deep_research.partitioned_scope_review import _compared_owned_revision_conditions
+    from services.deep_research.publication_identity import from_verified_pages
+
+    rows = []
+    for i, version in enumerate(('v1', 'v3')):
+        digest = str(i + 1) * 64
+        owner = digest + '.pdf'
+        publication = from_verified_pages({'contentHash': digest},
+            [{'page': 1, 'text': 'arXiv:2410.12345' + version}])
+        row = {'sourceWorkId': owner, 'sourceVersionId': digest, 'ownerMaterialId': owner,
+               'accessLevel': 'fulltext', 'evidenceId': 'owned' + version,
+               'verification': {'literal': 'passed'}, 'sourcePublicationIdentity': publication}
+        rows.append(row)
+    if not pair_is_owned:
+        rows[1]['ownerMaterialId'] = 'unverified'
+    claim = {**target(), 'text': '证据未确立 v1 和 v3 的条件一致。',
+             'evidenceRefs': [r['evidenceId'] for r in rows]}
+    boundary = proposition({'type': 'comparison_evidence', 'subjects': ['v1 的结果', 'v3 的结果'],
+                            'quantity': '共同测试条件'})
+    gate = _compared_owned_revision_conditions(boundary, claim, rows)
+    assert gate is pair_is_owned
+    result = bind({'status': 'passed', 'reason': reason, 'diagnosticFacts': []},
+                  claim, rows, comparison_revision_conditions=gate)
+    assert (not result['reviewDiagnosticAudit']['errors']) is accepted
+
+
 @pytest.mark.parametrize('extra', ['', '，共验证3个 token'])
 def test_diagnostic_distinguishes_a_bound_next_token_from_an_unbound_count(extra):
     original = 'The matching draft prefix is added along with the next verified token.'

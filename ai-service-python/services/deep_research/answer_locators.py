@@ -1,24 +1,41 @@
 """Source-locating section references are not requested numeric answer objects."""
 import re
 
+from services.deep_research.publication_identity import owned_evidence_publication
 
 _SECTION_NUMBER = r'[0-9]+(?:\.[0-9]+){0,3}'
 _CITED_SECTION = re.compile(r'(?:§\s*|\bsection\s+)(' + _SECTION_NUMBER + r')(?![\d]|\.\d)', re.I)
 _SECTION_HEADING = re.compile(r'^\s*(' + _SECTION_NUMBER + r')(?=\s+\S)')
 _CITED_PAGE = re.compile(r'第\s*([1-9][0-9]*)\s*页|\b(?:page|p\.)\s*([1-9][0-9]*)(?![\d]|[.,]\d)', re.I)
 _PINNED_ARXIV = re.compile(r'arxiv:[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*', re.I)
+_REVISION_LOCATOR = re.compile(
+    r'(?<![A-Za-z0-9_.-])(v[1-9][0-9]*)[ \t]*[,，、:：]?[ \t]*'
+    r'(?=第[ \t]*[1-9][0-9]*[ \t]*页|(?:page|p\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
 
 
 def split_cited_locators(text, support):
     """Validate explicit locators against the claim's cited revision and locations."""
-    identities = {(item.get('sourceVersionId'), item.get('contentHash')) for item in support}
-    if len(identities) != 1 or any(item.get('accessLevel') != 'fulltext' for item in support):
+    if not support or any(item.get('accessLevel') != 'fulltext' for item in support):
         return text, []
-    revision, digest = next(iter(identities))
-    if not digest or not _PINNED_ARXIV.fullmatch(revision or ''):
-        return text, []
-
     locations = [item.get('location') or {} for item in support]
+    publications = [owned_evidence_publication(item) for item in support]
+    short_revision = None
+    if all(publications):
+        # Verified passages may have different chunk hashes but share a PDF.
+        owners = {(p['displayId'], p['contentHash']) for p in publications}
+        if len(owners) != 1:
+            return text, []
+        locations = [location for location in locations if location.get('pageResolution') == 'exact']
+        if not locations:
+            return text, []
+        short_revision = publications[0]['revision']
+    else:
+        identities = {(item.get('sourceVersionId'), item.get('contentHash')) for item in support}
+        if len(identities) != 1:
+            return text, []
+        revision, digest = next(iter(identities))
+        if not digest or not _PINNED_ARXIV.fullmatch(revision or ''):
+            return text, []
     pages = {str(location['page']) for location in locations
              if type(location.get('page')) is int and location['page'] > 0}
     sections = {match[1] for location in locations
@@ -28,10 +45,12 @@ def split_cited_locators(text, support):
 
     def remove_locator(match, known):
         value = next(value for value in match.groups() if value is not None)
-        if value not in known:
-            unsupported.append(match[0])
+        if value.casefold() not in known:
+            unsupported.append(match[0].strip())
         return ' '
 
+    if short_revision:
+        text = _REVISION_LOCATOR.sub(lambda match: remove_locator(match, {short_revision}), text)
     text = _CITED_SECTION.sub(lambda match: remove_locator(match, sections), text)
     text = _CITED_PAGE.sub(lambda match: remove_locator(match, pages), text)
     return text, unsupported
@@ -57,6 +76,7 @@ def changes_pinned_locators(original, edited, evidence):
 
     def coordinates(value):
         return ({match.group().lower() for match in _PINNED_ARXIV.finditer(value)},
+                {match[1].lower() for match in _REVISION_LOCATOR.finditer(value)},
                 {match[1] for match in _CITED_SECTION.finditer(value)},
                 {match[1] or match[2] for match in _CITED_PAGE.finditer(value)})
 

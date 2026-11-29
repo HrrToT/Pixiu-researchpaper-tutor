@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import re
 
 from services.deep_research.contracts import DeepResearchError
 from services.deep_research.scope_expression_review import validate
@@ -30,6 +31,25 @@ def short_circuit_enabled(record):
 def focused_boundary_policy(record):
     version = record.get('scopeExpressionReviewContractVersion')
     return version if type(version) is int and version in (5, 6) else False
+
+
+def _compared_owned_revision_conditions(boundary, claim, evidence):
+    """Locate the two cited revisions without treating them as an experiment count."""
+    from services.deep_research.comparison_sufficiency import is_compiled_proposition
+    from services.deep_research.publication_identity import owned_evidence_publication
+
+    if not is_compiled_proposition(boundary):
+        return False
+    refs = set(claim.get('evidenceRefs', ()))
+    cited = [row for row in evidence if row.get('evidenceId') in refs]
+    if not refs or {row['evidenceId'] for row in cited} != refs:
+        return False
+    identities = [owned_evidence_publication(row) for row in cited]
+    if not all(identities) or len({identity['workId'] for identity in identities}) != 1:
+        return False
+    versions = {identity['revision'] for identity in identities}
+    mentioned = set(re.findall(r'(?<![A-Za-z])v[1-9]\d*(?![A-Za-z0-9_]|\.\d)', boundary, re.I))
+    return len(versions) == 2 and versions == {version.casefold() for version in mentioned}
 
 
 def observation_claims(claim, expression, *, assertions=False, literal=False):
@@ -285,6 +305,8 @@ Targets:
             'reason':row['reason'],'diagnosticFacts':row.get('diagnosticFacts')},claim,
             review_evidence,reverse,cited_paper_pair=cited_paper_pair,
             comparison_subject_pair=cited_paper_pair and is_compiled_proposition(boundary),
+            comparison_revision_conditions=(row['relation'] == 'not_entailed'
+                and _compared_owned_revision_conditions(boundary, claim, evidence)),
             **({'stepwise_quantities':True} if stepwise_policy is True else {}),
             **parameter_options(parameter_policy)) for row, boundary in zip(rows, expression['notEstablished'])]
         invalid=next((v for v in diagnostic_checks if v['reviewDiagnosticAudit']['errors']),None)
