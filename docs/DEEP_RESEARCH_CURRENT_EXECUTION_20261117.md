@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 独立留出题**。冻结 BERT v2 与 RoBERTa v1 的 QNLI 测试比较。题面要求分别核对表格数值、预测形式及单模型和集成设置，再判断预训练归因。隔离应用已从两份固定 PDF 找到对应表格与设置，预检无模型调用。 [冻结题](DEEP_RESEARCH_BERT_ROBERTA_QNLI_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h2-bert-roberta-qnli-preflight-20261130.json)
+
 - **H5 审核绑定全量回归**。修复因素操作和指标状态的审核绑定后，515 个模块共 11,000 项离线检查通过，保留全部 10,999 项基线。 [全量回归](deep-research-evidence/research-h5-design-bindings-full-loopback-20261130.json)
 
 - **H5 固定轮数预算**。原 Cutout/mixup 草稿把 50,000 个样本按每批 128 且保留尾批算为 392 批，实际为 390 个满批加 1 个 80 样本尾批。每批一次更新、50 轮时是每组每种子 19,550 步，草稿写成 19,600 步。新版校验声明的整轮训练参数和预算，复审会独立复算。将原参数转录为结构化夹具后，错误预算被拒绝，正确预算通过，三批审核的目标和证据均保留。没有追加模型调用，也没有继续审核原草稿。 [预算回放](deep-research-evidence/h5-cutout-mixup-epoch-budget-replay-20261130.json)
