@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T09:39:26.418082+00:00",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "robogsim_v2": {
+      "path": "D:/3DGS/paper/RoboGSim_2411.11839v2.pdf",
+      "title": "RoboGSim: A Real2Sim2Real Robotic Gaussian Splatting Simulator",
+      "arxiv": "2411.11839v2",
+      "sha256": "7293d076a8949ba52ea0446d1911757819a6738850c020049c33020699ef3d0f",
+      "bytes": 28622001,
+      "pageCount": 12
+    }
+  },
+  "cases": [
+    {
+      "id": "H1-ROBOGSIM",
+      "split": "holdout",
+      "materials": [
+        "robogsim_v2"
+      ],
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "question": "只依据 RoboGSim v2，给初学者解释两件事：怎样根据一张真实图像把相机定位到现有高斯地图里？编辑单个仿真物体时，为什么先减去物体中心、做变换后还要加回来？正文不超过 300 字，引用原文，不用外部资料。",
+      "required": [
+        "固定预训练高斯地图，只优化当前相机外参即位姿。",
+        "比较当前位姿渲染得到的图像与真实观测图像，最小化二者的光度差来更新位姿。",
+        "先把每个高斯中心改成相对于物体中心的坐标，再应用线性变换、加回物体中心并施加平移，以物体中心为变换支点。"
+      ],
+      "forbidden": [
+        "声称定位时更新高斯地图。",
+        "把光度差描述为配对深度或碰撞损失。",
+        "把绕物体中心变换说成绕世界原点变换。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "解释既有算法。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "page": 5,
+        "section": "Camera Localization, Eq. (8)",
+        "checks": "固定地图、相机外参、匹配渲染与观察图像。"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Object Editing, Eq. (15)",
+        "checks": "物体中心、相对坐标、变换和整体平移。"
+      }
+    ],
+    "goldInputBoundary": "Only the fixed question, document and standard budget are passed to the application."
+  },
+  "caseDefinitionHashes": {
+    "H1-ROBOGSIM": "fad516d265929d8c5c87f480cab5c88100ce1b01772940bf63152a079aba6847"
+  }
+}
