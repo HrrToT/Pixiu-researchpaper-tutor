@@ -579,10 +579,14 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
         context = {key:value for key,value in data.items() if not fact_only or key != 'requirements'}
         guidance = instructions if policy is None else policy
         boundary_version = record.get(protocol.EXECUTION_BOUNDARIES_MARKER)
-        if ('scientificReview' in feedback and boundary_version in (4, 5) and protocol.render_details_requested(record)):
+        if ('scientificReview' in feedback and boundary_version in (4, 5, 6) and protocol.render_details_requested(record)):
             guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + guidance
-            if boundary_version == 5:
+            if boundary_version in (5, 6):
                 guidance = protocol.POSE_CONFIGURATION_GUIDANCE + '\n' + guidance
+            if boundary_version == 6:
+                guidance = guidance.replace(protocol.RENDER_EXECUTION_GUIDANCE,
+                    'Fix custom culling, pixel centers, support, and blending. The alpha fixture tests blending only, '
+                    'independent of the scene background.')
         placement = record.get(PREREQUISITE_PLACEMENT_MARKER)
         if not scoped_fact_edit and not recipe_slots and placement in (4, 5):
             guidance = guidance.replace('Keep open prerequisites explicit. Re-review required.', 'Re-review required.')
@@ -627,8 +631,11 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             render_guidance = protocol.RENDER_GUIDANCE
             if protocol.alpha_fixture_requested(record):
                 supply['requireRecipeAlphaFixture'] = True
+                fixture_rule = (protocol.STANDALONE_ALPHA_FIXTURE_GUIDANCE
+                                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) == 6
+                                else protocol.ALPHA_FIXTURE_GUIDANCE)
                 render_guidance = render_guidance.replace('render_test_vector: numeric inputs and expected outputs.',
-                                                          protocol.ALPHA_FIXTURE_GUIDANCE)
+                                                          fixture_rule)
                 recipe_guidance = recipe_guidance.replace('Retain existing parameters verbatim.',
                                                           'Retain unrelated parameters verbatim.')
             if protocol.sparse_recipe_requested(record):
@@ -636,12 +643,12 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                 recipe_guidance = recipe_guidance.replace('Retain unrelated parameters verbatim. ', '').replace(
                     'Replace one parameterPath with its full parameter array.',
                     'At one parameterPath, send only changed named recipe parameters; the server keeps the rest.')
-                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (3, 4, 5):
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (3, 4, 5, 6):
                     supply['preserveValidatedAlphaFixture'] = True
                     recipe_guidance = ('Omit an unchanged render_test_vector. A changed vector must contain only '
                                        'the four numbers or their four labels and values, with no prose.\n'
                                        + recipe_guidance)
-                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5):
+                if record.get(protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5, 6):
                     recipe_guidance = protocol.RENDER_EXECUTION_GUIDANCE + '\n' + recipe_guidance
             recipe_guidance = ('For an explicit recipe, fill the named choice parameters: ' + render_guidance
                                + '\n' + recipe_guidance)

@@ -981,6 +981,25 @@ def test_fit_capture_binding_expands_only_declared_records_and_needs_measurement
                                 fit_capture_array=True)[0]
 
 
+def test_operation_parameter_list_resolves_to_exact_named_setting_values():
+    from services.deep_research.shared_experiment_review import _resolved_plan_bindings
+
+    path = '/steps/0/operation/parameters'
+    parameters = [{'name': 'near_plane', 'type': 'number', 'value': 0.01},
+                  {'name': 'background', 'type': 'choice', 'value': 'black'}]
+    proposal = {'steps': [{'operation': {'parameters': parameters}}]}
+    with pytest.raises(ValueError, match='scalar'):
+        _resolved_plan_bindings([path], proposal, False)
+    assert _resolved_plan_bindings([path], proposal, False, operation_parameters=True) == [
+        {'path': f'{path}/0/value', 'text': '0.01'},
+        {'path': f'{path}/1/value', 'text': 'black'},
+    ]
+    for invalid in ([], [parameters[0], parameters[0]], [{**parameters[0], 'value': True}]):
+        proposal['steps'][0]['operation']['parameters'] = invalid
+        with pytest.raises(ValueError, match='declared operation settings'):
+            _resolved_plan_bindings([path], proposal, False, operation_parameters=True)
+
+
 def test_state_source_binding_accepts_exact_provenance_without_counting_as_design():
     from services.deep_research.shared_experiment_review import _binding_findings, _resolved_plan_bindings
 

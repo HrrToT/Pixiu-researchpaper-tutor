@@ -1,0 +1,77 @@
+{
+  "case": "D3",
+  "sourceCommit": "c114f03f27c42f65ee2ed5fca67f3bace3f0200c",
+  "runId": "dr_run_2b00bcb5a84254d28e17ea66968d9837",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "budget": {
+    "generatedRequests": 10,
+    "inputCountRequests": 0,
+    "tokens": 66473,
+    "wallClockSeconds": 169.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0
+  },
+  "initialReview": {
+    "status": "stopped_design_failure",
+    "issues": [
+      {
+        "reason": "\u56fa\u5b9a\u5b9e\u73b0\u4e0eSfM\u70b9\u989c\u8272\u83b7\u53d6\u7684\u89c4\u5219\u4ecd\u4e0d\u5b8c\u6574\uff0c\u963b\u788d\u6309\u63d0\u6848\u72ec\u7acb\u5b9e\u73b0\u548c\u590d\u73b0\uff1b\u914d\u7f6e\u9a8c\u6536\u8981\u6c42\u672c\u8eab\u4e0d\u80fd\u8865\u5168\u8fd9\u4e9b\u89c4\u5b9a\u3002",
+        "planBindings": [
+          "/steps/@s1/operation/parameters/1/value",
+          "/steps/@s1/operation/parameters/3/value",
+          "/steps/@s2/operation/action",
+          "/data/inputs/@c/preparation"
+        ]
+      }
+    ]
+  },
+  "revisionReview": {
+    "status": "invalid_response",
+    "invalidBatchIndex": 1,
+    "batchRejection": "Binding names a whole operation parameter list rather than an exact scalar.",
+    "actualModelIssues": [
+      {
+        "reason": "\u6e32\u67d3\u80cc\u666f\u89c4\u5219\u4e0e\u9a8c\u6536\u5411\u91cf\u7684\u80cc\u666f\u503c\u4e0d\u4e00\u81f4\uff0c\u5de5\u5177\u7684\u53ef\u6267\u884c\u9a8c\u6536\u6761\u4ef6\u5c1a\u4e0d\u660e\u786e\uff1b\u89e3\u51b3\u524d\u4e0d\u80fd\u786e\u8ba4\u51c6\u5907\u6b65\u9aa4\u53ef\u901a\u8fc7\u3002",
+        "planBindings": [
+          "/steps/@s1/operation/parameters",
+          "/data/inputs/@c/preparation"
+        ]
+      }
+    ],
+    "allRequiredBatchesReceived": false
+  },
+  "offlineReplay": {
+    "archivedResponseNowPassesBindingValidation": true,
+    "unresolvedScienceRetained": "section_2",
+    "coherent": false,
+    "generationInputBytesAfter": [
+      31814,
+      31787,
+      31627,
+      32000
+    ],
+    "revisionInputBytesAfter": [
+      31683,
+      31833
+    ],
+    "providerCalls": 0,
+    "scientificApproval": false,
+    "focusedTestsPassed": 181
+  },
+  "wholeAnswerAuditDispatched": false,
+  "completePublication": false,
+  "artifacts": {
+    "tmp/openai-original-d3-sfm-config-20261129/intent.json": "ae12f54f5826646d151e0a193004b3bc43f32d70329dca0382cea2d27e444e69",
+    "tmp/openai-original-d3-sfm-config-20261129/run.json": "59d0f5511e897e82c6a475bdf2a207bd4dcfd5547113417d09bea1362be5ddfd",
+    "tmp/openai-original-d3-sfm-config-20261129/result.json": "fa2e77ea9e8fb7e9d8b6afb3475d9ba2670a8b978ea340110adc1ffcc879c040",
+    "tmp/openai-original-d3-sfm-config-20261129/calls.json": "5a06d5b321ea46d721142a9184d5a54fbaa4ce2a897669aa155fdc1e645ecef5",
+    "tmp/openai-original-d3-sfm-config-20261129/provider.jsonl": "4c226f60b1859e472015c233ca1c7ab01e06ba584c145901a65abfabeb51c7b0",
+    "tmp/d3-alpha-scope-focus-junit-20261129.xml": "6f8c470f5faa190835a802cf51aa194502dd0c9b43b3df36168172587785bdf3"
+  }
+}

@@ -500,12 +500,15 @@ def instructions(record, *, required_domains=()):
             if gaussian_recipe and fit_protocol.render_details_requested(record):
                 guidance = fit_protocol.GAUSSIAN_RENDER_RECIPE_GUIDANCE
                 if fit_protocol.alpha_fixture_requested(record):
+                    fixture_rule = (fit_protocol.STANDALONE_ALPHA_FIXTURE_GUIDANCE
+                                    if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) == 6
+                                    else fit_protocol.ALPHA_FIXTURE_GUIDANCE)
                     guidance = guidance.replace('render_test_vector: numeric inputs and expected outputs.',
-                                                fit_protocol.ALPHA_FIXTURE_GUIDANCE)
+                                                fixture_rule)
                 if fit_protocol.sparse_recipe_requested(record):
                     prompt = prompt.replace('No proposed groups in sourceFacts.',
                                             'No proposed groups or P/E aliases in sourceFacts.text.')
-                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5):
+                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) in (4, 5, 6):
                     guidance = guidance.rstrip() + ' ' + fit_protocol.RENDER_EXECUTION_GUIDANCE + '\n'
                     prompt = prompt.replace(
                         'Put missing assets in inputsToPrepare, and their acquisition, acceptance checks and stop '
@@ -515,7 +518,7 @@ def instructions(record, *, required_domains=()):
                         'Declare missing assets in inputsToPrepare. Acquire them in shared prep; stop on failed '
                         'acceptance checks. Use unresolved only for open design decisions. Do not claim asset readiness.',
                     )
-                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) == 5:
+                if record.get(fit_protocol.EXECUTION_BOUNDARIES_MARKER) in (5, 6):
                     guidance += fit_protocol.POSE_CONFIGURATION_GUIDANCE + '\n'
                     prompt = prompt.replace(
                         'Separate supported scene identity from the image manifest checked at preparation. '

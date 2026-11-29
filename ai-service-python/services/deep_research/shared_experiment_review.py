@@ -10,7 +10,7 @@ from services.deep_research.contracts import BudgetExhaustedError, DeepResearchE
 from services.deep_research.shared_experiment_generation import enabled, build as build_generation, prepare as prepare_generation, _parse
 from services.deep_research.shared_experiment_plan import EXPLICIT_SEMANTICS_MARKER, GROUPS, validate_bound, _object, _array
 from services.deep_research.shared_experiment_protocol_checks import (
-    execution_boundaries_enabled, state_source_binding_enabled,
+    EXECUTION_BOUNDARIES_MARKER, execution_boundaries_enabled, state_source_binding_enabled,
 )
 
 NODE = 'review_experiment_shared'
@@ -515,6 +515,7 @@ def reviewed_prefix_findings(record, input_data, aliases, saved, *, include_sour
                 seed_array=record.get(SEED_BINDINGS_MARKER) == 1,
                 fit_capture_array=record.get(FIT_CAPTURE_BINDINGS_MARKER) == 1,
                 state_source=state_source_binding_enabled(record),
+                operation_parameters=record.get(EXECUTION_BOUNDARIES_MARKER) == 6,
             )
             if problems or (_fact_context_enabled(record)
                             and _fact_prechecks(record, aliases, input_data, passed_bindings=passed)):
@@ -1013,7 +1014,8 @@ def _state_array_path(path, pairing_arrays=False):
 
 
 def _resolved_plan_bindings(paths, proposal, contrast_arrays, state_arrays=False, group_levels=False,
-                            seed_array=False, fit_capture_array=False, pairing_arrays=False, state_source=False):
+                            seed_array=False, fit_capture_array=False, pairing_arrays=False, state_source=False,
+                            operation_parameters=False):
     import re
 
     bindings = []
@@ -1060,6 +1062,18 @@ def _resolved_plan_bindings(paths, proposal, contrast_arrays, state_arrays=False
                 raise ValueError('Review memory pointer must name declared fit captures')
             bindings.extend(_resolved_plan_binding(f'{path}/{index}/{field}', proposal)
                             for index in range(len(captures)) for field in fields)
+        elif operation_parameters and re.fullmatch(r'/steps/(?:0|[1-9][0-9]*)/operation/parameters', path):
+            parameters = _pointer(proposal, path)
+            if (not isinstance(parameters, list) or not 1 <= len(parameters) <= 24
+                    or any(not isinstance(item, dict) or set(item) != {'name', 'type', 'value'}
+                           or not isinstance(item['name'], str) or not item['name'].strip()
+                           or item['type'] not in ('number', 'choice')
+                           or type(item['value']) not in ((int, float) if item['type'] == 'number' else (str,))
+                           for item in parameters)
+                    or len({item['name'] for item in parameters}) != len(parameters)):
+                raise ValueError('Review parameter pointer must name declared operation settings')
+            bindings.extend(_resolved_plan_binding(f'{path}/{index}/value', proposal)
+                            for index in range(len(parameters)))
         elif state_source and re.fullmatch(r'/states/(?:0|[1-9][0-9]*)/source', path):
             source = _pointer(proposal, path)
             if (not isinstance(source, dict) or set(source) != {'kind', 'id'}
@@ -1079,7 +1093,7 @@ def _resolved_plan_bindings(paths, proposal, contrast_arrays, state_arrays=False
 
 def _binding_findings(value, proposal, expected, rows, evidence_by_check, *, references,
                       contrast_arrays=False, state_arrays=False, group_levels=False, seed_array=False,
-                      fit_capture_array=False, pairing_arrays=False, state_source=False):
+                      fit_capture_array=False, pairing_arrays=False, state_source=False, operation_parameters=False):
     problems = []
     checks = value['checks']
     passed = {}
@@ -1094,7 +1108,8 @@ def _binding_findings(value, proposal, expected, rows, evidence_by_check, *, ref
         bindings = check['planBindings']
         if references:
             bindings = _resolved_plan_bindings(bindings, proposal, contrast_arrays, state_arrays, group_levels,
-                                              seed_array, fit_capture_array, pairing_arrays, state_source)
+                                              seed_array, fit_capture_array, pairing_arrays, state_source,
+                                              operation_parameters)
         for binding in bindings:
             if not literal(binding): problems.append('invalid_plan_binding')
         if check['status'] == 'passed':
@@ -1124,7 +1139,8 @@ def _binding_findings(value, proposal, expected, rows, evidence_by_check, *, ref
                 passed[fact_id].append({**binding, 'text': excerpt})
     for issue in value['issues']:
         bindings = (_resolved_plan_bindings(issue['planBindings'], proposal, contrast_arrays, state_arrays,
-                                            group_levels, seed_array, fit_capture_array, pairing_arrays, state_source)
+                                            group_levels, seed_array, fit_capture_array, pairing_arrays, state_source,
+                                            operation_parameters)
                     if references else issue['planBindings'])
         if any(not literal(b) for b in bindings): problems.append('invalid_issue_binding')
     return problems, passed
@@ -1176,7 +1192,8 @@ def assess(record, input_data, aliases, response):
                                              group_levels=_group_bindings(record),
                                              seed_array=record.get(SEED_BINDINGS_MARKER) == 1,
                                              fit_capture_array=record.get(FIT_CAPTURE_BINDINGS_MARKER) == 1,
-                                             state_source=state_source_binding_enabled(record))
+                                             state_source=state_source_binding_enabled(record),
+                                             operation_parameters=record.get(EXECUTION_BOUNDARIES_MARKER) == 6)
         if not problems and _fact_context_enabled(record):
             if _fact_prechecks(record, aliases, input_data, passed_bindings=passed):
                 problems.append('missing_numeric_source_binding')
@@ -1292,7 +1309,8 @@ def prepare(record, input_data, aliases, *, invoke, checkpoint, required_domains
                                                          group_levels=_group_bindings(record),
                                                          seed_array=record.get(SEED_BINDINGS_MARKER) == 1,
                                                          fit_capture_array=record.get(FIT_CAPTURE_BINDINGS_MARKER) == 1,
-                                                         state_source=state_source_binding_enabled(record))
+                                                         state_source=state_source_binding_enabled(record),
+                                                         operation_parameters=record.get(EXECUTION_BOUNDARIES_MARKER) == 6)
                     if (not problems and _fact_context_enabled(record)
                             and _fact_prechecks(record, aliases, input_data, passed_bindings=passed)):
                         problems.append('missing_numeric_source_binding')

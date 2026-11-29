@@ -25,6 +25,10 @@ ALPHA_FIXTURE_GUIDANCE = (
     'render_test_vector: alpha,fg,bg,out (0..1, up to 8 decimals). Check out=a*fg+(1-a)*bg within 1e-8; '
     '0<a<1, fg differs from bg.'
 )
+STANDALONE_ALPHA_FIXTURE_GUIDANCE = (
+    'render_test_vector: alpha,fg,bg,out (0..1, ≤8 decimals). Test blending apart from scene background; '
+    'out=a*fg+(1-a)*bg within 1e-8, 0<a<1, fg≠bg.'
+)
 _UNIT_DECIMAL = re.compile(r'[01](?:\.\d{1,8})?', re.ASCII)
 GAUSSIAN_RECIPE_GUIDANCE = (
     'Fits read a fixed persisted shared prep state. Choice params: fit_recipe_state (ID), model_initialization, '
@@ -84,11 +88,11 @@ def sparse_recipe_requested(record):
 
 
 def execution_boundaries_enabled(record):
-    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2, 3, 4, 5)
+    return type(record.get(EXECUTION_BOUNDARIES_MARKER)) is int and record[EXECUTION_BOUNDARIES_MARKER] in (1, 2, 3, 4, 5, 6)
 
 
 def state_source_binding_enabled(record):
-    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] in (2, 3, 4, 5)
+    return execution_boundaries_enabled(record) and record[EXECUTION_BOUNDARIES_MARKER] in (2, 3, 4, 5, 6)
 
 
 def fit_recipe_requested(record):
