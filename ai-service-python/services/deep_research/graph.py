@@ -3389,6 +3389,7 @@ def make_publish_node(
                     **({'verificationNotice': folded} if 'presentationVersion' in display_fields else {})}
 
         length_release = None
+        display_compaction = None
         display_payload = display(accepted_claims)
         limit = display_fields.get('characterLimit')
         layout = display_fields.get('comparisonCells')
@@ -3396,6 +3397,18 @@ def make_publish_node(
             from services.deep_research.comparison_presentation import select_bounded_factual_cells
             from services.deep_research.reporting import visible_answer_character_count
             actual = visible_answer_character_count(display_payload)
+            if (actual > limit and record.get('comparisonPublicationDedupContractVersion') == 1
+                    and layout.get('condensedMeasurementsVersion') == 2):
+                # Re-render the audited claims; no text, reference or binding
+                # changes. Full measurement rows remain with the citations.
+                compact_layout = {**layout, 'condensedMeasurementsVersion': 3}
+                compact_payload = {**display_payload, 'comparisonCells': compact_layout}
+                compact_chars = visible_answer_character_count(compact_payload)
+                if compact_chars <= limit:
+                    display_payload = compact_payload
+                    display_fields['comparisonCells'] = layout = compact_layout
+                    display_compaction = {'beforeCharacters': actual, 'afterCharacters': compact_chars, 'limit': limit}
+                    actual = compact_chars
             if actual > limit:
                 kept = select_bounded_factual_cells(layout, accepted_claims, limit,
                                                     lambda rows: visible_answer_character_count(display(rows)))
@@ -3482,6 +3495,7 @@ def make_publish_node(
                     "reportText": _render_report_markdown(publication_payload),
                     "plan": final_plan,
                     **({'publicationCharacterLimit': length_release} if length_release else {}),
+                    **({'publicationDisplayCompaction': display_compaction} if display_compaction else {}),
                 },
             },
             expected_revision=None,

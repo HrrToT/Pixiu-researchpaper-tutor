@@ -191,6 +191,35 @@ def test_short_comparison_preserves_coordinates_and_folds_only_repeated_values(t
     assert ('原表测量：Benchmark / Ours-30K：FPS 134' in summary) is not expected
 
 
+@pytest.mark.parametrize('baseline, after, prose, expected', [
+    ('3D-GS [16]', '45MB', 'Benchmark 相比3D-GS行，Ours的存储从734降至45MB。', ''),
+    ('3D-GS [16]', '45KB', 'Benchmark 相比3D-GS行，Ours的存储从734降至45KB。', None),
+    ('3D-GS [16]', '45MB', 'Benchmark 的存储从734降至45MB。', None),
+    ('3D-GS [16]', '45MB', 'Benchmark 相比3D-GS*行，Ours的存储从734降至45MB。', None),
+    ('3D-GS [16]', '45MB', 'Benchmark 相比3D-GS行，Ours的存储从7340降至45MB。', None),
+])
+def test_comparison_can_fold_shared_storage_units_for_exact_table_pair(baseline, after, prose, expected):
+    from services.deep_research.comparison_measurement_display import refresh, shorten_repeated_measurements
+
+    evidence = [{'evidenceId': 'E1', 'sourceWorkId': 'P1', 'sourceVersionId': 'v1',
+                 'quote': f'Table row 2: {baseline} | 734MB\nTable row 3: Ours | {after}',
+                 'tableData': {'groups': [['Benchmark', ['Size↓']]],
+                               'rows': [[2, baseline, ['734MB']], [3, 'Ours', [after]]]}}]
+    claim = refresh({
+        'claimId': 'm', 'kind': 'reported', 'text': prose, 'evidenceRefs': ['E1'], 'conditions': {},
+        'tableBindings': [
+            {'evidenceId': 'E1', 'groupIndex': 0, 'rowNumber': row, 'metric': 'Size↓', 'value': value}
+            for row, value in [(2, '734MB'), (3, after)]
+        ],
+    }, evidence)
+    assert '734MB' in claim['conditions']['原表测量']
+    before = deepcopy(claim)
+    assert shorten_repeated_measurements(claim, evidence, omit_repeated_coordinates=True) is None
+    assert shorten_repeated_measurements(claim, evidence, omit_repeated_coordinates=True,
+                                        shared_units=True) == expected
+    assert claim == before
+
+
 def test_joint_example_rejects_a_mixed_table_pair_and_advice_rejects_reported_kind():
     from services.deep_research.comparison_wire import resolve_point
 

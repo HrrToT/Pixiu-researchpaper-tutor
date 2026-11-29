@@ -131,7 +131,7 @@ def render_report(payload, *, _counting=False):
     ref_numbers = {ref: index + 1 for index, ref in enumerate(refs)}
     sources = {e["evidenceId"]: e for e in payload.get("evidence", []) if e.get("evidenceId")}
     access_summary = source_access_summary(list(claims.values()), list(sources.values()), task_sources=type(payload.get('presentationVersion')) is int and payload['presentationVersion']==4)
-    lines, rendered = ([access_summary, ''] if access_summary else []), set()
+    lines, rendered = [], set()
     sections = payload.get("sections") or build_sections(list(claims.values()), payload.get("outputKind", "direction_survey"))
     compact = (type(payload.get('presentationVersion')) is int and payload['presentationVersion'] in (2,3,4))
     limited = compact and type(payload.get('characterLimit')) is int and payload['characterLimit'] > 0
@@ -139,6 +139,11 @@ def render_report(payload, *, _counting=False):
     if compact:
         labels['inference'] = '推断：'
     comparison = payload.get('comparisonCells')
+    measurement_display = comparison.get('condensedMeasurementsVersion') if isinstance(comparison, dict) else None
+    folded_access = (limited and measurement_display == 3
+                     and access_summary == '本回答引用：全文片段。' and bool(refs))
+    if access_summary and not folded_access:
+        lines.extend([access_summary, ''])
     short_attribution = {}
     condensed_measurements = {}
     if isinstance(comparison, dict) and type(comparison.get('version')) is int and comparison['version'] in (1,2,3):
@@ -147,11 +152,12 @@ def render_report(payload, *, _counting=False):
         if comparison.get('shortProseVersion') in (1, 2):
             from services.deep_research.comparison_presentation import prose_attribution
             short_attribution = prose_attribution(comparison, list(claims.values()), sources, counting=_counting)
-            if limited and comparison.get('condensedMeasurementsVersion') in (1, 2):
+            if limited and measurement_display in (1, 2, 3):
                 from services.deep_research.comparison_measurement_display import shorten_repeated_measurements
                 condensed_measurements = {key: context for key, claim in claims.items()
                                           if (context := shorten_repeated_measurements(claim, list(sources.values()),
-                                              omit_repeated_coordinates=comparison['condensedMeasurementsVersion'] == 2)) is not None}
+                                              omit_repeated_coordinates=measurement_display in (2, 3),
+                                              shared_units=measurement_display == 3)) is not None}
     # This server-compiled answer is already a complete, audited document.
     # Retain its headings/tables and evidence links without a list-item wrapper.
     # Other reports and malformed/missing citation maps keep the legacy path.
@@ -248,6 +254,8 @@ def render_report(payload, *, _counting=False):
         lines.extend([payload["limitations"], ""])
     if refs and not _counting:
         lines.extend(["<details>", "<summary>原文依据</summary>", ""])
+        if folded_access:
+            lines.extend([access_summary, ''])
         for ref in refs:
             evidence = sources.get(ref, {})
             title = evidence.get("sourceTitle") or evidence.get("sourceWorkId") or "论文来源"
@@ -319,14 +327,16 @@ def conversation_summary(claims, outcome, *, max_chars=500, evidence=None, outpu
     parts = [access] if access else []
     length = len(boundary) + len(access) + (2 if access else 0)
     comparison_conditions = {}
-    if isinstance(comparison_layout, dict) and comparison_layout.get('condensedMeasurementsVersion') == 2:
+    measurement_display = (comparison_layout.get('condensedMeasurementsVersion')
+                           if isinstance(comparison_layout, dict) else None)
+    if measurement_display in (2, 3):
         from services.deep_research.comparison_presentation import sections
         from services.deep_research.comparison_measurement_display import shorten_repeated_measurements
         by_id = {claim['claimId']: claim for claim in claims}
         claims = [by_id[key] for section in sections(comparison_layout, claims) for key in section['claimIds']]
         comparison_conditions = {claim['claimId']: context for claim in claims
             if (context := shorten_repeated_measurements(
-                claim, evidence or [], omit_repeated_coordinates=True)) is not None}
+                claim, evidence or [], omit_repeated_coordinates=True, shared_units=measurement_display == 3)) is not None}
     for claim in claims:
         text = str(claim.get("text", "")).strip()
         if not text:

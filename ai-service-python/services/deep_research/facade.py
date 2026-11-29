@@ -376,7 +376,7 @@ class ResearchFacade:
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonFigureCountSynthesisVersion': 2, 'comparisonGroupedProseVersion': 1,
-                'comparisonLengthFinalizationVersion': 2}
+                'comparisonLengthFinalizationVersion': 2, 'comparisonPublicationDedupContractVersion': 1}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonSupervisionPremisesVersion': 1}

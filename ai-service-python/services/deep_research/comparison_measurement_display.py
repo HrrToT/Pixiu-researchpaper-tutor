@@ -157,7 +157,7 @@ def fixed_conditions(claims, evidence):
     return result
 
 
-def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=False):
+def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=False, shared_units=False):
     """Keep table coordinates in the answer when its measurements are already visible."""
     from services.deep_research.table_bindings import bound_table_context, dataset_label
 
@@ -183,8 +183,13 @@ def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=
     if len(cells) != len(bindings) or len({c['group'] for c in cells}) != 1:
         return None
     text = claim['text']
+    def named(value, *, exclude_markers=False):
+        suffix = r'(?![A-Za-z0-9_-]|\s*[*∗†‡])' if exclude_markers else r'(?![A-Za-z0-9_-])'
+        return re.search(r'(?<![A-Za-z0-9_-])' + re.escape(value) + suffix, text, re.I)
+
     by_method = {}
     values = Counter()
+    measured = {}
     for cell in cells:
         by_method.setdefault(cell['method'], []).append(cell['metric'])
         match = re.fullmatch(r'(\d+(?:\.\d+)?)\s*([A-Za-z]*)', cell['value'])
@@ -195,15 +200,41 @@ def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=
                 and not (metric.upper() == 'FPS' and re.search(r'帧\s*/\s*秒|帧每秒', text))):
             return None
         values[match.groups()] += 1
+        measured.setdefault(cell['metric'], []).append(match.groups())
     metric_orders = {tuple(order) for order in by_method.values()}
     if len(metric_orders) != 1:
         return None
+    printed_methods = list(by_method)
+    method_labels = [re.sub(r'\s*\[\d+\]$', '', method) for method in printed_methods]
+    repeated_shared = set()
+    measured_in_prose = set()
+    if (shared_units and len(method_labels) == 2 and len(set(method_labels)) == 2
+            and all(named(label, exclude_markers=True) for label in method_labels)):
+        for metric, pair in measured.items():
+            if len(pair) != 2:
+                continue
+            (before, unit), (after, second_unit) = pair
+            if not unit or unit.casefold() != second_unit.casefold() or before == after:
+                continue
+            first, second = map(re.escape, (before, after))
+            suffix = re.escape(unit)
+            explicit = (r'(?:从|由)\s*' + first
+                        + r'\s*(?:降至|降低至|升至|提升至|增至|减至|提高到|降到|升到|到|至)\s*'
+                        + second + r'\s*' + suffix + r'(?![A-Za-z0-9%％])')
+            match = re.search(explicit, text, re.I)
+            if not match:
+                continue
+            repeated_shared.add((before, unit))
+            if (metric.rstrip('↑↓').strip().casefold() == 'size'
+                    and unit.casefold() in {'kb', 'mb', 'gb', 'tb'}
+                    and re.search(r'(?:存储|模型大小|文件大小)\s*$', text[max(0, match.start() - 12):match.start()])):
+                measured_in_prose.add(metric)
     # Match each full value, including its printed unit. A value embedded in
     # a longer number, range or method name does not count as a repeated result.
     for (number, unit), needed in values.items():
         token = re.escape(number) + (r'\s*' + re.escape(unit) if unit else '')
         pattern = r'(?<![A-Za-z0-9.+\-/−–×])' + token + r'(?![A-Za-z0-9/–×-]|\.\d|%|％)'
-        if len(re.findall(pattern, text)) < needed:
+        if len(re.findall(pattern, text)) < needed and not (needed == 1 and (number, unit) in repeated_shared):
             return None
     label = dataset_label(cells[0]['group'])
     bare_label = r'\s*'.join(re.escape(char) for char in label if not char.isspace())
@@ -211,11 +242,10 @@ def shorten_repeated_measurements(claim, evidence, *, omit_repeated_coordinates=
     metrics, = metric_orders
     methods = list(by_method)
     if omit_repeated_coordinates:
-        def named(value):
-            return re.search(r'(?<![A-Za-z0-9_-])' + re.escape(value)
-                             + r'(?![A-Za-z0-9_-])', text, re.I)
-        metrics = [metric for metric in metrics if not named(metric.rstrip('↑↓').strip())]
-        methods = [method for method in methods if not named(method)]
+        metrics = [metric for metric in metrics if metric not in measured_in_prose
+                   and not named(metric.rstrip('↑↓').strip())]
+        methods = [method for method, label in zip(methods, method_labels, strict=True)
+                   if not named(label if repeated_shared else method)]
     context = ' · '.join(filter(None, [*([label] if not visible_dataset else []),
                                        ' / '.join(metrics), '、'.join(methods)]))
     if len(context) >= len(original):
