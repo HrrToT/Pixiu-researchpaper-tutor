@@ -393,6 +393,7 @@ class DeepResearchRepository:
                                      'comparisonScopeFirstCompactionVersion',
                                      'comparisonStorageTableGuidanceVersion', 'comparisonProtocolQualificationVersion',
                                      'comparisonJointDraftContextVersion', 'comparisonJointPromptContractVersion',
+                                     'comparisonRequestedTableAnchorVersion',
                                      'comparisonRequestedPaperResultsContractVersion',
                                      'comparisonSelectedPairBindingVersion',
                                      'comparisonBenchmarkRecheckReviewVersion',

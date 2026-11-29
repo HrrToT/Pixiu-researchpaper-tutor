@@ -20,6 +20,61 @@ from services.deep_research.synthesis_evidence import fit_premises
 
 
 JOINT_DRAFT_CONTEXT_BYTES = 1450
+_PRINTED_TABLE_LABEL = re.compile(
+    r'^\s*(?:Table caption:\s*)?(?:T\s*able\s+|表\s*)(\d{1,3}[a-z]?)[ \t]*[.:：]', re.I | re.M)
+
+
+def _requested_table_passages(rows, targets, requirements, original_evidence):
+    """Prefer a requested caption and its contiguous, cited page passages."""
+    from services.deep_research.named_table_scope import requested_number
+
+    requested = {requirement['obligationId']: requested_number(
+                     requirement.get('requestExcerpt') or requirement['question'])
+                 for requirement in requirements}
+    bundles = []
+    for target in targets:
+        if target['role'] != 'paper_cell':
+            continue
+        for obligation in target['allowedObligationIds']:
+            number = requested.get(obligation)
+            if not number:
+                continue
+            fragments = {}
+            for row in rows:
+                eid = row['evidenceId']
+                original = original_evidence.get(eid, {})
+                location = original.get('location', {})
+                span = location.get('sourcePassageStart'), location.get('sourcePassageEnd')
+                if (row['source'] != target['source'] or eid not in target['evidenceIds']
+                        or obligation not in original.get('obligationIds', ())
+                        or not original.get('sourceId') or not original.get('sourceVersionId')
+                        or not original.get('sourceWorkId')
+                        or original.get('ownerMaterialId') != original['sourceWorkId']
+                        or original.get('accessLevel') != 'fulltext'
+                        or original.get('verification', {}).get('literal') != 'passed'
+                        or location.get('pageResolution') != 'exact' or type(location.get('page')) is not int
+                        or any(type(offset) is not int for offset in span) or not 0 <= span[0] < span[1]):
+                    continue
+                identity = (original['sourceWorkId'], original['sourceVersionId'], original['sourceId'],
+                            location['page'])
+                labels = {match.casefold() for match in _PRINTED_TABLE_LABEL.findall(row['quote'])}
+                fragments.setdefault(identity, {})[span[0]] = (eid, span[1], labels)
+            for page in fragments.values():
+                for eid, end, labels in page.values():
+                    if labels != {number}:
+                        continue
+                    group = [eid]
+                    # Split captions can precede a protocol note and the rows.
+                    for _ in range(2):
+                        following = page.get(end)
+                        if not following or following[2]:
+                            break
+                        next_eid, end, _ = following
+                        group.append(next_eid)
+                    bundle = tuple(group)
+                    if bundle not in bundles:
+                        bundles.append(bundle)
+    return bundles
 
 
 def _paper_result_table(rows, targets, plan_queries, question):
@@ -231,9 +286,12 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
     contexts = {eid: context for b in wire_bundles
                 for eid, context in b.get('requiredContextByEvidenceId', {}).items()}
     wording_version = record.get('comparisonPaperWordingContractVersion')
+    requested_table_anchor = type(record.get('comparisonRequestedTableAnchorVersion')) is int and (
+        record['comparisonRequestedTableAnchorVersion'] == 1)
     original_evidence = ({reverse[row['evidenceId']]: row for row in record.get('state', {}).get('evidence', [])
                           if row['evidenceId'] in reverse}
-                         if type(wording_version) is int and wording_version in (2, 3, 4, 5, 6) else {})
+                         if requested_table_anchor or (type(wording_version) is int
+                             and wording_version in (2, 3, 4, 5, 6)) else {})
     def build_stage(scope, members):
         include_joint = 'joint' in members
         context_sources = []
@@ -405,6 +463,9 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                 if preferred:
                     ranked = [(eid,) for eid in sorted(preferred, key=preferred.get, reverse=True)]
                     optional_pairs = ranked[:1] + optional_pairs + ranked[1:]
+        if requested_table_anchor:
+            named_passages = _requested_table_passages(own, all_targets, requirements, original_evidence)
+            optional_pairs = [*named_passages, *optional_pairs]
         def fit(max_bytes):
             return fit_premises(own, render_stage, required, max_bytes=max_bytes,
                                 omit_optional_table_data=False, required_contexts=contexts,

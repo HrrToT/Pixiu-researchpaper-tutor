@@ -1,0 +1,45 @@
+{
+  "runId": "dr_run_687b5197f2e654a9a29cf9e04ce2fefc",
+  "providerCalls": 0,
+  "before": {
+    "P1": {
+      "inputBytes": 24000,
+      "requiredResNetTablePassages": 0,
+      "hasRunMedian": false
+    },
+    "P2": {
+      "inputBytes": 20830,
+      "requiredResNetTablePassages": 0,
+      "hasRunMedian": false
+    },
+    "joint": {
+      "inputBytes": 20219,
+      "requiredResNetTablePassages": 0,
+      "hasRunMedian": false
+    }
+  },
+  "after": {
+    "P1": {
+      "inputBytes": 23995,
+      "requiredResNetTablePassages": 0,
+      "hasRunMedian": false
+    },
+    "P2": {
+      "inputBytes": 21414,
+      "requiredResNetTablePassages": 3,
+      "hasRunMedian": true
+    },
+    "joint": {
+      "inputBytes": 21306,
+      "requiredResNetTablePassages": 3,
+      "hasRunMedian": true
+    }
+  },
+  "exactPhysicalPage": 12,
+  "qualification": "Synthesis input only",
+  "focusedRegression": {
+    "testsPassed": 258,
+    "junitSha256": "76d6a69efaf75f67db11387917f9e2e9bd1db7afc87b547d06c438a0b6165248"
+  },
+  "historicalFirstOutcomeUnchanged": "partial"
+}

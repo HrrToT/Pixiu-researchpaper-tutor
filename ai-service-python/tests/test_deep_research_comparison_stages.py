@@ -35,6 +35,41 @@ def prepared():
     return r,prepare(r,p['requirements'],p['sources'],rows,{},bundles,aliases,merge_joint=False)
 
 
+@pytest.mark.parametrize('broken_link', [None, 'other_page', 'other_paper', 'other_passage',
+                                         'other_goal', 'unverified', 'next_table'])
+def test_named_table_passages_keep_split_caption_protocol_and_rows_within_one_source(broken_link):
+    from services.deep_research.comparison_stage_inputs import _requested_table_passages
+
+    captions = ['T able 4. CIFAR-100 test errors.', 'Results are the median of 5 runs.',
+                'ResNet-1001 [ours] (10.2M) 22.71']
+    ids = ['E1', 'E2', 'E3']
+    rows = [{'evidenceId': eid, 'quote': quote, 'source': 'P1'} for eid, quote in zip(ids, captions)]
+    originals = {eid: {'sourceId': 'pdf-page', 'sourceWorkId': 'work', 'sourceVersionId': 'v1',
+                      'ownerMaterialId': 'work', 'accessLevel': 'fulltext', 'obligationIds': ['g1'],
+                      'verification': {'literal': 'passed'},
+                      'location': {'page': 12, 'pageResolution': 'exact',
+                                   'sourcePassageStart': i * 100, 'sourcePassageEnd': (i + 1) * 100}}
+                 for i, eid in enumerate(ids)}
+    later = originals['E3']
+    if broken_link == 'other_page':
+        later['location']['page'] = 13
+    elif broken_link == 'other_paper':
+        rows[2]['source'] = 'P2'
+    elif broken_link == 'other_passage':
+        later['sourceId'] = 'independent-passage'
+    elif broken_link == 'other_goal':
+        later['obligationIds'] = ['g2']
+    elif broken_link == 'unverified':
+        later['verification']['literal'] = 'unchecked'
+    elif broken_link == 'next_table':
+        rows[2]['quote'] = 'Table 5. ResNet-1001 [ours] (10.2M) 22.71'
+    requirements = [{'obligationId': 'g1', 'question': '列出表 4 的结果。'}]
+    targets = [{'role': 'paper_cell', 'source': 'P1', 'allowedObligationIds': ['g1'], 'evidenceIds': ids}]
+    bundles = _requested_table_passages(rows, targets, requirements, originals)
+    expected = [('E1', 'E2')] if broken_link else [('E1', 'E2', 'E3')]
+    assert bundles == expected
+
+
 @pytest.mark.parametrize('requested, bound, version', [(True, True, 1), (True, False, 1), (False, True, 1),
                                                       (True, True, 2), (True, False, 2)])
 def test_only_owned_figure_counts_for_requested_measurement_are_highlighted(requested, bound, version):
