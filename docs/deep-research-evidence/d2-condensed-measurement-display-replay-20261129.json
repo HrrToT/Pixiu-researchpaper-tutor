@@ -1,0 +1,25 @@
+{
+  "case": "D2",
+  "runId": "dr_run_a3c7c27d49a25cdf8cb0ccae8fb8388d",
+  "inputSha256": "3548fa252d95835067957999dd27b4189c1b0c1a17a07b448ac0d12ed7425e98",
+  "originalOutcome": "partial",
+  "characterLimit": 500,
+  "oldVisibleCharacters": 566,
+  "newVisibleCharacters": 379,
+  "retainedClaims": 4,
+  "foldedTableMeasurementNotes": 3,
+  "sameClaimTextConditionsBindingsAndCitations": true,
+  "remainingNewContentNotGenerated": true,
+  "providerCalls": 0,
+  "acceptedScientificContent": false,
+  "renderedSha256": "1fc6697e16a276645dee1db53e93c4cbf277b622b0cbaddfaef71e7761818ad3",
+  "sourceCommit": "94e4e6a32b0a44975d4aa5b056da0c77d1d90a20",
+  "focusedTestsPassed": 305,
+  "finalAuditDigestRegressionsPassed": 5,
+  "boundary": "Render and recount unchanged accepted claims from the partial report. Fold only literal redundant measurements while preserving benchmark, method and metric scope in the answer. This replay does not verify the new joint judgment or complete D2.",
+  "artifacts": {
+    "tmp/d2-condensed-measurement-display-replay-20261129.json": "e22b66f65e3cee5b7ac789891967004cdb0a4f31dd7618293955849e6d43289e",
+    "tmp/replay-d2-condensed-measurement-display-20261129.py": "e84c96437dcdf88d5fe0544f94d45cbed9b1d95a598cfd464a7568acfcbf2453",
+    "tmp/d2-condensed-focus-20261129.xml": "7bc6aad67c2c42228c3685bb9e01f00d30ba35b7a3a6c91484cbee016bc7cc68"
+  }
+}
