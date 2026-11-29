@@ -1,0 +1,130 @@
+{
+  "case": "H3-CACHEGEN-CONTEXT-CONTROLLER",
+  "intent": {
+    "case": "H3-CACHEGEN-CONTEXT-CONTROLLER",
+    "commit": "fbd103f05ff17774805141d5df80bfcabe652019",
+    "runId": "dr_run_8fd28e3ee2585316b994263695c132df",
+    "coldSourceCache": true,
+    "definitionHash": "4e444da1c8478f27e1e4220f215b072ba8f2d9eaeae02a15958f647f05321b58",
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    }
+  },
+  "status": "completed",
+  "outcome": "inconclusive",
+  "errorCode": "",
+  "fulltextDownloadedExact": true,
+  "externalEvents": {
+    "requests": [
+      {
+        "host": "export.arxiv.org",
+        "path": "/api/query?start=0&max_results=3&id_list=2310.07240v1",
+        "mime": "application/atom+xml",
+        "bytes": 3768,
+        "sha256": "e403039fafdc0c47d97aae944f39766e3a40a6c5717532686a961fd0dd19952e"
+      },
+      {
+        "host": "arxiv.org",
+        "path": "/pdf/2310.07240v1",
+        "mime": "application/pdf",
+        "bytes": 942889,
+        "sha256": "93b15245832813f769c457924a4120c8d63483700b6533f0a0cd2c3fde1b6d00"
+      }
+    ],
+    "blocked": []
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 0,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 7,
+    "tokens": 36573,
+    "normalTokens": 26399,
+    "elapsedSeconds": 56.0,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "reservedModelCalls": 2,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "providerRequestCount": 9,
+  "providerTokens": 36573,
+  "rawArtifacts": {
+    "intent.json": "efa0e439c4bfeebedd39c7ec71c2524285b6cb5fd12263b0f0bfd43e66b2c97f",
+    "external.json": "acb2f8c8e58e5bde1856dbbbf98fa6d76b8f20eb4cde59656a846978cbee0085",
+    "run.json": "bc12c499be82e4648a951676735a03e1a6e1140fd0be53ae3ab08621bcf0ae75",
+    "calls.json": "a8a11965013a9793baf7f9c5e4aea56518c2c8907efc78f0cc9f459e5af0aa95",
+    "result.json": "3c4e4872ff93143baea627a8b026c5effe79b99942fd7624c6ca25384cd642d5",
+    "provider.jsonl": "b780350893fb7407ee66559e578382bc63d49475504d661b9a1be6b72036b799"
+  },
+  "independentAccepted": false,
+  "scientificAssessment": "failed_incomplete",
+  "providerRunAttempts": 1,
+  "additionalRuns": 0,
+  "elapsedSecondsMeasured": 58.14,
+  "publishedClaims": 0,
+  "documentStatus": "public v1 full text, physical page 8 selected during external acquisition",
+  "page8Admission": {
+    "sources": {
+      "count": 5,
+      "minimumCompressionLevel": true,
+      "fromScratch": true,
+      "onlineDecompression": true
+    },
+    "readResults": {
+      "count": 2,
+      "minimumCompressionLevel": false,
+      "fromScratch": false,
+      "onlineDecompression": true
+    },
+    "evidence": {
+      "count": 11,
+      "minimumCompressionLevel": false,
+      "fromScratch": false,
+      "onlineDecompression": true
+    }
+  },
+  "initialVerification": {
+    "accepted": [],
+    "rejected": [
+      {
+        "claimId": "C2",
+        "reason": "absence_not_established",
+        "detail": "本条引用没有明确建立作者或论文缺少这些验证。把结论限定为本次引用能支持的实验范围及其不能证明的推广；不要写成作者未在其他条件验证、论文没有提供或全文不存在。引用中的其他否定句不构成这项缺席判断的依据。"
+      },
+      {
+        "claimId": "C1",
+        "reason": "semantic_unresolved",
+        "detail": "请求前压缩、多版本及缓存避免重复计算有依据；但首 Token 等待预算这一具体条件未获明确支持。\n控制器在给定时间预算下选择信息损失最小的形式，但该处未说明预算是否为首 Token 等待预算。"
+      }
+    ]
+  },
+  "repairClaimCount": 2,
+  "reviewBoundary": "The isolated forced read confirms the acquisition-to-reading drop without treating a modified run as an independent result.",
+  "rawArtifactDirectory": "tmp/openai-h3-cachegen-first-20261129",
+  "forcedLiteralReadProbe": {
+    "sourceId": "src_bb6f880459df3ff02aedd98377f9455abe7a3429bc56e360971e7b91fb6c50a3",
+    "owner": "arxiv:2310.07240",
+    "page": 8,
+    "readResultsWhenSelected": 1,
+    "literalCoverage": {
+      "minimum compression level": true,
+      "from scratch": true
+    },
+    "newProviderCalls": 0,
+    "externalRequests": 0,
+    "rawRunSha256": "bc12c499be82e4648a951676735a03e1a6e1140fd0be53ae3ab08621bcf0ae75"
+  }
+}
