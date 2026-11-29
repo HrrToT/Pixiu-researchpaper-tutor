@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "caseId": "H3-LAZYLLM-AUX-CACHE",
+  "firstAttemptEvidence": "h3-lazyllm-aux-cache-first-live-20261129.json",
+  "runtimeArtifactSha256": "58d7cd24bce025b2529aaba65e41dad107311d021907753c17a60a02aae3e3f8",
+  "baselineCommit": "6aa09face04a2075ca0b448a85076f9a7e852c1c",
+  "patchedCommit": "f48466b10730e5aaac2612547c9c8a30079099af",
+  "scope": "deterministic_precheck_only",
+  "freshModelCalls": 0,
+  "firstAttemptOutcome": "partial",
+  "independentCredit": 0,
+  "targetedTestsPassed": 155,
+  "baseline": {
+    "originalRepair": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "6e0"
+          ],
+          "detail": "本条引用原文未直接报告这些数值：6。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+        }
+      ]
+    },
+    "uncoveredEndpoint": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "7e0"
+          ],
+          "detail": "本条引用原文未直接报告这些数值：7。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+        }
+      ]
+    },
+    "missingCitedPage": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "unknown_evidence"
+        }
+      ]
+    },
+    "inventedMeasurement": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "6e0",
+            "6e0%"
+          ],
+          "detail": "本条引用原文未直接报告这些数值：6、6%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+        }
+      ]
+    }
+  },
+  "patched": {
+    "originalRepair": {
+      "candidateCount": 1,
+      "rejected": []
+    },
+    "uncoveredEndpoint": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "uncited_source_locator",
+          "unsupportedLocators": [
+            "第5–7页"
+          ],
+          "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+        }
+      ]
+    },
+    "missingCitedPage": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "unknown_evidence"
+        }
+      ]
+    },
+    "inventedMeasurement": {
+      "candidateCount": 0,
+      "rejected": [
+        {
+          "claimId": "C2",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "6e0%"
+          ],
+          "detail": "本条引用原文未直接报告这些数值：6%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+        }
+      ]
+    }
+  }
+}
