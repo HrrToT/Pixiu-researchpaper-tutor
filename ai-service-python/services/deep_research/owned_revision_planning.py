@@ -25,6 +25,18 @@ def current_request(question):
                             getattr(question, 'instruction_layers', (question,))))
 
 
+def reference_revisions(text, bindings):
+    """Resolve explicit revisions and guarded shorthand within one bound work."""
+    revisions = _revisions(text)
+    shorthand = _SHORT_REVISION.findall(text)
+    if len({revision.rsplit('v', 1)[0] for revision in bindings}) == 1:
+        aliases = {revision.rsplit('v', 1)[1]: revision for revision in bindings}
+        revisions.update(aliases.get(number, '') for number in shorthand)
+    elif shorthand:
+        revisions.add('')
+    return revisions
+
+
 def resolve(record, question, retrieve, scope_validator):
     """Use tracked local retrieval to prove the mapping. An incomplete map grants no narrowing."""
     if (record.get(MARKER) not in (1, 2, 3) or record.get('sourcePolicy', {}).get('mode') != 'task_only'

@@ -117,7 +117,7 @@ class LocalTaskRetriever:
             found = self._scope_evidence(indexed, self.index_context.get(pdf_id, []), query, pdf_id, limit)
             found = self._comparison_context_passages(found, query, pdf_id, limit)
             found = self._experiment_protocol_passages(found, query, pdf_id, limit)
-            return self._stamp_identity(self._revision_table_passages(found, query, pdf_id, limit), pdf_id)
+            return self._stamp_identity(self._revision_passages(found, query, pdf_id, limit), pdf_id)
         material, pages = self.load_pages(pdf_id)
         record = self.repo.require_run(self.run_id)
         passages = self._pdf_passages(pdf_id, material, pages, record=record)
@@ -174,16 +174,18 @@ class LocalTaskRetriever:
         found = include_passage(found, pages, material, record, query, min(limit, 5))
         found = self._experiment_protocol_passages(found, query, pdf_id, min(limit, 5), passages=passages,
                                                    pages=pages, material=material)
-        return self._stamp_identity(self._revision_table_passages(
+        return self._stamp_identity(self._revision_passages(
             found, query, pdf_id, min(limit, 5), pages=pages, material=material), pdf_id)
 
-    def _revision_table_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
-        from services.deep_research.owned_revision_table_windows import include, targets
+    def _revision_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
+        from services.deep_research import owned_revision_table_windows, section_result_passages
 
         if limit < 2:
             return rows
-        numbers = targets(self.repo.require_run(self.run_id), pdf_id, query)
-        if not numbers:
+        record = self.repo.require_run(self.run_id)
+        tables = owned_revision_table_windows.targets(record, pdf_id, query)
+        sections = section_result_passages.targets(record, pdf_id, query)
+        if not tables and not sections:
             return rows
         if pages is None:
             try:
@@ -197,7 +199,9 @@ class LocalTaskRetriever:
                 return rows
         if not self.validate(self.run_id, pdf_id):
             raise DeepResearchError('scope_revoked', '论文范围已变更')
-        return include(rows, pages, material, numbers, limit)
+        if tables:
+            rows = owned_revision_table_windows.include(rows, pages, material, tables, limit)
+        return section_result_passages.include(rows, pages, material, sections, limit) if sections else rows
 
     def _comparison_context_passages(self, rows, query, pdf_id, limit, *, pages=None, material=None):
         from services.deep_research import comparison_context_passages as context

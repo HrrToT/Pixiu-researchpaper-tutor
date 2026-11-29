@@ -218,6 +218,39 @@ def test_revision_table_window_recognizes_glued_headers_without_promoting_prose(
         assert text[window['offset']:].startswith(window['quote'])
 
 
+def test_owned_additional_result_stays_in_the_requested_revision_and_section():
+    from services.deep_research.section_result_passages import LOCATION, include, targets
+
+    old, new = 'old.pdf', 'new.pdf'
+    record = {'ownedSectionResultPassagesVersion': 1, 'sourcePolicy': {'mode': 'task_only'},
+              'question': '比较两版表2。核对 v3 第4.3节另报的准确率和训练设置。',
+              'state': {'planOwnedRevisionBinding': {'bindings': {'arxiv:2308.04079v1': old,
+                                                                  'arxiv:2308.04079v3': new}}}}
+    assert targets(record, old, 'Section 4.3 accuracy') == set()
+    assert targets(record, new, 'Section 4.4 accuracy') == set()
+    sections = targets(record, new, 'Section 4.3 accuracy')
+    assert sections == {'4.3'}
+    pages = [{'page': 5, 'text': '4.3 Image Classification\nThe table records 79.4% accuracy.'},
+             {'page': 6, 'text': ('The initial run obtained 78.8%.\n'
+                                   'We also train with distillation and achieve 81.1% top-1 accuracy.\n'
+                                   '4.4 Robustness\nWe additionally report 88.2% on another test.')}]
+    material = {'materialId': new, 'contentHash': 'b' * 64}
+    row, = include([], pages, material, sections, 4)
+    assert row['location'][LOCATION] == '4.3' and row['location']['page'] == 6
+    assert row['text'] == 'We also train with distillation and achieve 81.1% top-1 accuracy.'
+    assert pages[1]['text'][row['location']['offset']:].startswith(row['text'])
+    assert include([], [{**pages[0], 'page': 4}, pages[1]], material, sections, 4) == []
+
+
+def test_ambiguous_revision_shorthand_cannot_navigate_an_additional_result():
+    from services.deep_research.section_result_passages import targets
+
+    record = {'ownedSectionResultPassagesVersion': 1, 'sourcePolicy': {'mode': 'task_only'},
+              'question': '核对 v3 第4.3节另报的准确率。', 'state': {'planOwnedRevisionBinding': {
+                  'bindings': {'arxiv:2308.04079v3': 'a.pdf', 'arxiv:2408.04079v3': 'b.pdf'}}}}
+    assert targets(record, 'a.pdf', 'Section 4.3 accuracy') == set()
+
+
 @pytest.mark.parametrize('mode', ['owned', 'legacy', 'incorrect_revision', 'unrelated_scope'])
 def test_revision_runtime_premises_keep_both_sources_without_filling_missing_evidence(mode):
     from services.deep_research.owned_revision_runtime_premises import prioritize

@@ -1533,6 +1533,9 @@ def make_synthesize_node(
                 **({'grouped_rows':True} if record.get('namedTableGroupedRowsVersion') == 1 else {}),
                 same_page_candidates=named_table_candidates,
                 keep_revisions_together=record.get('revisionTableMultipleRowsVersion') in (4, 5))
+        if premise_mode and record.get('ownedSectionResultPassagesVersion') == 1:
+            from services.deep_research.section_result_passages import prioritize as prioritize_section_results
+            candidates, premise_bundles = prioritize_section_results(literal_candidates, candidates, premise_bundles, record)
         if protocol_rows:
             candidates = [*protocol_rows.values(), *(row for row in candidates if row['evidenceId'] not in protocol_rows)]
             premise_bundles = [*protocol_bundles, *premise_bundles]
