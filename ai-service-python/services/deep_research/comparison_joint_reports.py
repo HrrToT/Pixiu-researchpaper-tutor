@@ -150,22 +150,37 @@ def speed_comparison_protocol_rank(row):
     return 3 if has_protocol_note(quote) else _evaluation_protocol_score(quote)
 
 
+def detection_latency_protocol(text):
+    compact = ' '.join(text.split())
+    return bool(re.search(r'end[- ]to[- ]end latency.{0,100}'
+                          r'latency is measured.{0,100}TensorRT.{0,80}\bT4\b', compact, re.I))
+
+
 def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_hash, limit):
     """Keep a reported evaluation setting in the scoped speed query's hits."""
-    includes_speed_table = record.get('comparisonPdfTableFallbackVersion') == 4 and any(
+    version = record.get('comparisonPdfTableFallbackVersion')
+    includes_speed_table = version in (4, 5) and any(
         metric.rstrip('↑↓').strip().casefold() == 'fps'
         for row in rows if row.get('pdfId') == pdf_id and row.get('contentHash') == content_hash
         and (row.get('tableData') or {}).get('rows')
         for _, metrics in (row.get('tableData') or {}).get('groups', []) for metric in metrics)
+    detection_pages = {row['location']['page'] for row in rows
+                       if version == 5 and row.get('pdfId') == pdf_id and row.get('contentHash') == content_hash
+                       and row.get('location', {}).get('detectionResultRows')
+                       and any('Latency (ms)' in labels
+                               for _, labels in row.get('tableData', {}).get('groups', []))}
     if (record.get('comparisonEvaluationProtocolVersion') not in (3, 4, 5, 6, 7, 8, 9, 10, 11) or not content_hash
-            or limit < 2 or len(rows) > limit or not _SPEED.search(query)
-            or not (includes_speed_table or _REQUESTED_PROTOCOL.search(query))):
+            or limit < 2 or len(rows) > limit or not (detection_pages or _SPEED.search(query))
+            or not (detection_pages or includes_speed_table or _REQUESTED_PROTOCOL.search(query))):
         return rows
 
     def score(row):
         if (row.get('pdfId') != pdf_id or row.get('contentHash') != content_hash
                 or row.get('accessLevel') != 'fulltext' or row.get('tableData')):
             return 0
+        if detection_pages and detection_latency_protocol(row.get('text', '')) and any(
+                row.get('location', {}).get('page') in (page - 1, page) for page in detection_pages):
+            return 4
         return _evaluation_protocol_score(row.get('text', ''))
 
     best = max(candidates, key=score, default=None)

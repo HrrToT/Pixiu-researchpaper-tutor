@@ -575,10 +575,10 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                         validate_completion_criteria(validated, required=criteria_required)
                         requirement_changes.extend(advice_changes)
                 recheck_version = record.get('comparisonBenchmarkRecheckReviewVersion')
-                if recheck_version in (2, 3):
+                if recheck_version in (2, 3, 4):
                     from services.deep_research.benchmark_recheck import separate_recheck_requirement
                     validated, recheck_changes = separate_recheck_requirement(
-                        validated, question, literal_proposal=recheck_version == 3)
+                        validated, question, literal_proposal=recheck_version in (3, 4))
                     if recheck_changes:
                         validated = validate_plan(validated)
                         validate_completion_criteria(validated, required=criteria_required)

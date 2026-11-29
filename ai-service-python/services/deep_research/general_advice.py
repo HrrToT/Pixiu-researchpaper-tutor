@@ -371,7 +371,7 @@ def validate(claim,verdict,evidence, *, device_memory=False, fixed_deployment_pr
     if benchmark_recheck:
         from services.deep_research.benchmark_recheck import bounded_text, covers_two_sources
 
-        if not bounded_text(claim.get('text', '')):
+        if not bounded_text(claim.get('text', ''), allow_latency_trial=True):
             return ['advice_purpose_not_established']
         if not covers_two_sources(premises, own):
             return ['benchmark_recheck_requires_both_papers']

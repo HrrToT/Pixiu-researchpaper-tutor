@@ -347,7 +347,7 @@ class ResearchFacade:
                if self._comparison_cells_version == 1 else {}),
             **({'comparisonEvaluationProtocolVersion': 11} if self._comparison_cells_version == 1 else {}),
             **({'comparisonLiteralAxisGoalVersion': 1} if self._comparison_cells_version == 1 else {}),
-            **({'comparisonPdfTableFallbackVersion': 4} if self._comparison_cells_version == 1
+            **({'comparisonPdfTableFallbackVersion': 5} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),
             **({'comparisonThresholdTablePdfFallbackVersion': 1} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),
@@ -591,7 +591,7 @@ class ResearchFacade:
             "repairProgressContractVersion": 2,
             "reportPresentationContractVersion": 4,
             "recommendationReviewContractVersion": 5 if self._comparison_cells_version == 1 else 2,
-            **({'comparisonBenchmarkRecheckReviewVersion': 3, 'comparisonMeasurementCompactionVersion': 1}
+            **({'comparisonBenchmarkRecheckReviewVersion': 4, 'comparisonMeasurementCompactionVersion': 1}
                if self._comparison_cells_version == 1
                and self._comparison_review_batch_version == 1 and output_kind == 'paper_comparison' else {}),
             "recommendationRepairContractVersion": 1,

@@ -133,6 +133,33 @@ def test_benchmark_recheck_is_scoped_and_binds_both_papers(variant):
         assert 'benchmark_recheck_requires_both_papers' in decision['reason']
 
 
+def test_deployment_latency_trial_routes_only_the_requested_bounded_proposal():
+    from services.deep_research.benchmark_recheck import target_ids
+
+    goal = '如果部署在 T4 且希望端到端延迟低于 9 ms，给出有条件的先试建议'
+    question = '比较两篇论文的原表速度。' + goal
+    record = {'comparisonBenchmarkRecheckReviewVersion': 4, 'state': {'outputKind': 'paper_comparison',
+              'plan': [{'obligations': [{'obligationId': 'trial', 'purpose': 'answer_requirement',
+                        'requestExcerpt': goal, 'comparisonRole': {'kind': 'joint'}}]}]}}
+    papers = [make_evidence({'workId': p, 'versionId': 'v1', 'contentHash': p, 'accessLevel': 'fulltext'},
+                           quote, quote, location={}, obligation_ids=['trial'])
+              for p, quote in [('left', 'The results report FPS on a T4.'), ('right', 'Latency was 8.07 ms on a T4.')]]
+    claim = {'claimId': 'c', 'kind': 'proposal', 'conditions': {}, 'obligationIds': ['trial'],
+             'text': '在同一输入和实际部署链路下先试候选模型，实测端到端延迟是否低于 9 ms。',
+             'evidenceRefs': [e['evidenceId'] for e in papers]}
+    assert target_ids(record, question, [claim]) == ('c',)
+    assert not target_ids({**record, 'comparisonBenchmarkRecheckReviewVersion': 3}, question, [claim])
+    assert not target_ids(record, '只解释论文的速度口径', [claim])
+    assert not target_ids(record, question, [{**claim, 'text': claim['text'] + '保证达标。'}])
+    row = verdict('benchmark_recheck')
+    row['adviceAudit']['premises'].append({'evidenceId': 'E2', 'path': ['quote']})
+    invoke = Mock(return_value={'content': json.dumps([row])})
+    checker = BudgetedSemanticChecker(invoke, 'r', research_question=question, general_advice_review=True,
+        benchmark_recheck_targets=lambda q, claims: target_ids(record, q, claims))
+    assert checker([claim], papers)[0]['status'] == 'passed'
+    assert 'Benchmark recheck target IDs: ["c"]' in invoke.call_args.kwargs['prompt']
+
+
 @pytest.mark.parametrize('variant', ['valid', 'declined', 'mixed_criterion', 'standalone', 'extra_joint'])
 def test_benchmark_recheck_separates_existing_criterion_before_target_allocation(variant):
     from copy import deepcopy

@@ -6,6 +6,44 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_detection_table_retains_primary_ap_and_printed_training_groups(monkeypatch):
+    from core.pdf_detection_tables import verified_detection_tables
+
+    caption = 'Table 1: Detection benchmark on COCO val2017.'
+    original_group = 'End-to-end Real-time Object Detectors'
+    pretrained_group = original_group + ' (Pretrained on Objects365)'
+    baseline = ['Baseline-L', '42M', '136', '9.15', '53.4', '71.6', '57.4', '36.1', '57.9', '70.8']
+    own = ['Detector-L', '(Ours)', '31M', '91', '8.07', '54.0', '71.6', '58.4', '36.5', '58.0', '71.9']
+    pretrained = [*own[:5], '57.1', *own[6:]]
+    header = ['Model', '#Params.', 'GFLOPs', 'Latency', '(ms)', *(['AP'] * 6)]
+    header_x = [113, 186, 227, 268, 297, 323, 354, 385, 416, 447, 478]
+    value_x = [194, 238, 283, 326, 357, 388, 419, 450, 481]
+    drawn = [draw(caption, 119, 98), draw(original_group, 113, 141),
+             draw(pretrained_group, 113, 200)]
+    for tokens, x, y in [(header, header_x, 126), (baseline, [113, *value_x], 152),
+                         (own, [113, 153, *value_x], 165), (pretrained, [113, 153, *value_x], 211)]:
+        drawn.extend(draw(value, column, y) for value, column in zip(tokens, x, strict=True))
+    monkeypatch.setattr('core.pdf_detection_tables.drawing_runs', lambda _: drawn)
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(108, 504, 134), (108, 504, 191)])
+    text = '\n'.join([caption, 'Model #Params. GFLOPs Latency (ms) APvalAPval', '50 APval',
+                      '75 APval', 'S APval', 'M APval', 'L', original_group,
+                      ' '.join(baseline), ' '.join(own), pretrained_group, ' '.join(pretrained)])
+    result, = verified_detection_tables({}, text)
+    assert result['tableData']['groups'] == [['', ['Latency (ms)', 'APval']]]
+    rows = result['tableData']['rows']
+    assert [(label, values) for _, label, values in rows] == [
+        ('Baseline-L / ' + original_group, ['9.15', '53.4']),
+        ('Detector-L (Ours) / ' + original_group, ['8.07', '54.0']),
+        ('Detector-L (Ours) / ' + pretrained_group, ['8.07', '57.1']),
+    ]
+    changed, = verified_detection_tables({}, text.replace('9.15 53.4', '9.15 71.6', 1))
+    assert changed['tableData']['rows'] == rows[1:]
+    copied, = verified_detection_tables({}, text.replace('8.07 54.0', '8.07 57.1', 1))
+    assert copied['tableData']['rows'] == [rows[0], rows[2]]
+    monkeypatch.setattr('core.pdf_detection_tables.horizontal_rules', lambda _: [(108, 504, 134)])
+    assert not verified_detection_tables({}, text)
+
+
 def test_pdf_only_table_requires_same_group_headers_and_matching_drawn_rows(monkeypatch):
     runs = [draw('Dataset A', 185, 54), draw('Dataset B', 285, 54),
             draw('FPS', 170, 61), draw('Size', 220, 61), draw('FPS', 270, 61), draw('Size', 320, 61),

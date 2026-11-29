@@ -16,6 +16,10 @@ _SHARED_METRIC_COMPARISON = re.compile(
     r'|\b(?:compare|evaluate|measure)\b[^.!?;]{0,36}\b(?:same|shared) (?:metric|measure)\b', re.I)
 _COMPARISON_BOUNDARY = re.compile(r'排序|排名|可比范围|结论范围|能支持什么|'
                                   r'\b(?:rank\w*|comparison limits|comparability limits)\b', re.I)
+_LATENCY = re.compile(r'端到端(?:的)?延迟|端到端时延|\bend[- ]to[- ]end latency\b', re.I)
+_DEPLOYMENT = re.compile(r'部署|\bdeploy\w*\b', re.I)
+_THRESHOLD = re.compile(r'(?:低于|小于|不超过|below|under|less than|at most|<)\s*\d+(?:\.\d+)?\s*(?:ms\b|毫秒)', re.I)
+_MEASURE = re.compile(r'测(?:量|试)|实测|\b(?:measure|benchmark|test)\w*\b', re.I)
 
 DRAFT_GUIDANCE = (
     'For a requested like-for-like recheck, propose only how to rerun the existing methods under '
@@ -25,6 +29,12 @@ DRAFT_GUIDANCE = (
     'with separate evidenceRefs for the existing setups from both papers. Do not claim a recheck '
     'has been performed, predict a winner, introduce new training or alter the methods.'
 )
+LATENCY_DRAFT_GUIDANCE = (
+    'For an explicitly requested deployment decision with an end-to-end latency limit, '
+    'give a conditional first trial as a cited proposal. Use comparable reported latency '
+    'only to choose what to try first, preserve the hardware and timing boundary, and verify '
+    'the threshold in the actual deployment pipeline. Do not turn FPS into measured end-to-end latency.'
+)
 
 REVIEW_RULES = (
     'For these designated benchmark recheck targets ONLY, allow narrowly scoped future '
@@ -32,7 +42,9 @@ REVIEW_RULES = (
     'both existing methods would use aligned inputs, evaluation settings and the same metric. '
     'The proposal must be feasible and disclose unresolved alignment. Use own source-field premises '
     'from both paper versions for every embedded paper assertion. No new training, ablations, '
-    'interventions, claimed execution, invented results or predicted winners.'
+    'interventions, claimed execution, invented results or predicted winners. When the user explicitly '
+    'asks which existing method to try under an end-to-end latency limit, a first trial backed by '
+    'reported measurements may be conditional on verifying the limit in the actual deployment pipeline.'
 )
 
 
@@ -43,6 +55,12 @@ def requests_recheck(question):
             if _ALIGN.search(clause) and _RECHECK.search(clause):
                 return bool(_PROPOSAL.search(clause) and not (_DESIGN.search(layer) or _DECLINES.search(clause)))
     return False
+
+
+def requests_latency_trial(question):
+    layers = getattr(question, 'point_instruction_layers', getattr(question, 'instruction_layers', (question,)))
+    return any(all(pattern.search(layer) for pattern in (_LATENCY, _DEPLOYMENT, _THRESHOLD, _PROPOSAL))
+               and not _DESIGN.search(layer) for layer in layers)
 
 
 def separate_recheck_requirement(plan, question, *, literal_proposal=False):
@@ -101,16 +119,18 @@ def separate_recheck_requirement(plan, question, *, literal_proposal=False):
                                'criterionId': advice['criterionId'], 'change': 'separated_benchmark_recheck'}]
 
 
-def bounded_text(text):
+def bounded_text(text, *, allow_latency_trial=False):
     aligned = _ALIGN.search(text) or re.search(r'统一|一致|相同|同一|\b(?:align\w*|match\w*|same)\b', text, re.I)
-    return bool(aligned and (_RECHECK.search(text) or _SHARED_METRIC_COMPARISON.search(text))
+    latency_trial = allow_latency_trial and all(pattern.search(text) for pattern in (_LATENCY, _MEASURE, _THRESHOLD))
+    return bool(aligned and (_RECHECK.search(text) or _SHARED_METRIC_COMPARISON.search(text) or latency_trial)
                 and not (_DESIGN.search(text) or _PREDICTS.search(text)))
 
 
 def target_ids(record, question, claims):
-    if (record.get('comparisonBenchmarkRecheckReviewVersion') not in (1, 2, 3)
-            or record.get('state', {}).get('outputKind') != 'paper_comparison'
-            or not requests_recheck(question)):
+    version = record.get('comparisonBenchmarkRecheckReviewVersion')
+    latency_trial = version == 4 and requests_latency_trial(question)
+    if (version not in (1, 2, 3, 4) or record.get('state', {}).get('outputKind') != 'paper_comparison'
+            or not (requests_recheck(question) or latency_trial)):
         return ()
     from services.deep_research.general_advice import eligible
 
@@ -122,10 +142,11 @@ def target_ids(record, question, claims):
             excerpt = obligation.get('requestExcerpt', '')
             if (role.get('kind') == 'joint' and obligation.get('purpose') == 'answer_requirement'
                     and isinstance(excerpt, str) and any(excerpt in layer for layer in layers)
-                    and requests_recheck(excerpt)):
+                    and (requests_recheck(excerpt) or latency_trial and requests_latency_trial(excerpt))):
                 goals.add(obligation['obligationId'])
     return tuple(claim['claimId'] for claim in claims if eligible(claim)
-                 and goals.intersection(claim.get('obligationIds', [])) and bounded_text(claim.get('text', '')))
+                 and goals.intersection(claim.get('obligationIds', []))
+                 and bounded_text(claim.get('text', ''), allow_latency_trial=latency_trial))
 
 
 def covers_two_sources(premises, own):

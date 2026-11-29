@@ -900,11 +900,15 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                              'Explain the quotient from both papers’ citations and state what a valid comparison '
                              'would need aligned. If the citations cannot support an explanation, use point:null.\n')
             paper_boundary_policy = ''
-        if data['jointTargets'] and record.get('comparisonBenchmarkRecheckReviewVersion') in (1, 2, 3):
-            from services.deep_research.benchmark_recheck import DRAFT_GUIDANCE, requests_recheck
+        recheck_version = record.get('comparisonBenchmarkRecheckReviewVersion')
+        if data['jointTargets'] and recheck_version in (1, 2, 3, 4):
+            from services.deep_research.benchmark_recheck import (
+                DRAFT_GUIDANCE, LATENCY_DRAFT_GUIDANCE, requests_latency_trial, requests_recheck)
 
             if requests_recheck(question):
                 body_guidance += '\n' + DRAFT_GUIDANCE + '\n'
+            if recheck_version == 4 and requests_latency_trial(question):
+                body_guidance += '\n' + LATENCY_DRAFT_GUIDANCE + '\n'
         if data['papers']:
             mechanism_targets = beginner_mechanism_targets(record,
                 [target for paper in data['papers'] for target in paper['targets']])

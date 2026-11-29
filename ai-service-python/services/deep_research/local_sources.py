@@ -134,8 +134,9 @@ class LocalTaskRetriever:
             if len(matching) == 1:
                 table, = matching
                 found = [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:min(limit, 5)]
-        if record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3, 4) and limit >= 2:
-            metrics = _requested_metrics(query)
+        table_version = record.get('comparisonPdfTableFallbackVersion')
+        if table_version in (1, 2, 3, 4, 5) and limit >= 2:
+            metrics = _requested_metrics(query, detection=table_version == 5)
             if not metrics and re.search(r'\bbaseline\b|基线', query, re.I) and re.search(r'\bbenchmark\b|对照', query, re.I):
                 metrics = {'FPS', 'SIZE', 'PSNR', 'SSIM', 'LPIPS'}
             if metrics:
@@ -310,6 +311,18 @@ class LocalTaskRetriever:
                         'title': material.get('title', pdf_id), 'accessLevel': 'fulltext', 'retrievalMode': 'pdf_lexical_fallback'})
             for table in page.get('verifiedTables', []):
                 number, packet = table['number'], table['tableData']
+                if table.get('detectionProjection'):
+                    from services.deep_research.requested_table_rows import human_row_question, match_priority
+
+                    question = human_row_question(record or {})
+                    named = [row for row in packet['rows']
+                             if match_priority(row[1].split(' / ', 1)[0].removesuffix(' (Ours)'), question)]
+                    if re.search(r'(?:without|no)\s+Objects365|没有\s*Objects365|无\s*Objects365'
+                                 r'|不(?:使用)?\s*Objects365', question, re.I):
+                        named = [row for row in named if '(pretrained on objects365)' not in row[1].casefold()]
+                    if not named or len(named) > 8:
+                        continue
+                    packet = {**packet, 'rows': named}
                 directions = table.get('metricDirections', ())
                 if ((record or {}).get('comparisonBenchmarkSpeedScopeContractVersion') == 7
                         and len(directions) == sum(len(metrics) for _, metrics in packet['groups'])
@@ -328,6 +341,8 @@ class LocalTaskRetriever:
                             'tableColumnMappingUnverified': False}
                 if table.get('thresholdProjection') is True:
                     location['thresholdColumnsVerified'] = True
+                if table.get('detectionProjection') is True:
+                    location['detectionResultRows'] = [number for number, _, _ in packet['rows']]
                 identity = hashlib.sha256(f"{pdf_id}:{material['contentHash']}:{location}".encode()).hexdigest()
                 passages.append({'sourceId': 'src_' + identity, 'pdfId': pdf_id, 'text': '\n'.join(lines),
                     'location': location, 'contentHash': material['contentHash'], 'versionId': material.get('versionId'),
@@ -355,9 +370,10 @@ class LocalTaskRetriever:
             representation = representation_read_requested(record, query, pdf_id)
             runtime_tradeoff = _read_runtime_tradeoff(record, query)
             metric_tables = set()
-            if (limit >= 2 and record.get('comparisonPdfTableFallbackVersion') in (3, 4)
+            table_version = record.get('comparisonPdfTableFallbackVersion')
+            if (limit >= 2 and table_version in (3, 4, 5)
                     and not qualitative_query(record, query, pdf_id)):
-                metrics = _requested_metrics(query)
+                metrics = _requested_metrics(query, detection=table_version == 5)
                 if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
                     metric_tables = metrics
             if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables):
@@ -443,11 +459,13 @@ class LocalTaskRetriever:
                     self.pages[key] = self.parse(body)
                 else:
                     self.pages[key] = _parse_pdf(
-                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3, 4),
+                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3, 4, 5),
                         **({'include_preceding_table_captions':True}
-                           if record.get('comparisonPdfTableFallbackVersion') in (3, 4) else {}),
+                           if record.get('comparisonPdfTableFallbackVersion') in (3, 4, 5) else {}),
                         **({'include_efficiency_tables':True}
-                           if record.get('comparisonPdfTableFallbackVersion') == 4 else {}),
+                           if record.get('comparisonPdfTableFallbackVersion') in (4, 5) else {}),
+                        **({'include_detection_tables':True}
+                           if record.get('comparisonPdfTableFallbackVersion') == 5 else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') == 1 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
@@ -462,12 +480,15 @@ def _read_runtime_tradeoff(record, query):
     return quantity_spelling_for_record(record) == 28 and tradeoff_requested(query)
 
 
-def _requested_metrics(query):
+def _requested_metrics(query, *, detection=False):
     aliases = {
         'FPS': r'\bfps\b|rendering (?:speed|performance)|渲染速度|帧率',
         'PSNR': r'\bpsnr\b', 'SSIM': r'\bssim\b', 'LPIPS': r'\blpips\b',
         'SIZE': r'\b(?:storage|memory|size|compression)\b|存储|大小|压缩|显存',
     }
+    if detection:
+        aliases.update(AP=r'(?<![A-Za-z0-9])AP(?:val)?(?![A-Za-z0-9])|average precision',
+                       LATENCY=r'\b(?:inference speed|latency)\b|推理(?:速度|延迟)|时延|端到端延迟')
     return {metric for metric, pattern in aliases.items() if re.search(pattern, query, re.I)}
 
 
@@ -488,6 +509,9 @@ def _include_metric_tables(indexed, tables, query, metrics, limit, *, marked_hea
             headers = {name.rstrip('↑↓').strip() for name in headers}
         if headers & {'MEM', 'MEMORY', 'STORAGE'}:
             headers.add('SIZE')
+        if row.get('location', {}).get('detectionResultRows'):
+            headers.update(alias for prefix, alias in [('FPS ', 'FPS'), ('APVAL', 'AP'), ('LATENCY ', 'LATENCY')]
+                           if any(header.startswith(prefix) for header in headers))
         overlap = len(headers & metrics)
         if not overlap:
             continue
@@ -549,7 +573,7 @@ def _bm25(query, documents):
 
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
                include_threshold_tables=False, include_preceding_table_captions=False,
-               include_efficiency_tables=False):
+               include_efficiency_tables=False, include_detection_tables=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -563,6 +587,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-preceding-table-captions')
     if include_efficiency_tables:
         args.append('--verified-efficiency-tables')
+    if include_detection_tables:
+        args.append('--verified-detection-tables')
     process = subprocess.run(args,
         cwd=str(Path(__file__).resolve().parents[2]), input=body, capture_output=True, timeout=20, check=False)
     if process.returncode or len(process.stdout) > 13_000_000:
