@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H4 EdgeNeXt 独立首轮**。表头拼接修复通过 515 个模块、11,020 项全量离线回归，保留全部 11,016 项基线。冻结题单次执行 9 次模型调用、40,336 Token、账本墙钟 66 秒，终态为部分完成。两版表 2 的 256×256 结果均为 79.4%，四处已发布引用都可定位到原 PDF。报告将 v3 第 4.3 节的 78.8% 错当作另报结果，漏掉同节后段的 81.1% 和知识蒸馏设置。该段已被读取和定位，但没有进入综合。离线容量探针将原有两条表 2 引文和这条正确段落一并供给原综合入口，组装输入 23,943 字节，仍低于 24,000 字节。此次人工固定证据仅验证容量，未验证自动选证或生成完整答案。原首轮不计独立验收通过。 [全量回归](deep-research-evidence/research-h4-fused-revision-table-headers-full-20261130.json) · [首轮和容量探针](deep-research-evidence/h4-edgenext-distilled-classification-first-and-selection-probe-20261130.json)
+
 - **H4 新候选筛查**。多表版本取证修复通过 515 个模块、11,016 项全量回归。FastViT v2 的 PDF 解析文本有两处表头拼接，应用曾漏取表 7 的行与指标定义。修复后两版表 6 和 v2 表 7 都已按物理第 7 页取证，45 项定向回归通过。FastViT 因用于修复转为开发案例，无模型调用。EdgeNeXt 冻结为独立替补，应用离线核对了两版表 2 的 256×256 同条件值及 v3 另报的知识蒸馏值，尚未生成回答。 [多表全量回归](deep-research-evidence/research-h4-revision-table-windows-full-20261130.json) · [FastViT 修复前后](deep-research-evidence/h4-fastvit-fused-table-headers-replay-20261130.json) · [EdgeNeXt 冻结题](DEEP_RESEARCH_EDGENEXT_DISTILLED_CLASSIFICATION_HOLDOUT_20261130.json) · [取证预检](deep-research-evidence/h4-edgenext-distilled-classification-runtime-preflight-20261130.json)
 
 - **H4 多表取证回放**。版本简称绑定修复通过 515 个模块、11,015 项全量离线回归，保留全部 11,006 个基线用例。再查 MobileViT 首轮发现，v2 表 3 目标行在读取窗口后方被截断，v2 表 11 的批大小及实现脚注进入了证据池但未随数值进入综合。新版在已验证的论文版本中优先保留用户明确点名的原表、表注及同页连续说明。用原规划回放本地读取、字面提取、物理页定位和综合入参，保留两版第 9 页表 3 及 v2 第 19 页表 11，入参 23,886 字节。回放停在模型调用前，科学内容与独立 H4 仍待验收。 [简称绑定全量回归](deep-research-evidence/research-h4-shorthand-revisions-preserved-full-20261130.json) · [正式取证入口回放](deep-research-evidence/h4-mobilevit-multiple-table-window-replay-20261130.json)
