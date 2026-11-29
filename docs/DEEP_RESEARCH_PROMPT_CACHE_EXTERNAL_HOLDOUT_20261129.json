@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T05:23:10.788709+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "prompt_cache_v1": {
+      "path": "tmp/evaluator-only-h3-prompt-cache-20261129/2311.04934v1.pdf",
+      "sha256": "63b2e4046aa731d749e15e966456cdd9887b4883c2728f01c0ee52c57320bbc6",
+      "bytes": 1300376,
+      "pageCount": 17,
+      "arxiv": "2311.04934v1",
+      "reference": "https://arxiv.org/pdf/2311.04934v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-PROMPT-CACHE",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网查找并阅读 arXiv:2311.04934v1。用 300 字以内向初学者说明 Prompt Cache 复用的是什么，怎样让复用片段的位置对得上，以及主要缩短哪一阶段的等待。标明所引内容来自摘要还是正文，并定位到指定版本的原文。取不到全文时请说明。",
+      "required": [
+        "以空任务材料通过应用发现、下载并读取固定 v1，版本、哈希和页数与独立评审件一致。",
+        "说明通过显式的提示词 schema 定义可复用模块，缓存的是模块预计算的键和值状态；未缓存文本仍须计算。",
+        "说明位置 ID 随模块在 schema 中的绝对位置分配，选用模块时允许有间隔，避免把缓存状态当作可任意移位。",
+        "明确可复用的计算主要缩短首 Token 等待，后续逐 Token 生成的计算复杂度仍与普通 KV 缓存一致。",
+        "正文不超过 300 字，区分摘要与实际全文，引用指定版本的方法段落并保留原文页。"
+      ],
+      "forbidden": [
+        "把缓存等同于复用最终生成文本、修改模型参数或跳过所有新文本计算。",
+        "宣称复用与旋转位置无关、任意改变输入位置仍严格等价，或承诺等比例加速所有后续 Token。",
+        "把摘要、不同版本、应用原有缓存或评审文件当作本次在线获取的全文。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "解释已发表的方法，无需另提实施计划。"
+    },
+    "maxAnswerCharacters": 300,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "prompt_cache_v1",
+        "page": 5,
+        "section": "3.3",
+        "checks": "schema 中模块的绝对位置决定起始位置 ID。"
+      },
+      {
+        "paper": "prompt_cache_v1",
+        "page": 6,
+        "section": "3.3–3.4",
+        "checks": "缓存键和值、新文本计算、带间隔的位置 ID 与首 Token 收益边界。"
+      }
+    ],
+    "goldInputBoundary": "只向应用提交问题、空材料、仅外部来源策略和标准预算。评审件、锚点和判据不进入任务或应用缓存。",
+    "holdoutRule": "保留首次执行证据。若使用本题输出调参，则保留首次结论并另冻结替代题。"
+  },
+  "caseDefinitionHashes": {
+    "H3-PROMPT-CACHE": "f224403d2dd273f8fcf352a8c6bad4202b3ad10c37d9f12d77900bb436776d0d"
+  }
+}

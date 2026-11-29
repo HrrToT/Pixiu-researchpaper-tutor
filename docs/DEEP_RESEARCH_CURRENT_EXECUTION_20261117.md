@@ -25,7 +25,7 @@
 | D6 | 取消、迟到响应、未知调用和发布去重已有离线与隔离验收。 [故障与恢复](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) · [入口恢复](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json) | 正式环境的切换、回退及历史数据保持。 |
 | H1 | 首次独立执行完成并交付，原文复核发现遗漏关键机制和条件。 [首次结果](deep-research-evidence/gsc-explanation-h1-first-real-20261124.json) | 新冻结留出题的原文核对和评分。 |
 | H2 | 首次独立执行结论未定，未形成通过核验的比较主张。 [首次结果](deep-research-evidence/adaptation-comparison-h2-first-real-20261125.json) | 新冻结留出题的比较条件和逐条引文核对。 |
-| H3 | 开发复测已真实发现并获取指定版本全文，正文说明有遗漏。 [复测](deep-research-evidence/h3-streaming-fresh-external-acquisition-20261129.json) | 新冻结留出题的冷启动获取、正文使用及完整内容核验。 |
+| H3 | 开发复测已真实发现并获取指定版本全文，正文说明有遗漏。已冻结 Prompt Cache v1 的新留出题与评审原文页。 [复测](deep-research-evidence/h3-streaming-fresh-external-acquisition-20261129.json) · [新留出题](DEEP_RESEARCH_PROMPT_CACHE_EXTERNAL_HOLDOUT_20261129.json) | 新题的冷启动获取、正文使用与首轮完整内容核验。 |
 | H4 | 首次独立执行保留未确认调用，已核对两版论文原表。 [首次结果](deep-research-evidence/lora-h4-first-real-20261125.json) | 新冻结留出题中版本差异与证据条件的判断。 |
 | H5 | 首次独立执行停在方案响应，未形成可核验实验报告。 [首次结果](deep-research-evidence/dora-h5-first-real-20261125.json) | 新冻结留出题的可执行性、来源支撑和独立核查。 |
 | H6 | 冻结的五条工程故障链通过。 [故障矩阵](deep-research-evidence/h6-fault-chain-first-20261112.json) | 发布候选的隔离回归与正式回退核对。 |
