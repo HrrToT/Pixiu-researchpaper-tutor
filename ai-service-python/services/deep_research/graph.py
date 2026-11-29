@@ -567,6 +567,15 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                         validate_completion_criteria(validated, required=criteria_required)
                         validate_comparison_plan(validated, question)
                         requirement_changes.extend(tradeoff_changes)
+                if record.get('comparisonRequestedPaperResultsContractVersion') == 1:
+                    from services.deep_research.comparison_requested_results import preserve_requested_paper_results
+
+                    validated, results_changes = preserve_requested_paper_results(validated, question, allowed)
+                    if results_changes:
+                        validated = validate_plan(validated)
+                        validate_completion_criteria(validated, required=criteria_required)
+                        validate_comparison_plan(validated, question)
+                        requirement_changes.extend(results_changes)
                 if record.get('comparisonEvaluationProtocolVersion') in (4, 5, 6, 7, 8, 9, 10, 11):
                     from services.deep_research.comparison_joint_reports import preserve_requested_memory_advice
                     validated, advice_changes = preserve_requested_memory_advice(validated, question)

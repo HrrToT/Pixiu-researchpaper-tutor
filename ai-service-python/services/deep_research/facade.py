@@ -365,7 +365,8 @@ class ResearchFacade:
                 'comparisonSelectedPairBindingVersion': 1, 'comparisonDirectJudgmentPlanningVersion': 5,
                 'comparisonCondensedMeasurementsVersion': 2, 'comparisonScopeFirstCompactionVersion': 1,
                 'comparisonStorageTableGuidanceVersion': 1, 'comparisonProtocolQualificationVersion': 1,
-                'comparisonJointDraftContextVersion': 1, 'comparisonJointPromptContractVersion': 1}
+                'comparisonJointDraftContextVersion': 1, 'comparisonJointPromptContractVersion': 1,
+                'comparisonRequestedPaperResultsContractVersion': 1}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonConditionBoundResultReadinessVersion': 1}

@@ -963,11 +963,18 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
         if record.get('comparisonDirectJudgmentPlanningVersion') in (4, 5) and data['jointTargets']:
             from services.deep_research.comparison_joint_reports import TRADEOFF_REQUEST
             if any(TRADEOFF_REQUEST.search(target['question']) for target in data['jointTargets']):
-                body_guidance += ('For the requested trade-off, use brief cited prose. State the benefits and '
-                                  'costs established by a matched comparison, or explain which limit prevents '
-                                  'a conclusion. Name the evaluated comparison and avoid repeating numbers '
-                                  'shown in paper points. Do not join results from different protocols '
-                                  'to estimate gains or attribute pre-existing differences to the method.\n')
+                if record.get('comparisonRequestedPaperResultsContractVersion') == 1:
+                    body_guidance += ('For the requested trade-off, use brief cited prose. Name the matched rows '
+                                      'and their measured benefits and costs, or state the unresolved comparison '
+                                      'limit. Use literal metric meanings supported by the source. Omit unrelated '
+                                      'training or runtime-memory assertions. Avoid repeating paper-point numbers '
+                                      'or computing gains across different protocols.\n')
+                else:
+                    body_guidance += ('For the requested trade-off, use brief cited prose. State the benefits and '
+                                      'costs established by a matched comparison, or explain which limit prevents '
+                                      'a conclusion. Name the evaluated comparison and avoid repeating numbers '
+                                      'shown in paper points. Do not join results from different protocols '
+                                      'to estimate gains or attribute pre-existing differences to the method.\n')
         if record.get('comparisonProtocolQualificationVersion') == 1:
             if any(paper['targets'] for paper in data['papers']):
                 policy += ('For each paper, report its own results and only the settings tied to the selected row. '

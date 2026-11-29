@@ -1416,6 +1416,32 @@ def test_requested_tradeoff_gets_a_distinct_joint_target_with_shared_draft_conte
     assert place_requested_tradeoff(split, record['question'], owners, split_mixed=True) == (split, [])
 
 
+def test_explicit_separate_experiments_keep_missing_measured_axes_source_local():
+    from services.deep_research.comparison_requested_results import preserve_requested_paper_results
+
+    owners = ['paper-a', 'paper-b']
+    question = '比较两篇论文在存储、渲染速度和画质上的取舍。必须区分各自论文的实验，指出能否直接比较。'
+    storage = {'obligationId':'storage', 'question':'分别报告存储结果', 'requestExcerpt':'存储',
+               'purpose':'answer_requirement', 'requiredSources':owners,
+               'comparisonRole':{'kind':'per_paper', 'label':'存储', 'requestExcerpt':'存储'},
+               'completionCriteria':[{'criterionId':'storage', 'requirement':'报告存储结果', 'responseType':'identification'}]}
+    boundary = {**storage, 'obligationId':'boundary', 'question':'指出能否直接比较',
+                'comparisonRole':{'kind':'joint', 'label':'可比性', 'requestExcerpt':'指出能否直接比较'}}
+    original = [{'itemId':'comparison', 'question':question, 'obligations':[storage,boundary]}]
+    normalized, changes = preserve_requested_paper_results(original, question, owners)
+    retained = normalized[0]['obligations']
+    assert retained[:2] == original[0]['obligations']
+    measurement = retained[-1]
+    assert changes == [{'obligationId':measurement['obligationId'], 'change':'preserved_requested_paper_results',
+                        'axes':['渲染速度','画质']}]
+    assert measurement['requiredSources'] == owners
+    assert measurement['comparisonRole'] == {'kind':'per_paper', 'label':'渲染速度与画质', 'requestExcerpt':'渲染速度'}
+    assert preserve_requested_paper_results(normalized, question, owners) == (normalized, [])
+    for text in (question.replace('必须区分各自论文的实验，',''),
+                 question.replace('必须区分','不用区分')):
+        assert preserve_requested_paper_results(original, text, owners) == (original, [])
+
+
 def test_paper_result_priority_uses_the_named_table_and_respects_target_permissions():
     from services.deep_research.comparison_stage_inputs import _paper_result_table
 
