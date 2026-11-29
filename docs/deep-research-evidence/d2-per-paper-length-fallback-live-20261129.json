@@ -1,0 +1,792 @@
+{
+  "case": "D2",
+  "caseDefinitionHash": "8c0edb8264cd584edb1a92e2c7a9337b860a0317f95962b971ec10a27ad09e1f",
+  "sourceCommit": "5c66a1d106f24ba1295adcfc05a312c029af1979",
+  "runId": "dr_run_b2617a3c569256d091b9e476e27c82c4",
+  "regressionReadiness": {
+    "method": "comparison-focused-suite",
+    "focusedTests": 284,
+    "focusedJUnitSha256": "fec35a9654b540c0193ecc9fd698a983188d11911cef7798d9067d67ff3fc301",
+    "priorFullSuiteCommit": "8443650c39ab8fbb5c9db78908e062541c52f0b0"
+  },
+  "outcome": "partial",
+  "status": "completed",
+  "generations": 13,
+  "generationByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 8
+  },
+  "wallSeconds": 120.01,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 12613,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 8,
+    "tokens": 70259,
+    "normalTokens": 32872,
+    "elapsedSeconds": 117.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "externalSearches": 0,
+  "automaticRetry": false,
+  "visibleCharactersReleased": 267,
+  "verifiedBeforePublication": {
+    "claims": [
+      {
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "ev_1de703f01533e81b66543cdf6496643e91a6ce9e3090ec0852e6ddc0c13b3b23"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "Size↓",
+            "value": "45MB"
+          }
+        ],
+        "claimId": "cmp_0_0",
+        "obligationIds": [
+          "obl1"
+        ],
+        "text": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。",
+        "conditions": {
+          "原表测量": "Mip-NeRF 360 Datasets / Ours：Size↓ 45MB"
+        }
+      },
+      {
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [
+          {
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+            "rowNumber": 7,
+            "groupIndex": 0,
+            "metric": "Mem",
+            "value": "734MB"
+          }
+        ],
+        "claimId": "cmp_1_0",
+        "obligationIds": [
+          "obl1"
+        ],
+        "text": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。",
+        "conditions": {
+          "原表测量": "Mip-NeRF360 / Ours-30K：Mem 734MB"
+        }
+      },
+      {
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "FPS↑",
+            "value": "237"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "PSNR↑",
+            "value": "27.13"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "SSIM↑",
+            "value": "0.806"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "LPIPS↓",
+            "value": "0.237"
+          }
+        ],
+        "claimId": "cmp_2_0",
+        "obligationIds": [
+          "obl2"
+        ],
+        "text": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。",
+        "conditions": {
+          "原表测量": "Mip-NeRF 360 Datasets / Ours：FPS↑ 237，PSNR↑ 27.13，SSIM↑ 0.806，LPIPS↓ 0.237"
+        }
+      },
+      {
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+          "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [
+          {
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+            "rowNumber": 7,
+            "groupIndex": 0,
+            "metric": "FPS",
+            "value": "134"
+          },
+          {
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+            "rowNumber": 7,
+            "groupIndex": 0,
+            "metric": "PSNR",
+            "value": "27.21"
+          }
+        ],
+        "claimId": "cmp_3_0",
+        "obligationIds": [
+          "obl2"
+        ],
+        "text": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。",
+        "conditions": {
+          "原表测量": "Mip-NeRF360 / Ours-30K：FPS 134，PSNR 27.21"
+        }
+      },
+      {
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "ev_2cc2c943ae8eddcf512f77bd000dff16d3a8da72ccb6328fb12b9f96b3385e2e",
+          "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 8,
+            "groupIndex": 0,
+            "metric": "Size↓",
+            "value": "734MB"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "Size↓",
+            "value": "45MB"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 8,
+            "groupIndex": 0,
+            "metric": "FPS↑",
+            "value": "134"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "FPS↑",
+            "value": "237"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 8,
+            "groupIndex": 0,
+            "metric": "PSNR↑",
+            "value": "27.21"
+          },
+          {
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+            "rowNumber": 10,
+            "groupIndex": 0,
+            "metric": "PSNR↑",
+            "value": "27.13"
+          }
+        ],
+        "claimId": "cmp_conclusion_0",
+        "obligationIds": [
+          "requested_tradeoff"
+        ],
+        "text": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。",
+        "conditions": {
+          "原表测量": "Mip-NeRF 360 Datasets / 3D-GS [16]：Size↓ 734MB，FPS↑ 134，PSNR↑ 27.21；Mip-NeRF 360 Datasets / Ours：Size↓ 45MB，FPS↑ 237，PSNR↑ 27.13"
+        }
+      },
+      {
+        "kind": "inference",
+        "evidenceRefs": [
+          "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+          "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+          "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [],
+        "claimId": "cmp_conclusion_1",
+        "obligationIds": [
+          "obl3"
+        ],
+        "text": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。",
+        "conditions": {}
+      }
+    ],
+    "answerCoverage": {
+      "status": "checked",
+      "coverageLimitContractVersion": 1,
+      "coverageInstructionsContractVersion": 2,
+      "coverageInputContractVersion": 1,
+      "verdicts": [
+        {
+          "obligationId": "obl1",
+          "status": "covered",
+          "bindings": [
+            {
+              "claimId": "cmp_0_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+            },
+            {
+              "claimId": "cmp_1_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+            }
+          ],
+          "aspects": [
+            {
+              "aspectId": "criterion:crit1",
+              "requirement": "分别概述两篇论文实验中报告的表示存储结果及相关实验条件。",
+              "basis": {
+                "kind": "request",
+                "excerpt": "比较两篇论文各自报告的表示存储取舍。"
+              },
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_0_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+                },
+                {
+                  "claimId": "cmp_1_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+                }
+              ]
+            }
+          ],
+          "criteria": [
+            {
+              "criterionId": "crit1",
+              "responseType": "explanation",
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_0_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+                },
+                {
+                  "claimId": "cmp_1_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+                }
+              ]
+            }
+          ],
+          "requestCheckReasons": []
+        },
+        {
+          "obligationId": "obl2",
+          "status": "covered",
+          "bindings": [
+            {
+              "claimId": "cmp_2_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+            },
+            {
+              "claimId": "cmp_3_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+            }
+          ],
+          "aspects": [
+            {
+              "aspectId": "criterion:crit2",
+              "requirement": "分别概述两篇论文实验中报告的渲染速度与画质结果及相关实验条件。",
+              "basis": {
+                "kind": "request",
+                "excerpt": "比较两篇论文各自报告的渲染速度与画质取舍。"
+              },
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_2_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_3_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+                }
+              ]
+            }
+          ],
+          "criteria": [
+            {
+              "criterionId": "crit2",
+              "responseType": "explanation",
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_2_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_3_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+                }
+              ]
+            }
+          ],
+          "requestCheckReasons": []
+        },
+        {
+          "obligationId": "requested_tradeoff",
+          "status": "covered",
+          "bindings": [
+            {
+              "claimId": "cmp_conclusion_0",
+              "field": "text",
+              "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+            },
+            {
+              "claimId": "cmp_0_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+            },
+            {
+              "claimId": "cmp_1_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+            },
+            {
+              "claimId": "cmp_2_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+            },
+            {
+              "claimId": "cmp_3_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+            }
+          ],
+          "aspects": [
+            {
+              "aspectId": "criterion:requested_tradeoff",
+              "requirement": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+              "basis": {
+                "kind": "request",
+                "excerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍"
+              },
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_conclusion_0",
+                  "field": "text",
+                  "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+                },
+                {
+                  "claimId": "cmp_0_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+                },
+                {
+                  "claimId": "cmp_1_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+                },
+                {
+                  "claimId": "cmp_2_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_3_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+                }
+              ]
+            }
+          ],
+          "criteria": [
+            {
+              "criterionId": "requested_tradeoff",
+              "responseType": "explanation",
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_conclusion_0",
+                  "field": "text",
+                  "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+                },
+                {
+                  "claimId": "cmp_0_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+                },
+                {
+                  "claimId": "cmp_1_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+                },
+                {
+                  "claimId": "cmp_2_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_3_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+                }
+              ]
+            }
+          ],
+          "requestCheckReasons": []
+        },
+        {
+          "obligationId": "obl3",
+          "status": "covered",
+          "bindings": [
+            {
+              "claimId": "cmp_conclusion_0",
+              "field": "text",
+              "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+            },
+            {
+              "claimId": "cmp_conclusion_1",
+              "field": "text",
+              "excerpt": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。"
+            }
+          ],
+          "aspects": [
+            {
+              "aspectId": "criterion:human_aspect_1",
+              "requirement": "指出能否直接比较，不要拼出跨条件百分比",
+              "basis": {
+                "kind": "request",
+                "excerpt": "指出能否直接比较，不要拼出跨条件百分比"
+              },
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_conclusion_0",
+                  "field": "text",
+                  "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+                },
+                {
+                  "claimId": "cmp_conclusion_1",
+                  "field": "text",
+                  "excerpt": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。"
+                }
+              ]
+            }
+          ],
+          "criteria": [
+            {
+              "criterionId": "human_aspect_1",
+              "responseType": "explanation",
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_conclusion_0",
+                  "field": "text",
+                  "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+                },
+                {
+                  "claimId": "cmp_conclusion_1",
+                  "field": "text",
+                  "excerpt": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。"
+                }
+              ]
+            }
+          ],
+          "requestCheckReasons": []
+        },
+        {
+          "obligationId": "answer_scope",
+          "status": "covered",
+          "bindings": [
+            {
+              "claimId": "cmp_0_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+            },
+            {
+              "claimId": "cmp_1_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+            },
+            {
+              "claimId": "cmp_2_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+            },
+            {
+              "claimId": "cmp_3_0",
+              "field": "text",
+              "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+            },
+            {
+              "claimId": "cmp_conclusion_0",
+              "field": "text",
+              "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+            },
+            {
+              "claimId": "cmp_conclusion_1",
+              "field": "text",
+              "excerpt": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。"
+            }
+          ],
+          "aspects": [
+            {
+              "aspectId": "request",
+              "requirement": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍。必须区分各自论文的实验，指出能否直接比较，不要拼出跨条件百分比。500字以内。",
+              "basis": {
+                "kind": "request",
+                "excerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍。必须区分各自论文的实验，指出能否直接比较，不要拼出跨条件百分比。500字以内。"
+              },
+              "status": "covered",
+              "bindings": [
+                {
+                  "claimId": "cmp_0_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。"
+                },
+                {
+                  "claimId": "cmp_1_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K的Mem为734MB。"
+                },
+                {
+                  "claimId": "cmp_2_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_3_0",
+                  "field": "text",
+                  "excerpt": "Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。"
+                },
+                {
+                  "claimId": "cmp_conclusion_0",
+                  "field": "text",
+                  "excerpt": "LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。"
+                },
+                {
+                  "claimId": "cmp_conclusion_1",
+                  "field": "text",
+                  "excerpt": "已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。"
+                }
+              ]
+            }
+          ],
+          "criteria": [],
+          "requestCheckReasons": []
+        }
+      ],
+      "coverageEvidenceTransportVersion": 1,
+      "completionContractDigest": "3072dd79e2132f5284301bdaf8092425a289ba4294e3fdb886cee89b89ce266a",
+      "displayMetadataDigest": "6ddf1001be501133388865e313bc7424f1d4f5ccbe8f03e9118ea2429f31897e",
+      "gaps": [],
+      "invalidAspectObligations": [],
+      "requestCoverageContractVersion": 5,
+      "wholeQuestionId": "answer_scope",
+      "nonblockingResearch": [],
+      "criterionGaps": {},
+      "invalidCriterionObligations": [],
+      "budgetLimit": null,
+      "diagnosticErrors": [],
+      "processExplanationVocabularyVersion": 1,
+      "comparisonPresentationDigest": "2d75648fd045e5e9179b865c0cbdaf81c039ea7507fe34306a9f71ed45b84930",
+      "coverageBindingCorrectionContractVersion": 2,
+      "processBindingCorrection": {
+        "version": 2,
+        "status": "not_needed",
+        "targets": []
+      },
+      "answerCoherence": {
+        "contractVersion": 2,
+        "status": "checked",
+        "answerDigest": "5d9e0334872fc59b1c4ad9b41543d847b6c51f9971f5340417195c3357ad4fd7",
+        "coherent": true,
+        "issues": []
+      }
+    },
+    "characterGate": {
+      "limit": 500,
+      "verifiedCharacters": 625,
+      "omittedClaimIds": [
+        "cmp_conclusion_0",
+        "cmp_conclusion_1"
+      ]
+    }
+  },
+  "releasedPhysicalCitations": [
+    {
+      "evidenceId": "ev_1de703f01533e81b66543cdf6496643e91a6ce9e3090ec0852e6ddc0c13b3b23",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "releasedNumericCells": [
+    {
+      "claimId": "cmp_0_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "Size↓",
+          "value": "45MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_1_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "Mem",
+          "value": "734MB",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_2_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "FPS↑",
+          "value": "237",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "PSNR↑",
+          "value": "27.13",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "SSIM↑",
+          "value": "0.806",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "LPIPS↓",
+          "value": "0.237",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_3_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "FPS",
+          "value": "134",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        },
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "PSNR",
+          "value": "27.21",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        }
+      ]
+    }
+  ],
+  "scientificContentAccepted": false,
+  "artifacts": {
+    "tmp/openai-original-d2-per-paper-results-20261129/intent.json": "bbaeba0332f29552397e6358540e12cb2364f1c74d673809d6596b536949efd2",
+    "tmp/openai-original-d2-per-paper-results-20261129/calls.json": "36e6952f1949016fd1b401ad8972497f2c26565a0639d1a78599e7c740a75bae",
+    "tmp/openai-original-d2-per-paper-results-20261129/run.json": "d71607e01fe20d249770a8ae5c1e4a2fe6742e9e1e1bba0cd3a0d968b48f9fd2",
+    "tmp/openai-original-d2-per-paper-results-20261129/result.json": "7c285bee3e412041275b5c13be2ef0d730dcf8e9886c3d0400832636487bbfa8",
+    "tmp/openai-original-d2-per-paper-results-20261129/provider.jsonl": "0f712e71894f82f0f7c71d90808488c8da0104b60e06f66dc1152151de70bbe1",
+    "tmp/openai-original-d2-per-paper-results-20261129/physical-audit.json": "00effa6fdf679d672954dc9676586f961224142b5e063017f407444d0e2c141a"
+  }
+}
