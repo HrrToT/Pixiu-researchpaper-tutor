@@ -5,8 +5,8 @@
 ## 2026-11-30 最近验证
 
 - **H2 多论文比较**。DenseNet 与预激活 ResNet 的独立首轮返回部分报告，OpenAI 17 次请求消耗 71,980 Token。取证阶段读到了 ResNet 的表 4 和表注，但写作输入只保留了表 3。接入按论文归属和物理页保留用户指定表格的逻辑后，原始证据回放将表 4 的三段原文同时放回单论文和联合写作输入，定向回归 258 项通过。首轮判定保持部分完成。 [实测记录](deep-research-evidence/h2-densenet-preact-cifar100-first-live-20261130.json) · [输入回放](deep-research-evidence/h2-densenet-preact-requested-table-replay-20261130.json)
-- **H5 实验设计**。已冻结教师标签平滑与蒸馏温度的 2×2 实验设计题。任务内两篇固定版本论文的蒸馏实验、同温设置与训练损失来源均通过本地预检，首次真实生成和科学审查仍待执行。 [冻结定义](DEEP_RESEARCH_DISTILLATION_TEMPERATURE_FACTORIAL_HOLDOUT_20261130.json) · [预检回执](deep-research-evidence/h5-distillation-temperature-preflight-20261130.json)
-- **全量回归**。S4 归因审核修复后，10,989 项离线研究回归通过。H2 定向修复后的全量回归已启动，结果待确认。 [已完成回归](deep-research-evidence/research-h4-bound-retraining-pair-native-full-loopback-20261130.json)
+- **H5 实验设计**。教师标签平滑与蒸馏温度的冻结首轮共 6 次请求，消耗 27,811 Token。草稿为教师与学生两个训练步骤重复分配同一单次预算，未通过结构检查。新版明确不同训练步骤、共享检查点与各组训练的预算归属。零调用回放仍拒绝原草稿，新请求在原容量内保留 13 段证据。独立验收仍待完成。 [冻结定义](DEEP_RESEARCH_DISTILLATION_TEMPERATURE_FACTORIAL_HOLDOUT_20261130.json) · [首轮与输入回放](deep-research-evidence/h5-distillation-temperature-first-and-budget-replay-20261130.json)
+- **全量回归**。H2 指定表格修复后，10,996 项离线研究回归通过。下一道 H2 留出题使用 Wide Residual Networks 和 PyramidNet 的原表，已核验同一 WRN 配置在两种报告口径下的取值。 [全量回归](deep-research-evidence/research-h2-requested-table-anchors-full-loopback-20261130.json) · [冻结题与取证预检](deep-research-evidence/h2-wrn-pyramidnet-protocol-preflight-20261130.json)
 
 指定章节取证修复后，10,913 项离线回归全部通过。用 CacheGen 的原始材料回放，§4.3 的两段正文均进入综合输入，仍使用原有 12 个读取名额。新留出的 SwiftKV v1 首轮从空任务取得精确版本全文，§3.2 与 §3.3 均进入综合。OpenAI 共 11 次请求，消耗 43,260 Token，用时约 69 秒。报告只交付了 SingleInputKV，H3 独立验收仍未通过。核验将草稿中的章节和页码当成实验数字，导致 AcrossKV 被驳回。修复后的离线回放接受同一份修订草稿的两条结论进入语义核验，并继续阻止引用外的章节。尚需核对完整发布结果。 [离线回归](deep-research-evidence/research-h3-pinned-section-routing-native-full-20261129.json) · [CacheGen 回放](deep-research-evidence/h3-cachegen-section-routing-replay-20261129.json) · [SwiftKV 首轮及硬核验回放](deep-research-evidence/h3-swiftkv-first-live-20261129.json)
 
