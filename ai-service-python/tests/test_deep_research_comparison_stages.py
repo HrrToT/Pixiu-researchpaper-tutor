@@ -1326,6 +1326,55 @@ def test_joint_review_gets_only_bounded_same_run_drafts_and_recovers_exact_promp
     blocked.assert_not_called()
 
 
+def test_tradeoff_priority_counts_shared_columns_within_one_dataset():
+    from services.deep_research.measurement_table_navigation import tradeoff_table_score
+
+    groups = [['A', ['FPS↑', 'Size↓']], ['B', ['PSNR']]]
+    values = lambda *cells: [[str(index), cell] for index, cell in enumerate(cells)]
+    table = {'groups':groups, 'rows':[[1,'Method A',values('237','45MB','27.13')],
+                                     [2,'Method B',values('144','-','27.40')]]}
+    question = '比较存储、渲染速度与画质的取舍'
+    assert tradeoff_table_score(table, question) == 1
+    table['rows'][1][2] = values('144','782MB','27.40')
+    assert tradeoff_table_score(table, question) == 2
+    assert tradeoff_table_score(table, 'compare speed of convergence') == 0
+
+
+def test_requested_tradeoff_gets_a_distinct_joint_target_with_shared_draft_context():
+    from services.deep_research.comparison_joint_reports import place_requested_tradeoff
+
+    record, plan, rows, aliases, bundles = fixture()
+    record.update(comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=3,
+                  comparisonAuthoringContractVersion=16, comparisonJointReportsContractVersion=16,
+                  comparisonDirectJudgmentPlanningVersion=4, comparisonJointDraftContextVersion=1)
+    joint_goal = next(goal for goal in plan['requirements'] if goal['comparisonRole']['kind'] == 'joint')
+    joint_goal['question'] = joint_goal['comparisonRole']['requestExcerpt'] = '指出能否直接比较'
+    anchor = '比较两篇论文在存储、渲染速度和画质上的取舍'
+    record['question'] += f'{anchor}。{joint_goal["question"]}。'
+    requirements = [goal for goal in plan['requirements']
+                    if goal['comparisonRole']['kind'] != 'joint' or goal is joint_goal]
+    owners = joint_goal['requiredSources']
+    original = [{'itemId':'comparison','question':record['question'],'obligations':requirements}]
+    revised, changes = place_requested_tradeoff(original, record['question'], owners)
+    tradeoff = revised[0]['obligations'][-1]
+    assert changes == [{'obligationId':tradeoff['obligationId'],'change':'preserved_requested_tradeoff'}]
+    assert revised[0]['obligations'][:-1] == requirements
+    assert tradeoff['requestExcerpt'] == tradeoff['completionCriteria'][0]['requirement'] == anchor
+    assert place_requested_tradeoff(revised, record['question'], owners) == (revised, [])
+    assert place_requested_tradeoff(original, f'不用{anchor}。', owners) == (original, [])
+    ids = {goal['obligationId'] for goal in requirements}
+    bundles = [bundle for bundle in bundles if bundle['obligationId'] in ids]
+    bundles.extend({**bundle, 'obligationId':tradeoff['obligationId']}
+                   for bundle in list(bundles) if bundle['obligationId'] == joint_goal['obligationId'])
+    snapshot = prepare(record, revised[0]['obligations'], plan['sources'], rows, {}, bundles, aliases, merge_joint=False)
+    joint = snapshot['stages'][-1]
+    assert joint['stageId'] == 'joint' and joint['draftContextSources'] == ['P1', 'P2']
+    assert set(joint['targetIds']) == {'joint_'+joint_goal['obligationId'], 'joint_'+tradeoff['obligationId']}
+    assert 'For the requested trade-off, use brief cited prose' in joint['prompt']
+    assert all('For the requested trade-off, use brief cited prose' not in stage['prompt']
+               for stage in snapshot['stages'][:-1])
+
+
 def test_received_stages_survive_real_sqlite_reopen_without_any_new_dispatch(tmp_path):
     from services.deep_research.repository import DeepResearchRepository
     r,snapshot=prepared()

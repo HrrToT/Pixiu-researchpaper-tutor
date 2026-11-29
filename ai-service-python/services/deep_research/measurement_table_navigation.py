@@ -90,6 +90,26 @@ def benchmark_metric(label):
     return any(key in metrics for metrics, _ in _DOMAINS)
 
 
+def tradeoff_table_score(table, question):
+    """Prioritize a group with shared measurements for at least two methods."""
+    requested = [metrics for metrics, pattern in _DOMAINS if re.search(pattern, question, re.I)]
+    best, offset = 0, 0
+    for _, labels in table['groups']:
+        columns = [set(offset + i for i, label in enumerate(labels) if _key(label) in domain)
+                   for domain in requested]
+        relevant = set().union(*columns)
+        available = {}
+        for _, method, values in table['rows']:
+            mask = {column for column in relevant if re.search(r'\d', values[column][1])}
+            for other, other_mask in available.items():
+                if other != method:
+                    common = mask & other_mask
+                    best = max(best, sum(bool(common & options) for options in columns))
+            available[method] = mask
+        offset += len(labels)
+    return best
+
+
 def planned_query_priority(query):
     """Rank frozen retrieval queries by the number of named measurement domains."""
     return sum(bool(re.search(pattern, query, re.I) or any(

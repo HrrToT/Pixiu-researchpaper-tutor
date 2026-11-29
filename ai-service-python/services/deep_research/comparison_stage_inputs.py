@@ -9,7 +9,7 @@ from math import ceil
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
 from services.deep_research.comparison_cells import plan_cells
 from services.deep_research.comparison_cross_paper_boundary import scopes as paper_scopes
-from services.deep_research.comparison_joint_reports import asks_comparability
+from services.deep_research.comparison_joint_reports import TRADEOFF_REQUEST, asks_comparability
 from services.deep_research.comparison_layout import requires_speed_explanation_prose, short_prose_enabled
 from services.deep_research.comparison_wire import (
     beginner_mechanism_targets, example_pairs, render, targets, table_catalog, stage_table_catalog,
@@ -212,12 +212,15 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
     def build_stage(scope, members):
         include_joint = 'joint' in members
         context_sources = []
-        if (scope == 'joint' and len(joint_targets) == 1
-                and record.get('comparisonJointDraftContextVersion') == 1):
-            target = next(target for target in all_targets if target['targetId'] == joint_targets[0])
-            if (len(target['sources']) == 2 and (target.get('deliverable') == 'comparability'
-                    or not target.get('deliverable') and asks_comparability(target['question']))):
-                context_sources = target['sources']
+        if scope == 'joint' and record.get('comparisonJointDraftContextVersion') == 1:
+            joint = [target for target in all_targets if target['targetId'] in joint_targets]
+            if len(joint) == 1 or record.get('comparisonDirectJudgmentPlanningVersion') == 4:
+                comparability = [target for target in joint if target.get('deliverable') == 'comparability'
+                                 or not target.get('deliverable') and asks_comparability(target['question'])]
+                if len(comparability) == 1:
+                    selected = comparability[0]['sources']
+                    if len(selected) == 2 and all(set(target['sources']) == set(selected) for target in joint):
+                        context_sources = selected
         own = rows if include_joint else [r for r in rows if r['source'] in members]
         context_protocols = ()
         if include_joint and joint_comparison_delivery(record):
@@ -298,6 +301,24 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                           source_scope=tuple(members), known_protocols=visible_protocols)
         if context_protocols:
             optional_pairs.insert(0, context_protocols)
+        if scope == 'joint' and record.get('comparisonDirectJudgmentPlanningVersion') == 4:
+            from services.deep_research.measurement_table_navigation import tradeoff_table_score
+            tradeoffs = [target for target in all_targets
+                         if target['targetId'] in joint_targets and TRADEOFF_REQUEST.search(target['question'])]
+            if tradeoffs:
+                _, tradeoff_catalog = table_catalog(full_plan, tables)
+                preferred = {}
+                for target in tradeoffs:
+                    for source in target['sources']:
+                        options = [(tradeoff_table_score(table, target['question']), len(table['rows']), table['evidenceId'])
+                                   for table in tradeoff_catalog if table['source'] == source
+                                   and table['evidenceId'] in target['evidenceIds']]
+                        score, rows_count, eid = max(options, key=lambda item: item[:2], default=(0, 0, None))
+                        if score >= 2:
+                            preferred[eid] = max(preferred.get(eid, (0, 0)), (score, rows_count))
+                if preferred:
+                    ranked = [(eid,) for eid in sorted(preferred, key=preferred.get, reverse=True)]
+                    optional_pairs = ranked[:1] + optional_pairs + ranked[1:]
         def fit(max_bytes):
             return fit_premises(own, render_stage, required, max_bytes=max_bytes,
                                 omit_optional_table_data=False, required_contexts=contexts,

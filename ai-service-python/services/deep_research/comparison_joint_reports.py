@@ -19,6 +19,7 @@ _EXAMPLE_CRITERION = re.compile(r'\b(?:one|single|a single)\s+baseline compariso
 _COMPARABILITY = re.compile(r'可比|能否比较|能比较|不能比较|比较(?:边界|条件)|\bcomparab\w*\b|'
                             r'\bwhat\s+(?:can|cannot)\b[^.!?]{0,60}\bbe compared\b', re.I)
 _DIRECT_COMPARABILITY = re.compile(r'(?:能否|是否(?:能|可(?:以)?)?)直接比较|\bcompared directly\b', re.I)
+TRADEOFF_REQUEST = re.compile(r'取舍|\btrade[- ]?offs?\b', re.I)
 
 
 def asks_comparability(question):
@@ -509,6 +510,42 @@ def place_direct_comparison_criteria(plan, question, selected, *, condition_led=
                 'criterionId': c['criterionId'], 'change': 'placed_direct_comparison_criterion'}
                for _, goal, c in moved]
     return result, changes or [{'obligationId': oid, 'change': 'preserved_requested_direct_comparison'}]
+
+
+def place_requested_tradeoff(plan, question, selected):
+    """Retain a requested synthesis even when the plan lists only paper results and comparability."""
+    from services.deep_research.evidence_requirements import _COMMAND, _outside_examples, _request_parts
+
+    layers = getattr(question, 'point_instruction_layers', (str(question),))
+    anchors = {part for layer in layers for part in _request_parts(layer)
+               if (visible := _outside_examples(part)).strip() and _COMMAND.match(visible)
+               and TRADEOFF_REQUEST.search(visible) and not _ADVICE.search(visible)
+               and part in question and len(part) <= 500}
+    if len(anchors) != 1 or len(selected) != 2 or len(set(selected)) != 2:
+        return plan, []
+    anchor, = anchors
+    result = deepcopy(plan)
+    goals = [(step, goal) for step in result for goal in step['obligations']]
+    pair = [(step, goal) for step, goal in goals if set(goal['requiredSources']) == set(selected)]
+    if any(goal['comparisonRole']['kind'] == 'joint'
+           and any(TRADEOFF_REQUEST.search(c['requirement']) for c in goal.get('completionCriteria', []))
+           for _, goal in pair):
+        return plan, []
+    start = next(((step, goal) for step, goal in pair if goal['comparisonRole']['kind'] == 'per_paper'), None)
+    if start is None:
+        return plan, []
+    step, local = start
+    identities = {goal['obligationId'] for _, goal in goals}
+    oid = 'requested_tradeoff'
+    while oid in identities:
+        oid += '_'
+    role = {'kind': 'joint', 'label': '取舍', 'requestExcerpt': anchor}
+    step['obligations'].append({'obligationId': oid, 'question': anchor, 'requestExcerpt': anchor,
+        'searchQuery': local.get('searchQuery') or step.get('searchQuery') or anchor,
+        'requiredSources': list(selected), 'purpose': 'answer_requirement',
+        'comparisonRole': role, 'completionCriteria': [
+            {'criterionId':'requested_tradeoff', 'requirement':anchor, 'responseType':'explanation'}]})
+    return result, [{'obligationId': oid, 'change': 'preserved_requested_tradeoff'}]
 
 
 def place_cross_paper_memory_advice(plan, question):

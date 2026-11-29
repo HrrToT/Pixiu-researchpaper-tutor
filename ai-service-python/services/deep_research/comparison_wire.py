@@ -946,6 +946,14 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                             policy += (f"For {', '.join(ids)}, explain what representation is compressed and why the "
                                        "cited pruning and recovery steps are used. Cover them alongside other "
                                        "supported compression operations, rather than starting at distillation.\n")
+        if record.get('comparisonDirectJudgmentPlanningVersion') == 4 and data['jointTargets']:
+            from services.deep_research.comparison_joint_reports import TRADEOFF_REQUEST
+            if any(TRADEOFF_REQUEST.search(target['question']) for target in data['jointTargets']):
+                body_guidance += ('For the requested trade-off, use brief cited prose. State the benefits and '
+                                  'costs established by a matched comparison, or explain which limit prevents '
+                                  'a conclusion. Name the evaluated comparison and avoid repeating numbers '
+                                  'shown in paper points. Do not join results from different protocols '
+                                  'to estimate gains or attribute pre-existing differences to the method.\n')
         if record.get('comparisonProtocolQualificationVersion') == 1:
             if any(paper['targets'] for paper in data['papers']):
                 policy += ('For each paper, report its own results and only the settings tied to the selected row. '
