@@ -449,6 +449,7 @@ class DeepResearchRepository:
                                      'literalDatasetTableNavigationVersion',
                                      'ownedRevisionPlanningVersion',
                                      'qualifiedRevisionLocatorsVersion',
+                                     'verifiedPercentageDecimalRecoveryVersion',
                                      'namedTableIndexedPageVersion',
                                      'comparisonLiteralAxisGoalVersion', 'comparisonPdfPassageBoundaryVersion',
                                      'comparisonPaperWordingContractVersion', 'comparisonQualitativeTableFallbackContractVersion',

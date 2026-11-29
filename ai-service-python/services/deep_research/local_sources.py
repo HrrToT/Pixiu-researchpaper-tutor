@@ -532,6 +532,7 @@ class LocalTaskRetriever:
                         **({'include_plain_triplet_tables':True} if record.get('namedTablePdfFallbackVersion') in (3, 4) else {}),
                         **({'include_sectioned_efficiency_tables':True} if record.get('namedTablePdfFallbackVersion') == 4 else {}),
                         **({'include_imagenet_accuracy_tables':True} if record.get('namedImageNetAccuracyTableVersion') == 1 else {}),
+                        **({'recover_percentage_decimals':True} if record.get('verifiedPercentageDecimalRecoveryVersion') == 1 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
                     )
@@ -670,7 +671,7 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
                include_efficiency_tables=False, include_detection_tables=False, include_triplet_tables=False,
                include_plain_triplet_tables=False, include_sectioned_efficiency_tables=False,
                include_comparison_protocol_columns=False, include_classification_tables=False,
-               include_imagenet_accuracy_tables=False):
+               include_imagenet_accuracy_tables=False, recover_percentage_decimals=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -690,6 +691,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--verified-classification-tables')
     if include_imagenet_accuracy_tables:
         args.append('--verified-imagenet-accuracy-tables')
+    if recover_percentage_decimals:
+        args.append('--verified-percentage-decimals')
     if include_comparison_protocol_columns == 2:
         args.append('--verified-comparison-protocol-columns-v2')
     elif include_comparison_protocol_columns:

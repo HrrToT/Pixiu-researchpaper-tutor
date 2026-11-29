@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from collections import OrderedDict
+from unicodedata import normalize
 
 PdfReader = None  # Imported inside parse_pdf so startup failures receive a safe category.
 
@@ -17,6 +18,30 @@ FORM_CACHE_ENTRIES = 256
 FORM_CACHE_BYTES = 2 * 1024 * 1024
 _TEXT_SHOW_OPERATOR = re.compile(rb"""T[Jj]|['"]""")
 _SHORT_ARROWS = {b'shortleftarrow': '←', b'shortrightarrow': '→'}
+_COLON_PERCENTAGE = re.compile(r'(?<![\d.:])([0-9]{1,3}):([0-9]{1,4})%(?![\d%])')
+
+
+def _recover_percentage_decimals(text, modern):
+    """Copy only a decimal glyph confirmed by the same PDF page and context."""
+    def compact(value):
+        return ''.join(normalize('NFKC', value).split())
+
+    old_page, modern_page = compact(text), compact(modern)
+
+    def recover(match):
+        start, end = match.span()
+        before = compact(text[max(0, start - 100):start])[-24:]
+        after = compact(text[end:end + 100])[:24]
+        if min(len(before), len(after)) < 12:
+            return match[0]
+        corrected = match[1] + '.' + match[2] + '%'
+        original = before + match[0] + after
+        confirmed = before + corrected + after
+        if old_page.count(original) != 1 or modern_page.count(confirmed) != 1 or original in modern_page:
+            return match[0]
+        return corrected
+
+    return _COLON_PERCENTAGE.sub(recover, text)
 
 
 def _font_arrows(font):
@@ -115,7 +140,7 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_detection_tables=False, include_triplet_tables=False,
               include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
               include_sectioned_efficiency_tables=False, include_classification_tables=False,
-              include_imagenet_accuracy_tables=False) -> list[dict]:
+              include_imagenet_accuracy_tables=False, recover_percentage_decimals=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -128,7 +153,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
         text = _extract_page_text(page)[:30000]
         controls = _control_count(text)
         row = {"page": index + 1, "text": text}
-        if controls:
+        percentage_probe = recover_percentage_decimals and _COLON_PERCENTAGE.search(text)
+        if controls or percentage_probe:
             # Retry decoding the SAME bytes, not acquisition or generation.
             # The parent process deadline and original limits still apply.
             import pypdf
@@ -138,22 +164,27 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                     raise ValueError("Inconsistent PDF page identity")
             candidate = (modern.pages[index].extract_text() or "")[:30000]
             recovered_arrows = False
-            if include_declared_arrows and _control_count(candidate):
+            if controls and include_declared_arrows and _control_count(candidate):
                 decoded = _decode_font_arrows(modern.pages[index])[:30000]
                 if decoded.strip() and not _control_count(decoded):
                     candidate, recovered_arrows = decoded, True
-            if candidate.strip() and not _control_count(candidate):
+            if controls and candidate.strip() and not _control_count(candidate):
                 row.update(text=candidate, extraction={"engine": "pypdf", "version": pypdf.__version__,
                     "reason": "unreadable_glyphs", "originalControlCount": controls})
                 if recovered_arrows:
                     row['extraction']['encodingRecovery'] = 'embedded_type1_named_arrows'
-            else:
+            elif controls:
                 # Keep the exact original page, including an unreadable figure.
                 # New-run evidence admission rejects affected source windows;
                 # readable pages/windows remain available, never invented glyphs.
                 row['extraction']={"engine":"PyPDF2","fallbackEngine":"pypdf",
                     "fallbackVersion":pypdf.__version__,"status":"unreadable_glyphs",
                     "originalControlCount":controls}
+            elif candidate.strip() and not _control_count(candidate):
+                corrected = _recover_percentage_decimals(text, candidate)
+                if corrected != text:
+                    row.update(text=corrected, extraction={"engine": "PyPDF2", "fallbackEngine": "pypdf",
+                               "fallbackVersion":pypdf.__version__, "reason": "verified_percentage_decimal"})
         if include_tables or include_named_tables:
             from core.pdf_repeated_metric_tables import verified_metric_tables
             from core.pdf_benchmark_columns import verified_percentage_tables, verified_ruled_two_tier_tables
@@ -281,6 +312,7 @@ def main():
                            include_plain_triplet_tables='--verified-plain-triplet-tables' in flags,
                            include_sectioned_efficiency_tables='--verified-sectioned-efficiency-tables' in flags,
                            include_imagenet_accuracy_tables='--verified-imagenet-accuracy-tables' in flags,
+                           recover_percentage_decimals='--verified-percentage-decimals' in flags,
                            include_classification_tables='--verified-classification-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0

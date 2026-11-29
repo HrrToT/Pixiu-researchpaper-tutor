@@ -75,3 +75,33 @@ def test_fallback_rejects_changed_page_count(monkeypatch):
     import pypdf
     monkeypatch.setattr(pypdf,'PdfReader',lambda _:Mock(is_encrypted=False,pages=[]))
     with pytest.raises(ValueError,match='page identity'):parser.parse_pdf(font_document(),1)
+
+
+def test_percentage_decimal_uses_same_page_and_does_not_change_other_text(monkeypatch):
+    import pypdf
+
+    legacy = 'The stronger model improved the baseline by 3:9% in the stated validation setting. Equipment ratio 2:1.'
+    modern = legacy.replace('3:9%', '3.9%').replace('setting.', 'setting.\n')
+    legacy_page = Mock()
+    legacy_page.extract_text.return_value = legacy
+    legacy_reader = Mock(return_value=Mock(is_encrypted=False, pages=[legacy_page]))
+    modern_page = Mock()
+    modern_page.extract_text.return_value = modern
+    modern_reader = Mock(return_value=Mock(is_encrypted=False, pages=[modern_page]))
+    monkeypatch.setattr(parser, 'PdfReader', legacy_reader)
+    monkeypatch.setattr(pypdf, 'PdfReader', modern_reader)
+    body = font_document(normal=True)
+    assert parser.parse_pdf(body,1)==[{'page':1,'text':legacy}]
+    modern_reader.assert_not_called()
+    recovered, = parser.parse_pdf(body,1,recover_percentage_decimals=True)
+    assert modern_reader.call_args.args[0].getvalue()==body
+    assert recovered['text']==legacy.replace('3:9%','3.9%')
+    assert recovered['extraction']['reason']=='verified_percentage_decimal'
+
+
+def test_percentage_decimal_does_not_guess_from_an_unrelated_or_repeated_number():
+    original = 'The stronger model improved the baseline by 3:9% in the stated validation setting.'
+    candidate = original.replace('3:9%', '3.9%')
+    for other in (original, candidate.replace('3.9%', '3.8%'), candidate + ' ' + candidate,
+                  candidate.replace('stronger model improved the baseline', 'unrelated publication uses a ratio')):
+        assert parser._recover_percentage_decimals(original,other)==original
