@@ -42,6 +42,29 @@ def record():
     return value
 
 
+def test_length_only_goal_is_removed_without_losing_scientific_requirements_or_dependencies():
+    from services.deep_research.comparison_intent import remove_length_only_goals
+    from services.deep_research.coverage import validate_plan
+
+    original = plan()
+    formatting = obligation('length', 'joint', '篇幅限制', '500字以内')
+    formatting['question'] = '将比较控制在500字以内。'
+    formatting['completionCriteria'][0]['requirement'] = '最终比较控制在500字以内。'
+    original.insert(1, {'itemId': 'format', 'question': '篇幅限制', 'dependencies': ['facts'],
+                        'obligations': [formatting]})
+    original[-1]['dependencies'] = ['format']
+    before = deepcopy(original)
+    planned, changes = remove_length_only_goals(original, QUESTION+'500字以内。')
+    assert original == before
+    assert [step['itemId'] for step in planned] == ['facts', 'judgement']
+    assert planned[-1]['dependencies'] == ['facts']
+    assert planned[-1]['obligations'] == original[-1]['obligations']
+    assert changes == [{'obligationId': 'length', 'change': 'removed_length_only_goal', 'characterLimit': 500}]
+    validate_plan(planned)
+    formatting['completionCriteria'][0]['requirement'] = '在500字以内解释两篇论文的差异和适用条件。'
+    assert remove_length_only_goals(original, QUESTION+'500字以内。') == (original, [])
+
+
 @pytest.mark.parametrize('field,value',[
     ('kind','unsupported'),('kind',[]),('label',''),('label','bad\nlabel'),
     ('requestExcerpt','not literal'),('requestExcerpt',None)])

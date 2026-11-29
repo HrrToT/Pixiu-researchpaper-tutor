@@ -48,6 +48,36 @@ def test_joint_edit_keeps_all_points_sources_and_replaces_the_private_ast_atomic
     assert not verify_claims(out['claims'],[])['accepted']
 
 
+def test_deferring_comparison_length_can_preserve_unchecked_draft_when_fixed_context_fills_budget():
+    report, audits, _ = packet()
+    fixed = {**report['claims'][0], 'claimId': 'already-fixed', 'text': '固定结果。'*150}
+    invoke = Mock(side_effect=AssertionError('No feasible compaction request'))
+    common = {'fixed_claims': [fixed], 'presentation_version': 2, 'output_kind': 'paper_comparison',
+              'defer_length_check': True}
+    args = (report, audits, '500字以内', invoke, json.loads)
+    assert compact(*args, **common) == (None, audits)
+    saved = compact(*args, **common, preserve_overbudget_draft=True)
+    assert saved == (report, audits)
+    assert saved[1][0]['verification'] == 'unchecked'
+    invoke.assert_not_called()
+
+
+def test_deferring_comparison_length_keeps_original_if_fixed_scope_editor_returns_no_draft(monkeypatch):
+    from services.deep_research import answer_constraints
+
+    report, audits, _ = packet()
+    editor = Mock(return_value=None)
+    monkeypatch.setattr(answer_constraints, 'compact_answer', editor)
+    invoke = Mock(side_effect=AssertionError('No additional compaction request'))
+    common = {'presentation_version': 2, 'output_kind': 'paper_comparison',
+              'defer_length_check': True, 'fixed_scope_first': True}
+    assert compact(report, audits, '300字以内', invoke, json.loads, **common) == (None, audits)
+    assert compact(report, audits, '300字以内', invoke, json.loads,
+                   preserve_overbudget_draft=True, **common) == (report, audits)
+    assert editor.call_count == 2
+    invoke.assert_not_called()
+
+
 @pytest.mark.parametrize('mutation',[
     'drop','duplicate','extra','order','foreign_ref','free_scope_text','erase_scope',
     'invent_scope','switch_quantifier','drop_boundary','oversize','truncated','stale_audit'])

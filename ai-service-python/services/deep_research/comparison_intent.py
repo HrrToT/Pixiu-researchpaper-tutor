@@ -1,4 +1,6 @@
 """Typed answer roles from the existing planner, never paper evidence."""
+from copy import deepcopy
+import re
 
 
 def enabled(record):
@@ -58,6 +60,52 @@ def bind_selected_pair(obligation, selected):
             and len(set(requested).intersection(selected)) == 1):
         return list(selected)
     return requested
+
+
+def remove_length_only_goals(plan, question):
+    """Leave an explicit answer cap to the publication formatter."""
+    from services.deep_research.answer_constraints import requested_character_limit
+    limit = requested_character_limit(question)
+    if not limit:
+        return plan, []
+    format_only = re.compile(
+        r'(?:(?:请)?(?:将|把)?(?:最终)?(?:比较|回答|正文|报告|篇幅|字数)?(?:控制在|限定在|不超过|最多|至多)?\s*'
+        r'(\d{2,5})\s*(?:字|个字符)\s*(?:以内|以下|内)?'
+        r'|(?:keep\s+(?:the\s+)?(?:answer|comparison|report)\s+)?(?:within|at most|no more than)\s*'
+        r'(\d{2,5})\s*characters)', re.I)
+
+    def matches(text):
+        match = format_only.fullmatch(text.strip(' 。！？.!?'))
+        return match is not None and int(match[1] or match[2]) == limit
+
+    result, changes, empty = [], [], {}
+    for item in deepcopy(plan):
+        remaining = []
+        for goal in item['obligations']:
+            role = goal['comparisonRole']
+            criteria = goal.get('completionCriteria', [])
+            if (role['kind'] == 'joint' and matches(role['requestExcerpt']) and matches(goal['question'])
+                    and all(matches(c['requirement']) for c in criteria)):
+                changes.append({'obligationId': goal['obligationId'], 'change': 'removed_length_only_goal',
+                                'characterLimit': limit})
+            else:
+                remaining.append(goal)
+        if remaining:
+            result.append({**item, 'obligations': remaining})
+        else:
+            empty[item['itemId']] = item.get('dependencies', [])
+    if not result or not changes:
+        return plan, []
+
+    def predecessors(key):
+        if key not in empty:
+            return [key]
+        return [item for parent in empty[key] for item in predecessors(parent)]
+
+    for item in result:
+        if any(dep in empty for dep in item.get('dependencies', [])):
+            item['dependencies'] = list(dict.fromkeys(dep for key in item['dependencies'] for dep in predecessors(key)))
+    return result, changes
 
 
 GUIDANCE = '''For this comparison, EVERY obligation also has comparisonRole:
