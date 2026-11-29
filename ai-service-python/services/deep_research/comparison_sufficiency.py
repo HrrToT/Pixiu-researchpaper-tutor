@@ -31,9 +31,17 @@ def fields(value):
     return '与'.join(subjects),quantity
 
 
+_PROPOSITION_START = '当前所引证据提供了足以比较'
+_PROPOSITION_END = '的对应数据和必要条件'
+
+
 def proposition(value):
     subjects,quantity=fields(value)
-    return '当前所引证据提供了足以比较'+subjects+'的'+quantity+'的对应数据和必要条件'
+    return _PROPOSITION_START + subjects + '的' + quantity + _PROPOSITION_END
+
+
+def is_compiled_proposition(text):
+    return isinstance(text, str) and text.startswith(_PROPOSITION_START) and text.endswith(_PROPOSITION_END)
 
 
 def display(value):

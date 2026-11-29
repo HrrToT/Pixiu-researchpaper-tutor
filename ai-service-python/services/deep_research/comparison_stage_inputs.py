@@ -214,7 +214,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
         context_sources = []
         if scope == 'joint' and record.get('comparisonJointDraftContextVersion') == 1:
             joint = [target for target in all_targets if target['targetId'] in joint_targets]
-            if len(joint) == 1 or record.get('comparisonDirectJudgmentPlanningVersion') == 4:
+            if len(joint) == 1 or record.get('comparisonDirectJudgmentPlanningVersion') in (4, 5):
                 comparability = [target for target in joint if target.get('deliverable') == 'comparability'
                                  or not target.get('deliverable') and asks_comparability(target['question'])]
                 if len(comparability) == 1:
@@ -301,7 +301,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                           source_scope=tuple(members), known_protocols=visible_protocols)
         if context_protocols:
             optional_pairs.insert(0, context_protocols)
-        if scope == 'joint' and record.get('comparisonDirectJudgmentPlanningVersion') == 4:
+        if scope == 'joint' and record.get('comparisonDirectJudgmentPlanningVersion') in (4, 5):
             from services.deep_research.measurement_table_navigation import tradeoff_table_score
             tradeoffs = [target for target in all_targets
                          if target['targetId'] in joint_targets and TRADEOFF_REQUEST.search(target['question'])]

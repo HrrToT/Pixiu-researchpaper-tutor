@@ -362,7 +362,7 @@ class ResearchFacade:
                 4 if output_kind == 'paper_comparison' else 2) if self._comparison_review_batch_version == 1 else 0,
             "comparisonPlanningContractVersion": (6 if self._comparison_review_batch_version == 1 else 2) if self._comparison_cells_version == 1 else 0,
             **({'comparisonJointRequestCoverageVersion': 3, 'comparisonPerPaperResultRolesVersion': 3,
-                'comparisonSelectedPairBindingVersion': 1, 'comparisonDirectJudgmentPlanningVersion': 4,
+                'comparisonSelectedPairBindingVersion': 1, 'comparisonDirectJudgmentPlanningVersion': 5,
                 'comparisonCondensedMeasurementsVersion': 2, 'comparisonScopeFirstCompactionVersion': 1,
                 'comparisonStorageTableGuidanceVersion': 1, 'comparisonProtocolQualificationVersion': 1,
                 'comparisonJointDraftContextVersion': 1}

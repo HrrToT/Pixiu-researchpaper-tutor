@@ -512,7 +512,7 @@ def place_direct_comparison_criteria(plan, question, selected, *, condition_led=
     return result, changes or [{'obligationId': oid, 'change': 'preserved_requested_direct_comparison'}]
 
 
-def place_requested_tradeoff(plan, question, selected):
+def place_requested_tradeoff(plan, question, selected, *, split_mixed=False):
     """Retain a requested synthesis even when the plan lists only paper results and comparability."""
     from services.deep_research.evidence_requirements import _COMMAND, _outside_examples, _request_parts
 
@@ -527,13 +527,23 @@ def place_requested_tradeoff(plan, question, selected):
     result = deepcopy(plan)
     goals = [(step, goal) for step in result for goal in step['obligations']]
     pair = [(step, goal) for step, goal in goals if set(goal['requiredSources']) == set(selected)]
-    if any(goal['comparisonRole']['kind'] == 'joint'
-           and any(TRADEOFF_REQUEST.search(c['requirement']) for c in goal.get('completionCriteria', []))
-           for _, goal in pair):
+    joint_goals = [goal for _, goal in pair if goal['comparisonRole']['kind'] == 'joint']
+    if any(any(TRADEOFF_REQUEST.search(c['requirement']) for c in goal.get('completionCriteria', []))
+           and (not split_mixed or not asks_comparability(goal['question'])
+                and not any(asks_comparability(c['requirement']) for c in goal.get('completionCriteria', [])))
+           for goal in joint_goals):
         return plan, []
     start = next(((step, goal) for step, goal in pair if goal['comparisonRole']['kind'] == 'per_paper'), None)
     if start is None:
         return plan, []
+    if split_mixed:
+        # The original trade-off request gets its own target. Retain the
+        # independent comparability clause and any restrictions after it.
+        mixed_tail = re.compile(r'[，,]\s*并(?:据此)?(?:概括|说明|总结)(?:有证据支持的)?取舍(?=[。！？；;]|$)')
+        for goal in joint_goals:
+            for criterion in goal.get('completionCriteria', []):
+                if asks_comparability(criterion['requirement']):
+                    criterion['requirement'] = mixed_tail.sub('', criterion['requirement'], count=1)
     step, local = start
     identities = {goal['obligationId'] for _, goal in goals}
     oid = 'requested_tradeoff'

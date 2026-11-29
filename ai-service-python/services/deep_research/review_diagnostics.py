@@ -7,6 +7,7 @@ import re
 
 _MIP_NERF_360 = re.compile(r'(?<![A-Za-z0-9_])Mip-NeRF\s*360(?![A-Za-z0-9_%％×倍]|\.\d)', re.I)
 _CITED_PAPER_PAIR = re.compile(r'(?<![第零一二两三四五六七八九十百千万亿0-9.])两篇论文')
+_COMPARED_METHOD_PAIR = re.compile(r'(?<![第零一二两三四五六七八九十百千万亿0-9.])两种方法(?=相互|之间|的)')
 _NUMBERED_REFERENCE = re.compile(
     r'(?:文献|参考文献|\breference|\bcitation)\s*\[\s*([1-9][0-9]{0,3})\s*\]', re.I)
 _BRACKETED_LABEL = re.compile(r'\[\s*([1-9][0-9]{0,3})\s*\]')
@@ -59,7 +60,7 @@ def parameter_options(policy):
 def bind(verdict, claim, evidence, reverse=None, *, source_parameter_ids=False,target_structure=False,
          revision_row_counts=False, bound_benchmark_names=False, alignment_words=False,
          explicit_condition_pairs=False, interpolation_kernel_labels=False, cited_paper_pair=False,
-         bound_citation_labels=False, stepwise_quantities=False):
+         bound_citation_labels=False, stepwise_quantities=False, comparison_subject_pair=False):
     if type(target_structure) is not bool and not (type(target_structure) is int and target_structure == 2):
         raise ValueError('Invalid target structure diagnostic policy')
     if type(source_parameter_ids) is not bool:raise ValueError('Invalid diagnostic parameter identity policy')
@@ -148,6 +149,8 @@ def bind(verdict, claim, evidence, reverse=None, *, source_parameter_ids=False,t
         target_references.extend(references)
     if cited_paper_pair:
         numeric_reason = _CITED_PAPER_PAIR.sub('所引论文', numeric_reason)
+    if comparison_subject_pair:
+        numeric_reason = _COMPARED_METHOD_PAIR.sub('所比较的方法', numeric_reason)
     if cited_labels:
         numeric_reason = _NUMBERED_REFERENCE.sub(
             lambda m: '所引文献' if m.group(1) in cited_labels else m.group(), numeric_reason)

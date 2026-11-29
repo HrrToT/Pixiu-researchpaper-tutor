@@ -268,6 +268,7 @@ Targets:
         review_evidence = [{**e, 'sourceContext': surrounding_context(e)} for e in evidence]
     if diagnostics:
         from services.deep_research.review_diagnostics import bind as bind_diagnostic, parameter_options
+        from services.deep_research.comparison_sufficiency import is_compiled_proposition
         parameter_policy=getattr(checker,'_diagnostic_parameter_ids',False)
         parameter_policy=parameter_policy() if callable(parameter_policy) else parameter_policy
         stepwise_policy=getattr(checker,'_diagnostic_stepwise_quantities',False)
@@ -283,8 +284,9 @@ Targets:
         diagnostic_checks=[bind_diagnostic({'status':'passed' if row['relation']=='not_entailed' else 'failed',
             'reason':row['reason'],'diagnosticFacts':row.get('diagnosticFacts')},claim,
             review_evidence,reverse,cited_paper_pair=cited_paper_pair,
+            comparison_subject_pair=cited_paper_pair and is_compiled_proposition(boundary),
             **({'stepwise_quantities':True} if stepwise_policy is True else {}),
-            **parameter_options(parameter_policy)) for row in rows]
+            **parameter_options(parameter_policy)) for row, boundary in zip(rows, expression['notEstablished'])]
         invalid=next((v for v in diagnostic_checks if v['reviewDiagnosticAudit']['errors']),None)
         if invalid:
             return {'claimId':claim['claimId'],'status':'failed','reason':invalid['reason'],

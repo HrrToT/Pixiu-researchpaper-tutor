@@ -119,6 +119,16 @@ def test_legacy_response_schema_and_request_do_not_change_without_new_policy():
     assert decode([raw],diagnostic_facts=True)[0]['status']=='passed'
 
 
+def test_compared_method_pair_does_not_exempt_unbound_measurements():
+    reason = '所引证据未提供两种方法相互对齐的渲染分辨率条件。'
+    raw = {'status': 'passed', 'reason': reason, 'diagnosticFacts': []}
+    assert bind(raw, target(), evidence())['reviewDiagnosticAudit']['errors']
+    assert not bind(raw, target(), evidence(), comparison_subject_pair=True)['reviewDiagnosticAudit']['errors']
+    raw['reason'] += '两种方法的渲染速度相差3 FPS。'
+    assert bind(raw, target(), evidence(),
+                comparison_subject_pair=True)['reviewDiagnosticAudit']['unboundNewNumberCount'] == 1
+
+
 def test_untrusted_diagnostic_does_not_reach_revision_detail():
     from services.deep_research.verification import verify_claims,make_evidence
     ev=make_evidence({'workId':'p','versionId':'v','contentHash':'h','accessLevel':'fulltext'},'A finding.','A finding.',location={},obligation_ids=[])

@@ -1374,6 +1374,18 @@ def test_requested_tradeoff_gets_a_distinct_joint_target_with_shared_draft_conte
     assert all('For the requested trade-off, use brief cited prose' not in stage['prompt']
                for stage in snapshot['stages'][:-1])
 
+    joint_goal['completionCriteria'] = [{
+        'criterionId': 'render_quality_comparability', 'responseType': 'explanation',
+        'requirement': '说明这些报告能否直接比较，并据此概括有证据支持的取舍；不得拼接跨条件百分比。'}]
+    assert place_requested_tradeoff(original, record['question'], owners) == (original, [])
+    split, changes = place_requested_tradeoff(original, record['question'], owners, split_mixed=True)
+    split_goals = split[0]['obligations']
+    assert changes and split_goals[-1]['requestExcerpt'] == anchor
+    boundary = next(goal for goal in split_goals if goal['obligationId'] == joint_goal['obligationId'])
+    assert boundary['completionCriteria'][0]['requirement'] == '说明这些报告能否直接比较；不得拼接跨条件百分比。'
+    assert '取舍' in joint_goal['completionCriteria'][0]['requirement']
+    assert place_requested_tradeoff(split, record['question'], owners, split_mixed=True) == (split, [])
+
 
 def test_received_stages_survive_real_sqlite_reopen_without_any_new_dispatch(tmp_path):
     from services.deep_research.repository import DeepResearchRepository
