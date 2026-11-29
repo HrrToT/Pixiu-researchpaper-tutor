@@ -49,6 +49,8 @@ class AcademicAcquisition:
         allow_fallback = ((self.direct_pinned_fallback or fallback_search)
                           and client.policy.enabled and client.policy.allow_fulltext)
         diagnostics=type(record.get('externalDiagnosticsContractVersion')) is int and record['externalDiagnosticsContractVersion']==1
+        from services.deep_research.external_sections import pinned_scope
+        section_scope = pinned_scope(record)
         adapter = ExternalAcademicAdapter(client, self.repo.reserve_call, self.complete_call,
             **({'transport_diagnostics':True} if diagnostics else {}))
         sources, materials, by_source = [], {}, {}
@@ -141,7 +143,8 @@ class AcademicAcquisition:
                                     and asks_split_merge(question))
                     selected_pages=select_sections(pages,reading_query,terms,seen=seen,
                         follow_merge_reference=follow_merge,
-                        **({'contract_version':min(3,record['externalReadingContractVersion'])} if record.get('externalReadingContractVersion') in (2,3,4,5) else {}))
+                        **({'pinned_sections': section_scope[1]} if section_scope and identity == section_scope[0] else {}),
+                        **({'contract_version':min(3,record['externalReadingContractVersion'])} if record.get('externalReadingContractVersion') in (2,3,4,5,6) else {}))
                 else:selected_pages=[(page,None) for page in _select_pages(pages, reading_query, title=material.get('title', ''))]
                 for page,parts in selected_pages:
                     text = page.get("text", "")

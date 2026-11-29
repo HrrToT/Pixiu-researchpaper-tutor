@@ -180,6 +180,8 @@ def _extract(record, make_evidence, validate, update, *, recheck_scope=False):
         raise DeepResearchError('scope_revoked','材料范围核对未通过，尚未提取原文证据。')
     units = 0
     created_quotes = 0
+    from services.deep_research.external_sections import keep_literal, pinned_scope
+    external_section_scope = pinned_scope(record)
     for source in sources:
         if not batch_scope and not validate(run_id, source['workId']):
             raise DeepResearchError('scope_revoked','材料范围核对未通过，尚未提取原文证据。')
@@ -196,6 +198,8 @@ def _extract(record, make_evidence, validate, update, *, recheck_scope=False):
             # operations under one literal citation, including its final step.
             keep_whole = _keep_local_method_passage(record, source, location, body) or (
                 keep_benchmark_protocol and owned_protocol(source, location, body, record.get('materials', ())))
+            if external_section_scope and keep_literal(source, location, body, external_section_scope):
+                keep_whole = True
             from services.deep_research import comparison_context_passages as comparison_context
             if comparison_context.enabled(record) and location.get(comparison_context.LOCATION):
                 keep_whole = keep_whole or comparison_context.owned_literal(source, location, body, record.get('materials', ()))

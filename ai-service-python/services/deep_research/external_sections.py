@@ -29,7 +29,94 @@ def method_requested(question, *, outline=False):
 
 
 def enabled(record):
-    return type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (1,2,3,4,5)
+    return type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (1,2,3,4,5,6)
+
+
+def pinned_scope(record):
+    """An explicit numbered section belonging to an unambiguous fixed revision."""
+    policy = record.get('externalReadingContractVersion')
+    if (type(policy) is not int or policy != 6
+            or record.get('sourcePolicy', {}).get('mode') != 'external_only'
+            or record.get('state', {}).get('outputKind') != 'direction_survey'):
+        return None
+    from services.deep_research.request_context import effective_question
+    from services.deep_research.section_premises import requested
+    from services.deep_research.source_revisions import explicit_revisions
+
+    question = effective_question(record)
+    revisions = [revision for group in explicit_revisions(question).values() for revision in group]
+    sections = tuple(requested(question, section_symbol=True))
+    return (revisions[0], sections) if len(revisions) == 1 and sections else None
+
+
+def _matching_section(location, sections):
+    for part in (location.get('section') or '').split(' / '):
+        match = re.match(r'^(\d+(?:\.\d+)*)\s+', part)
+        if match:
+            for requested in sections:
+                if match[1] == requested or match[1].startswith(requested + '.'):
+                    return requested
+    return None
+
+
+def _in_scope(source, location, scope, *, evidence=False):
+    key = 'sourceVersionId' if evidence else 'versionId'
+    work = scope[0].rsplit('v', 1)[0]
+    return (source.get('sourceKind') == 'arxiv' and source.get('accessLevel') == 'fulltext'
+            and source.get(key) == scope[0] and source.get('contentHash')
+            and source.get('ownerMaterialId') == source.get('sourceWorkId' if evidence else 'workId') == work
+            and type(location.get('page')) is int and location['page'] > 0
+            and type(location.get('offset')) is int and location['offset'] >= 0
+            and _matching_section(location, scope[1]))
+
+
+def _spread(rows, scope, limit):
+    """Represent each requested section and both ends before interior fragments."""
+    from collections import deque
+
+    groups = {section: deque() for section in scope[1]}
+    for row in sorted(rows, key=lambda row: (row['location']['page'], row['location'].get('offset', 0))):
+        groups[_matching_section(row['location'], scope[1])].append(row)
+    selected, take_last = [], False
+    while len(selected) < limit and any(groups.values()):
+        for group in groups.values():
+            if group:
+                selected.append(group.pop() if take_last else group.popleft())
+                if len(selected) == limit:
+                    break
+        take_last = not take_last
+    return selected
+
+
+def preferred_reads(sources, scope, limit, extracted):
+    from services.deep_research.text_quality import control_count
+
+    candidates = [row for row in sources if _in_scope(row, row.get('location', {}), scope)
+                  and (row['sourceId'], row.get('contentHash')) not in extracted
+                  and row.get('text', '').strip() and not control_count(row['text'])]
+    return _spread(candidates, scope, min(6, max(1, limit // 2))) if limit else []
+
+
+def keep_literal(source, location, body, scope):
+    return (_in_scope(source, location, scope) and body == source.get('text')
+            and 0 < len(body.encode('utf8')) <= 3000)
+
+
+def prioritize_pinned_evidence(rows, ordered, bundles, plan, scope):
+    candidates = [row for row in rows if _in_scope(row, row.get('location', {}), scope, evidence=True)
+                  and row.get('verification', {}).get('literal') == 'passed']
+    selected = _spread(candidates, scope, 4)
+    if not selected:
+        return ordered, bundles
+    ids = [row['evidenceId'] for row in selected]
+    known = {o['obligationId']: o for step in plan for o in step.get('obligations', ())}
+    targeted = []
+    for oid, obligation in known.items():
+        refs = [row['evidenceId'] for row in selected if oid in row.get('obligationIds', ())]
+        if refs:
+            targeted.append({'obligationId': oid, 'criterionId': 'requested_external_section',
+                             'requirement': obligation['question'], 'source': scope[0], 'evidenceIds': refs})
+    return [*selected, *(row for row in ordered if row['evidenceId'] not in ids)][:20], [*targeted, *bundles]
 
 
 def spans(pages, *, outline=False,normalize_headings=False, terminal_number_period=False):
@@ -97,7 +184,7 @@ def _part(start,end,stack):
             'role':stack[-1][2] if stack else 'unknown'}
 
 
-def select(pages,query,terms,*,seen=(),contract_version=1,follow_merge_reference=False):
+def select(pages,query,terms,*,seen=(),contract_version=1,follow_merge_reference=False,pinned_sections=()):
     if type(contract_version) is not int or contract_version not in (1,2,3):raise ValueError("Invalid external reading policy")
     annotated=spans(pages,outline=contract_version in (2,3),**({'normalize_headings':True} if contract_version==3 else {}))
     method_request=method_requested(query,outline=contract_version in (2,3))
@@ -126,6 +213,9 @@ def select(pages,query,terms,*,seen=(),contract_version=1,follow_merge_reference
             selected+= [pair for pair in ranked if all(pair[0] is not p[0] for p in selected)][:3-len(selected)]
     if follow_merge_reference:
         selected = _include_merge_procedure(annotated, selected)
+    if pinned_sections:
+        direct = [pair for pair in ranked if any(_matching_section(part, pinned_sections) for part in pair[1])]
+        selected = [*direct, *(pair for pair in selected if pair not in direct)][:3]
     return selected
 
 

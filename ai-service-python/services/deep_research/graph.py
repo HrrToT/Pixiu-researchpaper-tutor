@@ -890,12 +890,14 @@ def make_read_node(
             from services.deep_research.named_benchmark_navigation import enabled as benchmark_navigation, human_text
             from services.deep_research import experiment_protocol_sources as protocol
             from services.deep_research.comparison_joint_reports import evaluation_protocols_enabled, deployment_memory_context_enabled
+            from services.deep_research.external_sections import pinned_scope
             obligations={o['obligationId']:o for item in record.get('state',{}).get('plan',[]) for o in item.get('obligations',[])}
             table_navigation = {}
             if record['readingPriorityContractVersion'] == 9 and local_contributions(record):
                 table_navigation = {o['obligationId']: o for item in record.get('readNavigationPlan', [])
                                     for o in item.get('obligations', []) if o['obligationId'] not in obligations}
             selected=select_read_sources(available,obligations,read_limit,extracted=extracted,
+                **({'external_section_scope': scope} if (scope := pinned_scope(record)) else {}),
                 **({'runtime_tradeoff':True} if record.get('quantitySpellingContractVersion') == 28
                    and record.get('state', {}).get('outputKind') == 'claim_verification' else {}),
                 **({'supervision': True} if record.get('comparisonSupervisionPremisesVersion') == 1 else {}),
@@ -1462,13 +1464,13 @@ def make_synthesize_node(
                 **({'request_roles':True,**({'mixed_script_terms':True} if record.get('readingPriorityContractVersion') in (7,8,9) else {})} if type(record.get('readingPriorityContractVersion')) is int
                    and record['readingPriorityContractVersion'] in (6,7,8,9) and output_kind in {'paper_comparison','claim_verification'} else {}),
                 **({'measurement_tables':True} if type(record.get('readingPriorityContractVersion')) is int and record['readingPriorityContractVersion'] in (8,9) and output_kind in {'paper_comparison','claim_verification'} else {}),
-                **({'external_method_context':True} if type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (1,3,4,5) else {}),
-                **({'criterion_method_navigation':True} if type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (3,4,5) else {}),
-                **({'read_retention':True} if output_kind=='direction_survey' and record.get('externalReadingContractVersion') in (4,5) else {}),
-                **({'retention_location':True} if output_kind=='direction_survey' and record.get('externalReadingContractVersion')==5 else {}),
+                **({'external_method_context':True} if type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (1,3,4,5,6) else {}),
+                **({'criterion_method_navigation':True} if type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (3,4,5,6) else {}),
+                **({'read_retention':True} if output_kind=='direction_survey' and record.get('externalReadingContractVersion') in (4,5,6) else {}),
+                **({'retention_location':True} if output_kind=='direction_survey' and record.get('externalReadingContractVersion') in (5,6) else {}),
                 **({'reviewed_coverage':brief_state.get('coverage',())}
                    if (output_kind=='direction_survey'
-                       and record.get('externalReadingContractVersion') in (3,4,5)
+                       and record.get('externalReadingContractVersion') in (3,4,5,6)
                        and record.get('sourcePolicy',{}).get('mode') in ('external_only','academic_external'))
                    or (output_kind=='claim_verification' and synthesis_input_enabled(record,output_kind)
                        and record.get('sourcePolicy',{}).get('mode','task_only')=='task_only') else {}),
@@ -1493,6 +1495,10 @@ def make_synthesize_node(
                     include_selection_unit=record.get(external_explanation.MARKER) in (5, 6, 7, 8),
                     include_head_identification=record.get(external_explanation.MARKER) in (7, 8),
                     include_wait_stage=record.get('accessRequestProjectionContractVersion') == 4)
+            from services.deep_research.external_sections import pinned_scope, prioritize_pinned_evidence
+            if scope := pinned_scope(record):
+                candidates, premise_bundles = prioritize_pinned_evidence(
+                    literal_candidates, candidates, premise_bundles, brief_state.get('plan', []), scope)
         elif output_kind == 'paper_comparison':
             candidates = comparison_evidence_order(candidates, paper_titles)
         elif output_kind == 'experiment_design':

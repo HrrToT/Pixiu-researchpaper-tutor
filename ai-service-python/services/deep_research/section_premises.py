@@ -7,18 +7,23 @@ from collections import Counter, defaultdict
 import re
 
 _REQUEST=re.compile(r'第\s*(\d+(?:\.\d+){0,3})\s*节|\b(?:section|sec\.)\s*(\d+(?:\.\d+){0,3})\b',re.I)
+_SECTION_SYMBOL = re.compile(r'§\s*(\d+(?:\.\d+){0,3})(?!\d|\s*\.\s*\d)')
 _HEADING=re.compile(r'(?m)^[ \t]*(\d+(?:\.\d+){0,3})[ \t]+(?=[A-Z\u4e00-\u9fff])')
 
 
-def requested(question):
+def requested(question, *, section_symbol=False):
     from services.deep_research.evidence_requirements import _outside_examples
     result=[]
     for layer in getattr(question,'instruction_layers',(str(question),)):
         visible=_outside_examples(layer)
-        for match in _REQUEST.finditer(visible):
+        matches = list(_REQUEST.finditer(visible))
+        if section_symbol:
+            matches.extend(_SECTION_SYMBOL.finditer(visible))
+            matches.sort(key=lambda match: match.start())
+        for match in matches:
             prefix=re.split(r'[。！？；，,\n]',visible[:match.start()])[-1]
             if re.search(r'不要|不用|无需|不必|别|do not|without',prefix,re.I):continue
-            value=match.group(1) or match.group(2)
+            value=next(value for value in match.groups() if value is not None)
             if value not in result:result.append(value)
     return result
 

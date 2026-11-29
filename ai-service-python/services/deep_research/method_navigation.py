@@ -45,7 +45,7 @@ _STOP={'arxiv','paper','method','methods','algorithm','definition','definitions'
 
 
 def enabled(record):
-    return type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (3, 4, 5)
+    return type(record.get('externalReadingContractVersion')) is int and record['externalReadingContractVersion'] in (3, 4, 5, 6)
 
 
 def requested(question):

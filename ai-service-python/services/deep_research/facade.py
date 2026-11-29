@@ -517,7 +517,7 @@ class ResearchFacade:
             "factualRepairGoalContractVersion": 5,
             "answerCoherenceContractVersion": 2,
             "synthesisEvidenceContractVersion": 6,
-            "externalReadingContractVersion": 5,
+            "externalReadingContractVersion": 6,
             "externalExplanationInputVersion": 8,
             "externalDiagnosticsContractVersion": 1,
             "reviewReasonPartsContractVersion": 4 if output_kind == 'paper_comparison' else 2,

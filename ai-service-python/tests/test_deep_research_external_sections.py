@@ -75,11 +75,61 @@ def test_layout_hint_is_not_an_invented_method_heading_or_scientific_approval():
     p=[{'page':1,'text':'1 Our method reaches high accuracy.\n2 We compare the method to a baseline.\nThe word method is not a section.'}]
     assert all(part['role']=='unknown' for _,parts in spans(p) for part in parts)
     assert not enabled({'externalReadingContractVersion':True})
-    assert not enabled({'externalReadingContractVersion':6})
+    assert not enabled({'externalReadingContractVersion':7})
+    assert enabled({'externalReadingContractVersion':6})
     assert enabled({'externalReadingContractVersion':5})
     assert enabled({'externalReadingContractVersion':4})
     assert enabled({'externalReadingContractVersion':3})
     assert enabled({'externalReadingContractVersion':1})
+
+
+def test_fixed_external_section_outranks_keyword_pages_without_expanding_the_page_limit():
+    from services.deep_research.external_sections import pinned_scope
+
+    record = {'externalReadingContractVersion': 6, 'sourcePolicy': {'mode': 'external_only'},
+              'state': {'outputKind': 'direction_survey'},
+              'question': '不要讲第 2 节。依据 arXiv:2310.07240v1 的 §4.3. 解释机制。'}
+    scope = pinned_scope(record)
+    assert scope == ('arxiv:2310.07240v1', ('4.3',))
+    assert not pinned_scope({**record, 'externalReadingContractVersion': 5})
+    assert not pinned_scope({**record, 'question': record['question'] + ' 对比 2310.07240v2。'})
+    assert not pinned_scope({**record, 'question': 'Read arXiv:2310.07240v1 without §4.3.'})
+    original = pages() + [{'page': 5, 'text': '4.30 Secondary Discussion\ngeometry depth normal.\n'
+                                             '4.3 Controller\nA fixed policy chooses the mode.'}]
+    selected = select(original, 'depth normal geometry', {'depth','normal','geometry'},
+                      contract_version=3, pinned_sections=scope[1])
+    assert len(selected) == 3 and selected[0][0]['page'] == 5
+
+
+def test_pinned_external_read_selection_keeps_section_end_and_checks_version_and_owner():
+    from services.deep_research.external_sections import keep_literal, preferred_reads, prioritize_pinned_evidence
+    from services.deep_research.reading_priority import select_read_sources
+
+    scope = ('arxiv:2310.07240v1', ('4.3',))
+    base = {'workId': 'arxiv:2310.07240', 'ownerMaterialId': 'arxiv:2310.07240', 'versionId': scope[0],
+            'contentHash': 'hash', 'sourceKind': 'arxiv', 'accessLevel': 'fulltext', 'obligationIds': ['read']}
+    rows = [{**base, 'sourceId': f'p{i}', 'text': f'Independent literal passage {i}.',
+             'location': {'page': 8, 'offset': 40 * i, 'section': '4 Methods / 4.3 Controller'}} for i in range(4)]
+    false_prefix = {**rows[0], 'sourceId': '4.30', 'location': {**rows[0]['location'], 'section': '4.30 Other'}}
+    bad = [false_prefix, {**rows[0], 'sourceId': 'wrong-revision', 'versionId': scope[0][:-1] + '2'},
+           {**rows[0], 'sourceId': 'wrong-owner', 'ownerMaterialId': 'arxiv:2401.10000'},
+           {**rows[0], 'sourceId': 'abstract', 'accessLevel': 'abstract'}]
+    assert preferred_reads([*bad, *rows], scope, 4, ()) == [rows[0], rows[-1]]
+    assert preferred_reads(rows, scope, 2, [(rows[0]['sourceId'], 'hash')]) == [rows[1]]
+    selected = select_read_sources([*bad, *rows], {'read': {'question': 'Read the controller'}}, 4,
+                                   external_section_scope=scope)
+    assert selected[:2] == [rows[0], rows[-1]]
+    for source in rows:
+        assert keep_literal(source, source['location'], source['text'], scope)
+        assert not keep_literal(source, source['location'], 'altered wording', scope)
+    for source in bad:
+        assert not keep_literal(source, source['location'], source['text'], scope)
+    citations = [{**s, 'sourceVersionId': s['versionId'], 'sourceWorkId': s['workId'],
+                  'evidenceId': s['sourceId'], 'verification': {'literal': 'passed'}} for s in rows]
+    ranked, bundles = prioritize_pinned_evidence(citations, [], [],
+                   [{'obligations': [{'obligationId': 'read', 'question': 'Explain the controller'}]}], scope)
+    assert set(bundles[0]['evidenceIds']) == {s['evidenceId'] for s in citations}
+    assert ranked[:2] == [citations[0], citations[-1]]
 
 
 def test_repeated_transform_words_do_not_displace_the_requested_application_step():

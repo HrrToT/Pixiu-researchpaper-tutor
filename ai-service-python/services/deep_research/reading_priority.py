@@ -11,7 +11,7 @@ def select_read_sources(sources, obligations, limit, *, extracted=(),priority_ve
                         comparison_memory_criteria=False, named_table_grouped_rows=False, local_pdf_methods=False,
                         threshold_benchmarks=None, named_benchmark_protocol=False, supervision=False,
                         figure_counts=False, compression_operations=False, experiment_densification=False,
-                        runtime_tradeoff=False, experiment_existing_ablation=False):
+                        runtime_tradeoff=False, experiment_existing_ablation=False, external_section_scope=None):
     """Retain owned source identities and exact predecessor bundles.
 
     Storage ID order is not relevance order. Rank retrieved text by each
@@ -174,6 +174,9 @@ def select_read_sources(sources, obligations, limit, *, extracted=(),priority_ve
     if comparison_evaluation_protocol == 3 and limit >= 3:
         from services.deep_research.comparison_joint_reports import preferred_numeric_example_read
         preferred = [*preferred_numeric_example_read(ordered, obligations, extracted), *preferred]
+    if external_section_scope:
+        from services.deep_research.external_sections import preferred_reads
+        preferred = [*preferred_reads(readable, external_section_scope, limit, extracted), *preferred]
     ordered = [*preferred, *ordered]
     selected=[];used=set()
     for source in ordered:
