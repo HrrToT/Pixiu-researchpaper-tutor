@@ -24,7 +24,11 @@ Zip-NeRF v1 与 v3 的独立首轮只执行一次，9 次生成、33,024 Token�
 
 新的 H3 留出题已冻结 LazyLLM v1 的 §3.2。从空任务查找正文，用第 4 至 6 页解释剪掉的 token 怎样重新参与解码，以及普通 KV 缓存和 Aux Cache 各自保存与复用什么。独立首轮从空任务完成一次检索和一次全文下载，arXiv v1 文件哈希与冻结评审件一致。结果为部分完成，10 次模型调用、40,146 Token、93 秒。发布了 token 可重新选回的解释，Aux Cache 的存储和恢复流程未发布。首稿附带无来源的页码核验过程陈述，修订稿去掉该陈述后又因第 5–6 页被当作测量数字而遭拒。保留首轮判定，未复测。 [LazyLLM 首轮记录](deep-research-evidence/h3-lazyllm-aux-cache-first-live-20261129.json) [LazyLLM 冻结题](DEEP_RESEARCH_LAZYLLM_AUX_CACHE_HOLDOUT_20261129.json)
 
-Zip-NeRF 引用校验修复通过 10,948 项完整离线回归。随后接入 LazyLLM 暴露的页码范围修复，范围内每一页都必须有当前陈述的同版本全文引文，缺页和虚构数量仍被拦截。155 项定向回归通过。离线重放把原修订稿送入语义核验前的候选集合，尚无新的语义核验或报告发布结果。 [完整离线回归](deep-research-evidence/research-h4-owned-locators-diagnostics-native-full-20261129.json) · [页码范围回放](deep-research-evidence/h3-lazyllm-page-range-diagnostic-replay-20261129.json)
+Zip-NeRF 引用校验修复通过 10,948 项完整离线回归。随后接入 LazyLLM 暴露的页码范围修复，范围内每一页都必须有当前陈述的同版本全文引文，缺页和虚构数量仍被拦截。155 项定向回归通过，随后 10,955 项全量离线研究回归通过。 [页码范围全量回归](deep-research-evidence/research-h3-page-range-native-full-20261129.json)离线重放把原修订稿送入语义核验前的候选集合，尚无新的语义核验或报告发布结果。 [完整离线回归](deep-research-evidence/research-h4-owned-locators-diagnostics-native-full-20261129.json) · [页码范围回放](deep-research-evidence/h3-lazyllm-page-range-diagnostic-replay-20261129.json)
+
+LazyLLM 的原始综合稿已写出缓存机制，查阅过程的断言来自新手改写。新版本用原始模型回复回放，对加入过程断言的单条解释保留原稿，同轮另一条有效改写照常保留。273 项定向回归通过，原机制解释通过确定性预检。没有新模型调用，原始首轮仍为部分完成。 [改写回放记录](deep-research-evidence/h3-lazyllm-audience-provenance-replay-20261129.json)
+
+新的 H3 留出题冻结 HyDE arXiv v1 第 3.2 节。任务要求从空材料取得原文，用 300 字区分生成的假想文档、它在向量检索中的作用及可作为依据的真实文档。原始 PDF 第 3、4 页及哈希已核对，空任务预检通过，未执行真实检索或生成。 [HyDE 冻结题](DEEP_RESEARCH_HYDE_PROVENANCE_HOLDOUT_20261129.json) · [空任务预检](deep-research-evidence/h3-hyde-provenance-preflight-20261129.json)
 
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 

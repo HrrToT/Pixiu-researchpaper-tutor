@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "caseId": "H3-HYDE-PROVENANCE",
+  "definitionHash": "b7688f32f1c6264754067cba136df3d224363d36ff1fb6e0c11ccfd25ef60b70",
+  "sourceCommit": "ed80d81d7227610ac0c7dd58d58238e60fdd5072",
+  "intent": {
+    "case": "H3-HYDE-PROVENANCE",
+    "commit": "ed80d81d7227610ac0c7dd58d58238e60fdd5072",
+    "runId": "dr_run_797c9159e4155f929108aa793b11f0b6",
+    "coldSourceCache": true,
+    "definitionHash": "b7688f32f1c6264754067cba136df3d224363d36ff1fb6e0c11ccfd25ef60b70",
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "automaticCaseRetry": false,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    },
+    "regressionReadiness": {
+      "method": "offline_preflight",
+      "targetedTests": 273
+    }
+  },
+  "runStatus": "queued",
+  "audienceMappedSourceContractVersion": 6,
+  "freshModelCalls": 0,
+  "externalRequests": 0,
+  "independentCredit": 0,
+  "artifacts": {
+    "intent.json": "460d1eefd6b619d39c00db3d358055c82d8aa91ed15250c65af69328e343e41b",
+    "external.json": "6069a951f8328428d25e4f59cc8952b03c91439a9d2b4e0a77f8e5457107c4f0",
+    "run.json": "fe6682cd0e1f1ee867d4543abb10a942133cbea036debd5632e4db4e2eda85d3",
+    "calls.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "result.json": "6bbaca3bd0fab62fa2a9394165770f169ab27f9eee72265cd848ebc3d5007bdd"
+  }
+}
