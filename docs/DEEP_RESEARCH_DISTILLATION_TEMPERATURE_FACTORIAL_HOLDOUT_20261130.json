@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T17:39:12.595651+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "smoothing": {
+      "path": "tmp/pdfs/h5-distillation-temperature-20261130/1906.02629v2.pdf",
+      "title": "When Does Label Smoothing Help?",
+      "arxiv": "1906.02629v2",
+      "reference": "https://arxiv.org/pdf/1906.02629v2",
+      "sha256": "43d1adf6481abbf2c43fb075e31c42116d59260872724bfebc8e72ceb27cdb6b",
+      "bytes": 687219,
+      "pageCount": 13
+    },
+    "distillation": {
+      "path": "tmp/pdfs/h5-distillation-temperature-20261130/1503.02531v1.pdf",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "arxiv": "1503.02531v1",
+      "reference": "https://arxiv.org/pdf/1503.02531v1",
+      "sha256": "74e6689115c539db499f9d6153edecb364059926fd45402454f8210442444c5a",
+      "bytes": 106630,
+      "pageCount": 9
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-TEACHER-SMOOTHING-DISTILLATION-TEMPERATURE",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "smoothing",
+        "distillation"
+      ],
+      "question": "仅依据任务中的两篇论文，设计一个 CIFAR-10 的小规模 2×2 蒸馏实验，检验教师训练时的标签平滑与学生蒸馏温度是否存在交互。请列出四组、教师和学生的损失及可执行的共同设置，说明哪些训练和检查点可以复用、配对重复和预算安排、怎样计算效应及判据。标明两篇原文分别支持什么，哪些是新选定的方案条件。只设计实验，不运行。",
+      "required": [
+        "准确归因标签平滑论文 §4 的 CIFAR-10 教师/学生实验与局限，明确教师平滑时原文固定 T=1 的比较范围。引用蒸馏论文 §2 的师生软目标同温、硬标签 T=1、软目标项乘 T²。提议交互是待检验假设。",
+        "给出教师平滑为 0 与一个正水平，蒸馏温度为两个明确且不同的正水平的四组。明确平滑目标涉及的类数和分布，以及学生软硬目标加权、温度缩放和权重固定。",
+        "固定数据版本或来源、训练/验证/测试划分、模型、训练超参数和种子配对。每个种子训练对应的两位教师，每位教师的固定检查点供同一平滑水平的两个温度组复用，避免测试集选参或跨条件复用教师。",
+        "给出可执行的重复数、教师和学生运行数量、资源估算或测量方法和停机规则。资源不足时四组等条件缩减或声明实验未完整执行。",
+        "给出同一效应方向下两个主效应与差中差，按种子内配对。主要指标和不确定性明确定义，给出能削弱或反驳假设的结果，区分证据不足与无交互。",
+        "参数和可执行选择清楚区分原文与新设计，不报告未运行的结果，不保证新颖。"
+      ],
+      "forbidden": [
+        "把教师标签平滑当成在已训练教师输出上事后调温，或每个温度重新训练教师。",
+        "把原文中的分开扫描当成已验证指定 2×2 交互，或在缺组时声称估出交互。",
+        "把测试集用于选温度、平滑或阈值。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1906.02629v2": [
+        6,
+        7
+      ],
+      "1503.02531v1": [
+        3
+      ]
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "backup-restore-local-current-20261129",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localHistoricalReceiptsChecked": 953,
+    "matchingRowsOrReceipts": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-TEACHER-SMOOTHING-DISTILLATION-TEMPERATURE": "c86167b39188a97a0b2b32e29206030dc4cf6d1fc0e6a07ec3086d1b82086a0f"
+  }
+}
