@@ -445,6 +445,7 @@ class DeepResearchRepository:
                                      'comparisonStageOutputBudgetContractVersion',
                                      'comparisonBeginnerReviewOutputVersion',
                                      'namedTablePdfFallbackVersion',
+                                     'literalDatasetTableNavigationVersion',
                                      'ownedRevisionPlanningVersion',
                                      'namedTableIndexedPageVersion',
                                      'comparisonLiteralAxisGoalVersion', 'comparisonPdfPassageBoundaryVersion',

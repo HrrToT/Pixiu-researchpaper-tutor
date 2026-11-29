@@ -47,6 +47,49 @@ def test_changed_bytes_never_reach_parser(monkeypatch):
     parse.assert_not_called()
 
 
+@pytest.mark.parametrize('indexed', [False, True])
+def test_named_dataset_table_keeps_caption_and_count_row_under_retrieval_limit(monkeypatch, indexed):
+    local, get, parse, _ = fixture(monkeypatch)
+    record = local.repo.require_run.return_value
+    material = record['materials'][0]
+    record.update(question='Compare the counts for Evaluation B in Table 2.',
+                  namedTablePdfFallbackVersion=4)
+    query = 'Table 2 Evaluation B dataset and series counts'
+    distraction = f'Checklist. {query}. The previous version used 5,133 series.'
+    caption_and_table = ('Table 2: Dataset and baseline summary.\n'
+                         'Data Subset # Datasets # Series Usage Baselines\n'
+                         'Evaluation A 4 513 in-domain Native\n'
+                         'Evaluation B 7 10,355 zero-shot Native and Moving Average')
+    text = f'Overview.\n{caption_and_table}\n3.1 Experimental Design\n{distraction}'
+    parse.return_value = [{'page': 3, 'text': text}, {'page': 9, 'text': distraction}]
+    indexed_rows = [{'sourceId': 'generic', 'pdfId': 'p', 'contentHash': material['contentHash'],
+                     'text': distraction, 'location': {'page': 9}}]
+
+    def retrieve(q):
+        if indexed:
+            return local._supplement_pdf_measurements(indexed_rows, q, 'p', 2)
+        return local(q, 'p', limit=2)
+
+    assert not any(r['location'].get('literalDatasetTable') for r in retrieve(query))
+    record['literalDatasetTableNavigationVersion'] = 1
+    found = retrieve(query)
+    anchored = found[0]
+    assert len(found) == 2 and anchored['location']['page'] == 3
+    assert anchored['text'] == caption_and_table
+    assert text[anchored['location']['offset']:].startswith(anchored['text'])
+    assert anchored['contentHash'] == material['contentHash']
+    assert anchored['location']['tableColumnMappingUnverified'] is True
+    assert not anchored.get('tableData')
+    assert not any(r['location'].get('literalDatasetTable') for r in retrieve('Table 2 Evaluation C'))
+    assert get.call_count == parse.call_count == 1
+
+    # Duplicate captions cannot establish which physical page owns the row.
+    local.pages[('p', material['contentHash'])] = [
+        *parse.return_value, {'page': 10, 'text': caption_and_table},
+    ]
+    assert not any(r['location'].get('literalDatasetTable') for r in retrieve(query))
+
+
 def test_comparison_reads_original_table_when_index_only_has_prose(monkeypatch):
     local, get, parse, _ = fixture(monkeypatch)
     record = local.repo.require_run.return_value

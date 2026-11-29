@@ -233,12 +233,14 @@ def select(rows, number):
 
 def preferred_read_rows(sources, question, limit, extracted, *, grouped_rows=False):
     """Read distinct requested rows for each eligible snapshot before generic passages."""
+    from services.deep_research.literal_dataset_table import labels as literal_dataset_labels
     from services.deep_research.table_evidence import visible_table_packet
 
     number = requested_number(question)
     if not number:
         return []
     per_source = defaultdict(list)
+    literal_by_source = defaultdict(list)
     for row in sources:
         loc = row.get('location') or {}
         section = _SECTION.fullmatch(loc.get('section', ''))
@@ -250,6 +252,12 @@ def preferred_read_rows(sources, question, limit, extracted, *, grouped_rows=Fal
         matches = requested_row_numbers(packet, question, grouped_rows=grouped_rows) if packet else set()
         if matches:
             per_source[(row['workId'], row['versionId'])].append((row, matches))
+        elif (loc.get('literalDatasetTable') is True and not row.get('tableData')
+              and literal_dataset_labels(row.get('text', ''), question)):
+            literal_by_source[(row['workId'], row['versionId'])].append(row)
+    for identity, candidates in literal_by_source.items():
+        if identity not in per_source and len(candidates) == 1:
+            per_source[identity] = [(candidates[0], {1})]
     queues = []
     for candidates in per_source.values():
         if len({row['location']['table'] for row, _ in candidates}) != 1:

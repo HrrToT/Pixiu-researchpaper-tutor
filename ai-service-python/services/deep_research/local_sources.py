@@ -167,6 +167,8 @@ class LocalTaskRetriever:
             from services.deep_research.runtime_evidence import include_pdf_tradeoff
             found = include_pdf_tradeoff(found, passages, min(limit, 5))
         found = self._comparison_context_passages(found, query, pdf_id, min(limit, 5), pages=pages, material=material)
+        from services.deep_research.literal_dataset_table import include_passage
+        found = include_passage(found, pages, material, record, query, min(limit, 5))
         return self._stamp_identity(
             self._experiment_protocol_passages(found, query, pdf_id, min(limit, 5), passages=passages,
                                                pages=pages, material=material), pdf_id)
@@ -473,6 +475,9 @@ class LocalTaskRetriever:
             if runtime_tradeoff:
                 from services.deep_research.runtime_evidence import include_pdf_tradeoff
                 found = include_pdf_tradeoff(found, passages, limit)
+            if named_fallback:
+                from services.deep_research.literal_dataset_table import include_passage
+                found = include_passage(found, self.pages[key], material, record, query, limit)
             missing = missing_measurements(found,query)
             note = {'status':'searched','pagesRead':len(self.pages[key]),
                     'unmatchedMeasurements':sorted((str(n),u) for n,u in missing)}

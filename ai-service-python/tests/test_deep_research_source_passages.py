@@ -104,6 +104,27 @@ def test_sentence_groups_preserve_decimal_values_and_pdf_line_wraps():
     assert pieces==['First value is 3.14 and its\nline wraps. Second rule. Third rule.',' Fourth rule.']
 
 
+def test_literal_dataset_summary_does_not_separate_the_target_row_from_column_names(tmp_path):
+    caption = 'Table 3: Evaluation scope across splits.'
+    table = '\n'.join([caption, 'Data Subset # Datasets # Series Usage Baselines',
+                       *[f'Split {name} 12 1,336 in-domain Native, Average, and a seasonally adjusted baseline.'
+                         for name in 'ABCDEF'],
+                       'Evaluation B 19 29,003 zero-shot Lag model'])
+    assert len(list(spans(table))) > 1
+    location = {'page': 4, 'section': 'Table 3', 'literalDatasetTable': True}
+    reads = [{'sourceId': 'literal', 'workId': 'paper', 'ownerMaterialId': 'paper',
+              'versionId': 'v1', 'contentHash': 'hash', 'accessLevel': 'fulltext',
+              'text': table, 'obligationIds': ['o'], 'pages': [{'text': table, **location}],
+              'location': location}]
+    repo, invoke, _ = fixture(tmp_path, reads, literalDatasetTableNavigationVersion=1)
+    node(repo, invoke)({'run_id': 'r'})
+    evidence, = repo.require_run('r')['state']['evidence']
+    assert evidence['quote'] == table
+    assert evidence['verification'] == {'literal': 'passed', 'semantic': 'unchecked'}
+    assert not evidence.get('tableData')
+    invoke.assert_not_called()
+
+
 def test_index_wrapper_is_metadata_not_quoted_body_or_context(tmp_path):
     repo,invoke,reads=fixture(tmp_path);source=reads[0]
     source.update(title='Exact title',location={'page':3,'section':'Method'},ownerMaterialId='owner',
