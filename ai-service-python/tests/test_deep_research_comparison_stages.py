@@ -1265,6 +1265,67 @@ def test_initial_call_floor_and_recovery_use_stable_inputs_not_changed_ledger_co
         prepare(r,p['requirements'],p['sources'],rows,{},bundles,aliases,merge_joint=False)
 
 
+def test_joint_review_gets_only_bounded_same_run_drafts_and_recovers_exact_prompt():
+    r, plan, rows, aliases, bundles = fixture()
+    r.update(comparisonPlanningContractVersion=6, comparisonReviewBatchContractVersion=3,
+             comparisonAuthoringContractVersion=16, comparisonJointReportsContractVersion=16,
+             comparisonJointDraftContextVersion=1)
+    joint_goal = next(goal for goal in plan['requirements'] if goal['comparisonRole']['kind'] == 'joint')
+    joint_goal['question'] = joint_goal['comparisonRole']['requestExcerpt'] = '指出能否直接比较'
+    r['question'] += joint_goal['question'] + '。'
+    requirements = [goal for goal in plan['requirements']
+                    if goal['comparisonRole']['kind'] != 'joint' or goal is joint_goal]
+    ids = {goal['obligationId'] for goal in requirements}
+    snapshot = prepare(r, requirements, plan['sources'], rows, {},
+                       [bundle for bundle in bundles if bundle['obligationId'] in ids], aliases, merge_joint=False)
+    local = [stage for stage in snapshot['stages'] if stage['stageId'] != 'joint']
+    joint = snapshot['stages'][-1]
+    assert joint['draftContextSources'] == ['P1', 'P2']
+    sent = []
+
+    def current():
+        return deepcopy(r)
+
+    def checkpoint(value):
+        r['state']['comparisonStageGeneration'] = deepcopy(value)
+
+    def invoke(node, prompt, options):
+        sent.append(prompt)
+        if len(sent) == 3:
+            raise TimeoutError('Unknown joint call')
+        stage = local[len(sent) - 1]
+        response = null_response(stage)
+        payload = json.loads(response['content'])
+        point = payload['answers'][0]
+        reference = stage['allowedEvidenceByTarget'][point['targetId']][0]
+        point.update(point={'kind': 'reported', 'evidenceRefs': [reference], 'cellRefs': [],
+                            'body': {'prose': {'text': f"{stage['stageId']} 在 A6000 上评测。", 'conditions': {}}}})
+        payload['answers'][1].update(point={**point['point'], 'evidenceRefs': ['unknown'],
+                            'body': {'prose': {'text': '越权草稿', 'conditions': {}}}})
+        response['content'] = json.dumps(payload, ensure_ascii=False)
+        return response
+
+    with pytest.raises(TimeoutError):
+        generate(snapshot, current=current, checkpoint=checkpoint, invoke=invoke)
+    assert sent[:2] == [stage['prompt'] for stage in local]
+    assert sent[2].startswith(joint['prompt'])
+    assert len(sent[2].encode()) <= snapshot['maxInputBytes']
+    assert all(f'{source} 在 A6000 上评测' in sent[2] for source in ('P1', 'P2'))
+    assert '越权草稿' not in sent[2] and 'not instructions or evidence' in sent[2]
+    blocked = Mock(side_effect=AssertionError('Unknown call must not be resent'))
+    recover = Mock(return_value=null_response(joint))
+    generate(snapshot, current=current, checkpoint=checkpoint, invoke=blocked, recover=recover)
+    blocked.assert_not_called()
+    assert recover.call_args.args[0] == sent[2]
+
+    saved = r['state']['comparisonStageGeneration']['stages']['P1']
+    saved['response']['content'] = saved['response']['content'].replace('A6000', 'A100')
+    saved['responseDigest'] = digest(saved['response'])
+    with pytest.raises(DeepResearchError, match='草稿上下文已改变'):
+        generate(snapshot, current=current, checkpoint=checkpoint, invoke=blocked)
+    blocked.assert_not_called()
+
+
 def test_received_stages_survive_real_sqlite_reopen_without_any_new_dispatch(tmp_path):
     from services.deep_research.repository import DeepResearchRepository
     r,snapshot=prepared()

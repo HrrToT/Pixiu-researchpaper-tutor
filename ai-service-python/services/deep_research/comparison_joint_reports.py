@@ -884,12 +884,16 @@ def resolved_benchmark_gap_keys(draft, audit, claims, evidence, coverage, missin
             and row.get('state') == 'unchecked' and row.get('missingEvidence')}
 
 
-def comparison_protocol_priority(rows, targets, *, reported_platform=False, explicit_targets=False):
+def comparison_protocol_priority(rows, targets, *, reported_platform=False, explicit_targets=False,
+                                 local_comparability_sources=()):
     """Reserve optional priority for one evaluation-protocol passage per relevant source."""
     relevant_sources = {source for target in targets
                         if target['role'] == 'joint' and (not target.get('deliverable')
                             or explicit_targets and target['deliverable'] == 'comparability')
                         and _SPEED.search(target['question']) for source in target['sources']}
+    relevant_sources.update(target['source'] for target in targets
+                            if target['role'] == 'paper_cell' and target['source'] in local_comparability_sources
+                            and _SPEED.search(target['question']))
     prioritized = {}
     for row in rows:
         source = row['source']

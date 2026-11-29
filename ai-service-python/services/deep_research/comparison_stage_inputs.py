@@ -9,12 +9,16 @@ from math import ceil
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, digest
 from services.deep_research.comparison_cells import plan_cells
 from services.deep_research.comparison_cross_paper_boundary import scopes as paper_scopes
+from services.deep_research.comparison_joint_reports import asks_comparability
 from services.deep_research.comparison_layout import requires_speed_explanation_prose, short_prose_enabled
 from services.deep_research.comparison_wire import (
     beginner_mechanism_targets, example_pairs, render, targets, table_catalog, stage_table_catalog,
 )
 from services.deep_research.request_context import effective_question
 from services.deep_research.synthesis_evidence import fit_premises
+
+
+JOINT_DRAFT_CONTEXT_BYTES = 1450
 
 
 def enabled(record):
@@ -207,7 +211,15 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                          if type(wording_version) is int and wording_version in (2, 3, 4, 5, 6) else {})
     def build_stage(scope, members):
         include_joint = 'joint' in members
+        context_sources = []
+        if (scope == 'joint' and len(joint_targets) == 1
+                and record.get('comparisonJointDraftContextVersion') == 1):
+            target = next(target for target in all_targets if target['targetId'] == joint_targets[0])
+            if (len(target['sources']) == 2 and (target.get('deliverable') == 'comparability'
+                    or not target.get('deliverable') and asks_comparability(target['question']))):
+                context_sources = target['sources']
         own = rows if include_joint else [r for r in rows if r['source'] in members]
+        context_protocols = ()
         if include_joint and joint_comparison_delivery(record):
             from services.deep_research.comparison_joint_reports import (
                 comparison_protocol_priority, evaluation_protocols_enabled, joint_numeric_example,
@@ -215,8 +227,11 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             )
             examples = joint_numeric_example(full_plan['roles'], question)
             protocols = (comparison_protocol_priority(own, all_targets, reported_platform=evaluation_protocols_enabled(record),
-                         explicit_targets=record.get('comparisonEvaluationProtocolVersion') in (3, 4, 5, 6, 7, 8, 9, 10, 11))
+                         explicit_targets=record.get('comparisonEvaluationProtocolVersion') in (3, 4, 5, 6, 7, 8, 9, 10, 11),
+                         local_comparability_sources=context_sources)
                          if version in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) else set())
+            if context_sources:
+                context_protocols = tuple(row['evidenceId'] for row in own if row['evidenceId'] in protocols)
             if deployment_memory_context_enabled(record):
                 protocols.update(deployment_memory_priority(own, all_targets))
             if examples or protocols:
@@ -281,9 +296,26 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
             plan = plan_cells(requirements, sources, selected, **plan_options)
             return render(record, question, plan, tables, character_limit, len(target_ids),
                           source_scope=tuple(members), known_protocols=visible_protocols)
-        prompt, selected, missing = fit_premises(own, render_stage, required,
-            max_bytes=max_input_bytes, omit_optional_table_data=False, required_contexts=contexts,
-            optional_bundles=optional_pairs)
+        if context_protocols:
+            optional_pairs.insert(0, context_protocols)
+        def fit(max_bytes):
+            return fit_premises(own, render_stage, required, max_bytes=max_bytes,
+                                omit_optional_table_data=False, required_contexts=contexts,
+                                optional_bundles=optional_pairs)
+        if context_sources and max_input_bytes > JOINT_DRAFT_CONTEXT_BYTES:
+            try:
+                prompt, selected, missing = fit(max_input_bytes - JOINT_DRAFT_CONTEXT_BYTES)
+            except ValueError as exc:
+                if str(exc) != 'prompt_fixed_content_too_large':
+                    raise
+                context_sources = []
+            else:
+                if missing or not selected:
+                    context_sources = []
+        else:
+            context_sources = []
+        if not context_sources:
+            prompt, selected, missing = fit(max_input_bytes)
         if missing or not selected:
             raise DeepResearchError('comparison_stage_evidence_capacity',
                                     '完整比较阶段证据超出输入窗口，尚未发送。')
@@ -332,6 +364,7 @@ def prepare(record, requirements, sources, rows, tables, bundles, aliases, *,
                  **({'qualitativeFallbacks': qualitative} if qualitative else {}),
                  **({'paperSubjectsByTarget': stage_papers} if stage_papers else {}),
                  **({'paperSettingStatements': True} if setting_statements else {}),
+                 **({'draftContextSources': context_sources} if context_sources else {}),
                  **({'speedExplanationProse': True} if prose_explanation else {}),
                  **({'beginnerGlossTargets': glossary_targets} if glossary_targets else {}),
                  **({'memoryChoiceTargets': memory_choices} if memory_choices else {}),

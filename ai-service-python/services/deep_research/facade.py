@@ -364,7 +364,8 @@ class ResearchFacade:
             **({'comparisonJointRequestCoverageVersion': 3, 'comparisonPerPaperResultRolesVersion': 3,
                 'comparisonSelectedPairBindingVersion': 1, 'comparisonDirectJudgmentPlanningVersion': 2,
                 'comparisonCondensedMeasurementsVersion': 1, 'comparisonScopeFirstCompactionVersion': 1,
-                'comparisonStorageTableGuidanceVersion': 1, 'comparisonProtocolQualificationVersion': 1}
+                'comparisonStorageTableGuidanceVersion': 1, 'comparisonProtocolQualificationVersion': 1,
+                'comparisonJointDraftContextVersion': 1}
                if self._comparison_cells_version == 1 and self._comparison_review_batch_version == 1
                and output_kind == 'paper_comparison' else {}),
             **({'comparisonConditionBoundResultReadinessVersion': 1}

@@ -951,6 +951,9 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
                 policy += ('For each paper, report its own results and only the settings tied to the selected row. '
                            'Preserve stated exceptions; omit settings whose applicability is unclear. '
                            'Keep table labels literal unless the cited prose defines them.\n')
+                if record.get('comparisonJointDraftContextVersion') == 1:
+                    policy += ('If a target asks for measured results only, omit method steps and explanations '
+                               'of absent definitions. Report the literal table metric and the necessary setting.\n')
             from services.deep_research.comparison_joint_reports import asks_comparability
             if any(target.get('deliverable') == 'comparability'
                    or (not target.get('deliverable') and asks_comparability(target['question']))
