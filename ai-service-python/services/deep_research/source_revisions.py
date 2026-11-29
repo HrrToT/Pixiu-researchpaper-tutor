@@ -27,6 +27,14 @@ def explicit_revisions(question):
     return result
 
 
+def without_identified_revisions(text, revisions):
+    """Remove only complete version labels with a matching cited identity."""
+    return _REFERENCE.sub(
+        lambda match: '' if 'arxiv:' + match['identity'].lower() in revisions else match[0],
+        text,
+    )
+
+
 def validate_constraints(constraints):
     if not isinstance(constraints,dict):
         raise ValueError('Invalid requested source revisions')

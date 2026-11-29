@@ -7,6 +7,8 @@ import re
 from typing import Any, Callable
 
 from services.deep_research.asset_availability import requires_existing_asset, enforce_asset_prerequisites
+from services.deep_research.publication_identity import owned_evidence_publication
+from services.deep_research.source_revisions import without_identified_revisions
 
 _MIP_NERF_360 = re.compile(r'(?<![A-Za-z0-9_])Mip[-‐‑–]NeRF\s*360(?![A-Za-z0-9_]|[.,][0-9])', re.I)
 _SCENE_MEMBERSHIP = re.compile(r'(列为[^，。；！？\r\n]{1,80}?数据集的)一个场景(?=[，。；！？\r\n]|\s*$)')
@@ -253,6 +255,9 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                 # Removing a work-ID prefix from arxiv:...v4 leaves a spurious
                 # measurement of 4; an uncited version must remain checked.
                 identities = {item.get('sourceWorkId', ''), item.get('sourceVersionId', '')}
+                publication = owned_evidence_publication(item)
+                if publication:
+                    claim_text = without_identified_revisions(claim_text, {publication['displayId']})
                 if bind_composite_revisions:
                     from services.deep_research.bound_composite_table_cells import evidence_revision
                     revision = evidence_revision(item)

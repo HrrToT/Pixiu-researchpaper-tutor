@@ -237,6 +237,9 @@ def make_plan_node(
     llm_invoke: Callable[..., dict],
     repo_update: Callable[[str, Callable, dict | None], dict],
     validate_plan: Callable[[list], list],
+    *,
+    retrieve_fn=None,
+    scope_validator=None,
 ) -> Callable[[GraphState], dict]:
     """Generate research plan with obligations and dependencies."""
 
@@ -332,6 +335,9 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
         from services.deep_research.initial_plan_instructions import enabled as initial_plan_instructions_enabled, prompt as initial_plan_prompt
         if initial_plan_instructions_enabled(record):
             prompt=initial_plan_prompt(record,data_guidance)
+        from services.deep_research import owned_revision_planning
+        owned_revisions = owned_revision_planning.resolve(record, question, retrieve_fn, scope_validator)
+        prompt += owned_revision_planning.guidance(owned_revisions)
         result = llm_invoke(run_id, "plan", prompt, {"max_tokens": 5000, "temperature": 0.1})
 
         def accept_result(result,*,can_correct=True):
@@ -473,6 +479,7 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                                     except ValueError:
                                         pass
                         obligation["requiredSources"] = [sid for sid in requested if sid in allowed] + external_ids or required_default
+            owned_revision_changes = owned_revision_planning.bind_obligations(validated, question, owned_revisions)
             # Each comparison must inspect every selected paper, while paper-specific
             # obligations should not require irrelevant evidence from all other papers.
             if output_kind == "paper_comparison":
@@ -609,6 +616,8 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                     **({'planRequestExcerptNormalization':{'version':1,'changes':excerpt_changes}} if excerpt_changes else {}),
                     **({'planItemRegrouping': {'version': 1, 'changes': regrouped_items}} if regrouped_items else {}),
                     **({'planSourceRevisionNormalization':revision_audit} if revision_constraints else {}),
+                    **({'planOwnedRevisionBinding': {'bindings': owned_revisions, 'changes': owned_revision_changes}}
+                       if owned_revisions else {}),
                     **({'planAccessRequestProjection':access_projection} if access_projection_enabled(record) else {}),
                     **({'planRequestSemanticsNormalization':semantics_changes} if semantics_enabled(record) else {}),
                     **({'planRequirementNormalization': requirement_changes} if requirements_enabled(record) else {}),
@@ -3644,7 +3653,8 @@ def build_deep_research_graph(
     # Add nodes
     workflow.add_node("resolve_brief", bounded(make_resolve_brief_node(llm_invoke, repo_update)))
     workflow.add_node("wait_clarification", make_wait_for_clarification_node(repo_update))
-    workflow.add_node("plan", bounded(make_plan_node(llm_invoke, repo_update, validate_plan_fn)))
+    workflow.add_node("plan", bounded(make_plan_node(llm_invoke, repo_update, validate_plan_fn,
+        retrieve_fn=retrieve_fn, scope_validator=scope_validator)))
     workflow.add_node("acquire", make_acquire_node(retrieve_fn, scope_validator,
         scoped_updater(repo_update, include_read_plan=True), external_acquire=external_acquire))
     workflow.add_node("read", make_read_node(read_fn, scope_validator,

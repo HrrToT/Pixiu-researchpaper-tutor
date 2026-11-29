@@ -35,6 +35,34 @@ def test_number_mismatch_cannot_be_overridden_by_model():
     assert result["rejected"][0]["reason"] == "numeric_mismatch"
 
 
+@pytest.mark.parametrize('prefix', ['', 'arXiv:'])
+@pytest.mark.parametrize('revision,body_number,owner_hash_matches,passes', [
+    ('v1', '200', True, True),
+    ('v2', '200', True, False),
+    ('v1', '220', True, False),
+    ('v1', '200', False, False),
+])
+def test_owned_pdf_arxiv_revision_is_an_identity_with_independent_numeric_checks(
+        prefix, revision, body_number, owner_hash_matches, passes):
+    from services.deep_research.publication_identity import from_verified_pages
+
+    digest = 'a' * 64
+    owner = digest + '.pdf'
+    # An indexed passage has a chunk hash, distinct from the owned PDF hash.
+    paper = {**source(), 'workId': owner, 'versionId': digest, 'contentHash': 'b' * 64}
+    quote = 'The renderer runs at 200 FPS.'
+    ev = make_evidence(paper, quote, quote, location={'page': 2}, obligation_ids=[])
+    ev['ownerMaterialId'] = owner
+    ev['sourcePublicationIdentity'] = from_verified_pages(
+        {'contentHash': digest if owner_hash_matches else 'c' * 64},
+        [{'page': 1, 'text': 'arXiv:2401.01234v1'}])
+    draft = claim(ev, f'{prefix}2401.01234{revision} 报告速度为 {body_number} FPS。')
+    result = precheck_claims([draft], [ev], quantity_spelling_version=28)
+    assert bool(result['candidates']) is passes
+    if not passes:
+        assert result['rejected'][0]['reason'] == 'numeric_mismatch'
+
+
 @pytest.mark.parametrize(('text', 'reason'), [
     ('arXiv:2401.01234v1 正文第5页 §3.3，连续层共享缓存。', None),
     ('On page 5 in Section 3.3, consecutive layers share the cache.', None),

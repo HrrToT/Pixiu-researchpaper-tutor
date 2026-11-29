@@ -353,6 +353,7 @@ class ResearchFacade:
             **({'comparisonThresholdTablePdfFallbackVersion': 1} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),
             **({'namedTablePdfFallbackVersion': 4} if named_table_verification else {}),
+            **({'ownedRevisionPlanningVersion': 1} if output_kind == 'claim_verification' else {}),
             **({'namedTableIndexedPageVersion': 1} if named_table_verification else {}),
             **({'comparisonPdfPassageBoundaryVersion': 2} if self._comparison_cells_version == 1
                 and request.get('outputKind') == 'paper_comparison' else {}),

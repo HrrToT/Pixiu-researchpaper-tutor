@@ -93,6 +93,51 @@ def test_local_material_identity_is_never_relabelled_as_a_public_revision():
     assert result==original
 
 
+@pytest.mark.parametrize('valid_header_hash', [True, False])
+def test_owned_revision_plan_uses_verified_headers_and_preserves_joint_obligation(tmp_path, valid_header_hash):
+    from services.deep_research.publication_identity import from_verified_pages
+
+    question = ('只读旧稿 arXiv:2308.04079v1 和更新稿 arXiv:2308.04079v3。'
+                '解释旧稿的训练条件和更新稿的加速范围，两者是否矛盾？')
+    materials = [{'materialId': digest + '.pdf', 'contentHash': digest, 'title': 'Same title',
+                  'fileName': 'conflicting-name.pdf'} for digest in ('a' * 64, 'b' * 64)]
+    versions = ['arxiv:2308.04079v1', 'arxiv:2308.04079v3']
+    owners = [material['materialId'] for material in materials]
+    headers = {owner: from_verified_pages(material, [{'page': 1, 'text': revision}])
+               for owner, material, revision in zip(owners, materials, versions, strict=True)}
+    if not valid_header_hash:
+        headers[owners[1]]['contentHash'] = 'c' * 64
+    generated = [{'itemId': 'i', 'question': '核对两份稿件', 'dependencies': [],
+                  'obligations': [
+                      {'obligationId': 'old', 'question': '解释旧稿的训练条件',
+                       'requestExcerpt': '解释旧稿的训练条件', 'searchQuery': versions[0], 'requiredSources': owners},
+                      {'obligationId': 'new', 'question': '解释更新稿的加速范围',
+                       'requestExcerpt': '更新稿的加速范围', 'searchQuery': versions[1], 'requiredSources': owners},
+                      {'obligationId': 'joint', 'question': '两者是否矛盾',
+                       'requestExcerpt': '两者是否矛盾', 'requiredSources': owners},
+                  ]}]
+    repo = DeepResearchRepository(tmp_path / 'r.sqlite3')
+    repo.initialize()
+    repo.create_run({'runId': 'r', 'taskId': 't', 'question': question, 'ownedRevisionPlanningVersion': 1,
+                     'sourcePolicy': {'mode': 'task_only'}, 'materials': materials,
+                     'state': {'outputKind': 'claim_verification'}})
+    repo.begin_execution('r')
+    invoke = Mock(return_value={'content': json.dumps(generated)})
+    retrieve = Mock(side_effect=lambda query, owner, limit: (
+        [{'pdfId': owner, 'publicationIdentity': headers[owner]}] if limit == 1 else []))
+    def update(rid, change, **kw):
+        return repo.update_run(rid, change)
+    result = make_plan_node(invoke, update, validate_plan, retrieve_fn=retrieve,
+                            scope_validator=lambda rid, owner: rid == 'r' and owner in owners)({'run_id': 'r'})
+    assert not result.get('error_code')
+    saved = repo.require_run('r')['state']
+    scoped = [ob['requiredSources'] for ob in saved['plan'][0]['obligations']]
+    assert scoped == ([[owners[0]], [owners[1]], owners] if valid_header_hash else [owners] * 3)
+    assert ('Verified owned PDF revisions' in invoke.call_args.args[2]) is valid_header_hash
+    assert ('planOwnedRevisionBinding' in saved) is valid_header_hash
+    assert retrieve.call_count == 2
+
+
 def test_fulltext_identity_cannot_replace_successful_pinned_metadata(tmp_path):
     from services.deep_research.contracts import DeepResearchError
     repo=DeepResearchRepository(tmp_path/'r.sqlite3');repo.initialize()
