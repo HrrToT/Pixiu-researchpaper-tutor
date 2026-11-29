@@ -3426,7 +3426,7 @@ def make_publish_node(
         # Build safe summary from accepted claims only
         safe_summary = conversation_summary(accepted_claims, outcome,
             evidence=record.get('state', {}).get('evidence', []), output_kind=output_kind,
-            presentation_version=presentation_version)
+            presentation_version=presentation_version, comparison_layout=layout)
         
         publication_payload = {
             **display_payload,

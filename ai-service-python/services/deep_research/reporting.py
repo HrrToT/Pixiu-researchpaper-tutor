@@ -304,7 +304,8 @@ def verification_notice(claims):
     return ''.join(parts)
 
 
-def conversation_summary(claims, outcome, *, max_chars=500, evidence=None, output_kind=None, presentation_version=0):
+def conversation_summary(claims, outcome, *, max_chars=500, evidence=None, output_kind=None,
+                         presentation_version=0, comparison_layout=None):
     """Keep whole claims and their epistemic labels; never cut a number or condition."""
     labels = {"inference": "有依据的推断：", "hypothesis": "待验证假设：",
               "suggestion": "实验建议：", "proposal": "实验建议："}
@@ -317,6 +318,15 @@ def conversation_summary(claims, outcome, *, max_chars=500, evidence=None, outpu
     access = source_access_summary(claims, evidence or [], task_sources=type(presentation_version) is int and presentation_version==4)
     parts = [access] if access else []
     length = len(boundary) + len(access) + (2 if access else 0)
+    comparison_conditions = {}
+    if isinstance(comparison_layout, dict) and comparison_layout.get('condensedMeasurementsVersion') == 2:
+        from services.deep_research.comparison_presentation import sections
+        from services.deep_research.comparison_measurement_display import shorten_repeated_measurements
+        by_id = {claim['claimId']: claim for claim in claims}
+        claims = [by_id[key] for section in sections(comparison_layout, claims) for key in section['claimIds']]
+        comparison_conditions = {claim['claimId']: context for claim in claims
+            if (context := shorten_repeated_measurements(
+                claim, evidence or [], omit_repeated_coordinates=True)) is not None}
     for claim in claims:
         text = str(claim.get("text", "")).strip()
         if not text:
@@ -324,7 +334,13 @@ def conversation_summary(claims, outcome, *, max_chars=500, evidence=None, outpu
         item = _claim_label(claim,labels,presentation_version,output_kind) + text
         conditions = claim.get("conditions")
         if isinstance(conditions, dict) and conditions:
-            item += "（" + display_conditions(conditions) + "）"
+            key = claim.get('claimId')
+            if key in comparison_conditions:
+                conditions = {name: value for name, value in conditions.items() if name != TABLE_MEASUREMENT_CONDITION}
+                if context := comparison_conditions[key]:
+                    conditions['表中口径'] = context
+            if conditions:
+                item += "（" + display_conditions(conditions) + "）"
         if length + len(item) + 2 > max_chars:
             continue
         parts.append(item)

@@ -180,6 +180,16 @@ def test_short_comparison_preserves_coordinates_and_folds_only_repeated_values(t
     else:
         assert render_report(folded) == render_report(old)
 
+    from services.deep_research.reporting import conversation_summary
+
+    conclusion = {'claimId': 'joint', 'kind': 'inference', 'text': '两篇的速度测试条件尚未对齐。',
+                  'evidenceRefs': ['E1'], 'conditions': {}}
+    summary = conversation_summary([claim, conclusion], 'complete', evidence=folded['evidence'],
+                                   presentation_version=4, comparison_layout=folded['comparisonCells'])
+    assert summary.index(conclusion['text']) < summary.index(claim['text'])
+    assert '硬件：A6000' in summary
+    assert ('原表测量：Benchmark / Ours-30K：FPS 134' in summary) is not expected
+
 
 def test_joint_example_rejects_a_mixed_table_pair_and_advice_rejects_reported_kind():
     from services.deep_research.comparison_wire import resolve_point
