@@ -406,7 +406,7 @@ class ResearchFacade:
             **({"comparisonBeginnerReviewOutputVersion": 1}
                if self._openai_research_models and self._comparison_cells_version == 1
                and output_kind == 'paper_comparison' else {}),
-            "comparisonCrossPaperBoundaryContractVersion": 10 if self._comparison_cells_version == 1 else 0,
+            "comparisonCrossPaperBoundaryContractVersion": 11 if self._comparison_cells_version == 1 else 0,
             "comparisonRepairFlowContractVersion": 3 if self._comparison_cells_version == 1 else 0,
             **({'comparisonLocalFutureWorkRepairVersion': 1}
                if self._comparison_cells_version == 1 and output_kind == 'paper_comparison' else {}),

@@ -646,9 +646,10 @@ def render(record, question, plan, tables, limit, max_claims, *, source_scope=No
         paper_subjects = cross_paper_scopes(record, plan, targets(plan), question=question)
         scoped_joint = [target for target in data['jointTargets'] if target['targetId'] in paper_subjects]
         boundary_version = record.get('comparisonCrossPaperBoundaryContractVersion')
-        compact_paper_scope = bool(scoped_joint) and boundary_version in (4, 5, 6, 7, 8, 9, 10)
-        paper_boundary_policy = {4: COMPACT_POLICY, 5: TYPED_POLICY, 6: TYPED_POLICY, 7: TYPED_POLICY, 8: TYPED_POLICY, 9: TYPED_POLICY, 10: TYPED_POLICY}.get(boundary_version, POLICY)
-        if boundary_version in (7, 8, 9, 10):
+        compact_paper_scope = bool(scoped_joint) and boundary_version in (4, 5, 6, 7, 8, 9, 10, 11)
+        paper_boundary_policy = (TYPED_POLICY if boundary_version in (5, 6, 7, 8, 9, 10, 11)
+                                 else COMPACT_POLICY if boundary_version == 4 else POLICY)
+        if boundary_version in (7, 8, 9, 10, 11):
             paper_boundary_policy += ('Scope each dataset observation to what its citation lists, and preserve '
                                       'the scope of reported settings and exceptions.\n')
         for target in scoped_joint:

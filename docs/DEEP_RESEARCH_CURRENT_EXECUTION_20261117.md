@@ -4,6 +4,10 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 评测设置归属**。对明确要求比较预测形式和单模型或集成的联合目标，沿用两篇论文的归属校验。用 QNLI 首轮材料和可追溯的本地草稿夹具验证，两条单篇结果与一条联合结论均通过编译，正文 246 字。故意把一个设置换成另一篇论文的引用时，联合结论被隔离，两条有效单篇结果仍保留。主工作区定向回归 197 项通过，回放未调用模型。独立首轮仍为部分结果。 [归属校验回放](deep-research-evidence/h2-qnli-owned-boundary-replay-20261130.json)
+
+- **H2 联合取证全量回归**。515 个模块共 11,003 项离线检查通过，保留全部 11,002 项基线。 [全量回归](deep-research-evidence/research-h2-classification-context-full-loopback-20261130.json)
+
 - **H2 QNLI 联合写作取证**。在同一首轮原始材料上回放，保留两张测试表，并补齐四段评测设置的原文。BERT 的分类设置来自第 5 页、单模型来自第 6 页，RoBERTa 的 QNLI 排序与测试集成来自第 8 页。四段均通过归属和原文检查，联合输入为 21,137 字节，仍低于 24,000 字节上限。189 项定向检查通过。没有追加模型调用或修改首轮结果。 [联合写作取证](deep-research-evidence/h2-qnli-comparison-context-replay-20261130.json)
 
 - **H2 QNLI 表格全量回归**。单元格及开发集、测试集的归属修复通过 515 个模块、11,002 项检查，保留全部 11,001 项基线。 [全量回归](deep-research-evidence/research-h2-glue-split-cells-full-loopback-20261130.json)

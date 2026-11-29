@@ -39,6 +39,10 @@ _METHOD_SUMMARY_ATTRIBUTE = re.compile(
     r'(?:additional )?(?:compression (?:mechanism|pipeline|and processing cost)|processing cost)',
     re.I,
 )
+_PREDICTION_FORMULATION = re.compile(
+    r'预测(?:任务)?形式|任务(?:形式|建模)|分类与排序|'
+    r'\b(?:prediction|task)\s+form(?:at|ulation)\b|\bclassif\w*\s+(?:vs\.?|versus)\s+ranking\b', re.I)
+_SUBMISSION_CONFIGURATION = re.compile(r'单模型|模型集成|是否集成|\bsingle[-\s]*model\b|\bensembl\w*\b', re.I)
 
 
 def explicitly_requests_cross_paper_speed(question):
@@ -49,7 +53,7 @@ def explicitly_requests_cross_paper_speed(question):
 
 def scopes(record, plan, targets, *, question=None):
     version = record.get('comparisonCrossPaperBoundaryContractVersion')
-    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
+    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
         return {}
     explicit_request = version >= 2 and explicitly_requests_cross_paper_speed(question)
     requirements = {row['obligationId']: row for row in plan.get('requirements', [])}
@@ -71,7 +75,17 @@ def scopes(record, plan, targets, *, question=None):
             criteria = requirements.get(oid, {}).get('completionCriteria', [])
             question_parts = [target['question'], *(row['requirement'] for row in criteria)]
             frozen_speed = any(explicitly_requests_cross_paper_speed(part) for part in question_parts)
-        if len(papers) >= 2 and (local_speed or split_speed or frozen_speed):
+        formulation_comparison = False
+        if version == 11:
+            requirement = requirements.get(oid, {})
+            # Consult only this target's frozen scope. The full user question
+            # may mention another, unrelated comparison in a separate target.
+            fragments = (request, target['question'], requirement.get('requestExcerpt', ''),
+                         *(row['requirement'] for row in requirement.get('completionCriteria', ())))
+            formulation_comparison = any(
+                CROSS_PAPER.search(text) and _PREDICTION_FORMULATION.search(text)
+                and _SUBMISSION_CONFIGURATION.search(text) for text in fragments)
+        if len(papers) >= 2 and (local_speed or split_speed or frozen_speed or formulation_comparison):
             result[target['targetId']] = papers
     return result
 

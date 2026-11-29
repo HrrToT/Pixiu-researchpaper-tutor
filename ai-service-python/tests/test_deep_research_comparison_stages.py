@@ -523,6 +523,25 @@ def test_comparison_stage_preserves_every_frozen_clause_in_mixed_speed_request(i
     assert 'joint_' + numeric['obligationId'] + '_matched_example' in targets
 
 
+def test_formulation_and_submission_comparison_uses_frozen_publication_scope():
+    from services.deep_research.comparison_cross_paper_boundary import scopes
+
+    full = '对照两篇原文解释预测任务形式与单模型或集成的差别，再判断分差归因。'
+    plan = {
+        'requirements': [{'obligationId': 'ob1', 'requestExcerpt': full}],
+        'roles': {'ob1': {'requestExcerpt': '判断差距能否归因于预训练'}},
+    }
+    target = {'targetId': 'joint_ob1', 'role': 'joint', 'sources': ['P1', 'P2'],
+              'allowedObligationIds': ['ob1'], 'question': '判断差距能否归因于预训练'}
+    old = {'comparisonCrossPaperBoundaryContractVersion': 10}
+    new = {'comparisonCrossPaperBoundaryContractVersion': 11}
+    assert scopes(old, plan, [target], question=full) == {}
+    assert scopes(new, plan, [target], question=full) == {'joint_ob1': ['P1', 'P2']}
+    assert scopes(new, plan, [{**target, 'sources': ['P1']}], question=full) == {}
+    plan['requirements'][0]['requestExcerpt'] = '分别列出两篇论文的准确率。'
+    assert scopes(new, plan, [target], question=full) == {}
+
+
 @pytest.mark.parametrize('explicit_at', ['question', 'criterion', 'unrelated'])
 def test_cross_paper_scope_recovers_from_an_abbreviated_role_excerpt(explicit_at):
     r, plan, rows, aliases, bundles = fixture()
