@@ -1,0 +1,34 @@
+{
+  "caseId": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "sourceRunId": "dr_h5_weight_decay_source_attribution_review_20261130",
+  "auditRunId": "dr_h5_weight_decay_memory_report_final_audit_20261130",
+  "candidateCommit": "c6c002453ae1fba092b54d1f7fe85b06a991e7ce",
+  "candidateDigest": "3410b497c72ec747d9e72e0c368e27f1aa89deeca9cdb82db500957221213bbb",
+  "scienceReviewDigest": "7b2b6c26f41d471b6de3b67feb71adcfbd550c59f247266e4f9f8a4410e3b3ce",
+  "scientificReviewReused": true,
+  "countCalls": 1,
+  "auditGenerationCalls": 1,
+  "newTokens": 8977,
+  "cumulativeTokens": 76923,
+  "elapsedSeconds": 31.03,
+  "coherent": true,
+  "complete": false,
+  "partialObligation": "data_availability",
+  "reviewerReason": "命名官方训练批次和测试批次，规定全量数量、索引和核验程序，并明确数据尚未提供；实际成员及身份尚无取得的数据证据。",
+  "sourceBoundary": "Only the two frozen papers were admissible. No dataset file or manifest was claimed to be supplied or verified.",
+  "sourcePdfCheck": {
+    "1711.05101v3": "No literal 50,000 / 10,000 counts located in extracted PDF text.",
+    "1906.02629v3": "Physical page 11 reports paper-specific 40k/10k train/validation; it is not the planned official train/test split. Page 12 approximate 50,000 is ImageNet validation."
+  },
+  "rawArtifactsSha256": {
+    "intent.json": "91e0329320e2ce6de1ff904ff8cb08e99375145d5cb1c6e01b8fa9f9c0f26e89",
+    "run.json": "debc2bf9136b83811ada844b738997efea8d2df47529f5747fb64044be58e2f3",
+    "calls.json": "71e2211995b87bb6e9c9ccfab58fc583cbfbd494d52610cf99a591ed06d7cc35",
+    "result.json": "22c7cf9308494cc88aa13cce87c636b9310ff68af53a50c78739de1ab522d78b",
+    "answer.json": "9aba6a4cb4181b042d034fac49a921604890ab8f41bb5b06748ff1a689ac98ae",
+    "candidate.md": "a65b53063b28acc7c43920ee4289d504f6d903a7a1f6ef5440498badd867438f"
+  },
+  "productionWrites": 0,
+  "published": false,
+  "independentAcceptance": false
+}

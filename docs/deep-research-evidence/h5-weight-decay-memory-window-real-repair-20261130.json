@@ -1,0 +1,35 @@
+{
+  "caseId": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "runId": "dr_h5_weight_decay_source_attribution_review_20261130",
+  "candidateCommit": "5305eda4ba87cc7a10bfb1ba52d193d9b8795411",
+  "newProviderPosts": 3,
+  "newTokens": 27465,
+  "cumulativeTokens": 67946,
+  "elapsedSeconds": 54.89,
+  "repairStatus": "awaiting_scientific_review",
+  "replacedPaths": [
+    "/steps/8/operation/action",
+    "/steps/10/operation/action",
+    "/metrics/1/procedure"
+  ],
+  "unresolvedCountBefore": 2,
+  "unresolvedCountAfter": 0,
+  "sourceFactsGroupsBudgetsDataAndAnalysisUnchanged": true,
+  "scientificReviewChecksPassed": 15,
+  "factChecksReused": 3,
+  "scientificReviewComplete": true,
+  "finalAuditProviderPosts": 0,
+  "finalAuditHarnessIssue": "Harness rejected the input-token count endpoint before sending.",
+  "oldCandidateDigest": "3197b2c40bbe88f89d759d433321b6a5848c10f7ba4c80caabd30219f60ab443",
+  "correctedCandidateDigest": "3410b497c72ec747d9e72e0c368e27f1aa89deeca9cdb82db500957221213bbb",
+  "unchangedReviewAndCitations": true,
+  "compiledCandidateBytes": 14571,
+  "rawArtifactsSha256": {
+    "intent.json": "a5305958d149bcc99d1d2ce0607684222edfe412bf9b63f6a1c595ceae937e96",
+    "run.json": "2de3e677dcf8eb497541fb1122f1e1b55f3b7e5640684712a350595e7e074562",
+    "calls.json": "3e2e841978f1d07d49f89691b2f70a88b3f3ffee3633f2c79fb59652012b6923",
+    "result.json": "94a9a61dbbec0c2e607267a15b884b0e45f995e8604c74ac6f49379d544f7a74"
+  },
+  "publication": false,
+  "independentAcceptance": false
+}
