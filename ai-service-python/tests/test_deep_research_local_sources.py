@@ -47,6 +47,27 @@ def test_changed_bytes_never_reach_parser(monkeypatch):
     parse.assert_not_called()
 
 
+def test_comparison_reads_original_table_when_index_only_has_prose(monkeypatch):
+    local, get, parse, _ = fixture(monkeypatch)
+    record = local.repo.require_run.return_value
+    owner_hash = record['materials'][0]['contentHash']
+    record.update(outputKind='paper_comparison', comparisonPdfTableFallbackVersion=2)
+    indexed = [{'pdfId': 'p', 'contentHash': owner_hash, 'sourceId': 'prose',
+                'text': 'Evaluation uses a fixed camera split.'}]
+    table = {'number': '1', 'caption': 'Table 1. FPS by dataset.',
+             'tableData': {'groups': [['Dataset A', ['FPS']], ['Dataset B', ['FPS']]],
+                           'rows': [[2, 'Base', ['100', '120']], [3, 'Ours', ['130', '150']]]}}
+    parse.return_value = [{'page': 4, 'text': indexed[0]['text'], 'verifiedTables': [table]}]
+    assert local._supplement_pdf_measurements(indexed, 'rendering speed FPS', 'p', 3) == indexed
+    get.assert_not_called()
+    record['comparisonPdfTableFallbackVersion'] = 3
+    found = local._supplement_pdf_measurements(indexed, 'rendering speed FPS', 'p', 3)
+    assert found[0]['sourceId'] == 'prose'
+    assert found[1]['tableData'] == table['tableData']
+    assert found[1]['location']['page'] == 4
+    get.assert_called_once()
+
+
 def test_runtime_tradeoff_continuation_keeps_owned_pdf_coordinates_and_read_limit(monkeypatch):
     local, get, parse, _ = fixture(monkeypatch)
     record = local.repo.require_run.return_value

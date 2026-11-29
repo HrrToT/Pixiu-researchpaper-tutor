@@ -48,7 +48,7 @@ def located_evidence_factory(repo, run_id, local, *, cache_failed_batches=False)
         if material and source.get('accessLevel') == 'fulltext':
             # A parser-serialized table cannot be matched against prose.
             from services.deep_research.table_evidence import visible_table_packet
-            verified_pdf_tables = (record.get('comparisonPdfTableFallbackVersion') == 2
+            verified_pdf_tables = (record.get('comparisonPdfTableFallbackVersion') in (2, 3)
                                    or record.get('namedTablePdfFallbackVersion') == 1)
             indexed_table_pages = record.get('namedTableIndexedPageVersion') == 1
             table_row = False

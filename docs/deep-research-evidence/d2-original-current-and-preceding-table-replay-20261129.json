@@ -1,0 +1,137 @@
+{
+  "case": "D2",
+  "sourceCommit": "7c34adfdd0c43b715551bae1cc4fac03d75faef9",
+  "runId": "dr_run_a198e2b3464757c4b2e027ed10e72239",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "partial",
+  "automaticRetry": false,
+  "liveClaims": 7,
+  "usage": {
+    "generationCalls": 14,
+    "tokens": 63835,
+    "serviceSeconds": 121.0,
+    "externalSearches": 0
+  },
+  "originalPaperStageAllowedNumericCells": 0,
+  "offline": {
+    "table": {
+      "sourceId": "src_83569eb27fab526bfc4c9034d2e00e0bc56cf0cbee68bcb8c0c07c0eb239d967",
+      "table": "Table 1",
+      "physicalPage": 8,
+      "groups": [
+        [
+          "Mip-NeRF360",
+          [
+            "SSIM",
+            "PSNR",
+            "LPIPS",
+            "Train",
+            "FPS",
+            "Mem"
+          ]
+        ],
+        [
+          "Tanks&Temples",
+          [
+            "SSIM",
+            "PSNR",
+            "LPIPS",
+            "Train",
+            "FPS",
+            "Mem"
+          ]
+        ],
+        [
+          "Deep Blending",
+          [
+            "SSIM",
+            "PSNR",
+            "LPIPS",
+            "Train",
+            "FPS",
+            "Mem"
+          ]
+        ]
+      ],
+      "verifiedRows": 5,
+      "methodRows": {
+        "Ours-7K": [
+          "0.770",
+          "25.60",
+          "0.279",
+          "6m25s",
+          "160",
+          "523MB",
+          "0.767",
+          "21.20",
+          "0.280",
+          "6m55s",
+          "197",
+          "270MB",
+          "0.875",
+          "27.78",
+          "0.317",
+          "4m35s",
+          "172",
+          "386MB"
+        ],
+        "Ours-30K": [
+          "0.815",
+          "27.21",
+          "0.214",
+          "41m33s",
+          "134",
+          "734MB",
+          "0.841",
+          "23.14",
+          "0.183",
+          "26m54s",
+          "154",
+          "411MB",
+          "0.903",
+          "29.41",
+          "0.243",
+          "36m2s",
+          "137",
+          "676MB"
+        ]
+      },
+      "tableContentHash": "40a9ce6c7d707d0c7faad7b2642818c7df888c9b8b3310797890584b51259c78"
+    },
+    "matchesBeforeAfter": {
+      "2": {
+        "memory_local": 0,
+        "memory_indexed": 0,
+        "speed_local": 0,
+        "speed_indexed": 0,
+        "quality_local": 0,
+        "quality_indexed": 0
+      },
+      "3": {
+        "memory_local": 1,
+        "memory_indexed": 1,
+        "speed_local": 1,
+        "speed_indexed": 1,
+        "quality_local": 1,
+        "quality_indexed": 1
+      }
+    },
+    "singlePdfReadPerReplay": true,
+    "focusedTestsPassed": 86,
+    "providerCalls": 0,
+    "scientificApproval": false
+  },
+  "boundary": "Physical-page retrieval proves the original table can now be selected. The table labels its resource column Mem; it is not automatically treated as the same storage measure as Size. No new comparison answer or scientific outcome was produced.",
+  "artifacts": {
+    "tmp/openai-original-d2-current-20261129/intent.json": "eff7e82f52b891099b244c4e2ed5bc3d6381bd3de8d23815be96bdfe4d096ed8",
+    "tmp/openai-original-d2-current-20261129/run.json": "913b3474fd3fe243b2d9c31a49d40833d5caffc96bcdd16ca76e4cb5707194d5",
+    "tmp/openai-original-d2-current-20261129/result.json": "9f1524aee3064e0d52db313dcc6ebc6f806798c61304eecca922152659909131",
+    "tmp/openai-original-d2-current-20261129/calls.json": "4f1a027a4c7c65f241c08ae93ec6acaff9f4ece1a3f9e32483a482977268d940",
+    "tmp/openai-original-d2-current-20261129/provider.jsonl": "b9bfb20745adc4ba412812eda1e4d86eed4abf5b4786c44c0c1fe3ef201724bc",
+    "tmp/d2-preceding-table-verified-focus-junit-20261129.xml": "0f59669ba88065aadd55f5e6ad869db943514a5458c968b82e81596b2df76e81"
+  }
+}

@@ -47,6 +47,29 @@ def test_directional_pdf_headers_retain_original_rows_and_remain_searchable():
     assert _include_metric_tables([], [revised], 'PSNR', {'PSNR'}, 2, marked_headers=True) == [revised]
 
 
+def test_preceding_caption_with_mixed_arrows_requires_physical_row_and_column_matches(monkeypatch):
+    runs = [draw('Table 1. Comparison.', 132, 34),
+            draw('Dataset A', 185, 58), draw('Dataset B', 285, 58),
+            draw('FPS', 170, 66), draw('SSIM', 220, 66), draw('FPS', 270, 66), draw('SSIM', 320, 66),
+            draw('Base', 132, 74), draw('100', 170, 74), draw('0.8', 220, 74),
+            draw('150', 270, 74), draw('0.7', 320, 74),
+            draw('Ours', 132, 83), draw('200', 170, 83), draw('0.9', 220, 83),
+            draw('230', 270, 83), draw('0.8', 320, 83)]
+    monkeypatch.setattr('core.pdf_repeated_metric_tables.drawing_runs', lambda _: runs)
+    monkeypatch.setattr('core.pdf_model_table.horizontal_rules', lambda _: [(130, 355, 69)])
+    text = ('Table 1. Comparison.\nDataset Dataset A Dataset B\nMethod|Metric FPS 𝑆𝑆𝐼𝑀↑ FPS 𝑆𝑆𝐼𝑀↑\n'
+            'Base 100 0.8 150 0.7\nOurs 200 0.9 230 0.8\nFigure 1 illustrates a scene.')
+    assert not verified_metric_tables({}, text)
+    table, = verified_metric_tables({}, text, include_preceding_captions=True)
+    assert table['tableData'] == {
+        'groups': [['Dataset A', ['FPS', 'SSIM']], ['Dataset B', ['FPS', 'SSIM']]],
+        'rows': [[2, 'Base', ['100', '0.8', '150', '0.7']], [3, 'Ours', ['200', '0.9', '230', '0.8']]],
+    }
+    assert 'metricDirections' not in table
+    assert not verified_metric_tables({}, text.replace('200 0.9', '0.9 200'), include_preceding_captions=True)
+    assert not verified_metric_tables({}, text.replace('100 0.8', '100†0.8'), include_preceding_captions=True)
+
+
 def test_multiple_markers_require_one_visible_baseline_twin_and_one_explicit_note():
     labels = ['Base', 'Base∗', 'Another∗', 'Ours']
     rows = [[index, label, [str(index)]] for index, label in enumerate(labels, 2)]

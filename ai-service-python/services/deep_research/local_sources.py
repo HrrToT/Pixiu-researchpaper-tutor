@@ -134,7 +134,7 @@ class LocalTaskRetriever:
             if len(matching) == 1:
                 table, = matching
                 found = [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:min(limit, 5)]
-        if record.get('comparisonPdfTableFallbackVersion') in (1, 2) and limit >= 2:
+        if record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3) and limit >= 2:
             metrics = _requested_metrics(query)
             if not metrics and re.search(r'\bbaseline\b|基线', query, re.I) and re.search(r'\bbenchmark\b|对照', query, re.I):
                 metrics = {'FPS', 'SIZE', 'PSNR', 'SSIM', 'LPIPS'}
@@ -336,6 +336,7 @@ class LocalTaskRetriever:
 
 
     def _supplement_pdf_measurements(self, indexed, query, pdf_id, limit):
+        from services.deep_research.mechanism_sources import for_query as qualitative_query
         from services.deep_research.mechanism_sources import include_pdf_representation, representation_read_requested
         from services.deep_research.requested_measurements import missing_measurements, include_pdf_measurements, owned_measurement_sources
         # One owned PDF is parsed once, even when two local queries arrive
@@ -352,7 +353,13 @@ class LocalTaskRetriever:
             missing = missing_measurements(indexed,query)
             representation = representation_read_requested(record, query, pdf_id)
             runtime_tradeoff = _read_runtime_tradeoff(record, query)
-            if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff):
+            metric_tables = set()
+            if (limit >= 2 and record.get('comparisonPdfTableFallbackVersion') == 3
+                    and not qualitative_query(record, query, pdf_id)):
+                metrics = _requested_metrics(query)
+                if metrics and not _include_metric_tables([], indexed, query, metrics, limit, marked_headers=True):
+                    metric_tables = metrics
+            if limit < 2 or not (missing or benchmarks or representation or runtime_tradeoff or metric_tables):
                 return indexed
             key = (pdf_id,material['contentHash'])
             failure = self._measurement_read_failures.get(key) if key not in self.pages else None
@@ -375,10 +382,10 @@ class LocalTaskRetriever:
             if failure:
                 if not indexed:
                     raise DeepResearchError(failure['code'],'论文原文回读暂不可用')
-                if not (missing or benchmarks):
+                if not (missing or benchmarks or metric_tables):
                     return indexed
                 return [{**row,**({'pdfMeasurementRead':failure} if i == 0 else {})} for i,row in enumerate(indexed)]
-            if not (missing or benchmarks or runtime_tradeoff):
+            if not (missing or benchmarks or runtime_tradeoff or metric_tables):
                 return include_pdf_representation(indexed, self.pages[key], material, limit)
             passages = self._pdf_passages(pdf_id,material,self.pages[key],record=record)
             # An original PDF has a document hash/version, not an index version.
@@ -386,6 +393,8 @@ class LocalTaskRetriever:
             found = include_pdf_measurements(indexed,passages,query,pdf_id,material['contentHash'],limit)
             from services.deep_research.measurement_table_navigation import retain_threshold_table
             found = retain_threshold_table(found, passages, benchmarks, limit)
+            if metric_tables:
+                found = _include_metric_tables(found, passages, query, metric_tables, limit, marked_headers=True)
             if record.get('comparisonNamedBenchmarkProtocolVersion') in (1, 2):
                 from services.deep_research.pdf_benchmark_protocol import include_protocol
                 found = include_protocol(found, self.pages[key], material, benchmarks, limit,
@@ -433,7 +442,9 @@ class LocalTaskRetriever:
                     self.pages[key] = self.parse(body)
                 else:
                     self.pages[key] = _parse_pdf(
-                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2),
+                        body, include_tables=record.get('comparisonPdfTableFallbackVersion') in (1, 2, 3),
+                        **({'include_preceding_table_captions':True}
+                           if record.get('comparisonPdfTableFallbackVersion') == 3 else {}),
                         **({'include_named_tables':True} if record.get('namedTablePdfFallbackVersion') == 1 else {}),
                         **({'include_declared_arrows':True} if record.get('sourceGlyphContractVersion') == 2 else {}),
                         **({'include_threshold_tables':True} if record.get('comparisonThresholdTablePdfFallbackVersion') == 1 else {}),
@@ -534,7 +545,7 @@ def _bm25(query, documents):
 
 
 def _parse_pdf(body, *, include_tables=False, include_named_tables=False, include_declared_arrows=False,
-               include_threshold_tables=False):
+               include_threshold_tables=False, include_preceding_table_captions=False):
     args = [sys.executable, '-m', 'services.deep_research_pdf_parser', '100', str(MAX_LOCAL_PDF_BYTES)]
     if include_tables:
         args.append('--verified-tables')
@@ -544,6 +555,8 @@ def _parse_pdf(body, *, include_tables=False, include_named_tables=False, includ
         args.append('--declared-font-arrows')
     if include_threshold_tables:
         args.append('--verified-threshold-tables')
+    if include_preceding_table_captions:
+        args.append('--verified-preceding-table-captions')
     process = subprocess.run(args,
         cwd=str(Path(__file__).resolve().parents[2]), input=body, capture_output=True, timeout=20, check=False)
     if process.returncode or len(process.stdout) > 13_000_000:
