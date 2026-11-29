@@ -2678,6 +2678,7 @@ def make_verify_node(
                 # A settled call changes the live budget. Keep the original prompt
                 # and output allowance so the ledger can return that exact receipt.
                 budget = checkpoint['state']['comparisonAnswerAuditInputs'][phase]['budget']
+            from services.deep_research.access_disclosure import pinned_access_policy
             return audit_final_answer(run_id, question, plan, accepted,
                     evidence, llm_invoke, _safe_parse_json, budget=budget,
                     **comparison_audit_args, **scopes, **options,
@@ -2686,9 +2687,7 @@ def make_verify_node(
                     **({'transformation_processes':True} if transformation_enabled(record) and request_coverage_enabled(record) else {}),
                     **({'claim_check':True} if claim_check_enabled(record) else {}),
                     **({'task_sources':True} if type(record.get('reportPresentationContractVersion')) is int and record['reportPresentationContractVersion']==4 else {}),
-                    **({'pinned_method_access':True} if record.get('externalExplanationInputVersion') == 8
-                       and saved.get('outputKind') == 'direction_survey'
-                       and record.get('sourcePolicy', {}).get('mode') == 'external_only' else {}),
+                    pinned_method_access=pinned_access_policy(record, saved.get('outputKind')),
                     **({'request_semantics':2} if type(record.get('requestSemanticsContractVersion')) is int and record['requestSemanticsContractVersion']==2 else {}),
                     **({'shared_evidence_context':True} if type(record.get('coverageDiagnosticsContractVersion')) is int and record['coverageDiagnosticsContractVersion']==4 else {}),
                     **({'literal_limits':True} if literal_limits_enabled(record) and request_coverage_enabled(record) else {}),
@@ -3322,8 +3321,8 @@ def make_publish_node(
         audit = verified_report.get('answerCoverage', {})
         from services.deep_research.completion_criteria import revalidate_completion_audit
         from services.deep_research.display_metadata import answer_display_metadata
-        pinned_method_access = (record.get('externalExplanationInputVersion') == 8 and output_kind == 'direction_survey'
-                                and record.get('sourcePolicy', {}).get('mode') == 'external_only')
+        from services.deep_research.access_disclosure import pinned_access_policy
+        pinned_method_access = pinned_access_policy(record, output_kind)
         task_sources = type(record.get('reportPresentationContractVersion')) is int and record['reportPresentationContractVersion'] == 4
         identification_locators = type(record.get('identificationLocatorContractVersion')) is int and record['identificationLocatorContractVersion'] == 1
         request_semantics = 2 if type(record.get('requestSemanticsContractVersion')) is int and record['requestSemanticsContractVersion'] == 2 else 0

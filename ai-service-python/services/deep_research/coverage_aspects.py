@@ -20,11 +20,11 @@ def invalid_coverage_aspects(verdicts, claims, evidence_rows, questions, *, requ
             continue
         evidence[eid] = row if eid not in evidence else None
     invalid = []
-    from services.deep_research.access_disclosure import cited_access_version, cited_access_bindings_supported
-    pinned = {(obligation['obligationId'], 'criterion:' + criterion['criterionId']): version
+    from services.deep_research.access_disclosure import cited_access_target, cited_access_bindings_supported
+    pinned = {(obligation['obligationId'], 'criterion:' + criterion['criterionId']): target
               for item in pinned_method_plan for obligation in item.get('obligations', [])
               for criterion in obligation.get('completionCriteria', [])
-              if (version := cited_access_version(criterion, obligation))}
+              if (target := cited_access_target(criterion, obligation, display_metadata))}
     for verdict in verdicts:
         if not isinstance(verdict, dict) or verdict.get('status') != 'covered':
             continue

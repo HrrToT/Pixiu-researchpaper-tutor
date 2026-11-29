@@ -22,6 +22,13 @@ def answer_display_metadata(claims, evidence, *, task_sources=False,request_sema
             and type((e.get('location') or {}).get('page')) is int
             and e['location']['page'] > 0
             and isinstance(e.get('sourceVersionId'), str)}
+        if pinned_method_access == 2:
+            semantic_metadata['pinnedSourceCoordinateAccessVersion'] = 1
+            semantic_metadata['pinnedSourcePages'] = {
+                e['evidenceId']: e['location']['page'] for e in evidence
+                if e.get('evidenceId') in semantic_metadata['pinnedMethodAccessRecords']
+                and isinstance(e.get('location'), dict) and type(e['location'].get('page')) is int
+            }
     return ({**semantic_metadata,'sourceAccessSummary':summary, **({'taskSourceAccessContractVersion':1,
         'sourceAccessRecords':{e['evidenceId']:e.get('accessLevel') for e in evidence if e.get('evidenceId') in refs}} if task_sources else {})} if summary else semantic_metadata)
 
@@ -32,7 +39,7 @@ def display_metadata_digest(claims, evidence, *, task_sources=False,request_sema
     rows = [{key: row.get(key) for key in ('evidenceId', 'sourceKind', 'accessLevel')}
             for row in evidence if row.get('evidenceId') in refs]
     value = [answer_display_metadata(claims, evidence, **({"task_sources":True} if task_sources else {}), **({"request_semantics":2} if request_semantics==2 else {}),identification_locators=identification_locators,
-                                     **({'pinned_method_access':True} if pinned_method_access else {})), sorted(rows, key=lambda row: str(row['evidenceId']))]
+                                     **({'pinned_method_access':pinned_method_access} if pinned_method_access else {})), sorted(rows, key=lambda row: str(row['evidenceId']))]
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -77,7 +84,7 @@ def revalidate_display_metadata(audit, claims, evidence, *, task_sources=False,r
     if previous is None and request_semantics!=2:
         return audit
     if previous == display_metadata_digest(claims, evidence, **({"task_sources":True} if task_sources else {}), **({"request_semantics":2} if request_semantics==2 else {}),identification_locators=identification_locators,
-                                          **({'pinned_method_access':True} if pinned_method_access else {})):
+                                          **({'pinned_method_access':pinned_method_access} if pinned_method_access else {})):
         return audit
     identity = audit.get('wholeQuestionId') or 'answer_source_access'
     gap = {'obligationId': identity, 'stage': 'answer', 'wholeQuestion': True,

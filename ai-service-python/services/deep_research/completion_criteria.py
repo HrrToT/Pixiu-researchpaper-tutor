@@ -189,9 +189,13 @@ decision logic. Preserve brevity and do not invent extra user requirements.'''
 
 
 def _criterion_bindings(bindings,known,criterion,obligation,metadata):
+    from services.deep_research.access_disclosure import cited_access_target, cited_access_bindings_supported
+    coordinate_target = cited_access_target(criterion, obligation, metadata)
+    if coordinate_target and coordinate_target[1]:
+        return cited_access_bindings_supported(bindings, known, metadata, coordinate_target)
     if _bindings_supported(bindings,known):return True
     from services.deep_research.access_disclosure import access_only,access_bindings_supported
-    return (_pinned_method_binding(bindings, known, criterion, obligation, metadata)
+    return (cited_access_bindings_supported(bindings, known, metadata, coordinate_target)
         or criterion.get('responseType')=='identification' and access_only(obligation.get('question'))
         and access_bindings_supported(bindings,known,metadata,criterion.get('requirement')))
 
@@ -199,5 +203,5 @@ def _criterion_bindings(bindings,known,criterion,obligation,metadata):
 def _pinned_method_binding(bindings, known, criterion, obligation, metadata):
     if not isinstance(metadata, dict) or not metadata.get('pinnedMethodAccessRecords'):
         return False
-    from services.deep_research.access_disclosure import cited_access_version, cited_access_bindings_supported
-    return cited_access_bindings_supported(bindings, known, metadata, cited_access_version(criterion, obligation))
+    from services.deep_research.access_disclosure import cited_access_target, cited_access_bindings_supported
+    return cited_access_bindings_supported(bindings, known, metadata, cited_access_target(criterion, obligation, metadata))

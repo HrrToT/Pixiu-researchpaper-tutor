@@ -410,7 +410,7 @@ class DeepResearchRepository:
                                      'revisionTableSingleVersionDisplayVersion',
                                      'revisionTableDifferingRowsVersion',
                                      'revisionTableChangeLabelsVersion',
-                                     'initialPlanExcerptSpanVersion', 'externalExplanationInputVersion',
+                                     'initialPlanExcerptSpanVersion', 'externalExplanationInputVersion', 'pinnedSourceCoordinateAccessVersion',
                                      'singleBenchmarkCriteriaVersion',
                                      'comparisonRepairBatchEnvelopeVersion',
                                      'boundCompositeTableCellsVersion',

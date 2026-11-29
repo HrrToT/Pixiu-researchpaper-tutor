@@ -23,6 +23,27 @@ def _page_range(match):
     return tuple(value for value in match.groups() if value is not None)
 
 
+def confirms_pinned_pages(text, version, cited_pages):
+    """Require a visible pinned edition and only pages verified for that claim."""
+    if not isinstance(text, str) or not cited_pages:
+        return False
+    versions = re.findall(r'(?<![A-Za-z0-9_.-])arxiv:[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*(?![A-Za-z0-9_.-])', text, re.I)
+    if {identity.casefold() for identity in versions} != {version}:
+        return False
+    pages = {str(page): page for page in cited_pages if type(page) is int and page > 0}
+    ranges = [_page_range(match) for match in _CITED_PAGE_RANGE.finditer(text)]
+    single_pages = [match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', text))]
+    if not (ranges or single_pages) or any(page not in pages for page in single_pages):
+        return False
+    for first, last in ranges:
+        if first not in pages or last not in pages:
+            return False
+        start, end = pages[first], pages[last]
+        if start >= end or sum(start <= page <= end for page in pages.values()) != end - start + 1:
+            return False
+    return True
+
+
 def split_cited_locators(text, support):
     """Validate explicit locators against the claim's cited revision and locations."""
     if not support or any(item.get('accessLevel') != 'fulltext' for item in support):

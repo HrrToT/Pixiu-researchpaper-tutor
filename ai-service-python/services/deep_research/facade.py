@@ -521,6 +521,7 @@ class ResearchFacade:
             "synthesisEvidenceContractVersion": 6,
             "externalReadingContractVersion": 6,
             "externalExplanationInputVersion": 8,
+            "pinnedSourceCoordinateAccessVersion": 1,
             "externalDiagnosticsContractVersion": 1,
             "reviewReasonPartsContractVersion": 4 if output_kind == 'paper_comparison' else 2,
             "reviewSourceFieldReferenceContractVersion": 1,

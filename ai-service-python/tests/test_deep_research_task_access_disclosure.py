@@ -78,6 +78,57 @@ def test_pinned_method_citation_uses_access_label_on_the_same_accepted_claim(cas
     )
 
 
+@pytest.mark.parametrize('case', [
+    'valid', 'old_policy', 'wrong_version', 'wrong_page', 'abstract', 'other_claim',
+    'label_only', 'text_only', 'no_coordinate_request', 'scientific_criterion',
+])
+def test_pinned_coordinate_disclosure_requires_verified_page_and_matched_label(case):
+    from services.deep_research.coverage_binding_catalog import build_scoped, expand_scoped
+
+    version = 'arxiv:2004.12832v1'
+    question = '注明引用版本和正文页；如果只取到摘要，明确说明'
+    criterion = {'criterionId': 'source', 'responseType': 'identification',
+                 'requirement': '报告本次实际取得的版本、相关正文页及实际获取范围；若只取得摘要，明确说明。'}
+    if case == 'scientific_criterion':
+        criterion['requirement'] += '并解释训练的损失机制。'
+    plan = [{'obligations': [{'obligationId': 'coordinates', 'question': question,
+                             'requestExcerpt': '解释方法' if case == 'no_coordinate_request' else question,
+                             'requiredSources': [version], 'completionCriteria': [criterion]}]}]
+    source = {**EVIDENCE[0], 'sourceKind': 'arxiv', 'sourceVersionId': version,
+              'location': {'page': 5}, 'verification': {'literal': 'passed'}}
+    text = '依据arXiv:2004.12832v1，第5页。'
+    if case == 'wrong_version':
+        text = text.replace('v1', 'v2')
+    if case == 'wrong_page':
+        text = text.replace('第5页', '第6页')
+    if case == 'abstract':
+        source['accessLevel'] = 'abstract'
+    claims = [{**CLAIMS[0], 'text': text}, {**CLAIMS[0], 'claimId': 'other'}]
+    policy = True if case == 'old_policy' else 2
+    metadata = answer_display_metadata(claims, [source], task_sources=True, pinned_method_access=policy)
+    permissions = access_requirements(plan, joint=True, citation_access=True, pinned_method_access=policy)
+    catalog = expand_scoped(build_scoped(claims, metadata, [{'obligationId': 'coordinates',
+        'checks': [{'checkId': 'criterion:source', 'criterionId': 'source'}]}], permissions))
+    fields = catalog[0]['checks'][0]['claims'][0]['fields']
+    assert ('sourceAccessSummary' in fields) == (case not in ('old_policy', 'no_coordinate_request', 'scientific_criterion'))
+    bindings = []
+    if case != 'label_only':
+        bindings.append({'claimId': 'c', 'field': 'text'})
+    if case != 'text_only':
+        bindings.append({'claimId': 'other' if case == 'other_claim' else 'c', 'field': 'sourceAccessSummary'})
+    verdict = {'obligationId': 'coordinates', 'status': 'covered', 'bindings': deepcopy(bindings),
+               'criteria': [{**criterion, 'status': 'covered', 'bindings': deepcopy(bindings)}]}
+    resolved = resolve_coverage_references([verdict], claims, [source], display_metadata=metadata,
+                                           access_requirements=permissions)
+    assert bool(completion_criteria_gaps(plan, claims, resolved, display_metadata=metadata)) == (case != 'valid')
+    if case == 'valid':
+        before = display_metadata_digest(claims, [source], task_sources=True, pinned_method_access=2)
+        changed = [{**source, 'location': {'page': 6}}]
+        audit = {'status': 'checked', 'displayMetadataDigest': before}
+        assert revalidate_display_metadata(audit, claims, changed, task_sources=True,
+                                           pinned_method_access=2)['status'] == 'invalidated_display_metadata'
+
+
 @pytest.mark.parametrize('consolidated', [False, True])
 def test_pinned_method_access_guidance_is_sent_with_either_audit_prompt(consolidated):
     call = Mock(return_value={'content': '[]'})

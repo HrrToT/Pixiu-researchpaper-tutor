@@ -34,6 +34,41 @@ def access_bindings_supported(bindings,known,metadata,requirement):
 
 _PINNED_METHOD = re.compile(r'^(?:并|且)?引用\s*(?:(?:arXiv\s*[:：]\s*)?(\d{4}\.\d{4,5}v[1-9]\d*)|指定版本)\s*(?:的)?方法原文$', re.I)
 _ABSENCE_NOTICE = re.compile(r'^若(?:未取得|未获取|找不到)正文[，,]?\s*(?:请)?(?:明确)?说明$')
+_ABSTRACT_NOTICE = r'(?:若|如果)(?:只|仅)(?:取得|获取|取到|获得|读到)摘要[，,]?(?:请)?(?:明确)?说明'
+_COORDINATE_REQUEST = re.compile(
+    r'(?:请)?(?:注明|标注|标明|写明)(?:引用|来源|论文)?版本(?:和|及|、)(?:相关)?正文页(?:码)?[；;，,]'
+    + _ABSTRACT_NOTICE + r'[。.]?')
+_COORDINATE_CRITERION = re.compile(
+    r'(?:报告|注明|标注|标明)(?:本次)?(?:实际)?(?:取得的|引用的|论文)?版本[、，,](?:相关)?正文页(?:码)?'
+    r'(?:及|和|、)(?:实际)?(?:获取|访问|阅读)范围[；;，,]' + _ABSTRACT_NOTICE + r'[。.]?')
+
+
+def pinned_access_policy(record, output_kind):
+    if (record.get('externalExplanationInputVersion') != 8 or output_kind != 'direction_survey'
+            or record.get('sourcePolicy', {}).get('mode') != 'external_only'):
+        return False
+    marker = record.get('pinnedSourceCoordinateAccessVersion')
+    return 2 if type(marker) is int and marker == 1 else True
+
+
+def cited_access_target(criterion, obligation, metadata=None):
+    """Use the legacy method check or a frozen, explicit coordinate request."""
+    version = cited_access_version(criterion, obligation)
+    if version:
+        return version, False
+    marker = metadata.get('pinnedSourceCoordinateAccessVersion') if isinstance(metadata, dict) else None
+    if type(marker) is not int or marker != 1:
+        return None
+    sources = obligation.get('requiredSources', [])
+    requirement = criterion.get('requirement')
+    excerpt = obligation.get('requestExcerpt')
+    if (criterion.get('responseType') == 'identification' and isinstance(sources, list)
+            and len(sources) == 1 and isinstance(sources[0], str)
+            and re.fullmatch(r'arxiv:\d{4}\.\d{4,5}v[1-9]\d*', sources[0], re.I)
+            and isinstance(requirement, str) and _COORDINATE_CRITERION.fullmatch(requirement.strip())
+            and isinstance(excerpt, str) and _COORDINATE_REQUEST.fullmatch(excerpt.strip())):
+        return sources[0].lower(), True
+    return None
 
 
 def cited_access_version(criterion, obligation):
@@ -60,18 +95,31 @@ def cited_access_version(criterion, obligation):
     return version if citations[0][1] is None or 'arxiv:' + citations[0][1].lower() == version else None
 
 
-def cited_access_bindings_supported(bindings, known, metadata, version):
+def cited_access_bindings_supported(bindings, known, metadata, target):
     from services.deep_research.display_metadata import display_binding_supported
     from services.deep_research.answer_coverage import _bindings_supported
-    if not version or not isinstance(bindings, list) or not isinstance(metadata, dict):
+    if not target or not isinstance(bindings, list) or not isinstance(metadata, dict):
         return False
+    version, needs_coordinates = target
     citations = metadata.get('pinnedMethodAccessRecords', {})
     labels = [b for b in bindings if isinstance(b, dict) and b.get('field') == 'sourceAccessSummary']
     prose = [b for b in bindings if b not in labels]
+
+    def paired(binding):
+        claim_id = binding['claimId']
+        refs = known[claim_id].get('evidenceRefs', [])
+        if needs_coordinates:
+            from services.deep_research.answer_locators import confirms_pinned_pages
+            pages = metadata.get('pinnedSourcePages', {})
+            cited_pages = {pages[ref] for ref in refs if citations.get(ref) == version and ref in pages}
+            return any(p['claimId'] == claim_id and p.get('field') == 'text'
+                       and confirms_pinned_pages(p['excerpt'], version, cited_pages) for p in prose)
+        return (any(citations.get(ref) == version for ref in refs)
+                and any(p['claimId'] == claim_id for p in prose))
+
     return (bool(labels) and bool(prose) and _bindings_supported(prose, known)
             and all(display_binding_supported(b, known, metadata)
-                    and any(citations.get(ref) == version for ref in known[b['claimId']].get('evidenceRefs', []))
-                    and any(p['claimId'] == b['claimId'] for p in prose) for b in labels))
+                    and paired(b) for b in labels))
 
 
 def access_requirements(plan,*,joint=False,citation_access=False,pinned_method_access=False):
@@ -87,10 +135,11 @@ def access_requirements(plan,*,joint=False,citation_access=False,pinned_method_a
                 if o['obligationId'] not in result and access_instruction(o.get('question',''),citation_access=citation_access):
                     result[o['obligationId']]={'overall':True,'criteria':set()}
     if pinned_method_access:
+        policy = {'pinnedSourceCoordinateAccessVersion': 1} if pinned_method_access == 2 else None
         for item in plan:
             for obligation in item.get('obligations', []):
                 criteria = {c['criterionId'] for c in obligation.get('completionCriteria', [])
-                            if cited_access_version(c, obligation)}
+                            if cited_access_target(c, obligation, policy)}
                 if criteria:
                     scope = result.setdefault(obligation['obligationId'], {'overall': True, 'criteria': set()})
                     scope['criteria'].update(criteria)

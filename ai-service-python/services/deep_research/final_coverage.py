@@ -123,7 +123,7 @@ def audit_final_answer(run_id, question, plan, claims, evidence, invoke, parse, 
     from services.deep_research.display_metadata import answer_display_metadata, display_metadata_digest
     from services.deep_research.access_disclosure import access_requirements
     display_metadata = answer_display_metadata(claims, evidence, **({"task_sources":True} if task_sources else {}), **({"request_semantics":2} if request_semantics==2 else {}),identification_locators=identification_locators,
-                                              **({'pinned_method_access':True} if pinned_method_access else {}))
+                                              **({'pinned_method_access':pinned_method_access} if pinned_method_access else {}))
     if binding_catalog:display_metadata={**display_metadata,'answerBindingCatalogVersion':1}
     identity = None
     if plan and question:
@@ -287,6 +287,10 @@ including the original-question scope: {json.dumps([o['obligationId'] for p in a
             prompt += ('\nFor a check asking for both the access level and a method citation from a specified version, '
                        'bind text and sourceAccessSummary on the same accepted claim if it cites that method passage '
                        'and the check catalog permits both fields. The label can answer access without repeating it in the prose.')
+            if pinned_method_access == 2:
+                prompt += ('\nFor a check requiring the edition, physical pages and access disclosure, '
+                           'bind text and sourceAccessSummary on the same accepted claim only when the catalog permits both. '
+                           'The claim text must identify its cited edition and physical pages.')
         template = prompt
         try:
             output_tokens = coverage_output_tokens(audit_plan, claims)
@@ -564,7 +568,7 @@ including the original-question scope: {json.dumps([o['obligationId'] for p in a
             **({'coverageEvidenceTransportVersion':1} if shared_evidence_context else {}),
             'completionContractDigest': completion_contract_digest(plan, claims),
             'displayMetadataDigest': display_metadata_digest(claims, evidence, **({"task_sources":True} if task_sources else {}), **({"request_semantics":2} if request_semantics==2 else {}),identification_locators=identification_locators,
-                                                              **({'pinned_method_access':True} if pinned_method_access else {})),
+                                                              **({'pinned_method_access':pinned_method_access} if pinned_method_access else {})),
             'gaps': gaps, 'invalidAspectObligations': invalid_aspects,
             **({'requestCoverageContractVersion':request_contract if type(request_contract) is int and request_contract in (2,3,4,5) else 1} if request_contract else {}),
             'wholeQuestionId': identity, 'nonblockingResearch': nonblocking,
