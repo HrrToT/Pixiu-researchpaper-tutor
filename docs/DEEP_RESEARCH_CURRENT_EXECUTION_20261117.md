@@ -7,7 +7,7 @@
 | 项目 | 已核对的证据 | 仍需完成 |
 | --- | --- | --- |
 | D2 双论文比较 | 保存回执回放中，11 条论断通过本地检查，其中 5 条与已核验文本一致。其余 6 条已本地回查两篇固定版本的 PDF 原页，核对表 1 的两个数据组及训练、额外处理与渲染各自的口径。 | 完成 6 条论断的独立核验，随后确认完整审核请求可在既有预算内发送，并核对最终报告。 [比较回放](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) · [原页核对](deep-research-evidence/d2-replay-candidate-original-page-check-20261129.json) |
-| D3 四组实验 | 原冻结题考查剪枝与 SH 降阶的交互。真实运行已进入科学初审与修订，初审曾通过留出视图隔离和显存计量检查。另一个克隆与分裂开发题已有科学审核、整答审核和隔离交付回执。 | 原冻结题仍需在同一运行中通过完整科学审核和整答审核，并按第 19 节核对实验设计。克隆与分裂回执只对应其自身题目。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题科学复测](deep-research-evidence/d3-execution-boundaries-real-and-state-source-replay-20261129.json) · [克隆与分裂开发题](deep-research-evidence/d3-provenance-final-complete-and-delivery-20261128.json) |
+| D3 四组实验 | 剪枝与 SH 降阶的原冻结题已在一次空运行中通过 17 项科学检查和无缺口整答审核，保存完整报告。5 条报告引用和 8 条科学审核引用均在两篇固定 PDF 的物理页核对通过。同一正文已通过隔离工作区交付、去重和重启找回。 | 保留开发案例的验收证据。新的 H5 留出题及生产切换仍待验收。 [冻结原题](DEEP_RESEARCH_ACCEPTANCE_CASES_20261012.json) · [原题完整回执](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) |
 | DR4 外部研究 | 同一次空材料开发运行从主题词发现三篇公开论文，实际下载一篇并取出 9 段可定位的全文，另两篇保留摘要。相同全文在隔离服务中完成加入任务和重启后读取。 | 部署容器和正式独立报告的发现、取证、生成与人工核对。 [真实取证](deep-research-evidence/dr4-topic-fulltext-live-20261129.json) · [材料交付](deep-research-evidence/dr4-public-acquisition-and-material-replay-20261129.json) |
 | DR5 交付与恢复 | 隔离服务复验了发布去重、用户编辑、重启读回和入口切换。当前前端的六个 Chromium 场景通过，覆盖暂停、四种视口、编辑后刷新与原稿找回。另从历史备份核对 103 个任务、365 个运行和 15 个暂停请求。 | 完整部署切换及回退，以及第 19 节规定的内容与独立验收。 [隔离服务和前端复验](deep-research-evidence/dr5-alpha-scope-workbench-and-publication-20261129.json) · [恢复演练](deep-research-evidence/backup-restore-local-current-20261129.json) |
 
@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | D1 | 历史聚焦题通过内容核查。 [原报告](deep-research-evidence/D1-v27-diagnostic-20261018.json) | 候选版本的研究边界与引文继续纳入回归。 |
 | D2 | 开发复测为部分完成，离线候选的 11 条主张已逐页核对。 [复测](deep-research-evidence/d2-baseline-scope-full-attempt-20261129.json) · [原页核对](deep-research-evidence/d2-replay-candidate-original-page-check-20261129.json) | 独立核查修订后剩余主张、预算内整答审核、最终发布报告。 |
-| D3 | 四组结构与共享预算已通过，实际方案仍有未决项。 [复测](deep-research-evidence/d3-labeled-vector-and-sparse-recipe-20261129.json) | 可复现的实验步骤、对照与交互效应、独立科学审核和报告。 |
+| D3 | 原冻结题完整产出四组实验方案，科学与整答审核通过。已核对四组及损失、主效应与交互权重，交付后重启找回正文。 [实测与交付](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json) | 这是固定开发案例的结果。H5 独立留出、正式上线与回退仍按原设计验收。 |
 | D4 | 历史固定题内容核查通过，保留泛化证据不足。 [案例记录](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) | 候选版本继续验证未知边界和预算停止。 |
 | D5 | 历史限定追问题通过内容核查。 [原报告](deep-research-evidence/D5-v14-diagnostic-20261018.json) | 发布候选中的材料复用、补查和新增主张复核。 |
 | D6 | 取消、迟到响应、未知调用和发布去重已有离线与隔离验收。 [故障与恢复](DEEP_RESEARCH_ACCEPTANCE_STATUS_20261015.json) · [入口恢复](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json) | 正式环境的切换、回退及历史数据保持。 |
@@ -75,6 +75,8 @@ OpenAI 已接受新版预算结构，单次合成请求返回了累计共享时�
 `880a7d5fa` 的 10,847 项全量离线检查全部通过。原冻结 D3 的真实初审确认了渲染规则，修订锁定 COLMAP 版本和主要命令后通过全部 16 项科学复审。实际整答审核确认正文连贯，但指出仍有影响结果的重建和定位设置只写为默认值，因此完整报告未发布，运行保持「未定」。共 13 次生成、3 次输入计数、92,031 Token，账本耗时 256 秒。新版生成和科学修订明确要求落实特征、匹配、位姿内点、像素阈值和相机优化等配置。回放的五份生成输入均低于 32,000 字节，紧凑修订请求 31,979 字节。回放沿用原稿，完整验收仍须查证新输出。 [全量回归](deep-research-evidence/research-d3-render-culling-full-20261129.json) · [真实整答审核与配置回放](deep-research-evidence/d3-render-culling-real-final-audit-and-sfm-preflight-20261129.json)
 
 `c114f03f2` 全量离线通过 10,847 项。原冻结 D3 真实初审发现自定义渲染和点颜色获取不够明确，修订后复审指出应说明非黑背景 alpha 样例的验收范围。该回复引用完整操作参数列表，绑定校验中止，整答审核未启动。运行保持「未定」，共 10 次生成、66,473 Token、169 秒。修复允许将该列表转换为其中已声明且类型有效的参数值，并在生成和修订中明确 alpha 样例只用于单独验证混合算子。原回复离线通过绑定检查，原有未决判断仍保留。 [全量回归](deep-research-evidence/research-d3-sfm-config-full-20261129.json) · [真实复测与绑定回放](deep-research-evidence/d3-sfm-config-real-and-alpha-scope-replay-20261129.json)
+
+`cba9f61eb` 全量离线通过 10,848 项，保留全部 10,847 项基线。原冻结 D3 从空运行完成，首稿通过三批科学审核的全部 17 项检查，并通过无缺口的实际整答审核。全程 10 次生成、2 次输入计数、65,493 Token、185 秒，未触发自动修订或外部检索。两篇固定 PDF 的原页复查通过，四组效应权重和评估隔离经本地核对。隔离 Java 工作区中，原稿与可编辑成果的正文哈希均和运行报告一致。重投递没有重复成果，重启后可读回，跨任务文件访问被拒绝。实验保持未执行。 [全量回归](deep-research-evidence/research-d3-alpha-scope-full-20261129.json) · [原题完整验收](deep-research-evidence/d3-alpha-scope-original-complete-20261129.json)
 
 隔离 Java 与 Python 服务验证了研究入口开启、关闭和再次开启。关闭期间，新请求被拒绝且任务内容保持一致。重新开启后，同一请求成功登记，重复提交未创建额外运行，原报告和用户编辑均能找回。演练使用合成报告和独立数据库，未调用模型。正式环境的切换仍需验收。 [隔离开关演练](deep-research-evidence/publication-integration-dr5-rollout-reopen-20261129.json)
 

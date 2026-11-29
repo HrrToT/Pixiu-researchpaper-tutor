@@ -1,0 +1,201 @@
+{
+  "case": "D3",
+  "sourceCommit": "cba9f61eb2a7c3640a8e290038710af4f3dccdaf",
+  "runId": "dr_run_fa9b966d17d25b57be03866387438045",
+  "caseDefinitionHash": "f28b022a24c1dcab18b6fe3b0a4148b92ae737298d4acb2971b439b64ab2af4a",
+  "outcome": "complete",
+  "reportVersionId": "report_dr_run_fa9b966d17d25b57be03866387438045_shared_c8c5b2ec4ed39ad8",
+  "reportBodySha256": "2f9406de384506f9bfc82ce0811b885ae49d1ab8f6ad1440449548d7dd79ca3c",
+  "publishedCompleteInIsolatedPython": true,
+  "firstDraftPassedWithoutRepair": true,
+  "science": {
+    "passed": 17,
+    "total": 17,
+    "reviewBatchCount": 3
+  },
+  "wholeAnswerAudit": {
+    "status": "checked",
+    "obligationCount": 5,
+    "gaps": 0,
+    "coherent": true
+  },
+  "originalPageAudit": {
+    "reportCitations": {
+      "ev_7d41e0bb0c023c688de3c9f0e59be18947d9b46a1e27f6aa6dc7dc33773cc695": {
+        "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+        "physicalPage": 4,
+        "literalMatch": true
+      },
+      "ev_8879711228dec07d5e1940cf2d1afa0dea009d8f6d12d5f57b6aa6dc318eb2b6": {
+        "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+        "physicalPage": 7,
+        "literalMatch": true
+      },
+      "ev_6603c463a7d2be0a5541535baa6cb64aa40a1ecfb29bd4cbc91d6d9fbc4f2add": {
+        "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+        "physicalPage": 8,
+        "literalMatch": true
+      },
+      "ev_a213ccb36c3a5906b4bd35b163c8f193d35d429d0245d90bc68faa5a293ed0f1": {
+        "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+        "physicalPage": 3,
+        "literalMatch": true
+      },
+      "ev_f49f3eecd8a28a0da31f104e7308b74cc6038b71c27da3d8fd564f530250741f": {
+        "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+        "physicalPage": 5,
+        "literalMatch": true
+      }
+    },
+    "factualReviewBindings": {
+      "f1": [
+        {
+          "alias": "E11",
+          "field": "quote",
+          "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+          "physicalPage": 4,
+          "literalMatch": true
+        }
+      ],
+      "f2": [
+        {
+          "alias": "E1",
+          "field": "quote",
+          "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+          "physicalPage": 7,
+          "literalMatch": true
+        },
+        {
+          "alias": "E1",
+          "field": "before",
+          "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+          "physicalPage": 7,
+          "literalMatch": true
+        }
+      ],
+      "f3": [
+        {
+          "alias": "E6",
+          "field": "quote",
+          "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+          "physicalPage": 8,
+          "literalMatch": true
+        }
+      ],
+      "f4": [
+        {
+          "alias": "E15",
+          "field": "quote",
+          "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+          "physicalPage": 3,
+          "literalMatch": true
+        },
+        {
+          "alias": "E15",
+          "field": "after",
+          "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+          "physicalPage": 3,
+          "literalMatch": true
+        }
+      ],
+      "f5": [
+        {
+          "alias": "E5",
+          "field": "before",
+          "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+          "physicalPage": 5,
+          "literalMatch": true
+        },
+        {
+          "alias": "E5",
+          "field": "quote",
+          "sha256": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+          "physicalPage": 5,
+          "literalMatch": true
+        }
+      ]
+    }
+  },
+  "designAudit": {
+    "groups": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "evaluationPreparedWithoutTrainingWrites": true,
+    "noTrainingConsumesEvaluationOutputs": true,
+    "contrastWeights": {
+      "A": [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "B": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "interaction": [
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "lossDirection": "negate_higher_better",
+    "plannedExperimentExecuted": false
+  },
+  "usage": {
+    "generations": 10,
+    "inputCountRequests": 2,
+    "tokens": 65493,
+    "wallClockSeconds": 185.0,
+    "maxTokens": 100000,
+    "maxModelCalls": 18,
+    "maxWallClockSeconds": 360,
+    "externalSearches": 0,
+    "fulltextFetches": 0
+  },
+  "independentHoldoutCredit": 0,
+  "productionRolloutVerified": false,
+  "artifacts": {
+    "tmp/openai-original-d3-alpha-scope-20261129/intent.json": "01a7142e2f8bfe0e0947257b5819e1d196d2a652460728e76427551d6298f69f",
+    "tmp/openai-original-d3-alpha-scope-20261129/run.json": "ee064011bd7151f0e63c02a78cad01b2becabb5112d27c38ac3d9760edd941ed",
+    "tmp/openai-original-d3-alpha-scope-20261129/result.json": "7a303653a3aea8fef2b4442c43c5b1ae4700d391fbeface1bab7778f8355429b",
+    "tmp/openai-original-d3-alpha-scope-20261129/provider.jsonl": "5e38196642944cc37581a5d81665c36d8a9c571de392d248b12c8fc3965a96df",
+    "tmp/openai-original-d3-alpha-scope-20261129/calls.json": "932b0fb28bb83142cbd19d5927111d5ee6a81b20d8871379e5d247c6fe26aa62",
+    "tmp/publication-integration-d3-alpha-scope-complete-delivery-20261129/receipt.json": "8387c7a02d188f925c2e3b4dec2d4eb10e2fe7985296e11043369b00ffd23ce5",
+    "tmp/publication-integration-d3-alpha-scope-complete-delivery-20261129/report-first-read.json": "99940a5d19a6aa75f9be53268bdd76083bb541eca90e92fbc42c77c7fa75b77d",
+    "tmp/publication-integration-d3-alpha-scope-complete-delivery-20261129/task-first-read.json": "5f168154b9c418da9ac2786985f337e61839205ccbbb2a01b6cc2629cb35a3b4"
+  },
+  "isolatedWorkspaceDelivery": {
+    "sourceCommit": "3a32bbfae0bb7999516150b7904d3ad5636af6af",
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+    "contentBoundary": "Exact saved D3 proposal with real scientific and final review, replayed with graph and model dispatch disabled",
+    "replayRunId": "dr_run_9a90aed3607a5adfaeddbed9fd1bfee7",
+    "sourcePages": {
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        4,
+        7,
+        8
+      ],
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        3,
+        5
+      ]
+    },
+    "duplicateDeliverySuppressed": true,
+    "documentsMatchHash": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "exitCode": 0,
+    "javaStopped": true,
+    "pythonHttpStopped": true
+  }
+}
