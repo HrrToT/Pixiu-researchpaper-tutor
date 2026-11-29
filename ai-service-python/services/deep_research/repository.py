@@ -374,6 +374,7 @@ class DeepResearchRepository:
                                      'sharedExperimentEarlyDesignRepairVersion',
                                      'sharedExperimentReviewReferenceVersion',
                                      'sharedExperimentScopedReviewPacketVersion',
+                                     'sharedExperimentFactPacketScopeVersion',
                                      'sharedExperimentMemoryReportVersion',
                                      'sharedExperimentMetricScopeVersion',
                                      'sharedExperimentReportProvenanceVersion',

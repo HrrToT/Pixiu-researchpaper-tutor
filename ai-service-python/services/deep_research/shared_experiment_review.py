@@ -89,6 +89,7 @@ REFERENCE_MARKER = 'sharedExperimentReviewReferenceVersion'
 FACT_CONTEXT_MARKER = 'sharedExperimentFactContextVersion'
 SCOPED_PACKET_MARKER = 'sharedExperimentScopedReviewPacketVersion'
 SCOPED_PACKET_VERSIONS = (1, 2, 3, 4, 5, 6, 7)
+FACT_PACKET_SCOPE_MARKER = 'sharedExperimentFactPacketScopeVersion'
 PACKING_MARKER = 'sharedExperimentReviewPackingVersion'
 GROUP_BINDINGS_MARKER = 'sharedExperimentReviewGroupBindingsVersion'
 PLANNED_PREREQUISITES_MARKER = 'sharedExperimentReviewPlannedPrerequisitesVersion'
@@ -200,7 +201,11 @@ def _scoped_packet_policy(record, view):
             if _group_bindings(record) == 2:
                 bounds += 'An arm budget may bind its exact /budgets/INDEX/groups list. '
         if key == 'factChecks':
-            bounds += 'This packet intentionally omits the design. Check coherence among sourceFacts only. '
+            if record.get(FACT_PACKET_SCOPE_MARKER) == 1:
+                bounds += ('This packet omits the design. Check coherence among assigned facts only. '
+                           'Bind issues to the text pointers supplied for those facts. ')
+            else:
+                bounds += 'This packet intentionally omits the design. Check coherence among sourceFacts only. '
             if record.get(FACT_CONTEXT_MARKER) == 5:
                 context_bindings = [
                     f"{row[0]} = " + ', '.join(f"{binding['evidenceId']}.{binding['field']}" for binding in row[3])
@@ -752,8 +757,16 @@ def build(record, input_data, aliases, *, required_domains=()):
         request, size, supplied = fit_accounted_evidence(record,data,aliases,bound['proposal'],measure,MAX_INPUT)
         if compact_version == 2 and (size > MAX_INPUT or len(review_targets) > MAX_CHECKS_PER_REVIEW):
             from services.deep_research.shared_experiment_review_input import partition_bounded_review
+            fact_only_scope = record.get(FACT_PACKET_SCOPE_MARKER) == 1
+
+            def measure_partition(view):
+                if fact_only_scope and view['factChecks']:
+                    return measure(view, _scoped_packet_policy(record, view))
+                return measure(view)
+
             batches = partition_bounded_review(
-                record, data, aliases, bound['proposal'], measure, MAX_INPUT, MAX_CHECKS_PER_REVIEW)
+                record, data, aliases, bound['proposal'], measure_partition, MAX_INPUT, MAX_CHECKS_PER_REVIEW,
+                scope_fact_packet=fact_only_scope)
             packet_version = record.get(SCOPED_PACKET_MARKER)
             pack_design_checks = (packet_version in (5, 6, 7) and type(record.get(PACKING_MARKER)) is int
                                   and record[PACKING_MARKER] == 1)

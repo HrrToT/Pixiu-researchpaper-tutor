@@ -88,7 +88,8 @@ def _requirements_for_checks(requirements, checks):
 
 
 def partition_bounded_review(record, data, aliases, proposal, build_request, limit, max_checks, *, scoped=False,
-                             required_design_evidence_only=False, fit_check_count=False, pack_design_checks=False):
+                             required_design_evidence_only=False, fit_check_count=False, pack_design_checks=False,
+                             scope_fact_packet=False):
     """Keep the full design in design reviews; facts may use their own source packet."""
     fact_sources = {fact['id']: set(fact['evidenceRefs']) for fact in proposal['sourceFacts']}
     batches = []
@@ -105,7 +106,7 @@ def partition_bounded_review(record, data, aliases, proposal, build_request, lim
                 refs = {row.get('tableDataRef') for row in rows}
                 packet.update(requirements=[], evidence=rows,
                               tables={k: v for k, v in data['tables'].items() if k in refs})
-                if scoped:
+                if scoped or scope_fact_packet:
                     # Preserve order so /sourceFacts/INDEX/text still points
                     # to the same original value within the full proposal.
                     packet['proposal'] = {'sourceFacts': proposal['sourceFacts']}

@@ -7,7 +7,7 @@ import pytest
 
 def test_fact_packet_explains_its_scope_and_binding_limit():
     from services.deep_research.shared_experiment_review import (
-        REFERENCE_MARKER, SCOPED_PACKET_MARKER, _scoped_packet_policy,
+        FACT_PACKET_SCOPE_MARKER, REFERENCE_MARKER, SCOPED_PACKET_MARKER, _scoped_packet_policy,
     )
     record = {REFERENCE_MARKER: 4, SCOPED_PACKET_MARKER: 6}
     facts = _scoped_packet_policy(record, {'factChecks': [['fact_0']]})
@@ -18,6 +18,10 @@ def test_fact_packet_explains_its_scope_and_binding_limit():
     assert 'at most 16' in facts and 'at most 16' in sections
     assert 'omits the design' not in _scoped_packet_policy(
         {**record, SCOPED_PACKET_MARKER: 5}, {'factChecks': [['fact_0']]})
+    fact_only = _scoped_packet_policy(
+        {**record, FACT_PACKET_SCOPE_MARKER: 1}, {'factChecks': [['fact_0']]})
+    assert 'coherence among assigned facts only' in fact_only
+    assert 'Bind issues to the text pointers supplied for those facts' in fact_only
 
 
 def test_scoped_fact_prompt_names_the_exact_context_field_for_each_check():
@@ -596,6 +600,9 @@ def test_output_bounded_review_partitions_even_when_input_fits():
     assert all(part['request']['proposal'] == proposal for part in scoped[1:])
     assert all(part['suppliedEvidenceAliases'] == ['E1', 'E2'] for part in parts[1:])
     assert all(part['request']['requirements'] == data['requirements'] for part in parts[1:])
+    fact_only = partition_bounded_review(record, data, aliases, proposal, measure, 24, 3, scope_fact_packet=True)
+    assert fact_only[0] == scoped[0]
+    assert fact_only[1:] == parts[1:]
 
     def measured_with_checks(view):
         return view, len(view['evidence']) * 10 + len(view['humanChecks']) * 3
