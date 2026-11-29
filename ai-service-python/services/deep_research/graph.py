@@ -540,16 +540,17 @@ Return a JSON ARRAY of plan items, NOT an object with items field."""
                         validate_completion_criteria(validated, required=criteria_required)
                         validate_comparison_plan(validated, question)
                         requirement_changes.extend(memory_changes)
-                if record.get('comparisonDirectJudgmentPlanningVersion') == 2:
+                if record.get('comparisonDirectJudgmentPlanningVersion') in (2, 3):
                     from services.deep_research.comparison_intent import remove_length_only_goals
                     validated, format_changes = remove_length_only_goals(validated, question)
                     if format_changes:
                         validated = validate_plan(validated)
                         validate_completion_criteria(validated, required=criteria_required)
                         requirement_changes.extend(format_changes)
-                if record.get('comparisonDirectJudgmentPlanningVersion') in (1, 2):
+                if record.get('comparisonDirectJudgmentPlanningVersion') in (1, 2, 3):
                     from services.deep_research.comparison_joint_reports import place_direct_comparison_criteria
-                    validated, direct_changes = place_direct_comparison_criteria(validated, question, allowed)
+                    validated, direct_changes = place_direct_comparison_criteria(validated, question, allowed,
+                        condition_led=record.get('comparisonDirectJudgmentPlanningVersion') == 3)
                     if direct_changes:
                         validated = validate_plan(validated)
                         validate_completion_criteria(validated, required=criteria_required)
@@ -2324,7 +2325,7 @@ space with unsupported global absence or incidental iteration/performance values
                 fixed_claims=fixed_tables, preserve_measurement_display=preserve_measurement_display,
                 defer_length_check=defer_comparison_length,
                 preserve_overbudget_draft=(defer_comparison_length
-                                           and record.get('comparisonDirectJudgmentPlanningVersion') == 2),
+                                           and record.get('comparisonDirectJudgmentPlanningVersion') in (2, 3)),
                 protect_comparison_text=scope_first,
                 **({'budget_guidance':True} if type(record.get('compactionBudgetContractVersion')) is int
                    and record['compactionBudgetContractVersion'] in (1,2) else {}),

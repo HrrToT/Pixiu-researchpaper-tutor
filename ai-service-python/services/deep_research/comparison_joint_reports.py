@@ -18,7 +18,7 @@ _EXAMPLE_CRITERION = re.compile(r'\b(?:one|single|a single)\s+baseline compariso
                                 r'\b(?:one|single)\s+bounded example\b|所选(?:数字|结果)', re.I)
 _COMPARABILITY = re.compile(r'可比|能否比较|能比较|不能比较|比较(?:边界|条件)|\bcomparab\w*\b|'
                             r'\bwhat\s+(?:can|cannot)\b[^.!?]{0,60}\bbe compared\b', re.I)
-_DIRECT_COMPARABILITY = re.compile(r'(?:能否|是否(?:能|可以)?)直接比较|\bcompared directly\b', re.I)
+_DIRECT_COMPARABILITY = re.compile(r'(?:能否|是否(?:能|可(?:以)?)?)直接比较|\bcompared directly\b', re.I)
 
 
 def asks_comparability(question):
@@ -445,7 +445,7 @@ def place_cross_paper_speed_criterion(plan, question):
                      'criterionId': criterion['criterionId'], 'change': 'placed_cross_paper_speed_criterion'}]
 
 
-def place_direct_comparison_criteria(plan, question, selected):
+def place_direct_comparison_criteria(plan, question, selected, *, condition_led=False):
     """Move explicit joint judgments out of otherwise paper-specific result axes."""
     from services.deep_research.evidence_requirements import _outside_examples, _request_parts
 
@@ -460,15 +460,21 @@ def place_direct_comparison_criteria(plan, question, selected):
             or any(goal['comparisonRole']['kind'] == 'joint' for goal in obligations)):
         return plan, []
     anchor, = anchors
-    compare = re.compile(r'^(?:判断|说明|评估|指出)[^。！？；]{0,45}(?:能否|是否)直接比较'
-                         r'|^(?:assess|explain|determine|state)\s+whether\b[^.!?;]{0,85}'
+    chinese_basis = r'(?:(?:依据|根据|基于|结合)[^，,。！？；]{1,36}[，,]?\s*)?' if condition_led else ''
+    english_basis = r'(?:(?:based on|using|considering) [^,.!?;]{1,75},\s*)?' if condition_led else ''
+    comparison = r'(?:能否|是否(?:可(?:以)?|能)?)直接比较' if condition_led else r'(?:能否|是否)直接比较'
+    compare = re.compile(r'^' + chinese_basis + r'(?:判断|说明|评估|指出)[^。！？；]{0,45}' + comparison
+                         + r'|^' + english_basis + r'(?:assess|explain|determine|state)\s+whether\b[^.!?;]{0,85}'
                          r'\b(?:directly comparable|compared directly)\b', re.I)
     result = deepcopy(plan)
     moved = []
+    first_pair = None
     for step in result:
         for goal in step['obligations']:
             if goal['comparisonRole']['kind'] != 'per_paper' or set(goal['requiredSources']) != set(selected):
                 continue
+            if first_pair is None:
+                first_pair = (step, goal)
             criteria = goal.get('completionCriteria', [])
             boundary = [c for c in criteria if c['responseType'] in {'explanation', 'limitation'}
                         and compare.match(c['requirement'])]
@@ -477,9 +483,19 @@ def place_direct_comparison_criteria(plan, question, selected):
                 goal['question'] = re.sub(r'[，,]\s*并(?:判断|说明|评估|指出)[^。！？；]{0,30}'
                                           r'(?:能否|是否)(?:可|能)?直接比较[。！？]?$', '', goal['question'])
                 moved.extend((step, goal, c) for c in boundary)
-    if not moved or len(moved) > 4 or len({c['criterionId'] for _, _, c in moved}) != len(moved):
+    if len(moved) > 4 or len({c['criterionId'] for _, _, c in moved}) != len(moved):
         return plan, []
-    step, first_goal, _ = moved[0]
+    if moved:
+        step, first_goal, _ = moved[0]
+        criteria = [c for _, _, c in moved]
+    elif condition_led and first_pair is not None:
+        # The request itself guarantees a joint target even when the planner
+        # produced only valid paper-local result criteria.
+        step, first_goal = first_pair
+        criteria = [{'criterionId': 'direct_comparison_requested', 'requirement': anchor,
+                     'responseType': 'explanation'}]
+    else:
+        return plan, []
     oid = 'requested_direct_comparison'
     identities = {goal['obligationId'] for goal in obligations}
     while oid in identities:
@@ -488,10 +504,11 @@ def place_direct_comparison_criteria(plan, question, selected):
         'searchQuery': step.get('searchQuery') or first_goal['searchQuery'],
         'requiredSources': list(selected), 'purpose': 'answer_requirement',
         'comparisonRole': {'kind': 'joint', 'label': anchor, 'requestExcerpt': anchor},
-        'completionCriteria': [c for _, _, c in moved]})
-    return result, [{'obligationId': oid, 'sourceObligationId': goal['obligationId'],
-                     'criterionId': c['criterionId'], 'change': 'placed_direct_comparison_criterion'}
-                    for _, goal, c in moved]
+        'completionCriteria': criteria})
+    changes = [{'obligationId': oid, 'sourceObligationId': goal['obligationId'],
+                'criterionId': c['criterionId'], 'change': 'placed_direct_comparison_criterion'}
+               for _, goal, c in moved]
+    return result, changes or [{'obligationId': oid, 'change': 'preserved_requested_direct_comparison'}]
 
 
 def place_cross_paper_memory_advice(plan, question):

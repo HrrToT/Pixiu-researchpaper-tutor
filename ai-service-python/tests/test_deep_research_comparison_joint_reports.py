@@ -91,14 +91,17 @@ def test_places_only_a_unique_two_paper_speed_criterion_in_joint_scope(variant):
 
 
 @pytest.mark.parametrize('instruction', ['指出能否直接比较', '不要指出能否直接比较'])
-def test_places_direct_comparison_after_the_paper_specific_results(instruction):
+@pytest.mark.parametrize('condition_led', [False, True])
+def test_places_direct_comparison_after_the_paper_specific_results(instruction, condition_led):
     from services.deep_research.comparison_intent import validate_plan
     from services.deep_research.comparison_joint_reports import place_direct_comparison_criteria
     from services.deep_research.coverage import validate_plan as validate_structure
 
     question = f'比较两篇论文的存储、渲染速度和画质。{instruction}。'
     goals = []
-    for axis in ('存储', '渲染速度和画质'):
+    for axis in ('存储', '渲染速度', '画质'):
+        boundary = ('依据两篇论文报告的实验条件，判断这些结果是否可直接比较；不拼接跨条件百分比。'
+                    if condition_led else 'Assess whether the results are directly comparable.')
         goals.append({'obligationId': axis, 'question': f'提取{axis}结果，并判断两者是否可直接比较。',
             'requestExcerpt': axis, 'searchQuery': axis, 'purpose': 'answer_requirement',
             'requiredSources': ['p1', 'p2'],
@@ -106,24 +109,36 @@ def test_places_direct_comparison_after_the_paper_specific_results(instruction):
             'completionCriteria': [
                 {'criterionId': axis+'-results', 'requirement': 'List each paper’s results and conditions.',
                  'responseType': 'identification'},
-                {'criterionId': axis+'-boundary', 'requirement': 'Assess whether the results are directly comparable.',
+                {'criterionId': axis+'-boundary', 'requirement': boundary,
                  'responseType': 'explanation'}]})
     original = [{'itemId': 'comparison', 'question': question, 'obligations': goals, 'dependencies': []}]
     frozen = deepcopy(original)
-    planned, changes = place_direct_comparison_criteria(original, question, ['p1', 'p2'])
+    planned, changes = place_direct_comparison_criteria(original, question, ['p1', 'p2'], condition_led=condition_led)
     assert original == frozen
     if instruction.startswith('不要'):
         assert (planned, changes) == (original, [])
         return
-    first, second, joint = planned[0]['obligations']
+    *local, joint = planned[0]['obligations']
     assert joint['comparisonRole']['kind'] == 'joint'
     assert joint['requestExcerpt'] == instruction
     assert joint['completionCriteria'] == [g['completionCriteria'][1] for g in goals]
-    assert [g['completionCriteria'] for g in (first, second)] == [[g['completionCriteria'][0]] for g in goals]
-    assert all('直接比较' not in g['question'] for g in (first, second))
-    assert len(changes) == 2
+    assert [g['completionCriteria'] for g in local] == [[g['completionCriteria'][0]] for g in goals]
+    assert all('直接比较' not in g['question'] for g in local)
+    assert len(changes) == 3
+    if condition_led:
+        assert place_direct_comparison_criteria(original, question, ['p1', 'p2']) == (original, [])
     validate_plan(validate_structure(planned), question)
-    assert place_direct_comparison_criteria(planned, question, ['p1', 'p2']) == (planned, [])
+    assert place_direct_comparison_criteria(planned, question, ['p1', 'p2'], condition_led=condition_led) == (planned, [])
+    if condition_led:
+        results_only = deepcopy(original)
+        for goal in results_only[0]['obligations']:
+            goal['completionCriteria'].pop()
+        preserved, moves = place_direct_comparison_criteria(results_only, question, ['p1', 'p2'], condition_led=True)
+        *unchanged, fallback = preserved[0]['obligations']
+        assert unchanged == results_only[0]['obligations']
+        assert fallback['completionCriteria'] == [
+            {'criterionId': 'direct_comparison_requested', 'requirement': instruction, 'responseType': 'explanation'}]
+        assert moves == [{'obligationId': fallback['obligationId'], 'change': 'preserved_requested_direct_comparison'}]
 
 
 @pytest.mark.parametrize('variant', ['misplaced', 'already_joint', 'single_source', 'negated'])
