@@ -1,0 +1,100 @@
+{
+  "candidate": "0307b47dee90acd9627e5259bddfade95299a437",
+  "runId": "dr_h5_weight_decay_typed_state_generation_recheck_20261130",
+  "originalRunSha256": "d62c234d38552aa41ae09671a5a3a3a2c93a9d1ceb73d2c8e806e2dc0dc88dba",
+  "case": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "carriedRoutineTokens": 16720,
+  "carriedRoutineCalls": 5,
+  "carriedRoutineSeconds": 40,
+  "inputBytes": 30296,
+  "generationInputDigest": "6fe54ddba5c08c37a3416edb170f561d43582289ba49b653efdde69698a9efa5",
+  "requiredDomains": [
+    "quality"
+  ],
+  "maxNewCalls": 1,
+  "maxTotalTokens": 100000,
+  "maxWallSeconds": 360,
+  "productionWrites": 0,
+  "independentHoldout": false,
+  "providerPosts": 1,
+  "newModel": "gpt-6.1-terra",
+  "newUsage": {
+    "input_tokens": 7209,
+    "output_tokens": 4143,
+    "total_tokens": 11352,
+    "estimated": false,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 7206
+  },
+  "cumulativeTokens": 28072,
+  "elapsedSeconds": 49.94,
+  "generationStatus": "awaiting_scientific_review",
+  "nativeSchema": {
+    "version": 1,
+    "schemaName": "shared_binary_factorial_strict_v3",
+    "schemaDigest": "1ae7f8c63f298cfb3f153a374df32122b737130cb31808386cdc6724446df593",
+    "providerSchemaEnforcementVerified": false,
+    "scientificApproval": false,
+    "status": "valid",
+    "issues": [],
+    "issuesTruncated": false
+  },
+  "heldOutStates": [
+    "E_test"
+  ],
+  "trainingReadsHeldOutState": false,
+  "reviewBatchBytes": [
+    10271,
+    31335,
+    31979
+  ],
+  "factPrecheckIssues": [
+    {
+      "claimId": "shared_fact_0",
+      "reason": "internal_reference_in_prose",
+      "factId": "f1",
+      "evidenceRefs": [
+        "E7"
+      ]
+    },
+    {
+      "claimId": "shared_fact_1",
+      "reason": "internal_reference_in_prose",
+      "factId": "f2",
+      "evidenceRefs": [
+        "E2",
+        "E8"
+      ]
+    },
+    {
+      "claimId": "shared_fact_2",
+      "reason": "internal_reference_in_prose",
+      "factId": "f3",
+      "evidenceRefs": [
+        "E3"
+      ]
+    }
+  ],
+  "diagnostic": {
+    "providerCalls": 0,
+    "paperAliasOnlyFixture": true,
+    "sameEvidenceBindings": true,
+    "factPrecheckIssuesAfterFixture": [],
+    "reviewBatchBytesAfterFixture": [
+      10307,
+      31371,
+      31029
+    ]
+  },
+  "scientificReviewSubmitted": false,
+  "scientificApproval": false,
+  "independentAcceptance": false,
+  "rawArtifactsSha256": {
+    "intent.json": "7af3f92c3bd41b670e1bf1c602f1a69a8990ad6e52d4c642938f0629e0454fe9",
+    "run.json": "269d8ae8b147c8ee874032e8b683fe7ae8d48f3389b4b00d4b00b5fea1541684",
+    "calls.json": "83f0da64660332d36c364fce2088934d67c2e72efe4848437299aac99be1f9b2",
+    "provider.jsonl": "849baf48fa2cfe5cbb48262cf3607cedeeef4640435cfda0501609df01673b5a",
+    "result.json": "01484b7ad9d5a9efbc6b6e660f81dfe14a2f0b2683ccc7fd06c252b57c629273"
+  },
+  "boundary": "One generated draft on a seen case reached review preparation. Alias-only locally edited control is not a reviewed or published result."
+}
