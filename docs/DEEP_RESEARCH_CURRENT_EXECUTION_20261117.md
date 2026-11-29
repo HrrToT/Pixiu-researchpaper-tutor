@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H2 DeiT 与 PVT 取证修复复测**。515 个模块共 11,006 项回归通过，保留全部 11,005 项基线。同题执行一次，15 次请求、65,803 Token、账本墙钟 85 秒。两篇均绑定指定单元，PVT 的 20.2% 错误率通过审核并发布，整体部分完成。DeiT 草稿将 79.8 写为 79.8%，同时绑定输入尺寸。去掉百分号后，显示字段 Input size 224×224 仍触发通用 Size 检查的误判；同时明确字段为输入分辨率的诊断夹具保留两项绑定并通过硬检查。联合推断未通过语义审核。保留首轮未定结果，无独立验收通过。 [全量回归](deep-research-evidence/research-h2-imagenet-validation-tables-full-loopback-20261130.json) · [复测与离线诊断](deep-research-evidence/h2-deit-pvt-imagenet-table-recheck-20261130.json)
+
 - **H2 准确率与错误率草稿回放**。沿用首轮材料与规划，用固定草稿通过正常分阶段综合入口，产出两条单篇结果及一条联合判断，正文计 310 字。故意在 DeiT 段落使用 PVT 表格单元时仅拦下受影响段落，另两条草稿保留。本次未调用模型，未进行语义核验、真实发布或独立验收。 [草稿回放](deep-research-evidence/h2-deit-pvt-imagenet-candidate-synthesis-replay-20261130.json)
 
 - **H2 ImageNet 验证集列取证**。按双层准确率表头和有明示百分号的错误率表头核对 PDF 绘制坐标与原行。用同一固定材料和首轮规划离线回放，单篇及联合输入均保留 DeiT 第 12 页表 5 的 ImageNet-1K 准确率 79.8 与 PVT 第 7 页表 2 的错误率 20.2%；DeiT 的 ReaL、V2 列未混入请求中的常规验证集。联合输入 20,701 字节，两篇各自的输入也在 24,000 字节上限内。交换指标或数值被拒绝，267 项定向回归通过，零模型调用。原首轮保持未定。 [取证与绑定回放](deep-research-evidence/h2-deit-pvt-imagenet-validation-cells-replay-20261130.json)
