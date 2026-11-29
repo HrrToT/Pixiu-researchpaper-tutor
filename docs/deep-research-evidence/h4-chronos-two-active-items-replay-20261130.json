@@ -1,0 +1,77 @@
+{
+  "caseDefinitionHash": "ab474eb61e32f724ffd4a5690ec49375d1404349c5d228cf2419257b23491f6a",
+  "sourceReceiptSha256": "67ce82011402b1b9b2f2462803d4e25e4b50ab1971513547615345e7d9aae152",
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "comparison": {
+    "saved-policy": {
+      "acquired": 17,
+      "read": 12,
+      "rawEvidence": 53,
+      "exactTargetPageEvidence": []
+    },
+    "new-policy": {
+      "acquired": 16,
+      "read": 12,
+      "rawEvidence": 40,
+      "exactTargetPageEvidence": [
+        {
+          "version": "2403.07815v3",
+          "page": 8,
+          "pageResolution": "exact",
+          "literal": "passed",
+          "semantic": "unchecked",
+          "completeCaptionHeadingAndRow": true,
+          "evidenceId": "ev_482db08bde50304028d0f5e26395bf79d08c2ce107c9766b1647d7f5b8aab4f1",
+          "obligations": [
+            "v3-counts",
+            "scope-and-models",
+            "count-consistency"
+          ],
+          "hasStructuredCells": false
+        },
+        {
+          "version": "2403.07815v1",
+          "page": 8,
+          "pageResolution": "exact",
+          "literal": "passed",
+          "semantic": "unchecked",
+          "completeCaptionHeadingAndRow": true,
+          "evidenceId": "ev_246dc05e2d404e85e0b6caed42ce8084f1a21564dab559b31cb6ea3fe9ce8950",
+          "obligations": [
+            "v1-counts",
+            "scope-and-models",
+            "count-consistency"
+          ],
+          "hasStructuredCells": false
+        }
+      ],
+      "combinedTableEvidenceContainsBothVersions": true,
+      "savedActiveItems": [
+        "benchmark-ii-counts",
+        "scope-comparison"
+      ],
+      "sharedExactPassages": {
+        "2403.07815v3": [
+          "v3-counts",
+          "scope-and-models",
+          "count-consistency"
+        ],
+        "2403.07815v1": [
+          "v1-counts",
+          "scope-and-models",
+          "count-consistency"
+        ]
+      },
+      "namedTableSources": 2,
+      "synthesisDispatchIntercepted": true,
+      "synthesisInputBytes": 23967,
+      "synthesisSuppliedBothExactRows": true
+    }
+  },
+  "scope": "Both active root items from the actual saved run; real dependency planning, navigation, acquisition, reading, literal extraction, and synthesis request intercepted before the provider. In-memory state over the original owned PDFs. No model relevance, synthesis, scientific approval or delivery.",
+  "sourceCommit": "d22a09fb566201470847d043bc38966a2396bc4a",
+  "replayRunnerSha256": "ff02c8e36259e756bfce1a7598502d6e2e49b4d8a04a67a6a2ed5f340b8d33fc",
+  "verificationBoundary": "Both root items were active in wave 0 of the original run. Each PDF contributes one deduplicated literal passage for its own count obligation and the two joint comparison obligations, and both passages appear in the captured synthesis input. No conclusions on provider quality or cost savings."
+}

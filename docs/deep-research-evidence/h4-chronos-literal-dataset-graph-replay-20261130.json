@@ -49,7 +49,7 @@
       "synthesisSuppliedBothExactRows": true
     }
   },
-  "scope": "Saved first active frontier, real application PDF parsing, acquisition, reading, literal extraction, and the dispatched synthesis request intercepted before the provider. In-memory state over the original owned PDFs. No model relevance, synthesis, scientific approval or delivery.",
+  "scope": "Saved count item in isolation, real application PDF parsing, acquisition, reading, literal extraction, and the dispatched synthesis request intercepted before the provider. In-memory state over the original owned PDFs. No model relevance, synthesis, scientific approval or delivery.",
   "sourceCommit": "d22a09fb566201470847d043bc38966a2396bc4a",
   "replayRunnerSha256": "9e2852e87d12a9cf7f7a8af08e81a461eb16c6c97b0a7d770ad30b4c0747078b",
   "focusedTests": {
@@ -61,5 +61,6 @@
     "A saved run without the new policy cannot take the new navigation path.",
     "Duplicate caption is rejected; unrequested rows do not trigger the fallback.",
     "No tableData is synthesized; literal and semantic checks remain distinct."
-  ]
+  ],
+  "scopeClarification": "The count item was isolated for this diagnostic. The live run activated both root items in wave 0, which is replayed in h4-chronos-two-active-items-replay-20261130.json."
 }
