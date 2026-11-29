@@ -16,7 +16,9 @@ NerfAcc 独立 H4 题只执行一次，12 次生成、49,992 Token、98 秒，�
 
 用 NerfAcc 首轮保存的规划响应及固定 PDF 回放，两个单稿子问题分别绑定到正确的文件，跨稿矛盾核查保留两份文件。首稿中两条包含 arXiv 版次号的陈述通过数值预检，替换为错误的版次仍被拒绝。122 项定向检查通过，模型调用为零。另将同一批历史证据按修复后的规划重新送入综合节点的组包，发现旧稿的工具软件版本、更新稿总体加速区间和 RTX A5000 条件仍未进入 24 KB 综合输入。该问题仍需在证据分配阶段验证。 [计划、数值和综合输入回放](deep-research-evidence/h4-nerfacc-owned-revision-replay-20261129.json)
 
-版本绑定与数值修复通过 515 个模块的 10,937 项全量回归。新版把用户要求的跨版本训练结果和原文条件作为一组证据分配。用遗留 NerfAcc 证据回放实际综合节点，旧稿工具版本、两稿的硬件、更新稿的总体加速区间均进入 23,905 字节的综合请求，未增加 24,000 字节上限。126 项定向回归通过，零模型调用，首轮独立判定保持未通过。新的 Zip-NeRF 留出题固定 v1 与 v3，核对两版分别报告的训练加速倍数、共同基准与可比边界。两份固定 PDF 及第 7 页证据通过离线预检，尚未提交独立实测。 [版本绑定全量回归](deep-research-evidence/research-h4-owned-revision-binding-native-full-20261129.json) · [综合节点回放](deep-research-evidence/h4-nerfacc-runtime-production-packet-20261129.json) · [Zip-NeRF 冻结题](DEEP_RESEARCH_ZIPNERF_REVISION_RATIO_HOLDOUT_20261129.json)
+版本绑定与数值修复通过 515 个模块的 10,937 项全量回归。新版把用户要求的跨版本训练结果和原文条件作为一组证据分配。用遗留 NerfAcc 证据回放实际综合节点，旧稿工具版本、两稿的硬件、更新稿的总体加速区间均进入 23,905 字节的综合请求，未增加 24,000 字节上限。126 项定向回归通过，零模型调用，首轮独立判定保持未通过。 [版本绑定全量回归](deep-research-evidence/research-h4-owned-revision-binding-native-full-20261129.json) · [综合节点回放](deep-research-evidence/h4-nerfacc-runtime-production-packet-20261129.json)
+
+Zip-NeRF v1 与 v3 的独立首轮只执行一次，9 次生成、33,024 Token、126 秒，结果未定。综合请求的 23,913 字节中包含两版第 7 页的训练段落，草稿正确写出相对于 mip-NeRF 360 的 22 倍和 24 倍。硬核验误把引文页码当成测量值，也未解析原文连写的 `trains22×`。两条原始草稿陈述在隔离原型中通过数值预检，替换成错误页码或倍数时仍被拒绝。原型尚未接入，跨版本判断的语义审核和发布未通过，保留首次结果。 [Zip-NeRF 冻结题](DEEP_RESEARCH_ZIPNERF_REVISION_RATIO_HOLDOUT_20261129.json) · [首轮结果和原文回放](deep-research-evidence/h4-zipnerf-ratio-first-live-20261129.json)
 
 新留出 H5 使用冻结的 LoRA+ v1 与 rsLoRA v1，运行 9 次 OpenAI 请求，54,997 Token，用时约 129 秒，终态未定。应用取到两篇方法正文，离线核对 15 处第 11 页和第 3 页原文片段。草案生成四组配置，但科学审核认为缺少条件效应。核对代码发现报告原本会从四组自动写出这些条件效应，审核请求未包含该计算规则，修订又试图加入结构不允许的对比行。新版让审核和报告共用条件效应定义，保留三个固定对比项。原始资料离线回放保留全部审核项，最长输入 31,870 字节，旧任务的审核请求逐字一致。289 项定向测试通过。首轮仍未通过，未追加模型调用。 [冻结题](DEEP_RESEARCH_LORAPLUS_RSLORA_FACTORIAL_HOLDOUT_20261129.json) · [首轮及输入回放](deep-research-evidence/h5-loraplus-rslora-first-live-20261129.json)
 
