@@ -1,0 +1,89 @@
+{
+  "historicalRunId": "dr_run_0963c85c44ae5741890dd90a0f92ac1a",
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "historicalOutcome": "partial",
+  "independentCredit": 0,
+  "sourceBindings": {
+    "bindings": {
+      "arxiv:2210.04847v3": "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf",
+      "arxiv:2305.04966v1": "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+    },
+    "changes": [
+      {
+        "obligationId": "old_training_context",
+        "before": [
+          "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf",
+          "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+        ],
+        "after": [
+          "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf"
+        ],
+        "publicationRevision": "arxiv:2210.04847v3"
+      },
+      {
+        "obligationId": "updated_speed_context",
+        "before": [
+          "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf",
+          "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+        ],
+        "after": [
+          "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+        ],
+        "publicationRevision": "arxiv:2305.04966v1"
+      }
+    ]
+  },
+  "resolvedObligationOwners": {
+    "old_training_context": [
+      "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf"
+    ],
+    "updated_speed_context": [
+      "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+    ],
+    "cross_draft_consistency": [
+      "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add.pdf",
+      "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28.pdf"
+    ]
+  },
+  "draftClaimsPassingDeterministicChecks": [
+    "c1",
+    "c2"
+  ],
+  "wrongRevisionRejections": [
+    {
+      "claimId": "c1",
+      "reason": "numeric_mismatch"
+    },
+    {
+      "claimId": "c2",
+      "reason": "numeric_mismatch"
+    }
+  ],
+  "boundary": "Replays the settled planning response and original draft. Does not perform synthesis, semantic verification, or a new independent attempt.",
+  "sourceCommit": "cefe0b765ec7dd3451c975243398ed7fec75e8ad",
+  "targetedOfflineTestsPassed": 122,
+  "synthesisInputReplay": {
+    "originalEvidence": {
+      "promptBytes": 23861,
+      "anchorsInPrompt": {
+        "oldSoftwareVersion": false,
+        "oldHardware": true,
+        "updatedHardware": false,
+        "updatedSpeedRange": false
+      }
+    },
+    "reboundEvidence": {
+      "promptBytes": 23883,
+      "anchorsInPrompt": {
+        "oldSoftwareVersion": false,
+        "oldHardware": true,
+        "updatedHardware": false,
+        "updatedSpeedRange": false
+      }
+    },
+    "providerCalls": 0,
+    "replayedGraphStage": "synthesize",
+    "boundary": "Only compares serialized synthesis input using persisted evidence. No new extraction, generation or content review."
+  }
+}
