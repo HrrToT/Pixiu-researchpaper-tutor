@@ -76,7 +76,7 @@ def triplet_request_packet(packet, record):
     question = human_row_question(record)
     models = {label.split(' / ', 1)[0] for _, label, _ in packet['rows']}
     named = _requested_models(models, question)
-    if record.get('namedTablePdfFallbackVersion') == 3:
+    if record.get('namedTablePdfFallbackVersion') in (3, 4):
         literal_rows = requested_row_numbers(packet, question)
         named.update(label for number, label, _ in packet['rows']
                      if number in literal_rows and label.casefold() in {'ours', 'our method'})
@@ -104,6 +104,27 @@ def triplet_request_packet(packet, record):
         offset += width
     return {'groups': groups, 'rows': [[index, label, [values[j] for j in columns]]
                                        for index, label, values in rows]}
+
+
+def sectioned_efficiency_request_packet(packet, number, record):
+    """Select explicitly requested methods in a named dataset section."""
+    from services.deep_research.requested_table_rows import human_row_question, match_priority
+
+    question = human_row_question(record)
+    if requested_number(question) != number:
+        return None
+    rows = []
+    for row in packet['rows']:
+        method, _, dataset = row[1].rpartition(' / ')
+        dataset_name = dataset.split(' [', 1)[0]
+        setting = dataset.partition('(')[2].rstrip(')')
+        if not method or not match_priority(method, question):
+            continue
+        # The source section name or its printed setting must be requested.
+        # Treat distinct settings as distinct rows even for the same method.
+        if match_priority(dataset_name, question) or (setting and match_priority(setting, question)):
+            rows.append(row)
+    return {**packet, 'rows': rows} if 0 < len(rows) <= 8 else None
 
 
 def include_indexed_rows(rows, candidates, record, owner, limit):

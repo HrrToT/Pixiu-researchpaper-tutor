@@ -6,6 +6,43 @@ def draw(text, x, y):
     return {'text': text, 'x': x, 'y': y, 'tokens': [{'text': text, 'x': x}]}
 
 
+def test_sectioned_efficiency_table_keeps_repeated_method_rows_in_their_dataset(monkeypatch):
+    from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
+    from services.deep_research.named_table_scope import sectioned_efficiency_request_packet
+
+    header = 'PSNR ↑ SSIM ↑ Train Time ↓ # Params ↓'
+    first, second = 'NeRF [24] (static, synthetic)', 'LLFF [23] (static, real)'
+    caption = 'Table 3. Efficiency and quality.'
+    source_rows = ['Ours-hybrid 33.62 0.967 38 min 34M', 'Ours-hybrid 26.92 0.847 33 min 19M']
+    drawn = [draw(first, 112, 61), draw(second, 112, 101), draw(caption, 30, 156)]
+    for x, token in zip((120, 147, 155, 178, 188, 209, 229, 241, 246, 275),
+                        header.split(), strict=True):
+        drawn.append(draw(token, x, 45))
+    for y, raw_row in zip((74, 114), source_rows, strict=True):
+        for x, token in zip((52, 125, 160, 200, 211, 248), raw_row.split(), strict=True):
+            drawn.append(draw(token, x, y))
+        drawn.append(draw('Unrelated adjacent prose', 320, y))
+    rules = [(52, 285, y) for y in (35, 50, 95, 140)]
+    rules += [(left, right, y) for left, right in ((52, 114), (127, 285)) for y in (66, 106)]
+    monkeypatch.setattr('core.pdf_sectioned_efficiency_tables.drawing_runs',
+                        lambda _, *, modern_encoding: drawn if modern_encoding else [])
+    monkeypatch.setattr('core.pdf_sectioned_efficiency_tables.horizontal_rules', lambda _: rules)
+    text = '\n'.join([header, first, source_rows[0], second, source_rows[1], caption])
+    table, = verified_sectioned_efficiency_tables({}, text)
+    packet = table['tableData']
+    assert packet['rows'] == [
+        [3, f'Ours-hybrid / {first}', ['33.62', '0.967', '38 min', '34M']],
+        [5, f'Ours-hybrid / {second}', ['26.92', '0.847', '33 min', '19M']],
+    ]
+    assert sectioned_efficiency_request_packet(packet, '3', {
+        'question': '查看表 3 的 LLFF 小节中 Ours-hybrid 的 SSIM。',
+    })['rows'] == [packet['rows'][1]]
+    assert sectioned_efficiency_request_packet(packet, '3', {'question': '查看表 3 的 Ours-hybrid。'}) is None
+    assert verified_sectioned_efficiency_tables({}, text.replace(second, first)) == []
+    changed, = verified_sectioned_efficiency_tables({}, text.replace('33.62', '33.26'))
+    assert changed['tableData']['rows'] == [packet['rows'][1]]
+
+
 def test_individual_triplet_columns_require_matching_rows_and_a_trailing_caption(monkeypatch):
     from core.pdf_triplet_benchmarks import verified_plain_triplet_tables
     from services.deep_research.named_table_scope import triplet_request_packet

@@ -113,7 +113,8 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
               include_declared_arrows=False, include_threshold_tables=False,
               include_preceding_table_captions=False, include_efficiency_tables=False,
               include_detection_tables=False, include_triplet_tables=False,
-              include_comparison_protocol_columns=False, include_plain_triplet_tables=False) -> list[dict]:
+              include_comparison_protocol_columns=False, include_plain_triplet_tables=False,
+              include_sectioned_efficiency_tables=False) -> list[dict]:
     reader_type = PdfReader
     if reader_type is None:
         from PyPDF2 import PdfReader as reader_type
@@ -204,8 +205,11 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                 tables = row.setdefault('verifiedTables', [])
                 recognized = {table['number'] for table in tables}
                 tables.extend(table for table in triplet_tables if table['number'] not in recognized)
-        if include_plain_triplet_tables and all(metric in row['text'] for metric in ('PSNR', 'SSIM', 'LPIPS')):
-            from core.pdf_triplet_benchmarks import verified_plain_triplet_tables
+        needs_triplets = include_plain_triplet_tables and all(
+            metric in row['text'] for metric in ('PSNR', 'SSIM', 'LPIPS'))
+        needs_sections = include_sectioned_efficiency_tables and all(
+            metric in row['text'] for metric in ('PSNR', 'SSIM', 'Train Time', '# Params'))
+        if needs_triplets or needs_sections:
 
             try:
                 if modern is None:
@@ -215,13 +219,25 @@ def parse_pdf(body: bytes, max_pages: int, *, include_tables=False, include_name
                     if candidate_reader.is_encrypted or len(candidate_reader.pages) != len(reader.pages):
                         raise ValueError("Inconsistent PDF page identity")
                     modern = candidate_reader
-                plain_triplet_tables = verified_plain_triplet_tables(modern.pages[index], row['text'])
+                geometry_page = modern.pages[index]
+                recovered = []
+                if needs_triplets:
+                    from core.pdf_triplet_benchmarks import verified_plain_triplet_tables
+
+                    recovered.extend(verified_plain_triplet_tables(geometry_page, row['text']))
+                if needs_sections:
+                    from core.pdf_sectioned_efficiency_tables import verified_sectioned_efficiency_tables
+
+                    recovered.extend(verified_sectioned_efficiency_tables(geometry_page, row['text']))
             except (KeyError, ValueError, TypeError, ImportError, AttributeError, UnboundLocalError):
-                plain_triplet_tables = []
-            if plain_triplet_tables:
+                recovered = []
+            if recovered:
                 tables = row.setdefault('verifiedTables', [])
                 recognized = {table['number'] for table in tables}
-                tables.extend(table for table in plain_triplet_tables if table['number'] not in recognized)
+                for table in recovered:
+                    if table['number'] not in recognized:
+                        tables.append(table)
+                        recognized.add(table['number'])
         pages.append(row)
     return pages
 
@@ -245,7 +261,8 @@ def main():
                            include_comparison_protocol_columns=(2 if '--verified-comparison-protocol-columns-v2' in flags
                                                                 else '--verified-comparison-protocol-columns' in flags),
                            include_triplet_tables='--verified-triplet-tables' in flags,
-                           include_plain_triplet_tables='--verified-plain-triplet-tables' in flags)
+                           include_plain_triplet_tables='--verified-plain-triplet-tables' in flags,
+                           include_sectioned_efficiency_tables='--verified-sectioned-efficiency-tables' in flags)
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode('utf-8'))
         return 0
     except Exception as error:
