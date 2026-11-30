@@ -1,0 +1,51 @@
+{
+  "archiveSha256": "80b38a39fb103a796f3bb55e0a22255289eb9161ceda64e33c1b6c09ff81659a",
+  "originalBefore": [
+    {
+      "claimId": "shared_fact_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "12e0"
+      ],
+      "factId": "F_post_pre",
+      "evidenceRefs": [
+        "E9",
+        "E13"
+      ]
+    }
+  ],
+  "originalAfter": [],
+  "originalScienceBatchBytes": [
+    11225,
+    31496,
+    31486
+  ],
+  "revisionAfter": [
+    {
+      "claimId": "shared_fact_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "492e-2%",
+        "546e-2%",
+        "593e-2%",
+        "637e-2%",
+        "661e-2%",
+        "761e-2%",
+        "891e-2%",
+        "99e-1%"
+      ],
+      "factId": "F_post_pre",
+      "evidenceRefs": [
+        "E9",
+        "E13"
+      ]
+    }
+  ],
+  "uncitedPageRejected": true,
+  "droppingCitedPageDetected": true,
+  "providerPosts": 0,
+  "scientificApproval": false,
+  "targetedVerificationTests": 75,
+  "case": "H5-PREACTIVATION-STOCHASTIC-DEPTH-FACTORIAL",
+  "candidateScope": "The archived original draft, revision and evidence were left unchanged. This repeats deterministic prechecks only."
+}
