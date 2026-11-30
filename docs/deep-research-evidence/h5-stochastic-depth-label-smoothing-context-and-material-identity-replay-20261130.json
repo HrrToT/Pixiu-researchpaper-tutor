@@ -1,0 +1,57 @@
+{
+  "caseId": "H5-STOCHASTIC-DEPTH-LABEL-SMOOTHING-FACTORIAL",
+  "recheckRunId": "dr_h5_stochastic_depth_label_smoothing_context_recheck_20261130",
+  "rawRecheckSha256": "3069f5e758747be48391d217887ac98cff1b242da66ee14e9d262662fd202be0",
+  "additionalCalls": 2,
+  "additionalTokens": 13689,
+  "additionalElapsedSeconds": 56.22,
+  "generationCompleted": true,
+  "originalHarnessIssues": [
+    {
+      "claimId": "shared_fact_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "160309382e-5"
+      ],
+      "factId": "F_depth",
+      "evidenceRefs": [
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "claimId": "shared_fact_1",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "190602629e-5"
+      ],
+      "factId": "F_smoothing",
+      "evidenceRefs": [
+        "E1"
+      ]
+    }
+  ],
+  "canonicalMaterialHardIssues": [],
+  "canonicalGenerationBytes": 31999,
+  "canonicalReviewBytes": 31969,
+  "batchBytes": [
+    9200,
+    31969,
+    29996
+  ],
+  "sourceFactsAndProcedurePreserved": true,
+  "citationAliasesChanged": 0,
+  "offlineProviderCalls": 0,
+  "originalArchiveUnchanged": true,
+  "scientificApproval": false,
+  "productionWrites": 0,
+  "independentAcceptance": false,
+  "rawArtifactsSha256": {
+    "intent.json": "6879b106fc391ee23369d7abe9a53688181a769d89dc03bcd64e90bfa6fe3bd6",
+    "run.json": "3069f5e758747be48391d217887ac98cff1b242da66ee14e9d262662fd202be0",
+    "result.json": "03e2561ca29b906fb3f01dfa4d4d06dc7d0370952d2b84bf01da83c942e9ee17",
+    "calls.json": "e093efa61413dbcbf475c512b99ca14596b55fd72d8300c3e25f5d38bb345f2b",
+    "provider.jsonl": "2429b4511061febd02bc5741cc354303ce8e8d19ea40c62e31ffc36b169bdac7"
+  }
+}

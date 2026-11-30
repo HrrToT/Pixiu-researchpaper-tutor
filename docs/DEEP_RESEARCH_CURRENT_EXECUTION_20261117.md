@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 随机深度与标签平滑续跑。** 沿用首轮取证，按原请求执行生成和一次修订，新增 2 次 Terra 调用、13,689 Token。四组方案通过结构检查。隔离脚本原先使用自造论文 ID，阻断 arXiv 版本号的事实预检。改用与正式上传一致的 PDF 内容哈希后，原方案和引文内容保持一致，预检通过。随后 2 次真实审核新增 12,577 Token，累计 9 次调用、43,501 Token。三条事实通过；科学审核因共享时限内的清单写入及完整提交条件不明确，停在设计审核，四条请求覆盖检查尚未执行。用三处定向替换回放生产修订链路，仅修改截止规则、测试清单准备和四组复制前置条件，其他方案字段及事实原样保留。修订输入 31,878 字节，复审最大批次 28,087 字节，离线回放零模型调用。仍需实际修订和复审，未发布，也不计入独立验收。新版离线全量回归 11,039 项通过，保留前版全部 11,038 项。 [材料身份与取证回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-context-and-material-identity-replay-20261130.json) · [科学审核与修订回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-canonical-science-20261130.json) · [全量回归](deep-research-evidence/research-h5-prospective-evidence-allocation-full-20261130.json)
+
 - **H5 随机深度与标签平滑独立首轮。** 冻结题执行一次，5 次 Luna 调用消耗 17,235 Token，账本墙钟 50 秒。真实规划把两个主效应、差中差和预设判据的背景片段当作必需取证，请求完整装入需 36,602 字节，首轮停在生成前。新版保留这些研究要求，把用于拟议分析的背景片段按组作为可选材料。显式的论文事实、方法原文及需要保留上下文的证据仍为必需。沿同一次真实计划和取证回放，四段关键引文全部保留，已校验的输入为 31,966 字节，未调用模型。首轮结果保留为失败，该题转为开发用例。 [独立首轮与组装回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-first-and-allocation-replay-20261130.json) · [原文与数值修复的全量回归](deep-research-evidence/research-h5-stochastic-depth-method-numeric-full-20261130.json)
 
 - **H5 随机深度方法与原文数值回放。** 新版为点名的随机深度论文保留物理第 4 页的逐批门控、第 5 页的 Bernoulli 定义和第 7 页的推理缩放。若宽片段的周边存在乱码，系统可重新定位无损的连续原文；引文本身有乱码时仍拒绝。沿上轮保存的计划自动取得这三段及随机擦除第 3 页，原有 10 条必需证据全部保留，输入 31,991 字节。数值预检识别维度中的连字符写法和原文显式等式里的小数空格，维度调换、数值更改和没有等式绑定的小数仍会被拒绝。保存的修订稿通过预检，科学审核请求为 31,772 字节。334 项定向测试通过，未发起科学审核或重新生成。 [自动取证与数值回放](deep-research-evidence/h5-stochastic-depth-method-and-numeric-replay-20261130.json) · [引文校验全量回归](deep-research-evidence/research-h5-intervention-quote-context-full-20261130.json)
