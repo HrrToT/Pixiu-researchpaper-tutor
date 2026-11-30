@@ -467,8 +467,16 @@ including the original-question scope: {json.dumps([o['obligationId'] for p in a
                 verdicts = enforce_experiment_coverage(audit_plan, question, claims, verdicts,
                                                        whole_question_id=identity, compiled_roles=compiled_experiment_roles)
                 criterion_gaps = completion_criteria_gaps(audit_plan, claims, verdicts, **({"display_metadata":display_metadata} if task_sources else {}))
-                verdicts = [{**v, 'status': 'partial'} if isinstance(v, dict)
-                    and v.get('obligationId') in criterion_gaps else v for v in verdicts]
+                if request_contract and diagnostics and criterion_gaps:
+                    from services.deep_research.coverage_diagnostics import bind_local_criterion_gaps
+                    fixed_criteria = {o['obligationId']: o.get('completionCriteria', [])
+                                      for item in audit_plan for o in item.get('obligations', [])}
+                    verdicts = [bind_local_criterion_gaps(v, fixed_criteria[v['obligationId']],
+                                criterion_gaps[v['obligationId']]) if isinstance(v, dict)
+                                and v.get('obligationId') in criterion_gaps else v for v in verdicts]
+                else:
+                    verdicts = [{**v, 'status': 'partial'} if isinstance(v, dict)
+                        and v.get('obligationId') in criterion_gaps else v for v in verdicts]
                 # Explicitly reported missing subrequirements override an
                 # inconsistent overall "covered", and remain repairable gaps.
                 verdicts = [{**v, 'status': 'partial'} if isinstance(v, dict)

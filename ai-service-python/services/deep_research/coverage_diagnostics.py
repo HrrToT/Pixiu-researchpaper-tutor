@@ -64,6 +64,31 @@ def validate(verdicts, obligation_ids):
     return errors, details
 
 
+def bind_local_criterion_gaps(verdict, criteria, missing):
+    """Describe a server-detected gap in an otherwise covered check."""
+    ids = {row['criterionId'] for row in criteria if row['requirement'] in missing}
+    if verdict.get('status') != 'covered' or not ids or 'gapDetail' in verdict:
+        return {**verdict, 'status': 'partial'}
+    result = deepcopy(verdict)
+    result['status'] = 'partial'
+    criterion_ids = []
+    for row in result.get('criteria', []):
+        if row['criterionId'] in ids:
+            row['status'] = 'partial'
+            criterion_ids.append(row['criterionId'])
+    aspect_ids = []
+    for row in result.get('aspects', []):
+        if row['aspectId'].removeprefix('criterion:') in ids:
+            row['status'] = 'partial'
+            aspect_ids.append(row['aspectId'])
+    result['gapDetail'] = {
+        'criterionIds': criterion_ids, 'aspectIds': aspect_ids,
+        'missingContent': '在正文中补全未满足的固定检查项，保留已有的引用和比较条件。',
+        'reason': '已接受的正文绑定未包含该检查项所要求的明确标识或回答内容。',
+    }
+    return result
+
+
 def fit_complete_context(rows, render, max_bytes, required_ids):
     """Reserve complete cited rows before optional omission-detection evidence."""
     from services.deep_research.contracts import BudgetExhaustedError

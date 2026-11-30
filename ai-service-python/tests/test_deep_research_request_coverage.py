@@ -90,6 +90,32 @@ def test_invalid_answer_binding_and_old_coverage_wire_are_not_upgraded():
     assert audit['status']=='invalid_response' and audit['gaps'] and old.call_count==1
 
 
+@pytest.mark.parametrize('has_table_label', [False, True])
+def test_local_numeric_identification_gap_keeps_the_reviewer_response_valid(has_table_label):
+    question = '说明表5报告的结果、成立条件和证据不能支持的推广范围。'
+    plan = deepcopy(PLAN)
+    obligation = plan[0]['obligations'][0]
+    obligation['question'] = question
+    obligation['completionCriteria'][0]['requirement'] = '说明表5报告的结果'
+    claims = deepcopy(CLAIMS)
+    if has_table_label:
+        claims[0]['text'] = '表5：' + claims[0]['text']
+    def invoke(_run, _node, prompt, *_args, **_kwargs):
+        checks = prompt.split('Fixed checks (requirements, never paper facts): ', 1)[1]
+        fixed = json.JSONDecoder().raw_decode(checks)[0]
+        return {'content': json.dumps(response(fixed))}
+    result = audit_final_answer('r', question, plan, claims, EVIDENCE, invoke, json.loads,
+                                diagnostics=True, request_contract=True)
+    assert result['status'] == 'checked' and not result['diagnosticErrors']
+    if has_table_label:
+        assert result['gaps'] == []
+    else:
+        gap, = result['gaps']
+        assert gap['gapDetail']['criterionIds'] == ['result']
+        assert gap['gapDetail']['aspectIds'] == ['criterion:result']
+        assert gap['missingAspects'] == ['说明表5报告的结果']
+
+
 def test_fixed_gap_requirements_reach_repair_without_private_diagnostic_facts():
     from services.deep_research.coverage_repair import prepare_coverage_repair
     def invoke(*args,**kw):
