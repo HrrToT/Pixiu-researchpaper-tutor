@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "f015d9ba7cec33f986d3b2c8fa9587a2ccfad468",
+  "definitionHash": "6a25645fb7483c53eb56b435178f430b11ee505e192a13eac9e982b89c104b01",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "random_erasing": {
+      "rectangle region": true,
+      "random values": true,
+      "aspect ratio": true,
+      "erasing probability": true
+    },
+    "mixup": {
+      "one-hot vectors": true,
+      "numpy.random.beta": true,
+      "virtual feature-target vectors": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1,
+  "strictFormatVersion": 5
+}
