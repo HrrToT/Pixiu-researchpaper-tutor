@@ -141,6 +141,50 @@ def test_classification_columns_keep_device_latency_separate_from_adjacent_table
     assert not classification.verified_classification_tables({}, plain.replace('in ms', 'in seconds'))
 
 
+def test_split_classification_header_binds_device_latency_and_resolution(monkeypatch):
+    from core import pdf_classification_tables as classification
+
+    left, right, top, bottom = 48, 304, 100, 176
+    positions = (52, 135, 165, 190, 217, 245, 275)
+    names = ('Eval', 'Param', 'FLOPs', 'GPU', 'Mobile', 'Top-1')
+    subheader = ('Image', 'Latency', 'Latency', 'Acc.')
+    units = ('Size', '(M)', '(G)', '(ms)', '(ms)', '(%)')
+    body = (
+        ('Model-A', '256', '20.6', '3.8', '3.8', '2.6', '82.6'),
+        ('Model-A', '384', '20.6', '7.4', '5.3', '3.7', '83.6'),
+        ('Model-B', '224', '16.0', '3.1', '-', '2.9', '80.0'),
+    )
+    caption = ('Table 5: Comparison of different methods', 'on ImageNet-1k classification.')
+    plain = '\n'.join([
+        'adjacent prose ends on Model ' + ' '.join(names), ' '.join(subheader), ' '.join(units),
+        *(' '.join(row) for row in body), *caption,
+    ])
+    rules = [(left, right, y) for y in (70, top, bottom)]
+    fixed = [draw('Model', positions[0], 83),
+             *(draw(word, positions[i], 88) for i, word in zip((1, 4, 5, 6), subheader, strict=True)),
+             *(draw(word, x, 96) for x, word in zip(positions[1:], units, strict=True)),
+             draw(caption[0], left - 8, 192), draw(caption[1], left - 8, 204)]
+    for row, y in zip(body, (112, 130, 148), strict=True):
+        fixed.extend(draw(word, x, y) for x, word in zip(positions, row, strict=True))
+    monkeypatch.setattr(classification, 'horizontal_rules', lambda _: rules)
+
+    def set_drawn_names(labels):
+        monkeypatch.setattr(classification, 'drawing_runs', lambda _: fixed + [
+            draw(word, x, 79) for x, word in zip(positions[1:], labels, strict=True)
+        ])
+
+    set_drawn_names(names)
+    table, = classification.verified_classification_tables({}, plain)
+    assert table['tableData']['groups'][0][1][-3:] == [
+        'GPU latency (ms)', 'Mobile latency (ms)', 'Top-1 (%)',
+    ]
+    assert table['tableData']['rows'] == [[i, row[0], list(row[1:])] for i, row in enumerate(body, 2)]
+    changed, = classification.verified_classification_tables({}, plain.replace('3.8 2.6', '2.6 3.8'))
+    assert [row[0] for row in changed['tableData']['rows']] == [3, 4]
+    set_drawn_names(('Eval', 'Param', 'FLOPs', 'Mobile', 'GPU', 'Top-1'))
+    assert not classification.verified_classification_tables({}, plain)
+
+
 def test_cifar_error_table_preserves_model_configuration_and_explicit_metric_unit(monkeypatch):
     from core import pdf_cifar_error_tables as cifar
     from services.deep_research.local_sources import LocalTaskRetriever
