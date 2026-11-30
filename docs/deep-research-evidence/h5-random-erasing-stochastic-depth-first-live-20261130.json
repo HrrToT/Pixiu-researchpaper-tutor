@@ -1,0 +1,106 @@
+{
+  "caseId": "H5-RANDOM-ERASING-STOCHASTIC-DEPTH-FACTORIAL",
+  "definitionHash": "cdae79cd4529bbfb811018fc0d073c5ffc79f5be7103068991be9246ea5008da",
+  "sourceCommit": "8f457d018eb34865b89c55f3d1645483b2bd9685",
+  "runId": "dr_run_a099e765f30459e2b53b0d3e019c07d3",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 7,
+    "maxModelCalls": 18,
+    "tokens": 32866,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 114.0,
+    "cost": null
+  },
+  "providerCalls": 7,
+  "generationInputBytes": 31545,
+  "structurePassed": true,
+  "groups": [
+    "00",
+    "10",
+    "01",
+    "11"
+  ],
+  "erasingAnchor": {
+    "alias": "E1",
+    "physicalPage": 3,
+    "literalMatch": true
+  },
+  "firstHardIssues": [
+    {
+      "claimId": "shared_fact_2",
+      "reason": "absence_not_established",
+      "factId": "sf_depth",
+      "evidenceRefs": [
+        "E6",
+        "E9",
+        "E4"
+      ]
+    },
+    {
+      "claimId": "shared_fact_3",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "dimensions:32x32"
+      ],
+      "factId": "sf_cifar",
+      "evidenceRefs": [
+        "E7"
+      ]
+    }
+  ],
+  "revisionHardIssues": [
+    {
+      "claimId": "shared_fact_2",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "5e-1"
+      ],
+      "factId": "sf_depth",
+      "evidenceRefs": [
+        "E6",
+        "E9",
+        "E4"
+      ]
+    },
+    {
+      "claimId": "shared_fact_3",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "dimensions:32x32"
+      ],
+      "factId": "sf_cifar",
+      "evidenceRefs": [
+        "E7"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "cifarDimensionSourceSpelling": "32-by-32",
+    "survivalProbabilitySourceSpelling": "0 .5",
+    "stochasticDepthInferencePage": 7,
+    "readInferenceEvidenceIds": [
+      "ev_4c922c5a4d67e537149598921f5f7c98e59969550a4bc0c4efbbd662692b9418",
+      "ev_39a9a18eb1672a0fdbf557c99b93d6db5cb6929de767224687ac84b20540a84c",
+      "ev_ddda4b442faf9413841ec4f6c58d268369ff60878e42af27f6ace44bdb2845e3"
+    ],
+    "inferenceEvidenceSuppliedToGeneration": false
+  },
+  "scientificReviewCalls": 0,
+  "automaticFullRunRetry": false,
+  "productionWrites": 0,
+  "independentAcceptance": false,
+  "caseDisposition": "retired_to_development",
+  "rawArtifactsSha256": {
+    "run.json": "acc98e0216611ff1e4be48e32ad3a95c19a9caa11388929bc89f94749ef66b70",
+    "result.json": "bf5cc939e1418d08491d040e06a5ade60b1a187dad3ea73f45edafac7a944064",
+    "intent.json": "75b699587226dedcd028087b4c58be4a76e66d88ed55206506d62bb91be64bba",
+    "calls.json": "d1b07b2fd08b4f462be628ec2b6c87d4db761acbc79c0fc277fd29108651a2f9",
+    "transport.json": "3603e02a40363a2a4480ac5deadbc70174422fb2ab24f205130ee6ac9c1e1325",
+    "provider.jsonl": "65e9a7b538f58875caa1ce577e07cdc1c239bbceb5c4c84f8e189f923e1f1207"
+  }
+}
