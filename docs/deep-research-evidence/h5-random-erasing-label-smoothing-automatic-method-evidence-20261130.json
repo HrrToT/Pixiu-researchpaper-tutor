@@ -1,0 +1,39 @@
+{
+  "runId": "dr_run_ab205837edbe517981e796cb5407bd1f",
+  "rawRunSha256": "d8d0bbfdd1791f800172c39ec37076ecbd9243fbbd03901de3d20f074defbc5f",
+  "definitionHash": "cfa5c0350b67e7cd8436544866f179ad5633c0b5595f4f6a0d3011680fc49548",
+  "anchorSelectionAutomatic": true,
+  "savedPlanPreserved": true,
+  "acquisitionQueryPreserved": true,
+  "anchors": {
+    "random_erasing": {
+      "owner": "isolated-random_erasing",
+      "physicalPage": 3,
+      "evidenceId": "ev_95d6be9235e848c97381809f0d94a090a4c18f1ee4a08dd5226f3b6b5524d4a3",
+      "literalSha256": "4d431f6089975929d7c9730bd2541f47745f68886320229c8c8ccce5751259c9",
+      "required": true
+    },
+    "label_smoothing": {
+      "owner": "isolated-label_smoothing",
+      "physicalPage": 1,
+      "evidenceId": "ev_1e85fbb53cac35f5f6e6ef46d344f1af2fb85a509cda0b5d3707f2e5eafb8183",
+      "literalSha256": "9c1b7949b61166ff10c6d03fa2ef5eada1d4f8f9644e9e71fba5cedce118e310",
+      "required": true
+    }
+  },
+  "originalErasingPageReadBytes": [
+    1825
+  ],
+  "originalErasingOperationInReadResults": false,
+  "inputBytes": 31684,
+  "inputByteCap": 32000,
+  "readResults": 12,
+  "evidenceInPrompt": 12,
+  "priorRequiredRowsRetained": 7,
+  "priorRequiredRows": 7,
+  "currentRequiredRows": 9,
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "focusedTestsPassed": 201
+}
