@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "6264b3c1d5d7da3830d489a687056036392c3e56",
+  "localReplayOnly": true,
+  "providerCalls": 0,
+  "scientificApproval": false,
+  "independentAcceptance": false,
+  "requestCount": 23,
+  "maxRequestBytes": 31891,
+  "requestCapBytes": 32000,
+  "sourceEvidenceAndInputDigestsPreserved": true,
+  "cloneDiagnostics": {
+    "sourceRunId": "dr_h5_cutmix_dropout_preparation_budget_generation_recheck_20261130",
+    "sourceRunSha256": "7df9ac0ced1439e029672d549756e287d0c21add6933e8a0a0653a7781af19b7",
+    "emptyCloneRejectedByNativeSchema": true,
+    "duplicateSharedIdsRejectedLocally": true,
+    "distinctArmCopiesAccepted": true,
+    "heldOutBudgetUnchanged": true
+  },
+  "historicalRequests": {
+    "dr_run_782f67af077a5d71885cdc4d6c49d1b3": {
+      "receipt": "openai-h5-cutmix-dropout-first-20261130",
+      "oldInputBytes": 31981,
+      "newInputBytes": 31891
+    },
+    "dr_h5_cutmix_dropout_preparation_budget_generation_recheck_20261130": {
+      "receipt": "openai-h5-cutmix-dropout-preparation-budget-generation-recheck-20261130",
+      "oldInputBytes": 31928,
+      "newInputBytes": 31891
+    },
+    "dr_run_30be207c602b55888f1082620bae5e30": {
+      "receipt": "openai-h5-cutout-mixup-first-20261130",
+      "oldInputBytes": 31799,
+      "newInputBytes": 30923
+    },
+    "dr_run_29cd0791f0eb5057a5efd3e1ea653515": {
+      "receipt": "openai-h5-distillation-temperature-first-20261130",
+      "oldInputBytes": 31625,
+      "newInputBytes": 31021
+    },
+    "dr_run_afb7844d75ef5b6880bea14a8d7865ae": {
+      "receipt": "openai-h5-loraplus-rslora-first-20261129",
+      "oldInputBytes": 31968,
+      "newInputBytes": 31533
+    },
+    "dr_run_cd43970f236952e091ca08a9be56e668": {
+      "receipt": "openai-h5-randaugment-random-erasing-first-20261130",
+      "oldInputBytes": 31518,
+      "newInputBytes": 30567
+    },
+    "dr_run_9e28e7fc254a53cf9d6c3b7bb77e8e54": {
+      "receipt": "openai-h5-stochastic-depth-dropblock-first-20261130",
+      "oldInputBytes": 31776,
+      "newInputBytes": 30863
+    },
+    "dr_h5_stochastic_depth_dropblock_split_recheck_20261130": {
+      "receipt": "openai-h5-stochastic-depth-dropblock-split-recheck-20261130",
+      "oldInputBytes": 31786,
+      "newInputBytes": 30863
+    },
+    "dr_run_8bad456773f355719670378c1b648ae0": {
+      "receipt": "openai-h5-swa-sgdr-first-20261130",
+      "oldInputBytes": 31493,
+      "newInputBytes": 30841
+    },
+    "dr_h5_weight_decay_conditional_data_final_audit_20261130": {
+      "receipt": "openai-h5-weight-decay-conditional-data-final-audit-20261130",
+      "oldInputBytes": 30296,
+      "newInputBytes": 30206
+    },
+    "dr_run_a300a05d619c52c68860c1490da51290": {
+      "receipt": "openai-h5-weight-decay-label-smoothing-first-20261130",
+      "oldInputBytes": 31157,
+      "newInputBytes": 30206
+    },
+    "dr_h5_weight_decay_memory_report_final_audit_20261130": {
+      "receipt": "openai-h5-weight-decay-memory-report-final-audit-20261130",
+      "oldInputBytes": 30296,
+      "newInputBytes": 30206
+    },
+    "dr_h5_weight_decay_source_attribution_review_20261130": {
+      "receipt": "openai-h5-weight-decay-memory-window-real-repair-20261130",
+      "oldInputBytes": 30296,
+      "newInputBytes": 30206
+    },
+    "dr_h5_weight_decay_typed_state_generation_recheck_20261130": {
+      "receipt": "openai-h5-weight-decay-typed-state-generation-recheck-20261130",
+      "oldInputBytes": 30296,
+      "newInputBytes": 30206
+    },
+    "dr_run_08e5ca116cc45b7c81152ca7e44ab7e2": {
+      "receipt": "openai-original-d3-alpha-fixture-20261129",
+      "oldInputBytes": 31501,
+      "newInputBytes": 31141
+    },
+    "dr_run_fa9b966d17d25b57be03866387438045": {
+      "receipt": "openai-original-d3-alpha-scope-20261129",
+      "oldInputBytes": 31965,
+      "newInputBytes": 31844
+    },
+    "dr_run_45e1cc2735595a1181b4fa758e6fe86c": {
+      "receipt": "openai-original-d3-execution-boundaries-20261129",
+      "oldInputBytes": 31496,
+      "newInputBytes": 31118
+    },
+    "dr_run_e49240908f9952f38b1d2c282d685ee0": {
+      "receipt": "openai-original-d3-recipe-echo-20261129",
+      "oldInputBytes": 31621,
+      "newInputBytes": 31243
+    },
+    "dr_run_b201bb7775985a48924b97ff5ff5c381": {
+      "receipt": "openai-original-d3-render-culling-20261129",
+      "oldInputBytes": 31776,
+      "newInputBytes": 31507
+    },
+    "dr_run_925846ca47d859ce9177da0c91e3ba45": {
+      "receipt": "openai-original-d3-scoped-strict-repair-20261129",
+      "oldInputBytes": 31996,
+      "newInputBytes": 31616
+    },
+    "dr_run_2b00bcb5a84254d28e17ea66968d9837": {
+      "receipt": "openai-original-d3-sfm-config-20261129",
+      "oldInputBytes": 31791,
+      "newInputBytes": 31670
+    },
+    "dr_run_aedd4af0bb975db2bbddee1d44c8c82b": {
+      "receipt": "openai-original-d3-sparse-recipe-20261129",
+      "oldInputBytes": 31758,
+      "newInputBytes": 31378
+    },
+    "dr_run_b1a43f7dac595b02b77feb6e95992785": {
+      "receipt": "openai-original-d3-state-source-20261129",
+      "oldInputBytes": 31508,
+      "newInputBytes": 31130
+    }
+  },
+  "focusedTestsPassed": 207
+}
