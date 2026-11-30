@@ -25,6 +25,27 @@ def test_dataset_name_neither_requires_nor_supplies_a_reported_number():
         assert result['rejected'][0]['reason'] == 'numeric_mismatch'
 
 
+def test_owned_pdf_dimensions_and_assigned_decimal_keep_exact_values():
+    from services.deep_research.verification import make_evidence, precheck_claims
+
+    source = {'workId': 'paper', 'versionId': 'v1', 'contentHash': 'hash', 'accessLevel': 'fulltext'}
+    quote = 'We use 32-by-64 color images. The chosen survival probability is p = 0 .5.'
+    evidence = make_evidence(source, quote, quote, location={'page': 5}, obligation_ids=[])
+    claim = {'claimId': 'fact', 'kind': 'reported', 'detailLevel': 'fulltext',
+             'text': '图像为 32×64，存活率 p = 0.5。', 'evidenceRefs': [evidence['evidenceId']]}
+    def checked(text, *, revised=True, source_row=evidence):
+        return precheck_claims([{**claim, 'text': text, 'evidenceRefs': [source_row['evidenceId']]}],
+                               [source_row], quantity_spelling_version=24, pdf_numeric_spelling=revised)['rejected']
+
+    assert checked(claim['text'], revised=False)
+    assert not checked(claim['text'])
+    for text in ('图像为 64×32。', '图像为 32×63。', '存活率 p = 0.6。'):
+        assert checked(text)[0]['reason'] == 'numeric_mismatch'
+    unbound = 'We measured 0 .5 units for two entries.'
+    other = make_evidence(source, unbound, unbound, location={'page': 6}, obligation_ids=[])
+    assert checked('论文报告测量值 0.5。', source_row=other)[0]['reason'] == 'numeric_mismatch'
+
+
 def test_fact_packet_explains_its_scope_and_binding_limit():
     from services.deep_research.shared_experiment_review import (
         FACT_PACKET_SCOPE_MARKER, REFERENCE_MARKER, SCOPED_PACKET_MARKER, _scoped_packet_policy,

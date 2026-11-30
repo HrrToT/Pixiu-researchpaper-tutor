@@ -23,6 +23,7 @@ COUNTED_MAX_INPUT = 35000
 COUNTED_REPACK_MAX_INPUT = 36000
 COUNTED_WINDOW_MARKER = 'countedExperimentReviewWindowVersion'
 NAMED_DATASET_NUMBERS_MARKER = 'sharedExperimentNamedDatasetNumbersVersion'
+PDF_NUMERIC_SPELLING_MARKER = 'sharedExperimentPdfNumericSpellingVersion'
 OUTPUT_TOKENS = 4096
 MAX_CHECKS_PER_REVIEW = 10
 POLICY = ('Independently audit ONE complete UNEXECUTED experimental proposal against the fixed human request '
@@ -893,6 +894,7 @@ def _fact_prechecks(record, aliases, input_data, *, passed_bindings=None):
               'cited_passage_scope': record.get(CITED_PASSAGE_SCOPE_MARKER) == 1,
               'dataset_scene_membership': record.get(FACT_CONTEXT_MARKER) == 5,
               'named_dataset_numbers': record.get(NAMED_DATASET_NUMBERS_MARKER) == 1,
+              'pdf_numeric_spelling': record.get(PDF_NUMERIC_SPELLING_MARKER) == 1,
               'test_image_sampling': record.get('sharedExperimentTestSamplingVersion') == 1}
     if _fact_context_enabled(record):
         from services.deep_research.shared_experiment_generation import fact_boundary_enabled

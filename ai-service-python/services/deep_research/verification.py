@@ -12,6 +12,9 @@ from services.deep_research.source_revisions import without_identified_revisions
 
 _MIP_NERF_360 = re.compile(r'(?<![A-Za-z0-9_])Mip[-‐‑–]NeRF\s*360(?![A-Za-z0-9_]|[.,][0-9])', re.I)
 _CIFAR_DATASET = re.compile(r'(?<![A-Za-z0-9_])CIFAR[-‐‑–](?:100|10)(?![A-Za-z0-9_]|[.,][0-9])', re.I)
+_BY_DIMENSIONS = re.compile(r'(?<![A-Za-z0-9_.,+−-])[0-9]+(?:[-‐‑]by[-‐‑][0-9]+){1,2}'
+                            r'(?![A-Za-z0-9_]|[.,][0-9]|[-‐‑]by)', re.I)
+_PDF_ASSIGNED_DECIMAL = re.compile(r'(=[ \t]*[+-]?[0-9]+)[ \t]+(\.[0-9]+)(?![0-9]|[.,][0-9])')
 _SCENE_MEMBERSHIP = re.compile(r'(列为[^，。；！？\r\n]{1,80}?数据集的)一个场景(?=[，。；！？\r\n]|\s*$)')
 _RUNNING_PAGE_LABEL = re.compile(r'•\s*\d+:\d+(?=[ \t]*(?:\r?\n|$))')
 
@@ -144,7 +147,7 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                     cited_passage_scope=False, named_revision_question=None, test_image_sampling=False,
                     dataset_scene_membership=False, comparison_baseline_scope=False,
                     wrapped_iteration_units=False, qualified_revision_locators=False,
-                    named_dataset_numbers=False) -> dict:
+                    named_dataset_numbers=False, pdf_numeric_spelling=False) -> dict:
     """Pure hard checks shared by publication and pre-classification edits.
 
     Candidates still require a separate semantic verdict; nothing is accepted
@@ -286,6 +289,13 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                 # The full claim and passages still go to the scientific review.
                 claim_text = _CIFAR_DATASET.sub(' CIFAR ', claim_text)
                 source_texts = [_CIFAR_DATASET.sub(' CIFAR ', text) for text in source_texts]
+            if pdf_numeric_spelling:
+                # Keep the ordered dimensions intact. Join a separated decimal
+                # point only inside an explicit assignment in the original.
+                def dimensions(text):
+                    return _BY_DIMENSIONS.sub(lambda match: re.sub(r'[-‐‑]by[-‐‑]', '×', match[0], flags=re.I), text)
+                claim_text = dimensions(claim_text)
+                source_texts = [_PDF_ASSIGNED_DECIMAL.sub(r'\1\2', dimensions(text)) for text in source_texts]
             if wrapped_iteration_units:
                 from services.deep_research.measurement_numbers import unfold_iteration_unit
                 source_texts = [unfold_iteration_unit(text) for text in source_texts]

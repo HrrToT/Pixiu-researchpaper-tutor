@@ -4,6 +4,7 @@ import hashlib
 import re
 
 from services.deep_research.obligation_binding import eligible_obligation_ids
+from services.deep_research.text_quality import control_count
 
 MARKER = 'sharedExperimentProtocolEvidenceVersion'
 DENSIFICATION_MARKER = 'sharedExperimentDensificationEvidenceVersion'
@@ -27,6 +28,24 @@ _INTERVENTIONS = {
         re.compile(r'\bLabel\s+Smoothing\b|标签平滑', re.I),
         re.compile(r'(?:soft\s+targets|weighted\s+mixture)\b.{0,110}?'
                    r'\bhard\s+targets\b.{0,100}?\buniform\s+distribution(?:\s+over\s+labels)?', re.I | re.S),
+    ),
+    'stochastic_depth_training': (
+        re.compile(r'\bStochastic\s+Depth\b|随机深度', re.I),
+        re.compile(r'For\s+each\s+mini[- ]batch\s+we\s+randomly\s+select\s+sets\s+of\s+layers'
+                   r'.{0,145}?only\s+keeping\s+the\s+identity\s+skip\s+connec(?:-\s*tion|tions?)',
+                   re.I | re.S),
+    ),
+    'stochastic_depth_gate': (
+        re.compile(r'\bStochastic\s+Depth\b|随机深度', re.I),
+        re.compile(r'denote\s+a\s+Bernoulli\s+random\s+variable\b'
+                   r'.{0,300}?survival[”"]?\s+probability.{0,220}?extend\s+the\s+update\s+rule'
+                   r'.{0,210}?ReLU\([^\r\n]+\)\.?\s*\(2\)', re.I | re.S),
+    ),
+    'stochastic_depth_inference': (
+        re.compile(r'\bStochastic\s+Depth\b|随机深度', re.I),
+        re.compile(r'Stochastic\s+depth\s+during\s+testing\b.{0,180}?keep\s+all\s+functions'
+                   r'.{0,660}?The\s+forward\s+propagation\s+update\s+rule\s+becomes:'
+                   r'.{0,170}?ReLU\([^\r\n]+\)\.?\s*\(5\)', re.I | re.S),
     ),
 }
 
@@ -89,7 +108,8 @@ def enabled(record):
 
 def intervention_owners(record):
     """Identify requested interventions whose named paper is in the task."""
-    if record.get(INTERVENTION_MARKER) != 1:
+    version = record.get(INTERVENTION_MARKER)
+    if version not in (1, 2):
         return {}
     from services.deep_research.request_context import effective_question
 
@@ -97,6 +117,8 @@ def intervention_owners(record):
     titles = {m['materialId']: m.get('title') or '' for m in record.get('materials', ())}
     owners = {}
     for role, (name, _) in _INTERVENTIONS.items():
+        if version == 1 and role.startswith('stochastic_depth_'):
+            continue
         if name.search(question):
             matching = [owner for owner, title in titles.items() if name.search(title)]
             if len(matching) == 1:
@@ -114,6 +136,31 @@ def intervention_roles(obligation, owners):
 def intervention_range(text, role):
     match = _INTERVENTIONS[role][1].search(text)
     return match.span() if match else None
+
+
+def intervention_pdf_passages(passages, requested):
+    """Keep the located literal procedure when unrelated glyph damage surrounds it."""
+    selected = []
+    for role in requested:
+        if role not in _INTERVENTIONS:
+            continue
+        for row in passages:
+            offset = row.get('location', {}).get('offset')
+            if row.get('tableData') or row.get('accessLevel') != 'fulltext' or type(offset) is not int:
+                continue
+            span = intervention_range(row['text'], role)
+            if not span:
+                continue
+            start, end = span
+            text = row['text'][start:end]
+            if control_count(text):
+                continue
+            location = {**row['location'], 'offset': offset + start,
+                        'interventionRole': role}
+            identity = hashlib.sha256(f"{row['pdfId']}:{row['contentHash']}:{location}".encode()).hexdigest()
+            selected.append({**row, 'sourceId': 'src_' + identity, 'location': location, 'text': text})
+            break
+    return selected
 
 
 def intervention_bundles(candidates, obligations, owners, materials):
@@ -234,25 +281,30 @@ def ablation_range(text):
     return match.span() if match else None
 
 
-def has_passage(rows, role):
+def has_passage(rows, role, *, precise_interventions=False):
     owned = [row for row in rows if row.get('accessLevel') == 'fulltext']
-    return any(matches(row['text'], role) and (role != OPACITY
+    return any(matches(row['text'], role)
+               and (not precise_interventions or role not in _INTERVENTIONS or not control_count(row['text']))
+               and (role != OPACITY
                or _COMPLETE_SCHEDULE.search(' '.join(row['text'].split()))
                or companion(row, owned, 'text')) for row in owned)
 
 
-def include_passages(rows, passages, requested, limit):
+def include_passages(rows, passages, requested, limit, *, precise_interventions=False):
     """Protect the lead hit and use one existing slot per missing role."""
     selected = list(rows[:limit])
     protected = {row['sourceId'] for row in selected[:1]}
     for role in requested:
         current = next((row for row in selected if row.get('accessLevel') == 'fulltext'
+                        and (not precise_interventions or role not in _INTERVENTIONS or not control_count(row['text']))
                         and matches(row['text'], role)), None)
         if role == OPACITY and current and not has_passage(selected, role):
             # A PDF anchor can carry the matching document version needed to
             # read its physical continuation. An index chunk may lack it.
             current = None
-        candidate = current or next((row for row in passages if matches(row['text'], role)), None)
+        candidate = current or next((row for row in passages if matches(row['text'], role)
+                                     and (not precise_interventions or role not in _INTERVENTIONS
+                                          or not control_count(row['text']))), None)
         if candidate is None:
             continue
         protected.add(candidate['sourceId'])

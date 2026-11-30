@@ -233,7 +233,9 @@ class LocalTaskRetriever:
         if limit < 2 or not protocol.enabled(record):
             return rows
         roles = protocol.query_roles(record, query, pdf_id)
-        missing_roles = any(not protocol.has_passage(rows, role) for role in roles)
+        precise_interventions = record.get(protocol.INTERVENTION_MARKER) == 2
+        missing_roles = any(not protocol.has_passage(rows, role, precise_interventions=precise_interventions)
+                            for role in roles)
         baseline = protocol.baseline_evaluation_requested(record, query, pdf_id) if limit >= 3 else None
         if not missing_roles and not baseline:
             return rows
@@ -252,7 +254,9 @@ class LocalTaskRetriever:
         if not self.validate(self.run_id, pdf_id):
             raise DeepResearchError('scope_revoked', '论文范围已变更')
         if missing_roles:
-            rows = protocol.include_passages(rows, passages, roles, limit)
+            precise = protocol.intervention_pdf_passages(passages, roles) if precise_interventions else []
+            rows = protocol.include_passages(
+                rows, [*precise, *passages], roles, limit, precise_interventions=precise_interventions)
         if baseline:
             rows = protocol.retain_baseline_evaluation(
                 rows, protocol.baseline_evaluation_passages(pages, material, baseline), limit)

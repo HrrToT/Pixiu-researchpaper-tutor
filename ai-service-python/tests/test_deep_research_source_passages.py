@@ -47,6 +47,16 @@ def test_named_intervention_protection_requires_the_owned_literal_definition():
     spare = {**lead, 'sourceId': 'spare'}
     passage = {**lead, 'sourceId': 'operation', 'text': rectangle}
     assert protocol.include_passages([lead, spare], [passage], ('random_erasing',), 2) == [lead, passage]
+    damaged = {**passage, 'pdfId': 'augment', 'contentHash': 'ra', 'location': {'page': 3, 'offset': 100},
+               'text': '\ufffd Earlier prose. ' + rectangle}
+    assert protocol.has_passage([damaged], 'random_erasing')
+    assert not protocol.has_passage([damaged], 'random_erasing', precise_interventions=True)
+    precise, = protocol.intervention_pdf_passages([damaged], ('random_erasing',))
+    assert precise['text'] == rectangle[:-1]
+    assert precise['location']['offset'] == 100 + damaged['text'].index(rectangle)
+    assert protocol.has_passage([precise], 'random_erasing', precise_interventions=True)
+    assert protocol.intervention_pdf_passages(
+        [{**damaged, 'text': rectangle.replace('fills', '\ufffd fills')}], ('random_erasing',)) == []
     quote = 'Use soft targets that are a weighted average of the hard targets and the uniform distribution over labels.'
     row = {'evidenceId': 'correct', 'ownerMaterialId': 'smoothing', 'contentHash': 'ls',
            'quote': quote, 'accessLevel': 'fulltext', 'location': {'pageResolution': 'exact'},
