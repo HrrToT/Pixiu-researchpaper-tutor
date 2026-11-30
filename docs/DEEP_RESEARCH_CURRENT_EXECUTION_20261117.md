@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 实际截止规则修订及复审。** 沿用已审核的草稿，真实修订更新共享截止规则、最终测试清单准备及四组复制门槛，并清空原待定列表；输入准备及失败时停止的规则逐字保留。复用事实审核，修订和两批复审共新增 3 次 Terra 调用、26,889 Token，约 49 秒，累计 12 次调用、70,390 Token。原复审在最后一批把四组名称误当成数组下标。新版仅在组名与已有 ID 精确一致且该写法不是合法位置下标时解析为组名。用不变的三批响应离线回放，15 项均得到有效判定，12 项通过，196 项定向回归通过。共享计时和四项用户要求均通过；变维块在残差分支关闭时的投影捷径仍未明确，另有一项效应符号审核将仅转换较高更优指标的规则误读为必须翻转错误率。科学审核仍未通过，未执行最终正文审核，未发布，也不计入独立验收。 [真实修订与离线回放](deep-research-evidence/h5-factorial-deadline-real-repair-and-group-binding-replay-20261130.json)
+
 - **H5 随机深度与标签平滑续跑。** 沿用首轮取证，按原请求执行生成和一次修订，新增 2 次 Terra 调用、13,689 Token。四组方案通过结构检查。隔离脚本原先使用自造论文 ID，阻断 arXiv 版本号的事实预检。改用与正式上传一致的 PDF 内容哈希后，原方案和引文内容保持一致，预检通过。随后 2 次真实审核新增 12,577 Token，累计 9 次调用、43,501 Token。三条事实通过；科学审核因共享时限内的清单写入及完整提交条件不明确，停在设计审核，四条请求覆盖检查尚未执行。用三处定向替换回放生产修订链路，仅修改截止规则、测试清单准备和四组复制前置条件，其他方案字段及事实原样保留。修订输入 31,878 字节，复审最大批次 28,087 字节，离线回放零模型调用。仍需实际修订和复审，未发布，也不计入独立验收。新版离线全量回归 11,039 项通过，保留前版全部 11,038 项。 [材料身份与取证回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-context-and-material-identity-replay-20261130.json) · [科学审核与修订回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-canonical-science-20261130.json) · [全量回归](deep-research-evidence/research-h5-prospective-evidence-allocation-full-20261130.json)
 
 - **H5 随机深度与标签平滑独立首轮。** 冻结题执行一次，5 次 Luna 调用消耗 17,235 Token，账本墙钟 50 秒。真实规划把两个主效应、差中差和预设判据的背景片段当作必需取证，请求完整装入需 36,602 字节，首轮停在生成前。新版保留这些研究要求，把用于拟议分析的背景片段按组作为可选材料。显式的论文事实、方法原文及需要保留上下文的证据仍为必需。沿同一次真实计划和取证回放，四段关键引文全部保留，已校验的输入为 31,966 字节，未调用模型。首轮结果保留为失败，该题转为开发用例。 [独立首轮与组装回放](deep-research-evidence/h5-stochastic-depth-label-smoothing-first-and-allocation-replay-20261130.json) · [原文与数值修复的全量回归](deep-research-evidence/research-h5-stochastic-depth-method-numeric-full-20261130.json)
