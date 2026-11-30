@@ -264,6 +264,21 @@ def test_bare_review_ids_resolve_only_when_exact_and_not_numeric(pointer, expect
     assert _decode_batch(*args, named_plan=plan, named_id_version=5)['checks'][0]['planBindings'] == [expected]
 
 
+@pytest.mark.parametrize('token,index', [('00', '0'), ('10', '1'), ('01', '2'), ('11', '3'),
+                                        ('1', '1'), ('99', '99')])
+def test_factorial_group_ids_do_not_shadow_valid_indices(token, index):
+    from jsonschema import Draft202012Validator
+    from services.deep_research.shared_experiment_review import _decode_batch
+
+    plan = {'groups': [{'id': key} for key in ('00', '10', '01', '11')]}
+    payload = {'checks': [{'checkId': 'section_0', 'planBindings': [f'/groups/{token}/levels']}],
+               'coherent': True, 'issues': []}
+    response = {'content': json.dumps(payload), 'finishReason': 'stop'}
+    decoded = _decode_batch(response, ['section_0'], Draft202012Validator({'type': 'object'}),
+                            named_plan=plan, named_id_version=8)
+    assert decoded['checks'][0]['planBindings'] == [f'/groups/{index}/levels']
+
+
 from services.deep_research.contracts import BudgetExhaustedError, DeepResearchError, UnknownCallError, digest
 from services.deep_research.shared_experiment_generation import prepare as generate
 from services.deep_research.shared_experiment_review import targets, prepare, assess, descriptor, NODE, _pointer

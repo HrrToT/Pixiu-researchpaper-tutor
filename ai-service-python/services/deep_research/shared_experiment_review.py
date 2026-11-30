@@ -1053,8 +1053,16 @@ def _decode_batch(answer, check_ids, validator, *, context_fields=False, named_p
                 if prefix not in indices:
                     continue
                 alias, _, field = rest.partition('/')
-                if not marker and (alias.isdecimal() or alias not in indices[prefix]):
-                    continue
+                if not marker:
+                    if alias not in indices[prefix]:
+                        continue
+                    if alias.isdecimal():
+                        # Factorial IDs such as 00 and 10 can be echoed without @.
+                        # A valid positional index still takes precedence.
+                        if named_id_version != 8 or prefix != '/groups':
+                            continue
+                        if alias in {str(index) for index in indices[prefix].values()}:
+                            continue
                 if not field or alias not in indices[prefix]:
                     raise ValueError(f'Review pointer uses an unknown ID or lacks a field in {prefix}')
                 row['planBindings'][i] = f'{prefix}/{indices[prefix][alias]}/{field}'
