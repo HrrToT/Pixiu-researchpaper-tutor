@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **CutMix 与隐层 Dropout 独立首轮。** 冻结题只提交一次，6 次模型调用、30,234 Token、账本墙钟 98 秒。模型返回符合传输格式，测试状态与训练隔离，但测试准备的 `budgetId` 为空，方案结构检查拒绝，未进入科学审核。零模型诊断只把该步骤关联至已有的连续共享准备预算，原预算上限及其他步骤不改动，结构检查通过并可绑定科学审核。原首轮保持失败，本题已用于故障定位并退出独立验收集。 [首轮与预算诊断](deep-research-evidence/h5-cutmix-dropout-first-live-20261130.json)
+
 - **H5 开发案例收尾与新独立题预检。** 用正式验证入口复用已保存的科学审核和正文审核，零模型调用生成同一报告的发布证书，未写入工作区。另冻结 CutMix 与隐层 Dropout 的独立四组题，应用本地读取确认 CutMix 的掩码与 Beta 分布，以及 Dropout 的伯努利掩码和测试处理。较宽的 Dropout 检索词未取齐正文，用训练与测试口径分别查询后通过，尚未生成方案。 [开发题证书回放](deep-research-evidence/h5-weight-decay-conditional-data-final-audit-recheck-20261130.json) · [新冻结题](DEEP_RESEARCH_CUTMIX_DROPOUT_FACTORIAL_HOLDOUT_20261130.json) · [本地取证预检](deep-research-evidence/h5-cutmix-dropout-runtime-preflight-20261130.json)
 
 - **H5 待准备数据的最终审核。** 新规仅改写实验方案中系统生成的辅助审核条件。对尚未提供的数据，正文须说明现有论文能证明的范围、拟用成员与待核验证据、运行前检查及停止条件。用户明确要求的事实核查、已取得资产的证据要求、原研究计划和报告正文均保留。保存的权重衰减与标签平滑案例只新增一次输入计数和一次正文审核，8,939 Token、约 32 秒。原方案和引文完全相同，15 项科学检查复用，最终正文审核无缺口。上一版的部分审核仍独立留档，不能直接用作新版审核。该题为开发复验，未运行实验、未发布，也未计独立验收。 [新版最终审核](deep-research-evidence/h5-weight-decay-conditional-data-final-audit-recheck-20261130.json)
