@@ -1,5 +1,6 @@
 """Resolve shared-plan references before applying the canonical plan checks."""
 
+from collections import defaultdict
 from copy import deepcopy
 from itertools import islice
 
@@ -220,9 +221,46 @@ def _derive_clone_scope(steps):
         clone.update(scope='arm', groups=list(GROUPS))
 
 
+def _combine_equal_fit_budgets(proposal):
+    """Use one per-arm cap for four explicitly identical singleton caps."""
+    budgets = proposal['budgets']
+    if len({row['id'] for row in budgets}) != len(budgets):
+        return []
+    by_rule = defaultdict(list)
+    for row in budgets:
+        if (row['scope'], row['matching'], row['allocation'], row['unit']) == (
+                'arm', 'equal', 'single', 'optimizer_steps') and len(row['groups']) == 1:
+            by_rule[row['cap'], row['stopRule']].append(row)
+    uses = defaultdict(list)
+    for step in proposal['steps']:
+        uses[step['budgetId']].append(step)
+
+    removed = set()
+    edits = []
+    for rows in by_rule.values():
+        if len(rows) != len(GROUPS) or {row['groups'][0] for row in rows} != set(GROUPS):
+            continue
+        if any(
+            [(step['kind'], step['scope'], step['dataUse'], step['groups']) for step in uses[row['id']]]
+            != [('fit', 'arm', 'training', row['groups'])]
+            for row in rows
+        ):
+            continue
+        canonical, *redundant = rows
+        canonical['groups'] = list(GROUPS)
+        for row in redundant:
+            uses[row['id']][0]['budgetId'] = canonical['id']
+        redundant_ids = [row['id'] for row in redundant]
+        removed.update(redundant_ids)
+        edits.append({'budgetId': canonical['id'], 'mergedBudgetIds': redundant_ids})
+    if removed:
+        proposal['budgets'] = [row for row in budgets if row['id'] not in removed]
+    return edits
+
+
 def compile_plan(value, evidence_ids, *, required_domains=(), profile=3, fit_observation_outputs=False,
                  derive_pairing=False, derive_analysis=False, evaluation_prepare=False, count_unique_operations=False,
-                 derive_clone_scope=False, shared_prefit_window=False):
+                 derive_clone_scope=False, shared_prefit_window=False, equal_fit_budget_edits=None):
     errors = Draft202012Validator(wire_schema(profile, derive_pairing=derive_pairing,
                                              derive_analysis=derive_analysis,
                                              evaluation_prepare=evaluation_prepare)).iter_errors(value)
@@ -234,6 +272,8 @@ def compile_plan(value, evidence_ids, *, required_domains=(), profile=3, fit_obs
         return None, issues
 
     proposal = deepcopy(value)
+    if profile == 8 and equal_fit_budget_edits is not None:
+        equal_fit_budget_edits.extend(_combine_equal_fit_budgets(proposal))
     if profile == 8 and derive_analysis:
         # Shared work runs once before cloning. An explicit listing of all
         # four arms repeats its scope. Subsets still fail canonical validation.

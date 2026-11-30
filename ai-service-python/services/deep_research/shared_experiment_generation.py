@@ -22,6 +22,7 @@ CLONE_SCOPE_MARKER = 'sharedExperimentCloneScopeVersion'
 EXECUTION_READINESS_MARKER = 'sharedExperimentExecutionReadinessVersion'
 PREPARED_ASSET_IDENTITY_MARKER = 'sharedExperimentPreparedAssetIdentityVersion'
 FIT_BUDGET_SCOPE_MARKER = 'sharedExperimentFitBudgetScopeVersion'
+EQUAL_FIT_BUDGET_MARKER = 'sharedExperimentEqualFitBudgetVersion'
 FIXED_EPOCH_GUIDANCE = (
     'For full passes with one update per batch, type train_samples, batch_size, epochs and last_batch '
     '(keep/drop) in the fit parameters. Match the cap to the epoch count or exact total updates.'
@@ -805,6 +806,14 @@ def instructions(record, *, required_domains=()):
                 'Shared steps and budgets use groups:[]. Declare only factorial metrics; omit analysis.metricIds.',
                 'Shared scope: groups=[]. Omit analysis.metricIds.',
             )
+            if record.get(EQUAL_FIT_BUDGET_MARKER) == 1:
+                prompt = prompt.replace(
+                    'Match updates and seed blocks.',
+                    'Match seed blocks. For equal fits, one budget ID lists all four arms and applies once per arm.',
+                ).replace(
+                    'Each fit uses its own single budget ID, once per arm or once if shared.',
+                    'Distinct fit phases need separate caps. Shared fits use each cap once.',
+                )
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
@@ -960,6 +969,8 @@ def build(record, input_data, aliases, *, required_domains=()):
         output_policy['sharedExperimentEmptyWireFieldsVersion'] = 1
     if record.get(MARKER) == 8 and record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
         output_policy[FIT_BUDGET_SCOPE_MARKER] = 2
+    if record.get(MARKER) == 8 and record.get(EQUAL_FIT_BUDGET_MARKER) == 1:
+        output_policy[EQUAL_FIT_BUDGET_MARKER] = 1
     if record.get(SOURCE_ALIAS_PRESENTATION_MARKER) == 1:
         output_policy[SOURCE_ALIAS_PRESENTATION_MARKER] = 1
     return {'request': request, 'contextDigest': context_digest, 'allowedEvidenceIds': sorted(supplied),
@@ -999,7 +1010,7 @@ def _discard_empty_wire_fields(value):
     return removed
 
 
-def _validate_response(response, profile, built, *, discarded_fields=None):
+def _validate_response(response, profile, built, *, discarded_fields=None, equal_fit_budget_edits=None):
     if not isinstance(response, dict):
         raise ValueError('Response object required')
     content = response.get('rawContent', response.get('content', ''))
@@ -1023,6 +1034,7 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
     wire_value = value
     if profile in (3, 4, 5, 6, 7, 8):
         from services.deep_research.shared_experiment_references import compile_plan
+        budget_edits = [] if equal_fit_budget_edits is None else equal_fit_budget_edits
         value, issues = compile_plan(value, evidence_ids, required_domains=domains,
                                      profile=4 if profile == 5 else profile,
                                      fit_observation_outputs=built.get('sharedExperimentFitObservationOutputVersion') == 1,
@@ -1031,7 +1043,8 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
                                      evaluation_prepare=built.get(EVALUATION_PREPARATION_MARKER) == 1,
                                      count_unique_operations=built.get(OPERATION_CAPACITY_MARKER) == 1,
                                      shared_prefit_window=built.get(SHARED_PREFIT_WINDOW_MARKER) == 1,
-                                     derive_clone_scope=built.get(CLONE_SCOPE_MARKER) == 1)
+                                     derive_clone_scope=built.get(CLONE_SCOPE_MARKER) == 1,
+                                     equal_fit_budget_edits=budget_edits if built.get(EQUAL_FIT_BUDGET_MARKER) == 1 else None)
     else:
         issues = validate(value, evidence_ids, required_domains=domains)
     if not issues and built.get(FIT_BUDGET_SCOPE_MARKER) == 2:
@@ -1108,8 +1121,10 @@ def prepare(record, input_data, aliases, *, invoke, checkpoint, required_domains
     response = saved['response']
     discarded_fields = []
     alias_edits = []
+    budget_edits = []
     try:
-        value, issues = _validate_response(response, record[MARKER], built, discarded_fields=discarded_fields)
+        value, issues = _validate_response(response, record[MARKER], built, discarded_fields=discarded_fields,
+                                           equal_fit_budget_edits=budget_edits)
         if not issues and built.get(SOURCE_ALIAS_PRESENTATION_MARKER) == 1:
             from services.deep_research.citation_presentation import normalize_shared_fact_attributions
 
@@ -1129,11 +1144,14 @@ def prepare(record, input_data, aliases, *, invoke, checkpoint, required_domains
     if saved['status'] == 'awaiting_scientific_review':
         if (saved.get('boundProposal') != bound or not validate_bound(bound, expected_digest=saved['bindingDigest'])
                 or saved.get('discardedEmptyWireFields', []) != discarded_fields
+                or saved.get('equalFitBudgetEdits', []) != budget_edits
                 or saved.get('sourceAliasEdits', []) != alias_edits):
             raise DeepResearchError('invalid_shared_experiment_state', '共享方案或核验绑定已改变。')
     else:
         if discarded_fields:
             saved['discardedEmptyWireFields'] = discarded_fields
+        if budget_edits:
+            saved['equalFitBudgetEdits'] = budget_edits
         if alias_edits:
             saved['sourceAliasEdits'] = alias_edits
         saved.update(status='awaiting_scientific_review', boundProposal=bound, bindingDigest=bound['bindingDigest'])

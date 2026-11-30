@@ -246,6 +246,49 @@ def asset_catalog_draft(canonical):
     return draft
 
 
+def test_generation_binds_four_identical_arm_caps_without_changing_fit_steps():
+    from services.deep_research.shared_experiment_generation import EQUAL_FIT_BUDGET_MARKER
+    from services.deep_research.shared_experiment_references import GROUPS, compile_plan
+
+    canonical = typed_input_proposal()
+    canonical['version'] = 3
+    for budget in canonical['budgets']:
+        budget['allocation'] = 'single'
+    for metric in canonical['metrics']:
+        metric['fitMemoryCaptures'] = []
+    draft = asset_catalog_draft(canonical)
+    for step in draft['steps']:
+        if step['kind'] == 'intervene':
+            step.update(groups=[], operation=None)
+    budget = draft['budgets'].pop()
+    fit = draft['steps'].pop(-2)
+    ids = [f'fit_{arm}' for arm in GROUPS]
+    for arm, budget_id in zip(GROUPS, ids, strict=True):
+        draft['budgets'].append({**budget, 'id': budget_id, 'groups': [arm]})
+        draft['steps'].insert(-1, {**fit, 'id': f'run_{arm}', 'budgetId': budget_id, 'groups': [arm]})
+    original = deepcopy(draft)
+    assert compile_plan(draft, ['E1'], profile=8)[0] is None
+    record, data, aliases = context()
+    record[MARKER] = 8
+    current, _, checkpoint = harness({**record, EQUAL_FIT_BUDGET_MARKER: 1})
+    invoke = Mock(return_value=response(draft))
+    saved = prepare(current, data, aliases, invoke=invoke, checkpoint=checkpoint)
+    assert saved['equalFitBudgetEdits'] == [{'budgetId': ids[0], 'mergedBudgetIds': ids[1:]}]
+    proposal = saved['boundProposal']['proposal']
+    assert proposal['budgets'][-1] == {**budget, 'id': ids[0]}
+    assert [step['budgetId'] for step in proposal['steps'] if step['id'].startswith('run_')] == [ids[0]] * 4
+    assert draft == original
+    assert prepare(current, data, aliases, invoke=invoke, checkpoint=checkpoint) == saved
+    invoke.assert_called_once()
+
+    for changed in ({'cap': 11}, {'stopRule': 'Stop early for this arm.'}, {'groups': [GROUPS[0]]}):
+        unequal = deepcopy(draft)
+        unequal['budgets'][-1].update(changed)
+        edits = []
+        result, issues = compile_plan(unequal, ['E1'], profile=8, equal_fit_budget_edits=edits)
+        assert result is None and not edits and 'plan.unmatched_budget' in {issue['code'] for issue in issues}
+
+
 def test_profile8_capacity_counts_only_compiler_copies_of_factor_operations():
     from services.deep_research.shared_experiment_plan import (
         MAX_BYTES, OPERATION_CAPACITY_MARKER, validate, validate_bound,
