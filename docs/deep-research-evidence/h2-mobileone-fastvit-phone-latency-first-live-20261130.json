@@ -110,5 +110,35 @@
     "tmp/openai-h2-mobileone-fastvit-first-20261130/run.json": "30c2f60b8c7baae2643dc3bcb4d6dc752dbbfbdaec02b7d28d529216f594760a",
     "tmp/openai-h2-mobileone-fastvit-first-20261130/result.json": "eb79e13321a6ea46b14247b167abab3ef41c5acc2a4b6e2f5a1b8b6261508ad8",
     "tmp/openai-h2-mobileone-fastvit-first-20261130/transport.json": "c0c47f31bdbc4244e535decfaab172d54948fb540f3b814d4ac2d1e0ed2dd654"
+  },
+  "zeroModelProtocolReplay": {
+    "observedPlanQuery": "MobileOne FastViT phone and latency measurement settings comparability",
+    "existingSpeedTrigger": false,
+    "existingSettingsTrigger": true,
+    "modelCalls": 0,
+    "probe": {
+      "MobileOne": {
+        "matchingWindowPage": 6,
+        "matchingWindowOffset": 1500,
+        "lexicalRankInProtocolOnlyReplay": 1,
+        "existingProtocolScore": 0,
+        "candidateSignals": 4,
+        "strongCandidatePageCounts": {
+          "6": 1
+        },
+        "inRealRunSourcePool": false
+      },
+      "FastViT": {
+        "matchingWindowPage": 6,
+        "matchingWindowOffset": 0,
+        "lexicalRankInProtocolOnlyReplay": 26,
+        "existingProtocolScore": 0,
+        "candidateSignals": 4,
+        "strongCandidatePageCounts": {
+          "6": 1
+        },
+        "inRealRunSourcePool": false
+      }
+    }
   }
 }
