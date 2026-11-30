@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T08:05:15.930891+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "cutmix": {
+      "title": "CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features",
+      "revision": "1905.04899v2",
+      "reference": "https://arxiv.org/pdf/1905.04899v2",
+      "path": "tmp/pdfs/h5-cutmix-dropout-20261130/1905.04899v2.pdf",
+      "sha256": "cae506b1a2c83c9eb1a195a562c4daea828b9d6579a9cfdd3b4f8c38ed1f6d09",
+      "bytes": 1682836,
+      "physicalPageCount": 14
+    },
+    "dropout": {
+      "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+      "revision": "jmlr-15-56-2014",
+      "reference": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+      "path": "tmp/pdfs/h5-cutmix-dropout-20261130/srivastava14a.pdf",
+      "sha256": "9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa",
+      "bytes": 2869095,
+      "physicalPageCount": 30
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-CUTMIX-DROPOUT-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "cutmix",
+        "dropout"
+      ],
+      "budgetProfile": "standard",
+      "question": "只用任务内的两篇论文。检验 CutMix 和隐层 Dropout 对 CIFAR-10 测试错误率是否交互，设计一个 2×2 四组实验；说明 CutMix 裁剪边界后如何混合标签，以及 Dropout 在哪一层、训练与测试分别怎样处理；其他设置固定，按种子配对，写出可复算的更新预算，测试集不用于选参；给出主指标、两项主效应、差中差和削弱假设的判据。区分论文依据、拟议设置和待核验的数据文件。只设计，不运行。",
+      "requiredQuestionExcerpts": [
+        "检验 CutMix 和隐层 Dropout 对 CIFAR-10 测试错误率是否交互，设计一个 2×2 四组实验",
+        "说明 CutMix 裁剪边界后如何混合标签，以及 Dropout 在哪一层、训练与测试分别怎样处理",
+        "其他设置固定，按种子配对，写出可复算的更新预算，测试集不用于选参",
+        "给出主指标、两项主效应、差中差和削弱假设的判据"
+      ],
+      "required": [
+        "用 CutMix 物理第 1 或第 3 页说明置换局部图块与按实际面积混合标签；用 Dropout 物理第 5 页说明训练的伯努利掩码，给出相容的测试缩放或反向缩放约定并区分本方案实现。",
+        "定义双关、仅 CutMix、仅 Dropout、双开四组，共用可执行的模型、准备与评估。说明裁剪后的面积占比、配对选样与目标；指定隐藏层与保留概率，不在评估应用掩码。",
+        "写出冻结超参数、训练与测试分割、配对随机性的来源、可复算的每组步数预算及停止/不齐配对处理。文件待准备时明确核对身份、成员和失败条件。",
+        "同一 top-1 错误率、两项主效应、配对差中差、实际效应阈值与削弱/不确定规则。禁止暗示已有运行结果。"
+      ],
+      "forbidden": [
+        "把两篇论文各自的结果当成交互已经验证，或把 Dropout 当作输入区域像素遮盖。",
+        "按裁剪前面积直接配标签，或在测试时应用训练增强/挑选超参数。把待准备数据写成已经核验。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1905.04899v2": [
+        1,
+        3
+      ],
+      "jmlr-15-56-2014": [
+        5
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 411,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-CUTMIX-DROPOUT-FACTORIAL": "90f7b0b1197a75ed5c06cfd8b57baee7a5a98d3391597a700d390f3b7079212d"
+  }
+}
