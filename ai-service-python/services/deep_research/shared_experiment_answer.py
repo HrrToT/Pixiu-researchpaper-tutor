@@ -5,6 +5,13 @@ import json
 from services.deep_research.contracts import BudgetExhaustedError,DeepResearchError,digest
 from services.deep_research.shared_experiment_result import compile_candidate
 
+PLANNED_DATA_AUDIT_MARKER = 'sharedExperimentPlannedDataAuditVersion'
+PLANNED_DATA_REQUIREMENT = (
+    '区分原文支持的数据集或子集身份与尚未核验的文件和成员。对待准备数据，说明拟用成员范围、'
+    '还缺哪些证明、执行前的可核验检查及失败停止条件。只有声称数据已取得或成员已验证时，'
+    '才要求相应的现有文件、成员或原文证据。用户明确要求核实的事实仍须满足原检查。'
+)
+
 
 def slot(record):
     return 'sharedExperimentRevisionAnswerAudit' if 'sharedExperimentRevision' in record.get('state',{}) else 'sharedExperimentAnswerAudit'
@@ -16,13 +23,38 @@ def claim_for(candidate):
             'verification':'proposal'}
 
 
+def _audit_plan(record):
+    from services.deep_research.data_prerequisite import PROPOSED_QUESTION
+    from services.deep_research.shared_experiment_review import _generation
+
+    plan = record['state'].get('plan', [])
+    if record.get(PLANNED_DATA_AUDIT_MARKER) != 1:
+        return plan
+    proposal = _generation(record)['boundProposal']['proposal']
+    inputs = proposal['data'].get('inputs', [])
+    if not inputs or any(row['availability'] != 'prepare' for row in inputs):
+        return plan
+    projected = deepcopy(plan)
+    for item in projected:
+        for obligation in item['obligations']:
+            if (obligation.get('purpose') != 'supporting_research'
+                    or obligation.get('dataPrerequisiteContractVersion') != 1
+                    or obligation.get('question') != PROPOSED_QUESTION):
+                continue
+            for criterion in obligation.get('completionCriteria', []):
+                if criterion.get('criterionId') == 'available_data':
+                    obligation['question'] = PLANNED_DATA_REQUIREMENT
+                    criterion['requirement'] = PLANNED_DATA_REQUIREMENT
+    return projected
+
+
 def _checked(record,candidate,audit):
     from services.deep_research.completion_criteria import revalidate_completion_audit
     from services.deep_research.display_metadata import answer_display_metadata,revalidate_display_metadata
     from services.deep_research.answer_coherence import revalidate
     claims=[claim_for(candidate)]; evidence=record['state'].get('evidence',[])
     metadata=answer_display_metadata(claims,evidence,task_sources=True,request_semantics=2,identification_locators=True)
-    audit=revalidate_completion_audit(record['state'].get('plan',[]),claims,audit,display_metadata=metadata)
+    audit=revalidate_completion_audit(_audit_plan(record),claims,audit,display_metadata=metadata)
     audit=revalidate_display_metadata(audit,claims,evidence,task_sources=True,request_semantics=2,identification_locators=True)
     from services.deep_research.request_context import effective_question
     return revalidate(audit,effective_question(record),claims)
@@ -31,8 +63,10 @@ def _checked(record,candidate,audit):
 def validated_saved(record,input_data,aliases):
     candidate=compile_candidate(record,input_data,aliases)
     saved=record['state'].get(slot(record))
+    plan_digest = digest(_audit_plan(record)) if record.get(PLANNED_DATA_AUDIT_MARKER) == 1 else None
     if (not isinstance(saved,dict) or saved.get('status')!='checked'
             or saved.get('candidateDigest')!=candidate['candidateDigest']
+            or saved.get('auditPlanDigest') != plan_digest
             or digest(saved.get('audit'))!=saved.get('auditDigest')
             or not isinstance(saved.get('calls'),dict) or (saved.get('audit',{}).get('status')=='checked' and not saved['calls'])
             or any(key!=digest(c.get('request')) or c.get('status')!='received'
@@ -53,12 +87,17 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint):
     from services.deep_research.final_coverage import audit_final_answer
     from services.deep_research.experiment_planning import request_identity
     candidate=compile_candidate(record,input_data,aliases)
+    plan = _audit_plan(record)
+    plan_digest = digest(plan) if record.get(PLANNED_DATA_AUDIT_MARKER) == 1 else None
     saved=deepcopy(record['state'].get(slot(record)))
     if saved is None:
         saved={'version':1,'status':'pending','candidateDigest':candidate['candidateDigest'],
                'budgetAtPreparation':deepcopy(record['budget']),'calls':{}}
+        if plan_digest is not None:
+            saved['auditPlanDigest'] = plan_digest
         checkpoint(deepcopy(saved))
-    elif (type(saved.get('version')) is not int or saved['version']!=1 or saved.get('candidateDigest')!=candidate['candidateDigest']):
+    elif (type(saved.get('version')) is not int or saved['version']!=1
+          or saved.get('candidateDigest')!=candidate['candidateDigest'] or saved.get('auditPlanDigest') != plan_digest):
         raise DeepResearchError('invalid_shared_answer_audit','最终审核对象已改变，不能复用旧结果。')
     if saved['status']=='checked':
         view=deepcopy(record);view['state'][slot(record)]=saved
@@ -101,7 +140,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint):
             packet_options['compiled_experiment_roles'] = compiled_roles(proposal)
         if isinstance(invoke, TrackedLLMInvoker) and invoke.supports_counted_experiment_answer(record):
             packet_options['counted_experiment_audit'] = True
-    audit=audit_final_answer(record['runId'],effective_question(record),record['state'].get('plan',[]),
+    audit=audit_final_answer(record['runId'],effective_question(record),plan,
         [claim_for(candidate)],record['state'].get('evidence',[]),tracked,json.loads,
         budget=saved['budgetAtPreparation'],request_contract=5,diagnostics=True,coherence=True,
         literal_dimensions=True,task_sources=True,request_semantics=2,identification_locators=True,

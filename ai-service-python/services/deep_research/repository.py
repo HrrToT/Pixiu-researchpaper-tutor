@@ -368,6 +368,7 @@ class DeepResearchRepository:
                                      'sharedExperimentEvaluationPreparationVersion',
                                      'sharedExperimentSplitPreparationVersion',
                                      'sharedExperimentFinalAuditPacketVersion',
+                                     'sharedExperimentPlannedDataAuditVersion',
                                      'sharedExperimentPrerequisitePlacementVersion',
                                      'sharedExperimentScientificRepairVersion',
                                      'sharedExperimentStopInvalidReviewBatchVersion',

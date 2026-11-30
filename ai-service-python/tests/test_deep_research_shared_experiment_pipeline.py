@@ -180,6 +180,38 @@ def test_existing_fixed_request_final_audit_is_bound_cached_and_revalidated(comp
     with pytest.raises(DeepResearchError):validated_saved(r,data,aliases)
 
 
+@pytest.mark.parametrize('availability,matching_auxiliary,projected', [
+    ('prepare', True, True),
+    ('provided', True, False),
+    ('prepare', False, False),
+])
+def test_planned_data_audit_keeps_explicit_verification_requirements(monkeypatch, availability, matching_auxiliary, projected):
+    from services.deep_research import shared_experiment_review
+    from services.deep_research.data_prerequisite import ensure_data_prerequisite
+    from services.deep_research.shared_experiment_answer import (
+        PLANNED_DATA_AUDIT_MARKER, PLANNED_DATA_REQUIREMENT, _audit_plan,
+    )
+
+    question = '设计一个实验，并核实论文使用的固定测试集的实际成员。'
+    explicit = {'obligationId': 'requested_membership', 'purpose': 'answer_requirement',
+                'question': question, 'completionCriteria': [
+                    {'criterionId': 'actual_members', 'requirement': '依据原文验证实际成员。'}]}
+    plan = ensure_data_prerequisite([{'itemId': 'design', 'obligations': [explicit]}],
+                                    ['paper'], question, proposed_protocol=True)
+    if not matching_auxiliary:
+        plan[0]['obligations'][0]['purpose'] = 'answer_requirement'
+    generation = {'boundProposal': {'proposal': {'data': {'inputs': [{'availability': availability}]}}}}
+    monkeypatch.setattr(shared_experiment_review, '_generation', lambda _: generation)
+    record = {PLANNED_DATA_AUDIT_MARKER: 1, 'state': {'plan': plan}}
+    original = deepcopy(plan)
+    actual_auxiliary, actual_explicit = _audit_plan(record)[0]['obligations']
+    assert actual_explicit == explicit
+    assert (actual_auxiliary['question'] == PLANNED_DATA_REQUIREMENT) is projected
+    assert plan == original
+    if not projected:
+        assert actual_auxiliary == original[0]['obligations'][0]
+
+
 def test_compact_final_audit_shares_exact_answer_text():
     from services.deep_research import nested_tables,shared_strings
     from services.deep_research.shared_experiment_answer_packet import prompt

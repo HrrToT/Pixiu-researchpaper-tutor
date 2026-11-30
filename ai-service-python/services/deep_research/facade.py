@@ -443,6 +443,7 @@ class ResearchFacade:
             **({"sharedExperimentEvaluationPreparationVersion": 1, "sharedExperimentSplitPreparationVersion": 2}
                if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFinalAuditPacketVersion": 2} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentPlannedDataAuditVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentPrerequisitePlacementVersion": 6} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentScientificRepairVersion": 4} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentStopInvalidReviewBatchVersion": 1} if shared_experiment_profile == 8 else {}),
