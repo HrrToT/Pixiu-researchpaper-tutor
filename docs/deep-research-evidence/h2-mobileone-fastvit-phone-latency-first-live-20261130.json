@@ -1,0 +1,114 @@
+{
+  "case": "H2-MOBILEONE-FASTVIT-PHONE-LATENCY",
+  "sourceCommit": "200bee93e439e333def1a7d8a26b7c50283364ba",
+  "caseDefinitionHash": "82c06df9d7c359adce4bd8fe49dae4668760aead7ac9e9512542b838f37b9bbf",
+  "status": "completed",
+  "outcome": "partial",
+  "releaseAcceptance": "not_passed",
+  "acceptanceBoundary": "First model run of this exact question and pair. Both papers were previously used individually and the split table parser and alias handling were repaired using this case during offline preflight. This is not an untouched parser holdout.",
+  "jointStopReason": "max_requery",
+  "provider": {
+    "actualPosts": 14,
+    "reportedTokens": 72556,
+    "externalAcademicRequests": 0,
+    "byModel": {
+      "gpt-6-luna": {
+        "calls": 5,
+        "inputTokens": 18651,
+        "outputTokens": 1306,
+        "totalTokens": 19957
+      },
+      "gpt-6.1-terra": {
+        "calls": 9,
+        "inputTokens": 50952,
+        "outputTokens": 1647,
+        "totalTokens": 52599
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "modelCalls": 9,
+    "tokens": 72556,
+    "elapsedSeconds": 113.0,
+    "exhausted": ""
+  },
+  "answerVisibleCharacters": 354,
+  "planQueries": [
+    "MobileOne Table 9 S4; FastViT Table 5 SA24",
+    "MobileOne FastViT phone and latency measurement settings comparability"
+  ],
+  "checks": [
+    {
+      "item": "MobileOne S4 表9数值和未蒸馏条件",
+      "verdict": "supported",
+      "page": 7,
+      "observed": [
+        "79.4%",
+        "1.86 ms",
+        "224×224"
+      ]
+    },
+    {
+      "item": "FastViT SA24 表5以独立设备列对应目标行",
+      "verdict": "supported",
+      "page": 6,
+      "observed": [
+        "256",
+        "82.6%",
+        "2.6 ms"
+      ]
+    },
+    {
+      "item": "MobileOne 表9相关延迟测量流程",
+      "verdict": "partial",
+      "expectedPage": 6,
+      "detail": "报告只列 iPhone 12，未说明 Core ML、先运行一次及完整往返延迟；对应引用为其他表格。"
+    },
+    {
+      "item": "FastViT 表5设备、软件与批大小",
+      "verdict": "not_supported",
+      "expectedPage": 6,
+      "detail": "报告引用第7页另一处比较的 iPhone 12 Pro；第6页方法段写 iPhone12 Pro Max、iOS16、Core ML Tools v6.0、batch=1。"
+    },
+    {
+      "item": "两组数字能否作相同设备、相同输入对照",
+      "verdict": "partial",
+      "detail": "没有声称同条件下的因果优势，但比较条件依据不完整。两篇报告给出了不同的输入尺寸，可明确排除同输入对照。"
+    },
+    {
+      "item": "MobileOne 回答覆盖标签",
+      "verdict": "inconsistent",
+      "detail": "最终正文已给出两项正确数值，但未完成列表仍将这项列为缺失。"
+    }
+  ],
+  "protocolAcquisition": {
+    "mobileone": {
+      "materialSha256": "29c39324d4bfade3c648c217fb99eed5c15240d4e6084ed0731f8404ce7d41bb",
+      "scope": "完整往返延迟",
+      "sourceCorpusHasTerms": {
+        "preallocated": false,
+        "full round-trip latency": false
+      }
+    },
+    "fastvit": {
+      "materialSha256": "b8ae6ab368b636e592bb747f2817f758e5ba43f3c5474d5da6696d3da629d617",
+      "scope": "表5对应设备",
+      "sourceCorpusHasTerms": {
+        "iPhone12 Pro Max": false,
+        "batch size is set to 1": false
+      }
+    }
+  },
+  "modelRetryPerformed": false,
+  "rawLocalArtifacts": {
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/intent.json": "3355edf36549fb72da023b685c1b738635b0c777324fd68471c4799bd24a5d42",
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/provider.jsonl": "2190db49b3e0404bd5561b72fd0feff8f7d8f1b47846e203ea2e9b672fdd08d5",
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/calls.json": "2ae5db8817ef683793bfa94acb6a95af83afc4a8ab39900c2e1ba57709157a71",
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/run.json": "30c2f60b8c7baae2643dc3bcb4d6dc752dbbfbdaec02b7d28d529216f594760a",
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/result.json": "eb79e13321a6ea46b14247b167abab3ef41c5acc2a4b6e2f5a1b8b6261508ad8",
+    "tmp/openai-h2-mobileone-fastvit-first-20261130/transport.json": "c0c47f31bdbc4244e535decfaab172d54948fb540f3b814d4ac2d1e0ed2dd654"
+  }
+}
