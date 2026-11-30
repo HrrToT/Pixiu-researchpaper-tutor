@@ -36,5 +36,12 @@
   "sourceCommit": "16fb92236e5b0c37c1854621fdfa74cecc0eaa38",
   "targetedSuitePassed": 319,
   "finalWordingFocusedCasesPassed": 4,
-  "scope": "Offline replay of the saved generations and their evidence. No new scientific verdict."
+  "scope": "Offline replay of the saved generations and their evidence. No new scientific verdict.",
+  "baselineIdentityCorrection": {
+    "previousCollectionRetained": 11053,
+    "required": 11054,
+    "cause": "Parametrization changed the existing test ID",
+    "baselineIdPreserved": true,
+    "focusedCasesPassed": 3
+  }
 }
