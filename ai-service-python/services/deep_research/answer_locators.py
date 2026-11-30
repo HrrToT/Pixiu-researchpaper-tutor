@@ -12,20 +12,26 @@ _PAGE_RANGE = _PAGE_NUMBER + r'[ \t]*[-–—−][ \t]*' + _PAGE_NUMBER
 _CITED_PAGE_RANGE = re.compile(
     r'第[ \t]*' + _PAGE_RANGE + r'[ \t]*页|'
     r'\b(?:pages?|pp?\.)[ \t]*' + _PAGE_RANGE + r'(?![\d]|[.,]\d)', re.I)
+_CITED_PAGE_LIST = re.compile(r'第[ \t]*[1-9][0-9]*(?:[ \t]*[、，,][ \t]*[1-9][0-9]*)+[ \t]*页')
+_PAGE_LOCATORS = '|'.join(pattern.pattern for pattern in (_CITED_PAGE_RANGE, _CITED_PAGE_LIST, _CITED_PAGE))
 _PINNED_ARXIV = re.compile(r'arxiv:[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*', re.I)
 _REVISION_LOCATOR = re.compile(
     r'(?<![A-Za-z0-9_.-])(v[1-9][0-9]*)[ \t]*[,，、:：]?[ \t]*'
-    r'(?=第[ \t]*[1-9][0-9]*(?:[ \t]*[-–—−][ \t]*[1-9][0-9]*)?[ \t]*页|'
-    r'(?:pages?|pp?\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
+    r'(?=' + _PAGE_LOCATORS + r'|(?:pages?|pp?\.)[ \t]*[1-9]|§|section[ \t]+[1-9])', re.I)
 _QUALIFIED_PAGE = re.compile(
     r'(?<![A-Za-z0-9_.-])(?P<version>' + _PINNED_ARXIV.pattern + r'|v[1-9][0-9]*)'
     r'[ \t]*[,，、:：]?[ \t]*'
     r'(?P<table>(?:表|Table[ \t]+)[ \t]*[1-9][0-9]*[a-z]?[ \t]*(?:及|和|and\b|[,，、:：])[ \t]*)?'
-    r'(?P<page>' + _CITED_PAGE_RANGE.pattern + '|' + _CITED_PAGE.pattern + ')', re.I)
+    r'(?P<page>' + _PAGE_LOCATORS + ')', re.I)
 
 
 def _page_range(match):
     return tuple(value for value in match.groups() if value is not None)
+
+
+def _explicit_pages(text):
+    listed = {page for match in _CITED_PAGE_LIST.finditer(text) for page in re.findall(r'[0-9]+', match[0])}
+    return listed | {match[1] or match[2] for match in _CITED_PAGE.finditer(text)}
 
 
 def confirms_pinned_pages(text, version, cited_pages):
@@ -41,7 +47,7 @@ def confirms_pinned_pages(text, version, cited_pages):
 def _pages_supported(text, cited_pages):
     pages = {str(page): page for page in cited_pages if type(page) is int and page > 0}
     ranges = [_page_range(match) for match in _CITED_PAGE_RANGE.finditer(text)]
-    single_pages = [match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', text))]
+    single_pages = _explicit_pages(_CITED_PAGE_RANGE.sub(' ', text))
     if not (ranges or single_pages) or any(page not in pages for page in single_pages):
         return False
     for first, last in ranges:
@@ -75,7 +81,9 @@ def _split_revision_pages(text, support, publications):
 
     text = _QUALIFIED_PAGE.sub(check, text)
     unsupported.extend(match[0].strip() for match in _CITED_PAGE_RANGE.finditer(text))
-    unsupported.extend(match[0].strip() for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', text)))
+    unsupported.extend(match[0].strip() for match in _CITED_PAGE_LIST.finditer(text))
+    without_ranges_and_lists = _CITED_PAGE_LIST.sub(' ', _CITED_PAGE_RANGE.sub(' ', text))
+    unsupported.extend(match[0].strip() for match in _CITED_PAGE.finditer(without_ranges_and_lists))
     return text, unsupported
 
 
@@ -126,10 +134,16 @@ def split_cited_locators(text, support, *, qualified_revisions=False):
             unsupported.append(match[0].strip())
         return ' '
 
+    def remove_page_list(match):
+        if not set(re.findall(r'[0-9]+', match[0])) <= pages:
+            unsupported.append(match[0].strip())
+        return ' '
+
     if short_revision:
         text = _REVISION_LOCATOR.sub(lambda match: remove_locator(match, {short_revision}), text)
     text = _CITED_SECTION.sub(lambda match: remove_locator(match, sections), text)
     text = _CITED_PAGE_RANGE.sub(remove_page_range, text)
+    text = _CITED_PAGE_LIST.sub(remove_page_list, text)
     text = _CITED_PAGE.sub(lambda match: remove_locator(match, pages), text)
     return text, unsupported
 
@@ -156,7 +170,7 @@ def changes_pinned_locators(original, edited, evidence, *, qualified_revisions=F
         return ({match.group().lower() for match in _PINNED_ARXIV.finditer(value)},
                 {match[1].lower() for match in _REVISION_LOCATOR.finditer(value)},
                 {match[1] for match in _CITED_SECTION.finditer(value)},
-                {match[1] or match[2] for match in _CITED_PAGE.finditer(_CITED_PAGE_RANGE.sub(' ', value))},
+                _explicit_pages(_CITED_PAGE_RANGE.sub(' ', value)),
                 {_page_range(match) for match in _CITED_PAGE_RANGE.finditer(value)})
 
     if qualified_revisions:

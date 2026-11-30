@@ -96,6 +96,10 @@ def test_cited_nested_section_uses_the_parser_heading_path():
     ('v3 表1及第5页', True, None),
     ('v3 表1及第6页', True, 'uncited_source_locator'),
     ('v3 第5–7页', True, 'uncited_source_locator'),
+    ('v3 第5、7页', True, None),
+    ('v3 第5、6页', True, 'uncited_source_locator'),
+    ('arXiv:2401.01234v3 第5、7页', False, None),
+    ('第5、7页', False, 'uncited_source_locator'),
     ('第5页', True, 'uncited_source_locator'),
     ('v3 第5页', False, 'uncited_source_locator'),
     ('arXiv:2401.01234v3 Table 1, p. 5', False, None),
@@ -134,6 +138,9 @@ def test_comparison_locator_checks_the_pages_of_its_own_pinned_revision(locator,
     ('第5–7页', [5, 6], 'The cache stores hidden states.', 'uncited_source_locator'),
     ('第6–5页', [5, 6], 'The cache stores hidden states.', 'uncited_source_locator'),
     ('第5–6页', [5, 6], 'The cache saves 6 GB.', 'numeric_mismatch'),
+    ('第5、7页', [5, 7], 'The cache stores hidden states.', None),
+    ('第5，7页', [5, 6], 'The cache stores hidden states.', 'uncited_source_locator'),
+    ('第5,7页', [5, 7], 'The cache saves 7 GB.', 'numeric_mismatch'),
 ])
 def test_cited_page_range_requires_evidence_on_each_page(locator, pages, statement, reason):
     paper = {**source(), 'workId': 'arxiv:2407.14057', 'versionId': 'arxiv:2407.14057v1'}
