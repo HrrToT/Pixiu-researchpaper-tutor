@@ -105,6 +105,52 @@ def test_grounded_brief_metrics_reach_the_shared_proposal_binding(monkeypatch, s
     assert any(issue['code'] == 'plan.missing_measurement_domain' for issue in issues) is shared_scope
 
 
+def test_prospective_analysis_background_yields_space_to_factual_prerequisites(monkeypatch):
+    from services.deep_research import shared_experiment_generation as generation
+    from services.deep_research.shared_experiment_pipeline import PROSPECTIVE_CONTEXT_MARKER, synthesize
+    from services.deep_research.design_drafting import synthesis_obligations
+    from services.deep_research.verification import make_evidence
+    from test_deep_research_shared_experiment_generation import context
+
+    record, data, aliases = context()
+    obligation = record['state']['plan'][0]['obligations'][0]
+    obligation.update(question='Define the main effects for the proposed factorial experiment.',
+                      purpose='supporting_research')
+    data['requirements'] = synthesis_obligations(record['state']['plan'])
+    first = generation.build(record, data, aliases)
+    monkeypatch.setattr(generation, 'MAX_INPUT', first['inputBytes'] + 100)
+    quote = 'Published example with a different experimental outcome. ' * 15
+    extra = make_evidence({'workId': 'owned', 'versionId': 'v1', 'contentHash': 'hash',
+                           'accessLevel': 'fulltext'}, quote, quote, location={}, obligation_ids=['G1'])
+    record['state']['evidence'].append(extra)
+    aliases['E2'] = extra['evidenceId']
+    rows = [*data['evidence'], {**data['evidence'][0], 'evidenceId': 'E2', 'quote': quote, 'sourceContext': {}}]
+    decision = {'obligationId': 'G1', 'criterionId': 'analysis', 'requirement': obligation['question'],
+                'evidenceIds': ['E2']}
+    anchor = {'evidenceIds': ['E1'], 'literalQuotesSufficient': True}
+    invoke = Mock(side_effect=AssertionError('No provider dispatch'))
+    captured = []
+
+    def intercept(current, inputs, bindings, *, required_domains, **kwargs):
+        captured.append(generation.build(current, inputs, bindings, required_domains=required_domains))
+        assert inputs['requirements'] == data['requirements']
+        return None
+
+    monkeypatch.setattr(generation, 'prepare', intercept)
+    assert synthesize(record, rows, aliases, data['sources'], {}, [anchor, decision], updater(record), invoke) == {
+        'error_code': 'synthesis_evidence_capacity'}
+    record[PROSPECTIVE_CONTEXT_MARKER] = 1
+    factual = {**decision, 'requirement': 'Define and verify the main effects reported by the authors.'}
+    assert synthesize(record, rows, aliases, data['sources'], {}, [anchor, factual], updater(record), invoke) == {
+        'error_code': 'synthesis_evidence_capacity'}
+    synthesize(record, rows, aliases, data['sources'], {}, [anchor, decision], updater(record), invoke)
+    built, = captured
+    assert built['allowedEvidenceIds'] == ['E1']
+    assert record['state']['sharedExperimentMaterialAllocation']['prospectiveContextBundles'] == [[aliases['E2']]]
+    assert record['state']['sharedExperimentMaterialAllocation']['optionalEvidenceIdsRetainedInRun'] == [aliases['E2']]
+    invoke.assert_not_called()
+
+
 def test_existing_densification_ablation_reaches_generation_as_owned_literal_evidence(monkeypatch):
     from services.deep_research import experiment_protocol_sources as protocol
     from services.deep_research import shared_experiment_generation as generation

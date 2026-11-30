@@ -1,8 +1,25 @@
 """Opt-in graph adapter, preserving the shared definition and all failed attempts."""
 from copy import deepcopy
+import re
 
 from services.deep_research.contracts import DeepResearchError,digest
 from services.deep_research.metric_scope import SHARED_SCOPE_MARKER
+
+PROSPECTIVE_CONTEXT_MARKER = 'sharedExperimentProspectiveAnalysisContextVersion'
+_ANALYSIS = re.compile(r'主效应|差中差|交互假设|\b(?:main effects?|difference[- ]in[- ]differences|interaction hypothesis)\b', re.I)
+_PROSPECTIVE = re.compile(r'定义|预先规定|预注册|预设|拟议|\b(?:defin\w*|prespecif\w*|pre[- ]register\w*|prospective)\b', re.I)
+_SOURCE_FACT = re.compile(r'原文|论文|文献|来源|作者|引用|报告|实测|观测|表\s*\d'
+                          r'|\b(?:papers?|authors?|reported|observed|cited|sources?|table\s*\d)\b', re.I)
+
+
+def _analysis_background(bundle, obligations):
+    """A requested statistical decision remains a requirement, not a literature finding."""
+    requirement = bundle.get('requirement') or ''
+    return (obligations.get(bundle.get('obligationId'), {}).get('purpose') == 'supporting_research'
+            and not any(bundle.get(key) for key in
+                        ('literalQuotesSufficient', 'requiredContextByEvidenceId', 'navigationRole'))
+            and bool(_ANALYSIS.search(requirement) and _PROSPECTIVE.search(requirement))
+            and not _SOURCE_FACT.search(requirement))
 
 
 def _save(update,rid,key):
@@ -20,8 +37,18 @@ def synthesize(record,rows,aliases,sources,tables,bundles,update,invoke):
     from services.deep_research.request_context import effective_question
     rid=record['runId']; reverse={v:k for k,v in aliases.items()}
     wire_bundles=[{**b,'evidenceIds':[reverse.get(e,e) for e in b['evidenceIds']]} for b in bundles]
-    required={e for b in wire_bundles for e in b['evidenceIds']}
-    requirements=synthesis_obligations(record['state'].get('plan',[]))
+    plan = record['state'].get('plan', [])
+    required_bundles, optional_bundles = wire_bundles, []
+    if record.get(PROSPECTIVE_CONTEXT_MARKER) == 1:
+        obligations = {o['obligationId']: o for item in plan for o in item.get('obligations', ())}
+        required_bundles = []
+        for bundle in wire_bundles:
+            if _analysis_background(bundle, obligations):
+                optional_bundles.append(bundle['evidenceIds'])
+            else:
+                required_bundles.append(bundle)
+    required={e for b in required_bundles for e in b['evidenceIds']}
+    requirements=synthesis_obligations(plan)
     domains = set()
     for metric in record['state'].get('metricDomains') or []:
         if isinstance(metric, dict):
@@ -40,9 +67,10 @@ def synthesize(record,rows,aliases,sources,tables,bundles,update,invoke):
     # text unless another required bundle depends on the same row.
     quote_only={e for b in wire_bundles if b.get('literalQuotesSufficient') for e in b['evidenceIds']}
     quote_only.difference_update(e for b in wire_bundles if not b.get('literalQuotesSufficient') for e in b['evidenceIds'])
-    _,selected,missing=fit_premises(rows,render,wire_bundles,max_bytes=MAX_INPUT-overhead_bytes(record,NODE),
+    _,selected,missing=fit_premises(rows,render,required_bundles,max_bytes=MAX_INPUT-overhead_bytes(record,NODE),
                                     required_contexts={row['evidenceId']:row.get('sourceContext',{}) for row in rows
-                                                       if row['evidenceId'] not in quote_only})
+                                                       if row['evidenceId'] not in quote_only},
+                                    optional_bundles=optional_bundles)
     if missing or not selected:
         return {'error_code':'synthesis_evidence_capacity'}
     selected_aliases={row['evidenceId']:aliases[row['evidenceId']] for row in selected}
@@ -55,6 +83,8 @@ def synthesize(record,rows,aliases,sources,tables,bundles,update,invoke):
         'requiredEvidenceIds':[aliases[e] for e in sorted(required)],
         'suppliedEvidenceIds':list(selected_aliases.values()),
         'optionalEvidenceIdsRetainedInRun':[aliases[row['evidenceId']] for row in rows if row['evidenceId'] not in selected_aliases],
+        **({'prospectiveContextBundles': [[aliases[e] for e in group] for group in optional_bundles]}
+           if optional_bundles else {}),
         'allFrozenPremiseBundlesRetained':not missing,'scientificApproval':False})
     record=update(rid,lambda r:r,expected_revision=None)
     result=prepare(record,snapshot['data'],snapshot['aliases'],required_domains=snapshot['requiredDomains'],
