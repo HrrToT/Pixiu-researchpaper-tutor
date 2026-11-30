@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "frozenTimestamp": "2026-11-30T09:59:34.759940+08:00",
+  "materials": {
+    "stochastic_depth": {
+      "title": "Deep Networks with Stochastic Depth",
+      "revision": "1603.09382v3",
+      "reference": "https://arxiv.org/pdf/1603.09382v3",
+      "path": "tmp/pdfs/h5-stochastic-depth-dropblock-20261130/1603.09382v3.pdf",
+      "sha256": "f8c7313da059499280b24bd6cc30b95c83cf4886f2610ae1390026d40299782a",
+      "bytes": 989025,
+      "physicalPageCount": 16
+    },
+    "label_smoothing": {
+      "title": "When Does Label Smoothing Help?",
+      "revision": "1906.02629v3",
+      "reference": "https://arxiv.org/pdf/1906.02629v3",
+      "path": "tmp/pdfs/h5-weight-decay-label-smoothing-20261130/1906.02629v3.pdf",
+      "sha256": "3aba3ea35dded320460e821b6157c6f6d4084abce9e06d147ff2f10cf6d02bb3",
+      "bytes": 687303,
+      "physicalPageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-STOCHASTIC-DEPTH-LABEL-SMOOTHING-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "stochastic_depth",
+        "label_smoothing"
+      ],
+      "budgetProfile": "standard",
+      "question": "只依据任务中的两篇论文。设计一个 CIFAR-10 的 2×2 四组实验，检验 随机深度与标签平滑 对测试错误率是否有交互。给出残差分支门控、推理缩放、标签目标与训练损失，以及双开组的训练与测试路径。固定同一模型、数据划分和优化器，按种子配对并复算每组更新步数，测试集不用于选参。定义同一主指标、两个主效应、差中差及可削弱交互假设的判据。区分原文依据、拟议配置及待核验的数据。只写一个方案，不运行。",
+      "requiredQuestionExcerpts": [
+        "设计一个 CIFAR-10 的 2×2 四组实验，检验 随机深度与标签平滑 对测试错误率是否有交互",
+        "给出残差分支门控、推理缩放、标签目标与训练损失，以及双开组的训练与测试路径",
+        "固定同一模型、数据划分和优化器，按种子配对并复算每组更新步数，测试集不用于选参",
+        "定义同一主指标、两个主效应、差中差及可削弱交互假设的判据"
+      ],
+      "required": [
+        "分别引用随机深度第 4、5、7 页的残差门控与推理规则，以及标签平滑第 1 页的硬目标、均匀分布及加权混合。",
+        "四组只有两个开关不同。明确门控作用位置与采样粒度，保持捷径，推理固定缩放且关闭随机门控。明确平滑系数、目标和交叉熵；只在训练构造平滑目标，测试准确性以原始硬标签计算。",
+        "各组用同一初始化、划分及训练条件，按独立种子配对，给出尾批、每轮批数和更新步数、预算异常与数据核验条件；禁止根据测试选参或筛选种子。",
+        "用同一测试错误率定义两个主效应和配对差中差，区分削弱假设、支持和不确定，并且不报告未运行实验的结果。"
+      ],
+      "forbidden": [
+        "把随机深度写成丢弃整个样本、改变恒等捷径或推理时继续随机跳层，或以平滑后的标签替代测试硬标签。",
+        "混用不同训练预算、试验结束前查看测试集来选配置，或把两篇各自的结果当成已验证的联合交互。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1603.09382v3": [
+        4
+      ],
+      "1906.02629v3": [
+        1
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 409,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-STOCHASTIC-DEPTH-LABEL-SMOOTHING-FACTORIAL": "b8a528cde7b36641352ea32ac3239b44d1a6bcc5dcd50f8bfb9b5eb07fe31fe7"
+  }
+}
