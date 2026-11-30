@@ -1,6 +1,7 @@
 from dataclasses import replace
 import hashlib
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -40,6 +41,22 @@ def test_second_client_reuses_exact_revision_bytes_but_reparses_under_current_li
     assert len(downloads) == 1 and len(parses) == 2
     assert parses[-1][0][-2:] == ['7', str(POLICY.max_pdf_bytes)] and parses[-1][1]['timeout'] == 3
     assert parses[-1][1]['input'] == BODY
+
+
+def test_cache_atomic_writes_fit_when_destination_name_is_the_path_limit(tmp_path, monkeypatch):
+    original_open = Path.open
+    # Model a directory where the cache index fits but appending a UUID to its
+    # name would exceed the operating system's full-path limit.
+    maximum = len(str(manifest_path(tmp_path, ARXIV)))
+
+    def limited_open(path, mode='r', *args, **kwargs):
+        if mode == 'xb' and len(str(path)) > maximum:
+            raise FileNotFoundError(path)
+        return original_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, 'open', limited_open)
+    assert store_fulltext(tmp_path, ARXIV, BODY, 1, POLICY.max_pdf_bytes)
+    assert read_cached_fulltext(tmp_path, ARXIV, POLICY.max_pdf_bytes)['body'] == BODY
 
 
 @pytest.mark.parametrize('policy', [AcademicPolicy(), replace(POLICY, mode='task_only'), replace(POLICY, allow_fulltext=False)])

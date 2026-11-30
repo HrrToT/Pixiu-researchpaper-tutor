@@ -62,7 +62,8 @@ def read_cached_fulltext(directory, arxiv_id, maximum):
 
 
 def _atomic_write(path, body):
-    temporary = path.parent / ('.' + path.name + '.' + uuid4().hex + '.tmp')
+    # Keep the atomic sibling short even when the cache directory is deep.
+    temporary = path.parent / ('.' + uuid4().hex + '.tmp')
     try:
         with temporary.open('xb') as handle:
             handle.write(body)
