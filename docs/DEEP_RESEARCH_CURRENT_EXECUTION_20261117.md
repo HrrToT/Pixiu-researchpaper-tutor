@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 完整引文的容量校验。** 随机擦除与 mixup 的开发预检中，两篇第 3 页的关键原文都已选入。为满足输入上限，证据组装省掉了随机擦除引文的周边文字，旧校验仍要求保留周边。新版按同一归属和逐字核验规则确认哪些独立引文可以省掉周边，原文与定位仍逐项核对。沿完整本地路径回放，随机擦除与 mixup 的同权重公式均进入 31,859 字节的已校验请求，零模型调用。202 项定向测试通过。该题用于定位修复，留作开发用例。 [请求回放](deep-research-evidence/h5-random-erasing-mixup-quote-only-input-replay-20261130.json) · [此前自动取证全量回归](deep-research-evidence/research-h5-intervention-evidence-full-20261130.json)
+
 - **H5 自动保留干预原文。** 首轮只读到了随机擦除第 3 页开头，截在算法正文之前。标签平滑第 1 页虽已取到，但未进入写作输入。新版按题目中明确点名的干预与任务内对应论文找原文，并把两段定义保留为必需证据。沿用首轮计划和查询，从本地 PDF 读取后，随机擦除第 3 页与标签平滑第 1 页均逐字核对通过。保留原有 7 条必需证据，增加 2 条方法依据，完整输入 31,684 字节，仍在 32,000 字节内。201 项定向回归通过，本轮未调用模型，未改变首轮验收结论。匹配预算与整数校验上一版的全量回归通过 11,035 项。 [自动取证回放](deep-research-evidence/h5-random-erasing-label-smoothing-automatic-method-evidence-20261130.json) · [预算全量回归](deep-research-evidence/research-h5-matched-arm-budget-integer-full-20261130.json)
 
 - **H5 随机擦除与标签平滑首轮。** 本地从两篇冻结论文定位了各自方法，真实首轮只使用两篇指定论文，6 次模型调用、30,359 Token、账本墙钟 97 秒。草稿给了四条完全相同的训练步数与停止规则，现有编译器要求一条覆盖四组的预算，原运行因此停在结构检查。新版把这类等价声明编译为每组各用一次的同一预算。不同步数、不同停止规则或不完整的组别仍会被拒绝。25 份请求回放保留原证据及旧请求身份，最大 31,954 字节，221 项定向测试通过。原草稿回放通过结构检查，随后仍卡在随机擦除论文表 4 的数值预检。标签平滑第 1 页的目标定义已被实际读取，但没进入写作候选的 20 条证据。首轮结果保留为失败，后续按开发案例处理。 [冻结题](DEEP_RESEARCH_RANDOM_ERASING_LABEL_SMOOTHING_FACTORIAL_HOLDOUT_20261130.json) · [真实执行与离线回放](deep-research-evidence/h5-random-erasing-label-smoothing-first-and-budget-replay-20261130.json)
