@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H4 MobileOne 独立首轮。** 同一冻结题执行一次，13 次 OpenAI 请求消耗 71,826 Token，账本墙钟 121 秒。记录为完整报告，正文计 294 字。两版表 8、9 的未蒸馏 top-1 均为 79.4%，手机延迟均为 1.86 毫秒。v2 表 10 的 MEAL-V2 配方下基线和蒸馏后分别为 79.4% 和 81.4%。回答区分了训练设置，三处引用逐字对应两版 PDF 物理第 8、7 页。正文将百分号留作隐含单位，并把「通常由较大模型指导」简化为通用定义。隔离报告未向生产发布，人工签收待完成。 [取证预检](deep-research-evidence/h4-mobileone-baseline-distillation-current-preflight-20261130.json) · [真实执行和原文核对](deep-research-evidence/h4-mobileone-baseline-distillation-first-live-20261130.json)
+
 - **H5 事实预检。** 共享实验的数值检查将 CIFAR-10 和 CIFAR-100 保留为数据集名称，论文系数和实际测量值仍须在对应引文中成立。事实修订可移除正文中重复显示的自身引文代号，论文里的同名符号保留。用 R-Drop 首轮的原始草稿和修订响应回放，两份都通过事实预检，进入科学审核的输入分别为 31,922 和 31,927 字节。原始修订响应及其摘要一致，恢复读取未重派调用。本次零模型请求，首轮独立结果仍为未定。 [事实预检回放](deep-research-evidence/h5-rdrop-fact-precheck-replay-20261130.json) · [克隆输出的完整回归](deep-research-evidence/research-h5-clone-output-full-20261130.json)
 
 - **H5 克隆输出与 R-Drop 独立首轮。** 新版 OpenAI 格式要求克隆步骤声明输入与输出，空克隆在生成格式阶段被拒。应用仍检查共享与组内状态的身份和权限。23 份历史请求保留原证据，最大 31,891 字节。R-Drop 与标签平滑冻结题只提交一次，7 次模型调用、30,249 Token、账本墙钟 106 秒。实际草稿通过结构检查，四组有独立状态副本、测试准备有共享上限。事实预检将比较边界中的 CIFAR-10 当作引文里的数字，拦下包含 GLUE 试验系数的事实；一次自动修订又把内部引文代号写进正文，最终为未定，未发送科学审核。零模型对照只把边界里的数据集改称「本方案所用数据集」，保留原 GLUE 数值和引文，前置检查通过。独立首轮保持未定，本题转入开发定位。 [克隆格式回放](deep-research-evidence/h5-clone-output-native-replay-20261130.json) · [独立首轮与事实诊断](deep-research-evidence/h5-rdrop-label-smoothing-first-live-20261130.json)

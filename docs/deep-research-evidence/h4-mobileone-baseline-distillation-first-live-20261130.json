@@ -1,0 +1,76 @@
+{
+  "caseId": "H4-MOBILEONE-BASELINE-DISTILLATION-REVISION",
+  "definitionHash": "cdd1fc8300e766f5371f87b6eb6bebf36649adf6327c5faa51af340a4c0f42e1",
+  "sourceCommit": "04ade9e283dfa4361d72e6b8dd7d915b70340dd4",
+  "runId": "dr_run_269dc0d962a45814b7fb642558b4c21d",
+  "publicStatus": "completed",
+  "outcome": "complete",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 13,
+    "maxModelCalls": 18,
+    "tokens": 71826,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 121.0,
+    "cost": null
+  },
+  "providerCallsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 8
+  },
+  "automaticRetry": false,
+  "productionWrites": 0,
+  "publicationDispatched": false,
+  "visibleBodyCharacters": 294,
+  "tableBindings": {
+    "8": {
+      "evidenceId": "ev_eff0a2298de77497edea36eff828ee9a17997d30c6dad1648046e13460b3dacd",
+      "revision": "2206.04040v1",
+      "physicalPage": 8,
+      "literalInRawPdf": true,
+      "row": "MobileOne-S4 79.4 2978 14.8 26.60 1.86",
+      "condition": "without distillation",
+      "quoteSha256": "0d08cc8fbdd709293ada39305f7ed279820ef0f811a2556ae537086d4bf3775b"
+    },
+    "9": {
+      "evidenceId": "ev_78ecc80ceabc409cd322b2541f1cb71793c066d0128b8309a751d7e5fb053fdc",
+      "revision": "2206.04040v2",
+      "physicalPage": 7,
+      "literalInRawPdf": true,
+      "row": "MobileOne-S4 79.4 2978 14.8 26.60 0.95 1.86",
+      "condition": "without distillation",
+      "quoteSha256": "7669f5ffae6805338c7bd0d91d24f64cc43e48d7a08f2c23dc3b674ee2468699"
+    },
+    "10": {
+      "evidenceId": "ev_0bd0e1f7fb69b807f4045e40839eeb6f9481c262831bac5f25ceff70d36cedfa",
+      "revision": "2206.04040v2",
+      "physicalPage": 7,
+      "literalInRawPdf": true,
+      "row": "MobileOne-S4 14.8 1.86 79.4 81.4",
+      "condition": "MEAL-V2",
+      "quoteSha256": "d31686a06ec666faf8f3c1d811be6d9be3112171a2b794156ae2d988ae9d7042"
+    }
+  },
+  "requiredChecks": {
+    "sameBaselineAccuracy": true,
+    "mobileNotGpuLatency": true,
+    "distillationSettingAndResult": true,
+    "baselineDistinction": true,
+    "bothRevisionsCited": true
+  },
+  "presentationNotes": [
+    "Top-1 values match the table entries; percentage signs are implicit.",
+    "The optional distillation gloss describes a larger teacher categorically; the cited passage describes it as usual."
+  ],
+  "agentOriginalSourceCheck": "required_facts_supported",
+  "humanSignoff": "pending",
+  "rawArtifactsSha256": {
+    "intent.json": "5ad7ba1aa152177893c71936dd00723a80ef97c159fbd8a1d6997018b2d2255d",
+    "run.json": "0c660f0a8bc77cb0a1c82836b384c4c8622cd7a40fc5a3e0a198500511d92f85",
+    "result.json": "35ebfc0a6b2b723065610f256a61f2cbe38928480ec09aa8bee1a98a470c99e2",
+    "calls.json": "a93d541065a9deb726747a601587b8ed75f53b3e4e69e00c0de2d7498ad0d226",
+    "provider.jsonl": "de9f5b04190a0c627f4ea2047696652c2e76c21943f498f72b50cc8f90e7c1eb"
+  }
+}
