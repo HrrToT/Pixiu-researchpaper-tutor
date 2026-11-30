@@ -1,0 +1,44 @@
+{
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "sourceCommit": "21bed6a0f96abe7ecb1ee2c98718d6f5c21f5389",
+  "verifierSha256": "311854fed1b290f4d410cba8ac0b6a34bf834abfdeec0c0c5df08ffcd95993eb",
+  "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+  "contentBoundary": "Exact first-run H4 machine report through isolated HTTP; editable copy has a test annotation. No independent human sign-off.",
+  "originalRunId": "dr_run_269dc0d962a45814b7fb642558b4c21d",
+  "replayRunId": "dr_run_8b803e1cda9e5f7c8c7184b426e71dbf",
+  "sourceArtifactSha256": "0c660f0a8bc77cb0a1c82836b384c4c8622cd7a40fc5a3e0a198500511d92f85",
+  "reportOutcome": "complete",
+  "reportClaims": 3,
+  "sourcePages": {
+    "29c39324d4bfade3c648c217fb99eed5c15240d4e6084ed0731f8404ce7d41bb.pdf": [
+      7
+    ],
+    "3613ab7988e868c55635589a95f8c9f6a284aedefa29ba6f52c5ae20c8eea96f.pdf": [
+      8
+    ]
+  },
+  "duplicateDeliverySuppressed": true,
+  "lostAckRetryPreservedEdit": true,
+  "editProvenancePreserved": true,
+  "documentsMatchHash": true,
+  "crossTaskFileDenied": true,
+  "restartedAndReadAgain": true,
+  "javaAndPythonRestarted": true,
+  "materialReadinessFixture": true,
+  "exitCode": 0,
+  "javaStopped": true,
+  "pythonHttpStopped": true,
+  "caseId": "H4-MOBILEONE-BASELINE-DISTILLATION-REVISION",
+  "caseDefinitionHash": "cdd1fc8300e766f5371f87b6eb6bebf36649adf6327c5faa51af340a4c0f42e1",
+  "isolatedRoutesOnly": true,
+  "humanSignoff": "pending",
+  "reportBodySha256": "f42c07987b7e4010417b9c02a34d06972a9bf61e2eb23881febbc101757ddeae",
+  "rawArtifacts": {
+    "tmp/publication-integration-h4-mobileone-first-delivery-20261130/receipt.json": "9b2a40b20506c8ee3915a8ed6db449ee8b63508dcbd5ba3087bdacb5c10da0ff",
+    "tmp/publication-integration-h4-mobileone-first-delivery-20261130/task-first-read.json": "e39e00a4e1520d6aaa49de2c34e50222b82b6f30e997e27873376fefa94f8967",
+    "tmp/publication-integration-h4-mobileone-first-delivery-20261130/task-edited-read.json": "d44520bfb6276beee8762e5439775d48807dd1d6cc76ca1649f077575648ac0e",
+    "tmp/publication-integration-h4-mobileone-first-delivery-20261130/report-first-read.json": "e41fc8a9a0ed67b791e31ca7f2a5a0024155e75207db2592b709a07ade68e8c7"
+  }
+}
