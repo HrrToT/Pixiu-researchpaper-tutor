@@ -925,6 +925,28 @@ def test_new_shared_preparation_clock_explains_nested_fit_limit():
     assert SHARED_PREPARATION_DEADLINE_GUIDANCE in instructions({**current, PREREQUISITE_PLACEMENT_MARKER: 6})
 
 
+@pytest.mark.parametrize('strict_format', [None, 5])
+def test_new_held_out_preparation_guidance_separates_asset_and_clock(strict_format):
+    from services.deep_research.shared_experiment_generation import (
+        EVALUATION_PREPARATION_MARKER, HELD_OUT_PREPARATION_GUIDANCE,
+        PREREQUISITE_PLACEMENT_MARKER, SHARED_PREPARATION_DEADLINE_GUIDANCE, instructions,
+    )
+
+    record = {MARKER: 8, EVALUATION_PREPARATION_MARKER: 1, PREREQUISITE_PLACEMENT_MARKER: 6,
+              'sharedExperimentOpenAIStrictFormatVersion': strict_format,
+              'sharedExperimentBranchAndEffectVersion': 2, 'sharedExperimentDensificationExecutionVersion': 15}
+    old_prompt = instructions(record)
+    new_prompt = instructions({**record, PREREQUISITE_PLACEMENT_MARKER: 7})
+    assert HELD_OUT_PREPARATION_GUIDANCE not in old_prompt
+    assert new_prompt.count(HELD_OUT_PREPARATION_GUIDANCE) == 1
+    assert 'Verify and seal the raw asset there; fit must not read it.' in new_prompt
+    assert 'After cloning give evaluation_prepare its own shared single wall_seconds budgetId.' in new_prompt
+    if strict_format == 5:
+        assert 'Abort expired work/writes; clone only validated timely state.' in new_prompt
+    else:
+        assert SHARED_PREPARATION_DEADLINE_GUIDANCE in new_prompt
+
+
 def test_densification_draft_shares_fit_rules_within_the_schema_limits():
     from services.deep_research import experiment_protocol_sources as protocol
     from services.deep_research.shared_experiment_generation import instructions

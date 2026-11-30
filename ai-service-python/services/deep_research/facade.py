@@ -447,7 +447,7 @@ class ResearchFacade:
                if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFinalAuditPacketVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentPlannedDataAuditVersion": 1} if shared_experiment_profile == 8 else {}),
-            **({"sharedExperimentPrerequisitePlacementVersion": 6} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentPrerequisitePlacementVersion": 7} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentScientificRepairVersion": 4} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentStopInvalidReviewBatchVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentEarlyDesignRepairVersion": 1} if shared_experiment_profile == 8 else {}),

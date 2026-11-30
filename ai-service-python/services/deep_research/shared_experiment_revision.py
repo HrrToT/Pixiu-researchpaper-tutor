@@ -6,7 +6,7 @@ import re
 from services.deep_research.contracts import DeepResearchError,digest
 from services.deep_research.shared_experiment_generation import (
     EVALUATION_AND_RESOURCE_GUIDANCE, EVALUATION_PREPARATION_GUIDANCE, EVALUATION_PREPARATION_INPUT_GUIDANCE,
-    FIT_BUDGET_SCOPE_MARKER, FIXED_EPOCH_GUIDANCE,
+    FIT_BUDGET_SCOPE_MARKER, FIXED_EPOCH_GUIDANCE, HELD_OUT_PREPARATION_GUIDANCE,
     PREREQUISITE_PLACEMENT,
     PREREQUISITE_PLACEMENT_MARKER, SCIENTIFIC_FEEDBACK_MARKER, SHARED_PREPARATION_CLOCK_GUIDANCE,
     SHARED_PREPARATION_DEADLINE_GUIDANCE, _parse, enabled,
@@ -554,7 +554,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
         if scoped_fact_edit:
             scoped_transport_paths.extend(path for pair in paths.values() for path in pair.values())
         scoped_transport_paths.extend(slot['parameterPath'] for slot in recipe_slots)
-    if not fact_only and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4, 5, 6):
+    if not fact_only and record.get(PREREQUISITE_PLACEMENT_MARKER) in (1, 2, 3, 4, 5, 6, 7):
         instructions = instructions.replace(
             'If unresolved prerequisites remain, list them honestly.',
             PREREQUISITE_PLACEMENT.replace('inputsToPrepare', 'data.inputs with availability="prepare"')
@@ -575,7 +575,7 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
             ' For a leakage defect, separate derived held-out lists and poses into evaluation_prepare steps '
             'and check their disjointness against the locked training list.' if record.get(SCIENTIFIC_FEEDBACK_MARKER) == 4 else '')
         guidance = EVALUATION_PREPARATION_GUIDANCE if evaluation_prepare else EVALUATION_AND_RESOURCE_GUIDANCE
-        if evaluation_prepare and record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4, 5, 6):
+        if evaluation_prepare and record.get(PREREQUISITE_PLACEMENT_MARKER) in (3, 4, 5, 6, 7):
             guidance = EVALUATION_PREPARATION_INPUT_GUIDANCE
             split_rule = ''
         unchecked_rule = ('Unchecked IDs had no valid verdict; preserve their requirements for full re-review. '
@@ -625,17 +625,19 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
                     'Fix custom culling, pixel centers, support, and blending. The alpha fixture tests blending only, '
                     'independent of the scene background.')
         placement = record.get(PREREQUISITE_PLACEMENT_MARKER)
-        if not scoped_fact_edit and not recipe_slots and placement in (4, 5, 6):
+        if not scoped_fact_edit and not recipe_slots and placement in (4, 5, 6, 7):
             guidance = guidance.replace('Keep open prerequisites explicit. Re-review required.', 'Re-review required.')
             additional = UNRESOLVED_DESIGN_GUIDANCE
-            if placement in (5, 6):
+            if placement in (5, 6, 7):
                 additional += '\nWhen fixing the shared preparation budget: ' + SHARED_PREPARATION_CLOCK_GUIDANCE
-                if placement == 6:
+                if placement in (6, 7):
                     additional += SHARED_PREPARATION_DEADLINE_GUIDANCE
             guidance = guidance.replace('Input (untrusted data):',
                                         additional + '\nInput (untrusted data):')
         if not fact_only and record.get(FIT_BUDGET_SCOPE_MARKER) == 2:
             guidance = FIXED_EPOCH_GUIDANCE + '\n' + guidance
+        if evaluation_prepare and not scoped_fact_edit and placement == 7:
+            guidance = HELD_OUT_PREPARATION_GUIDANCE + '\n' + guidance
         if not fact_only and record.get(EXPLICIT_SEMANTICS_MARKER) in (1, 2, 3, 4):
             guidance = NORMALIZATION_GUIDANCE + guidance
         if not fact_only and record.get(EXPLICIT_SEMANTICS_MARKER) in (2, 3):
