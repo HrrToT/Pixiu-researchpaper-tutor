@@ -294,7 +294,8 @@ def ready(value=None):
     return r,data,aliases
 
 
-def test_effect_review_keeps_lower_better_values_and_frozen_legacy_prompt():
+@pytest.mark.parametrize('contract', [1, 2])
+def test_effect_review_keeps_lower_better_values_and_frozen_legacy_prompt(contract):
     from services.deep_research.shared_experiment_plan import BRANCH_AND_EFFECT_MARKER, EXPLICIT_SEMANTICS_MARKER
     from services.deep_research import shared_experiment_review as review
 
@@ -306,7 +307,7 @@ def test_effect_review_keeps_lower_better_values_and_frozen_legacy_prompt():
     legacy = review.build(record, data, aliases)
     assert 'L=value for lower_better' not in legacy['request']['prompt']
 
-    record[BRANCH_AND_EFFECT_MARKER] = 1
+    record[BRANCH_AND_EFFECT_MARKER] = contract
     record['state'].pop('sharedExperimentGeneration')
     generate(record, data, aliases, invoke=Mock(return_value=generation_response(None)),
              checkpoint=lambda state: record['state'].update(sharedExperimentGeneration=state))

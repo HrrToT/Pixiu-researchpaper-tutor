@@ -166,6 +166,20 @@ def test_branch_guidance_is_frozen_on_the_run():
     assert 'specify active paths and shortcut projections' in instructions({**record, BRANCH_AND_EFFECT_MARKER: 1})
 
 
+@pytest.mark.parametrize('strict_format', [None, 5])
+def test_shape_specific_initialization_does_not_change_existing_run_instructions(strict_format):
+    from services.deep_research.shared_experiment_generation import instructions
+    from services.deep_research.shared_experiment_plan import BRANCH_AND_EFFECT_MARKER, EXPLICIT_SEMANTICS_MARKER
+
+    record = {MARKER: 8, EXPLICIT_SEMANTICS_MARKER: 4,
+              'sharedExperimentOpenAIStrictFormatVersion': strict_format}
+    old = instructions({**record, BRANCH_AND_EFFECT_MARKER: 1})
+    current = instructions({**record, BRANCH_AND_EFFECT_MARKER: 2})
+    assert 'initialize variant state and optimizer slots by shape' not in old
+    assert current.count('initialize variant state and optimizer slots by shape') == 1
+    assert 'shortcut projections' in current
+
+
 def test_prepared_asset_identity_instruction_is_selected_only_for_new_profile():
     from services.deep_research.shared_experiment_generation import PREPARED_ASSET_IDENTITY_MARKER, instructions
 

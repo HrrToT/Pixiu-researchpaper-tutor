@@ -736,7 +736,7 @@ def build(record, input_data, aliases, *, required_domains=()):
                     policy = 'State IDs in /states index order (0-based): ' + state_ids + '.\n' + policy
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (1, 2, 3, 4) and view['proposal'].get('analysis', {}).get('contrasts'):
             arm_order = ','.join(GROUPS)
-            if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+            if record.get(BRANCH_AND_EFFECT_MARKER) in (1, 2):
                 policy = (f'Loss weights [{arm_order}] (A,B). L=-value for higher_better; '
                           'L=value for lower_better.\n' + policy)
             else:

@@ -149,13 +149,17 @@ EVALUATION_BUDGET_GUIDANCE = (
     'evaluation_prepare is shared and must reference a positive wall_seconds budget. '
     'Use the common deadline if this step is part of shared preparation. Stop on split overlap.'
 )
+CLONE_STATE_GUIDANCE = (
+    'Use state IDs in reads/updates. One creator per state, scoped to its arms. Clone reads shared starting IDs and '
+    'creates distinct arm IDs with equal values and independent storage. Fit/intervention update only arm copies. '
+    'pairing: identityChecks only.\n'
+)
+SHAPE_SPECIFIC_PAIRING = 'Pair compatible common tensors; initialize variant state and optimizer slots by shape.'
 CLONE_PROTOCOL_GUIDANCE = (
     'Unexecuted 2×2; meet all requirements. sourceFacts: cited paper claims and numbers; no P/E prose aliases.\n'
     'Only supplied assets own initialStates. Missing assets: inputsToPrepare with shared acquisition/checks/stops. '
     'Prepare names inputIds. unresolved holds open decisions.\n'
-    'Use state IDs in reads/updates. One creator per state, scoped to its arms. Clone reads shared starting IDs and '
-    'creates distinct arm IDs with equal values and independent storage. Fit/intervention update only arm copies. '
-    'pairing: identityChecks only.\n'
+    + CLONE_STATE_GUIDANCE +
     'Intervene A0,A1,B0,B1: arm, groups=[], operation=null. Server fills arms and operations. '
     'Set affectedStateIds; off retains, update mutable only. Other steps have operation and factor=null.\n'
     'One shared_preparation_total clock through covered prep and shared fit. Bind prep; fit keeps its cap. '
@@ -596,8 +600,11 @@ def instructions(record, *, required_domains=()):
                 prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt
             else:
                 guidance = TRAINING_PROTOCOL_GUIDANCE
-                if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+                if record.get(BRANCH_AND_EFFECT_MARKER) in (1, 2):
                     guidance += 'When gating a branch off, specify active paths and shortcut projections.\n'
+                if (record.get(BRANCH_AND_EFFECT_MARKER) == 2
+                        and record.get('sharedExperimentOpenAIStrictFormatVersion') != 5):
+                    guidance += SHAPE_SPECIFIC_PAIRING + '\n'
                 prompt = guidance + prompt
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (3, 4):
             prompt = prompt.replace(
@@ -799,7 +806,13 @@ def instructions(record, *, required_domains=()):
             prefix, found, body = prompt.partition(start)
             _, closing, tail = body.partition(end)
             if found and closing:
-                prompt = prefix + CLONE_PROTOCOL_GUIDANCE + closing + tail
+                clone = CLONE_PROTOCOL_GUIDANCE
+                if record.get(BRANCH_AND_EFFECT_MARKER) == 2:
+                    clone = clone.replace(CLONE_STATE_GUIDANCE, (
+                        'Read/update state IDs with one scoped creator. Clone shared starts to independent equal arm copies. '
+                        'Fit/intervene mutate only copies. ' + SHAPE_SPECIFIC_PAIRING + ' pairing: identityChecks only.\n'
+                    ))
+                prompt = prefix + clone + closing + tail
             prompt = prompt.replace(
                 EVALUATION_BUDGET_GUIDANCE,
                 'E_ states and split certificates are held-out only; ordinary states use T_. '
@@ -823,7 +836,7 @@ def instructions(record, *, required_domains=()):
                     'sourceFacts: cited paper claims and numbers; no P/E prose aliases.',
                     'sourceFacts: cite each named intervention definition; include only needed setup and numbers. No P/E aliases.',
                 )
-            if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+            if record.get(BRANCH_AND_EFFECT_MARKER) in (1, 2):
                 prompt = prompt.replace(
                     'Pin required assets or give a reproducible selection rule; check version, compatibility and hash.',
                     'Pin assets or their reproducible selection; verify versions, compatibility and hashes.',
