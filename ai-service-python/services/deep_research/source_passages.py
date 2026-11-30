@@ -132,6 +132,7 @@ def _extract(record, make_evidence, validate, update, *, recheck_scope=False):
     continuations = protocol.continuation_spans(sources) if protocol.enabled(record) else set()
     densification = protocol.densification_enabled(record)
     existing_ablation = protocol.ablation_requested(record)
+    interventions = protocol.intervention_owners(record)
     keep_benchmark_protocol = record.get('comparisonNamedBenchmarkProtocolVersion') in (1, 2)
     if keep_benchmark_protocol:
         from services.deep_research.pdf_benchmark_protocol import owned_protocol
@@ -246,6 +247,14 @@ def _extract(record, make_evidence, validate, update, *, recheck_scope=False):
                 original_span = protocol.ablation_range(body)
                 if original_span and not any(a <= original_span[0] and original_span[1] <= b for a, b in ranges):
                     ranges.append(original_span)
+            if interventions and source['accessLevel'] == 'fulltext':
+                owner = source.get('ownerMaterialId')
+                for role in dict.fromkeys(role for oid in eligible
+                                          for role in protocol.intervention_roles(obligations[oid], interventions)
+                                          if owner == interventions[role]):
+                    span = protocol.intervention_range(body, role)
+                    if span and not any(a <= span[0] and span[1] <= b for a, b in ranges):
+                        ranges.append(span)
             packet = visible_table_packet(source.get('tableData'), body)
             # Preserve a parser-established row atomically if a prose boundary
             # would divide it. Never reconstruct cells from partial text.

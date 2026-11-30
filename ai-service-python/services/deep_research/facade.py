@@ -462,6 +462,7 @@ class ResearchFacade:
             **({"sharedExperimentReportProvenanceVersion": 3} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentTestSamplingVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentProtocolEvidenceVersion": 1} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentInterventionEvidenceVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentBaselineConfigVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentDensificationEvidenceVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentDensificationExecutionVersion": 15} if shared_experiment_profile == 8 else {}),

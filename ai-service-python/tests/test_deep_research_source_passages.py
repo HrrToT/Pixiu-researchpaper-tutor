@@ -27,6 +27,37 @@ def node(repo, invoke, scope=lambda *_:True):
     return make_batched_extract_node(invoke, make_evidence, scope, repo.update_run)
 
 
+def test_named_intervention_protection_requires_the_owned_literal_definition():
+    from services.deep_research import experiment_protocol_sources as protocol
+
+    question = 'Compare Random Erasing and label smoothing in a factorial design.'
+    method = {'question': question, 'requiredSources': ['augment', 'smoothing']}
+    materials = [{'materialId': 'augment', 'title': 'Random Erasing Data Augmentation', 'contentHash': 'ra'},
+                 {'materialId': 'smoothing', 'title': 'When Does Label Smoothing Help?', 'contentHash': 'ls'}]
+    run = {'question': question, 'materials': materials, 'state': {'plan': [{'obligations': [method]}]}}
+    assert protocol.query_roles(run, question, 'augment') == ()
+    run[protocol.INTERVENTION_MARKER] = 1
+    owners = protocol.intervention_owners(run)
+    assert protocol.query_roles(run, question, 'augment') == ('random_erasing',)
+    assert protocol.query_roles(run, question, 'smoothing') == ('label_smoothing',)
+    assert protocol.query_roles(run, question, 'unrelated') == ()
+    rectangle = ('Random Erasing is conducted with a certain probability. It randomly selects a rectangle region '
+                 'and fills its pixels with random values, after sampling the aspect ratio.')
+    lead = {'sourceId': 'background', 'text': 'An unrelated summary.', 'accessLevel': 'fulltext'}
+    spare = {**lead, 'sourceId': 'spare'}
+    passage = {**lead, 'sourceId': 'operation', 'text': rectangle}
+    assert protocol.include_passages([lead, spare], [passage], ('random_erasing',), 2) == [lead, passage]
+    quote = 'Use soft targets that are a weighted average of the hard targets and the uniform distribution over labels.'
+    row = {'evidenceId': 'correct', 'ownerMaterialId': 'smoothing', 'contentHash': 'ls',
+           'quote': quote, 'accessLevel': 'fulltext', 'location': {'pageResolution': 'exact'},
+           'verification': {'literal': 'passed'}, 'obligationIds': ['methods']}
+    wrong_version = {**row, 'evidenceId': 'old', 'contentHash': 'old'}
+    wrong_source = {**row, 'evidenceId': 'duplicate', 'ownerMaterialId': 'augment', 'contentHash': 'ra'}
+    assert protocol.intervention_bundles([wrong_version, wrong_source, row], {'methods': method},
+                                         owners, materials) == [
+        {'evidenceIds': ['correct'], 'literalQuotesSufficient': True}]
+
+
 def test_raw_passages_keep_all_sources_and_are_not_semantically_approved(tmp_path):
     repo, invoke, reads = fixture(tmp_path)
     before = deepcopy(repo.require_run('r')['budget'])

@@ -918,6 +918,7 @@ def make_read_node(
                 **({'baseline_evaluation': True} if record.get(protocol.BASELINE_CONFIG_MARKER) == 2 else {}),
                 **({'experiment_densification': True} if protocol.densification_enabled(record) else {}),
                 **({'experiment_existing_ablation': True} if protocol.ablation_requested(record) else {}),
+                **({'experiment_interventions': interventions} if (interventions := protocol.intervention_owners(record)) else {}),
                 **({'comparison_evaluation_protocol': {10: 2, 11: 3}.get(
                         record.get('comparisonEvaluationProtocolVersion'), True)}
                    if evaluation_protocols_enabled(record)
@@ -1431,6 +1432,9 @@ def make_synthesize_node(
             obligations = {o['obligationId']: o for item in brief_state.get('plan', []) for o in item['obligations']}
             protocol_bundles = protocol.premise_bundles(candidates, obligations,
                                                        densification=protocol.densification_enabled(record))
+            if interventions := protocol.intervention_owners(record):
+                protocol_bundles.extend(protocol.intervention_bundles(
+                    candidates, obligations, interventions, record['materials']))
             if protocol.ablation_requested(record):
                 protocol_bundles.extend(protocol.ablation_bundles(candidates, obligations, record.get('materials', [])))
             if record.get(protocol.BASELINE_CONFIG_MARKER) in (1, 2):

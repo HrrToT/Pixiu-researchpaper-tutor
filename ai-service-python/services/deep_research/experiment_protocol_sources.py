@@ -8,12 +8,27 @@ from services.deep_research.obligation_binding import eligible_obligation_ids
 MARKER = 'sharedExperimentProtocolEvidenceVersion'
 DENSIFICATION_MARKER = 'sharedExperimentDensificationEvidenceVersion'
 BASELINE_CONFIG_MARKER = 'sharedExperimentBaselineConfigVersion'
+INTERVENTION_MARKER = 'sharedExperimentInterventionEvidenceVersion'
 OPACITY = 'opacity_schedule'
 MEMBERSHIP = 'dataset_membership'
 OPACITY_CONTINUATION = 'opacity_schedule_continuation'
 DENSIFICATION = 'gaussian_densification_operations'
 EXISTING_ABLATION = 'gaussian_densification_existing_ablation'
 INITIALIZATION = 'gaussian_covariance_initialization'
+
+_INTERVENTIONS = {
+    'random_erasing': (
+        re.compile(r'\bRandom\s+Erasing\b|随机擦除', re.I),
+        re.compile(r'Random\s+Erasing\s+is\s+conducted\s+with\s+a\s+certain\s+probability'
+                   r'.{0,380}?selects\s+a\s+rectangl(?:e|ular)\s+region'
+                   r'.{0,180}?random\s+values.{0,520}?aspect\s+ratio[^.]{0,185}', re.I | re.S),
+    ),
+    'label_smoothing': (
+        re.compile(r'\bLabel\s+Smoothing\b|标签平滑', re.I),
+        re.compile(r'(?:soft\s+targets|weighted\s+mixture)\b.{0,110}?'
+                   r'\bhard\s+targets\b.{0,100}?\buniform\s+distribution(?:\s+over\s+labels)?', re.I | re.S),
+    ),
+}
 
 _OPACITY_REQUEST = re.compile(r'\bopacity\b|不透明度', re.I)
 _COMPLETE_SCHEDULE = re.compile(
@@ -72,6 +87,54 @@ def enabled(record):
     return type(record.get(MARKER)) is int and record[MARKER] == 1
 
 
+def intervention_owners(record):
+    """Identify requested interventions whose named paper is in the task."""
+    if record.get(INTERVENTION_MARKER) != 1:
+        return {}
+    from services.deep_research.request_context import effective_question
+
+    question = effective_question(record)
+    titles = {m['materialId']: m.get('title') or '' for m in record.get('materials', ())}
+    owners = {}
+    for role, (name, _) in _INTERVENTIONS.items():
+        if name.search(question):
+            matching = [owner for owner, title in titles.items() if name.search(title)]
+            if len(matching) == 1:
+                owners[role] = matching[0]
+    return owners
+
+
+def intervention_roles(obligation, owners):
+    lead = (obligation.get('question') or '') + '\n' + (obligation.get('searchQuery') or '')
+    required = obligation.get('requiredSources')
+    return tuple(role for role, owner in owners.items()
+                 if (not required or owner in required) and _INTERVENTIONS[role][0].search(lead))
+
+
+def intervention_range(text, role):
+    match = _INTERVENTIONS[role][1].search(text)
+    return match.span() if match else None
+
+
+def intervention_bundles(candidates, obligations, owners, materials):
+    """Keep one literal operation premise for each named, owned intervention."""
+    hashes = {m['materialId']: m.get('contentHash') for m in materials}
+    bundles = []
+    for role, owner in owners.items():
+        relevant = {oid for oid, obligation in obligations.items() if role in intervention_roles(obligation, owners)}
+        row = next((item for item in candidates
+                    if item.get('ownerMaterialId') == owner
+                    and hashes.get(owner) and item.get('contentHash') == hashes[owner]
+                    and item.get('accessLevel') == 'fulltext'
+                    and item.get('verification', {}).get('literal') == 'passed'
+                    and item.get('location', {}).get('pageResolution') == 'exact'
+                    and relevant.intersection(item.get('obligationIds', ()))
+                    and intervention_range(item['quote'], role)), None)
+        if row:
+            bundles.append({'evidenceIds': [row['evidenceId']], 'literalQuotesSufficient': True})
+    return bundles
+
+
 def densification_enabled(record):
     version = record.get(DENSIFICATION_MARKER)
     return type(version) is int and version in (1, 2)
@@ -103,15 +166,19 @@ def roles(obligation, *, densification=False, existing_ablation=False):
 
 def query_roles(record, query, material_id):
     existing_ablation = ablation_requested(record)
+    owners = {role: owner for role, owner in intervention_owners(record).items() if owner == material_id}
     return tuple(dict.fromkeys(
         role for item in record['state'].get('plan', []) for obligation in item['obligations']
         if query in (obligation.get('searchQuery'), obligation.get('question'))
         and (not obligation.get('requiredSources') or material_id in obligation['requiredSources'])
-        for role in roles(obligation, densification=densification_enabled(record), existing_ablation=existing_ablation)
+        for role in (*roles(obligation, densification=densification_enabled(record), existing_ablation=existing_ablation),
+                     *intervention_roles(obligation, owners))
     ))
 
 
 def matches(text, role):
+    if role in _INTERVENTIONS:
+        return intervention_range(text, role) is not None
     if role == DENSIFICATION:
         return densification_range(text) is not None
     if role == EXISTING_ABLATION:
@@ -206,7 +273,7 @@ def include_passages(rows, passages, requested, limit):
 
 
 def preferred_reads(sources, obligations, limit, extracted, *, densification=False, baseline_evaluation=False,
-                    existing_ablation=False):
+                    existing_ablation=False, interventions=None):
     selected = {}
     if baseline_evaluation:
         for part in (BASELINE_SPLIT, BASELINE_TASKS):
@@ -220,10 +287,14 @@ def preferred_reads(sources, obligations, limit, extracted, *, densification=Fal
     order = (DENSIFICATION, INITIALIZATION, OPACITY, MEMBERSHIP) if densification else (OPACITY, MEMBERSHIP)
     if existing_ablation:
         order = (*order, EXISTING_ABLATION)
+    interventions = interventions or {}
+    order = (*interventions, *order)
     for role in order:
         eligible = {oid: row for oid, row in obligations.items()
-                    if role in roles(row, densification=densification, existing_ablation=existing_ablation)}
+                    if role in roles(row, densification=densification, existing_ablation=existing_ablation)
+                    or role in intervention_roles(row, interventions)}
         source = next((row for row in sources if row.get('accessLevel') == 'fulltext'
+                       and (role not in interventions or row.get('ownerMaterialId') == interventions[role])
                        and (row['sourceId'], row.get('contentHash')) not in extracted
                        and eligible_obligation_ids(row, eligible) and matches(row['text'], role)), None)
         if source:
@@ -234,6 +305,7 @@ def preferred_reads(sources, obligations, limit, extracted, *, densification=Fal
                 selected[adjacent['sourceId']] = adjacent
     extra = int(DENSIFICATION in roles_with_preference and INITIALIZATION in roles_with_preference)
     extra += int(EXISTING_ABLATION in roles_with_preference)
+    extra += sum(role in interventions for role in roles_with_preference)
     return list(selected.values())[:limit // 3 + extra]
 
 

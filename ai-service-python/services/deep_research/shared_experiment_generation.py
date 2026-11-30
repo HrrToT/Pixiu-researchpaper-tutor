@@ -814,6 +814,12 @@ def instructions(record, *, required_domains=()):
                     'Each fit uses its own single budget ID, once per arm or once if shared.',
                     'Distinct fit phases need separate caps. Shared fits use each cap once.',
                 )
+            from services.deep_research.experiment_protocol_sources import intervention_owners
+            if intervention_owners(record):
+                prompt = prompt.replace(
+                    'sourceFacts: cited paper claims and numbers; no P/E prose aliases.',
+                    'sourceFacts: cite each named intervention definition; include only needed setup and numbers. No P/E aliases.',
+                )
         return prompt
     if version == 4:
         return OWNED_STATES_INSTRUCTIONS
