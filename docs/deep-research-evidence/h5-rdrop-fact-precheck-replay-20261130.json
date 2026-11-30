@@ -1,0 +1,54 @@
+{
+  "runId": "dr_run_b0b7460c57dd5c0a8c71c6763720fc7b",
+  "rawRunSha256": "080a67417369df27c4dd4bf8b55d76ce5a36238efe4e3174ee51174c95ccd79a",
+  "legacyOriginal": {
+    "hardIssues": [
+      {
+        "claimId": "shared_fact_3",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1e1"
+        ],
+        "factId": "F4",
+        "evidenceRefs": [
+          "E4"
+        ]
+      }
+    ],
+    "inputBytes": 31248,
+    "scientificApproval": false
+  },
+  "legacyRevision": {
+    "hardIssues": [
+      {
+        "claimId": "shared_fact_3",
+        "reason": "internal_reference_in_prose",
+        "factId": "F4",
+        "evidenceRefs": [
+          "E4"
+        ]
+      }
+    ],
+    "inputBytes": 31261,
+    "scientificApproval": false
+  },
+  "currentOriginal": {
+    "hardIssues": [],
+    "inputBytes": 31922,
+    "scientificApproval": false
+  },
+  "currentRevision": {
+    "hardIssues": [],
+    "inputBytes": 31927,
+    "scientificApproval": false
+  },
+  "revisionResponseDigestPreserved": true,
+  "compiledRevisionReplayIdentical": true,
+  "providerCalls": 0,
+  "publications": 0,
+  "removedCitation": {
+    "factId": "F4",
+    "alias": "E4"
+  },
+  "boundary": "Saved development-run responses only. No provider or independent scientific verdict."
+}
