@@ -1,0 +1,66 @@
+{
+  "definitionHash": "70fde970701b9a12bdecdf188ad1c79c16b8b9c58ff0747c862e46bedfcecd1c",
+  "sourceCommit": "bdc9c1282e7859f6557b9960fe6e93614d540595",
+  "scientificGrade": null,
+  "anchors": {
+    "preactivation:8": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "fullpre-activation": true
+      },
+      "inRankedPassages": {
+        "fullpre-activation": true
+      }
+    },
+    "preactivation:14": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "projectionshortcuts": true,
+        "theseprojectionshortcutsarealsowithpre-activation": true
+      },
+      "inRankedPassages": {
+        "projectionshortcuts": true,
+        "theseprojectionshortcutsarealsowithpre-activation": true
+      }
+    },
+    "stochastic_depth:4": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "foreachmini-batchwerandomlyselectsetsoflayers": true
+      },
+      "inRankedPassages": {
+        "foreachmini-batchwerandomlyselectsetsoflayers": true
+      }
+    },
+    "stochastic_depth:5": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "denoteabernoullirandomvariable": true
+      },
+      "inRankedPassages": {
+        "denoteabernoullirandomvariable": true
+      }
+    },
+    "stochastic_depth:7": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "expectednumberoftimesitparticipatesintraining": true
+      },
+      "inRankedPassages": {
+        "expectednumberoftimesitparticipatesintraining": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "fitBudgetScopeVersion": 2,
+  "clockScopeVersion": 2,
+  "prerequisiteVersion": 6,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "materialIdentity": "PDF content SHA-256 plus .pdf, matching uploaded material IDs.",
+  "boundary": "Verified exact local PDF pages and ranked passage retrieval. No generated report and no independent scientific verdict."
+}
