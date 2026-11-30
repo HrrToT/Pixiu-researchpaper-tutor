@@ -45,6 +45,15 @@ _REPORTED_PLATFORM = re.compile(
     r'(?:study|evaluation|benchmark))\b[^.!?。]{0,120}'
     r'\b(?:on|using|with)\b[^.!?。]{0,80}\b(?:GPUs?|hardware|platform)\b', re.I)
 _REQUESTED_PROTOCOL = re.compile(r'硬件|口径|适用条件|测量条件|\b(?:hardware|protocols?|conditions?|settings?)\b', re.I)
+_MOBILE_TARGET = re.compile(r'手机|移动端|\b(?:mobile|smartphones?|phones?|iPhone\s*\d*)\b', re.I)
+_LATENCY = re.compile(r'延迟|时延|\blatenc(?:y|ies)\b', re.I)
+_PHONE_PROTOCOL = re.compile(r'设备|测量设置|测试(?:设置|条件|方法)|\b(?:devices?|measurements?)\b', re.I)
+_MEASUREMENT_PROSE = (
+    re.compile(r'\b(?:iPhone\s*\d+|Android|Pixel\s*\d+|mobile (?:device|phone)|smartphone)\b', re.I),
+    re.compile(r'\b(?:latency measurements?|benchmarking begins|to measure latency|full round.trip latency)\b', re.I),
+    re.compile(r'\b(?:Core ML(?: Tools)?|TensorFlow Lite|NNAPI)\b', re.I),
+    re.compile(r'\b(?:batch size|preallocated|warm[- ]?up|run once|round.trip)\b', re.I),
+)
 _BOUNDED_RESULT = re.compile(
     r'\b(?:achiev\w*|outperform\w*|perform\w*|obtain\w*|improv\w*|reduc\w*)\b'
     r'[^.!?。]{0,110}\b(?:thresholds?|at least|at most|above|below|under|over)\b'
@@ -140,6 +149,19 @@ def _evaluation_protocol_score(text):
     return int(bool(_PROTOCOL.search(prose)))
 
 
+def requests_mobile_latency_protocol(question):
+    return bool(_MOBILE_TARGET.search(question) and _LATENCY.search(question)
+                and (_REQUESTED_PROTOCOL.search(question) or _PHONE_PROTOCOL.search(question)))
+
+
+def _mobile_latency_protocol_score(text):
+    from services.deep_research.source_continuity import _body
+
+    prose = re.sub(r'(?<=[A-Za-z])-\s*\n\s*(?=[A-Za-z])', '', _body({'text': text}))
+    prose = ' '.join(prose.split())
+    return 4 if all(signal.search(prose) for signal in _MEASUREMENT_PROSE) else 0
+
+
 def speed_comparison_protocol_rank(row):
     """Prefer reported evaluation settings and marked retraining notes."""
     from services.deep_research.table_note_index import has_protocol_note
@@ -159,6 +181,8 @@ def detection_latency_protocol(text):
 def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_hash, limit):
     """Keep a reported evaluation setting in the scoped speed query's hits."""
     version = record.get('comparisonPdfTableFallbackVersion')
+    mobile_protocol = (record.get('comparisonEvaluationProtocolVersion') == 11
+                       and requests_mobile_latency_protocol(query))
     includes_speed_table = version in (4, 5, 6) and any(
         metric.rstrip('↑↓').strip().casefold() == 'fps'
         for row in rows if row.get('pdfId') == pdf_id and row.get('contentHash') == content_hash
@@ -170,14 +194,17 @@ def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_
                        and any('Latency (ms)' in labels
                                for _, labels in row.get('tableData', {}).get('groups', []))}
     if (record.get('comparisonEvaluationProtocolVersion') not in (3, 4, 5, 6, 7, 8, 9, 10, 11) or not content_hash
-            or limit < 2 or len(rows) > limit or not (detection_pages or _SPEED.search(query))
-            or not (detection_pages or includes_speed_table or _REQUESTED_PROTOCOL.search(query))):
+            or limit < 2 or len(rows) > limit
+            or not (mobile_protocol or detection_pages or _SPEED.search(query))
+            or not (mobile_protocol or detection_pages or includes_speed_table or _REQUESTED_PROTOCOL.search(query))):
         return rows
 
     def score(row):
         if (row.get('pdfId') != pdf_id or row.get('contentHash') != content_hash
                 or row.get('accessLevel') != 'fulltext' or row.get('tableData')):
             return 0
+        if mobile_protocol:
+            return _mobile_latency_protocol_score(row.get('text', ''))
         if detection_pages and detection_latency_protocol(row.get('text', '')) and any(
                 row.get('location', {}).get('page') in (page - 1, page) for page in detection_pages):
             return 4
@@ -195,19 +222,21 @@ def retain_evaluation_protocol(rows, candidates, record, query, pdf_id, content_
     return [*rows[:replace], best, *rows[replace + 1:]] if replace is not None else rows
 
 
-def preferred_evaluation_reads(rows, obligations, limit, extracted, *, direct_results=False):
+def preferred_evaluation_reads(rows, obligations, limit, extracted, *, direct_results=False, mobile_protocols=False):
     from services.deep_research.obligation_binding import eligible_obligation_ids
     from services.deep_research.reading_roles import quality
 
-    active, speed_goals = {}, {}
+    active, speed_goals, mobile_goals = {}, {}, {}
     for oid, obligation in obligations.items():
         question = ' '.join([obligation.get('question', ''), obligation.get('searchQuery', ''),
                              *(criterion['requirement'] for criterion in obligation.get('completionCriteria', []))])
         if _SPEED.search(question) and _REQUESTED_PROTOCOL.search(question):
             active[oid] = obligation
+        if mobile_protocols and requests_mobile_latency_protocol(question):
+            mobile_goals[oid] = obligation
         if direct_results and _SPEED.search(question):
             speed_goals[oid] = obligation
-    if not active and not speed_goals:
+    if not active and not speed_goals and not mobile_goals:
         return []
     found, results = {}, {}
     for row in rows:
@@ -216,10 +245,13 @@ def preferred_evaluation_reads(rows, obligations, limit, extracted, *, direct_re
                 or quality(row) != (True, True)):
             continue
         key = (row['workId'], row.get('versionId'))
-        if eligible_obligation_ids(row, active):
+        score = 0
+        if mobile_goals and eligible_obligation_ids(row, mobile_goals):
+            score = _mobile_latency_protocol_score(row['text'])
+        if not score and active and eligible_obligation_ids(row, active):
             score = _evaluation_protocol_score(row['text'])
-            if score > found.get(key, (0, None))[0]:
-                found[key] = (score, row)
+        if score > found.get(key, (0, None))[0]:
+            found[key] = (score, row)
         if (row.get('ownerMaterialId') == row['workId'] and eligible_obligation_ids(row, speed_goals)):
             score = rendered_speed_rank(row['text'], direct_results=True)
             if score > results.get(key, (0, None))[0]:

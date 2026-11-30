@@ -126,7 +126,8 @@ def select_read_sources(sources, obligations, limit, *, extracted=(),priority_ve
     if comparison_evaluation_protocol:
         from services.deep_research.comparison_joint_reports import preferred_evaluation_reads
         preferred = [*preferred_evaluation_reads(ordered, obligations, limit, extracted,
-            direct_results=comparison_evaluation_protocol in (2, 3)), *preferred]
+            direct_results=comparison_evaluation_protocol in (2, 3),
+            mobile_protocols=comparison_evaluation_protocol == 3), *preferred]
     if comparison_deployment_memory:
         from services.deep_research.comparison_joint_reports import preferred_deployment_memory_reads
         preferred = [*preferred_deployment_memory_reads(ordered, obligations, limit, extracted,

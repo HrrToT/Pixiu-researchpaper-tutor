@@ -313,6 +313,43 @@ def test_speed_retrieval_retains_protocol_only_from_the_same_pdf_snapshot():
     ) == speed_rows
 
 
+def test_mobile_latency_keeps_method_settings_over_device_mentions():
+    from services.deep_research.comparison_joint_reports import retain_evaluation_protocol
+    from services.deep_research.reading_priority import select_read_sources
+
+    def passage(paper, source, text, **fields):
+        return {'pdfId': paper, 'workId': paper, 'sourceId': source, 'contentHash': 'pinned',
+                'versionId': paper + '-v1', 'accessLevel': 'fulltext',
+                'retrievalMode': 'pdf_lexical_fallback', 'location': {'page': 6}, 'text': text, **fields}
+
+    contrast = passage('a', 'contrast', 'At 82.6% top-1, our model is faster than the baseline on iPhone 12 Pro.')
+    generic = passage('a', 'generic', 'We compare against other ImageNet classification methods.')
+    table = {**generic, 'sourceId': 'table', 'tableData': {'rows': []}}
+    left = passage('a', 'method-a',
+        'For iPhone latency measurements, we export the models using Core ML Tools '
+        'and run them on iPhone12 Pro Max with iOS 16. The batch size is set to 1 for all the models.')
+    right = passage('b', 'method-b',
+        'To measure latency on iPhone 12, the application runs the models using Core ML. '
+        'The input is preallocated. We report the full round-trip latency.')
+    outdated = {**left, 'sourceId': 'old', 'contentHash': 'old'}
+    unowned = passage('other', 'unowned', left['text'])
+    rows = [contrast, table]
+    candidates = [contrast, outdated, unowned, right, left]
+    query = 'phone and latency measurement settings comparability'
+    record = {'comparisonEvaluationProtocolVersion': 11}
+    assert retain_evaluation_protocol(rows, candidates, record, query, 'a', 'pinned', 2) == [left, table]
+    assert retain_evaluation_protocol(rows, candidates[:-1], record, query, 'a', 'pinned', 2) == rows
+    assert retain_evaluation_protocol(rows, candidates, record, '手机模型准确率和训练方法', 'a', 'pinned', 2) == rows
+
+    obligations = {'comparison': {'obligationId': 'comparison',
+                                  'question': '比较两个论文的手机延迟和测量设置。',
+                                  'requiredSources': ['a', 'b']}}
+    picked = select_read_sources([contrast, unowned, left, right], obligations, 6,
+                                 comparison_evaluation_protocol=3)
+    assert {row['sourceId'] for row in picked[:2]} == {'method-a', 'method-b'}
+    assert unowned not in picked
+
+
 def test_optional_speed_premise_requires_a_source_local_comparison_sentence():
     from services.deep_research.comparison_joint_reports import preferred_speed_result
 
