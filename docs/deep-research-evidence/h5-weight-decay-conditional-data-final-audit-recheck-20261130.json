@@ -1,0 +1,40 @@
+{
+  "caseId": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+  "candidateCommit": "1f9790c583aa8121f91d1e7bbbfbf063a54f40b4",
+  "runId": "dr_h5_weight_decay_conditional_data_final_audit_20261130",
+  "sourceRunId": "dr_h5_weight_decay_memory_report_final_audit_20261130",
+  "candidateDigest": "3410b497c72ec747d9e72e0c368e27f1aa89deeca9cdb82db500957221213bbb",
+  "sourceAuditWasPartial": true,
+  "staleAuditRejectedUnderNewPolicy": true,
+  "sameCompiledAnswerAndCitations": true,
+  "sameScienceReviewDigest": true,
+  "sameStoredResearchPlan": true,
+  "changedSupportingAuditObligations": [
+    "data_availability"
+  ],
+  "explicitUserChecksUnchanged": true,
+  "auditPlanDigest": "6132dd7947489d9ed40b5851daf1236aa091b9dffbbd7383f94551ab5a46016d",
+  "completeness": true,
+  "coherent": true,
+  "coverageGapCount": 0,
+  "dataCriterionReason": "区分论文中的 CIFAR-10 场景与尚未提供的官方文件；规定拟用全部成员、来源与哈希等核验、分割及污染检查和失败停止条件。",
+  "providerAuditCalls": 1,
+  "inputCountCalls": 1,
+  "newTokens": 8939,
+  "cumulativeTokens": 85862,
+  "elapsedSeconds": 32.47,
+  "rawArtifactsSha256": {
+    "intent.json": "7d1aae6f28b340acd23c09ec58ee75df3a614931023b2ab7f084e9cea3924fd3",
+    "run.json": "31bd2f80daea9a524145711f3866b2bc79a3a7e7afb07dba1e30c2dec62f95df",
+    "calls.json": "0cc6e5847e78ca856ba8890628d77ab218839db78bf9a46ca1f94cb50cfab05f",
+    "answer.json": "d215eaa95dcc9fe6186ffae22ae9e1b7aba6ab0eb2644d5dfe2614901e589d61",
+    "result.json": "5edeb5bb2f968cccab60d1c53d4c82f372af5d63db925b43ef315aff8d1181a5",
+    "candidate.md": "a65b53063b28acc7c43920ee4289d504f6d903a7a1f6ef5440498badd867438f"
+  },
+  "datasetActuallyObtained": false,
+  "experimentExecuted": false,
+  "productionWrites": 0,
+  "published": false,
+  "independentAcceptance": false,
+  "boundary": "A previously used development case reached the end of scientific and answer auditing. Data membership is required before execution, not asserted to have been verified."
+}
