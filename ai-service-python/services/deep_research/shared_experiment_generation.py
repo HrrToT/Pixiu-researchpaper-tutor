@@ -11,7 +11,7 @@ from services.deep_research.contracts import DeepResearchError, digest
 from services.deep_research.metric_scope import SHARED_SCOPE_MARKER
 from services.deep_research import shared_experiment_protocol_checks as fit_protocol
 from services.deep_research.shared_experiment_plan import (
-    EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
+    BRANCH_AND_EFFECT_MARKER, EVALUATION_PREPARATION_MARKER, EVALUATION_PROTOCOL_GUIDANCE, EXPLICIT_SEMANTICS_MARKER, MAX_BYTES,
     NORMALIZATION_GUIDANCE, OPERATION_CAPACITY_MARKER, SHARED_PREFIT_WINDOW_MARKER, TRAINING_PROTOCOL_GUIDANCE,
     bind_for_review, fixed_epoch_budget_issues, schema, validate, validate_bound,
 )
@@ -595,7 +595,10 @@ def instructions(record, *, required_domains=()):
             elif gaussian_recipe:
                 prompt = fit_protocol.GAUSSIAN_RECIPE_GUIDANCE + prompt
             else:
-                prompt = TRAINING_PROTOCOL_GUIDANCE + prompt
+                guidance = TRAINING_PROTOCOL_GUIDANCE
+                if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+                    guidance += 'When gating a branch off, specify active paths and shortcut projections.\n'
+                prompt = guidance + prompt
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (3, 4):
             prompt = prompt.replace(
                 'Specify layout, shapes, axes, initial values, computations, controls and open prerequisites.',
@@ -819,6 +822,27 @@ def instructions(record, *, required_domains=()):
                 prompt = prompt.replace(
                     'sourceFacts: cited paper claims and numbers; no P/E prose aliases.',
                     'sourceFacts: cite each named intervention definition; include only needed setup and numbers. No P/E aliases.',
+                )
+            if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+                prompt = prompt.replace(
+                    'Pin required assets or give a reproducible selection rule; check version, compatibility and hash.',
+                    'Pin assets or their reproducible selection; verify versions, compatibility and hashes.',
+                ).replace(
+                    'For full passes with one update per batch, type train_samples, batch_size, epochs and last_batch '
+                    '(keep/drop); match the cap to epochs or exact updates.',
+                    'For one update per batch, type train_samples, batch_size, epochs, last_batch (keep/drop); '
+                    'match the cap to epochs or exact updates.',
+                ).replace(
+                    'Distinguish cited scenes, verified manifests and proposed cadence. Give split index origin and count, '
+                    'matched controls and uncertainty across independent paired blocks. One block is descriptive.',
+                    'Separate cited scenes, verified manifests and proposed cadence. Fix split origin/count and matched '
+                    'controls. Use independent paired blocks; one block is descriptive.',
+                ).replace(
+                    'E_ states and split certificates are held-out only; ordinary states use T_. '
+                    'evaluation_prepare needs a shared positive wall_seconds cap. Reuse the common cap when covered. '
+                    'Stop on overlap or empty splits.',
+                    'Use E_ and split certificates only for held-out data, T_ otherwise. evaluation_prepare needs a '
+                    'positive shared wall_seconds cap; reuse it when covered. Stop on overlap or empty splits.',
                 )
         return prompt
     if version == 4:

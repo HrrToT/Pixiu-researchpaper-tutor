@@ -11,7 +11,8 @@ from services.deep_research.shared_experiment_generation import (
     FIT_BUDGET_SCOPE_MARKER, enabled, build as build_generation, prepare as prepare_generation, _parse,
 )
 from services.deep_research.shared_experiment_plan import (
-    CONDITIONAL_EFFECTS_REPORT, EXPLICIT_SEMANTICS_MARKER, GROUPS, PROVENANCE_REPORT_MARKER, validate_bound, _object, _array,
+    BRANCH_AND_EFFECT_MARKER, CONDITIONAL_EFFECTS_REPORT, EXPLICIT_SEMANTICS_MARKER, GROUPS,
+    PROVENANCE_REPORT_MARKER, validate_bound, _object, _array,
 )
 from services.deep_research.shared_experiment_protocol_checks import (
     EXECUTION_BOUNDARIES_MARKER, execution_boundaries_enabled, state_source_binding_enabled,
@@ -735,7 +736,11 @@ def build(record, input_data, aliases, *, required_domains=()):
                     policy = 'State IDs in /states index order (0-based): ' + state_ids + '.\n' + policy
         if record.get(EXPLICIT_SEMANTICS_MARKER) in (1, 2, 3, 4) and view['proposal'].get('analysis', {}).get('contrasts'):
             arm_order = ','.join(GROUPS)
-            policy = f'Contrast weight order is [{arm_order}] (bits A,B), independent of groups list order.\n' + policy
+            if record.get(BRANCH_AND_EFFECT_MARKER) == 1:
+                policy = (f'Loss weights [{arm_order}] (A,B). L=-value for higher_better; '
+                          'L=value for lower_better.\n' + policy)
+            else:
+                policy = f'Contrast weight order is [{arm_order}] (bits A,B), independent of groups list order.\n' + policy
         if record.get(PROVENANCE_REPORT_MARKER) == 3 and view['proposal'].get('analysis', {}).get('contrasts'):
             policy += ('\nThe report derives these conditional effects from the four validated arms: '
                        + CONDITIONAL_EFFECTS_REPORT

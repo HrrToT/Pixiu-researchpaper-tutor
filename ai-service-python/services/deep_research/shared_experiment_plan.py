@@ -16,6 +16,7 @@ EVALUATION_PREPARATION_MARKER = 'sharedExperimentEvaluationPreparationVersion'
 OPERATION_CAPACITY_MARKER = 'sharedExperimentOperationCapacityVersion'
 SHARED_PREFIT_WINDOW_MARKER = 'sharedExperimentSharedPrefitWindowVersion'
 EXPLICIT_SEMANTICS_MARKER = 'sharedExperimentExplicitSemanticsVersion'
+BRANCH_AND_EFFECT_MARKER = 'sharedExperimentBranchAndEffectVersion'
 PROVENANCE_REPORT_MARKER = 'sharedExperimentReportProvenanceVersion'
 CONDITIONAL_EFFECTS_REPORT = (
     '用 L00、L10、L01、L11 表示四组损失。分别固定另一因素时，A 的效应为 L10 − L00 和 L11 − L01，'

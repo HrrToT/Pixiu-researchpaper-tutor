@@ -157,6 +157,15 @@ def test_explicit_norm_guidance_requires_a_new_frozen_policy():
     )
 
 
+def test_branch_guidance_is_frozen_on_the_run():
+    from services.deep_research.shared_experiment_generation import instructions
+    from services.deep_research.shared_experiment_plan import BRANCH_AND_EFFECT_MARKER, EXPLICIT_SEMANTICS_MARKER
+
+    record = {MARKER: 8, EXPLICIT_SEMANTICS_MARKER: 4}
+    assert 'shortcut projections' not in instructions(record)
+    assert 'specify active paths and shortcut projections' in instructions({**record, BRANCH_AND_EFFECT_MARKER: 1})
+
+
 def test_prepared_asset_identity_instruction_is_selected_only_for_new_profile():
     from services.deep_research.shared_experiment_generation import PREPARED_ASSET_IDENTITY_MARKER, instructions
 

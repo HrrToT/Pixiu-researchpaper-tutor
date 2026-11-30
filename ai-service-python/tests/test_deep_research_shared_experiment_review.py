@@ -294,6 +294,26 @@ def ready(value=None):
     return r,data,aliases
 
 
+def test_effect_review_keeps_lower_better_values_and_frozen_legacy_prompt():
+    from services.deep_research.shared_experiment_plan import BRANCH_AND_EFFECT_MARKER, EXPLICIT_SEMANTICS_MARKER
+    from services.deep_research import shared_experiment_review as review
+
+    record, data, aliases = ready()
+    record[EXPLICIT_SEMANTICS_MARKER] = 4
+    record['state'].pop('sharedExperimentGeneration')
+    generate(record, data, aliases, invoke=Mock(return_value=generation_response(None)),
+             checkpoint=lambda state: record['state'].update(sharedExperimentGeneration=state))
+    legacy = review.build(record, data, aliases)
+    assert 'L=value for lower_better' not in legacy['request']['prompt']
+
+    record[BRANCH_AND_EFFECT_MARKER] = 1
+    record['state'].pop('sharedExperimentGeneration')
+    generate(record, data, aliases, invoke=Mock(return_value=generation_response(None)),
+             checkpoint=lambda state: record['state'].update(sharedExperimentGeneration=state))
+    current = review.build(record, data, aliases)
+    assert 'L=-value for higher_better; L=value for lower_better' in current['request']['prompt']
+
+
 def test_review_preserves_explicit_request_and_does_not_promote_research_leads():
     from services.deep_research.experiment_deliverable import ensure_experiment_deliverable
     from services.deep_research.shared_experiment_review import DELIVERABLE_SCOPE_MARKER

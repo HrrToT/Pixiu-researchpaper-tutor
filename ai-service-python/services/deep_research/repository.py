@@ -434,6 +434,7 @@ class DeepResearchRepository:
                                      'sharedExperimentReviewPackingVersion',
                                      'sharedExperimentReviewGroupBindingsVersion',
                                      'sharedExperimentExplicitSemanticsVersion',
+                                     'sharedExperimentBranchAndEffectVersion',
                                      'sharedExperimentReviewDeliverableScopeVersion',
                                      'sharedExperimentFactBoundaryVersion',
                                      'sharedExperimentDensificationEvidenceVersion',
