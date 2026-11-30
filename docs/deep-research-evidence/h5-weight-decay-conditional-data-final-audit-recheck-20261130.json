@@ -36,5 +36,15 @@
   "productionWrites": 0,
   "published": false,
   "independentAcceptance": false,
-  "boundary": "A previously used development case reached the end of scientific and answer auditing. Data membership is required before execution, not asserted to have been verified."
+  "boundary": "A previously used development case reached the end of scientific and answer auditing. Data membership is required before execution, not asserted to have been verified.",
+  "graphReleaseReplay": {
+    "providerCalls": 0,
+    "complete": true,
+    "reportVersionId": "report_dr_h5_weight_decay_conditional_data_final_audit_20261130_shared_3410b497c72ec747",
+    "certificateDigest": "459ed97219636460d9bcd14cf1f242a4a89cf4c971beaac6b171546bec3293c2",
+    "graphClaims": [
+      "shared_experiment_answer"
+    ],
+    "workspacePublished": false
+  }
 }

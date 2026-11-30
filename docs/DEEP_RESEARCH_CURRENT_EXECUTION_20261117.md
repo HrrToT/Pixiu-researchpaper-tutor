@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 开发案例收尾与新独立题预检。** 用正式验证入口复用已保存的科学审核和正文审核，零模型调用生成同一报告的发布证书，未写入工作区。另冻结 CutMix 与隐层 Dropout 的独立四组题，应用本地读取确认 CutMix 的掩码与 Beta 分布，以及 Dropout 的伯努利掩码和测试处理。较宽的 Dropout 检索词未取齐正文，用训练与测试口径分别查询后通过，尚未生成方案。 [开发题证书回放](deep-research-evidence/h5-weight-decay-conditional-data-final-audit-recheck-20261130.json) · [新冻结题](DEEP_RESEARCH_CUTMIX_DROPOUT_FACTORIAL_HOLDOUT_20261130.json) · [本地取证预检](deep-research-evidence/h5-cutmix-dropout-runtime-preflight-20261130.json)
+
 - **H5 待准备数据的最终审核。** 新规仅改写实验方案中系统生成的辅助审核条件。对尚未提供的数据，正文须说明现有论文能证明的范围、拟用成员与待核验证据、运行前检查及停止条件。用户明确要求的事实核查、已取得资产的证据要求、原研究计划和报告正文均保留。保存的权重衰减与标签平滑案例只新增一次输入计数和一次正文审核，8,939 Token、约 32 秒。原方案和引文完全相同，15 项科学检查复用，最终正文审核无缺口。上一版的部分审核仍独立留档，不能直接用作新版审核。该题为开发复验，未运行实验、未发布，也未计独立验收。 [新版最终审核](deep-research-evidence/h5-weight-decay-conditional-data-final-audit-recheck-20261130.json)
 
 - **H5 单次修订通过科学复审，最终审核保留材料缺口。** 沿用已通过的事实批次，只发出一次修订和两批复审，新增 27,465 Token。修订把显存峰值读取明确放在最后一次更新同步后、保存前，15 项科学检查全部通过。报告模板原先额外写入「完整拟合窗口」，新版改为引用已经核对的测量口径，科学审核和引文绑定不变。第一次组装最终审核时隔离脚本未放行输入计数接口，请求尚未发出。修正后只执行一次输入计数和一次正文审核，新增 8,977 Token。正文一致性通过，唯一缺口是两篇指定论文不能核实拟用 CIFAR-10 官方批次的实际成员；第 11 页的 40k/10k 是平滑论文自己使用的训练和验证划分。保留数据尚待取得的边界，未发布，仍不计独立验收。 [实际修订与复审](deep-research-evidence/h5-weight-decay-memory-window-real-repair-20261130.json) · [最终正文审核](deep-research-evidence/h5-weight-decay-memory-report-final-audit-20261130.json)
