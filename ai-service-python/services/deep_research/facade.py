@@ -432,7 +432,7 @@ class ResearchFacade:
             **({"sharedExperimentFactContextVersion": 5} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFactBoundaryVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentNamedDatasetNumbersVersion": 1} if shared_experiment_profile == 8 else {}),
-            **({"sharedExperimentPdfNumericSpellingVersion": 1} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentPdfNumericSpellingVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFitObservationOutputVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentSharedMemoryCaptureVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentDerivedPairingVersion": 1} if shared_experiment_profile == 8 else {}),

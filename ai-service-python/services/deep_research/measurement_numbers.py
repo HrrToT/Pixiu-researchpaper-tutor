@@ -29,6 +29,22 @@ def unfold_training_factor(text):
     return _JOINED_TRAINING_FACTOR.sub(r'\1 ', text)
 
 
+_THOUSANDS_OF_DATA_ITEMS = re.compile(
+    r'(?<![\w.,$€£+\-])([1-9]\d{0,5}(?:\.\d{1,3})?)k'
+    r'(?=\s+(?:(?:training|test(?:ing)?|validation|held[- ]out)\s+)?(?:images?|examples?|samples?)\b)', re.I)
+_EXPLICIT_FACTOR = re.compile(r'(\bby\s+a\s+factor\s+of\s+[1-9]\d*(?:\.\d+)?)(?![\w]|[.,]\d)', re.I)
+_ZERO_ONE_LABEL = re.compile(
+    r'(?<![\d.,])0[-‐‑–−]1(?=\s*(?:损失|风险|误差|\b(?:loss|risk|error)\b))|'
+    r'[ℓ𝓁](?:₀₁|_?\{?01\}?)(?![\d.,])', re.I)
+
+
+def normalize_training_measurement_spelling(text):
+    """Compare dataset counts, explicit multipliers and zero-one loss notation."""
+    text = _THOUSANDS_OF_DATA_ITEMS.sub(r'\1e3', text)
+    text = _EXPLICIT_FACTOR.sub(r'\1×', text)
+    return _ZERO_ONE_LABEL.sub('zero-one ', text)
+
+
 _ENGLISH_UPSAMPLE_SCHEDULE = re.compile(
     r'\b(upsampl(?:e|es|ed|ing)\s+)twice(?=\s+after\s+\d+\s+and\s+\d+\s+iterations?\b)', re.I)
 _DISTRIBUTED_UPSAMPLE_SCHEDULE = re.compile(

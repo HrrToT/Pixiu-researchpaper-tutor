@@ -46,6 +46,29 @@ def test_owned_pdf_dimensions_and_assigned_decimal_keep_exact_values():
     assert checked('论文报告测量值 0.5。', source_row=other)[0]['reason'] == 'numeric_mismatch'
 
 
+@pytest.mark.parametrize('quote, supported, unsupported', [
+    ('The dataset is split into 50k training images and 10k testing images. The last 5k images are held out.',
+     '训练集 50000 张，测试集 10000 张，最后 5000 张留作验证。',
+     '训练集 50000 张，测试集 11000 张，最后 5000 张留作验证。'),
+    ('The learning rate was reduced by\na factor of 10 at 150 and 225 epochs.',
+     '第 150、225 epoch 后各降低十倍。', '第 150、220 epoch 后各降低十倍。'),
+    ('The error is the empirical risk with respect to 𝓁01 over the test data.',
+     '测试错误率是 0-1 风险。', '0-1 风险的测试错误率为 1%。'),
+])
+def test_training_fact_spellings_preserve_reported_quantities(quote, supported, unsupported):
+    from services.deep_research.verification import make_evidence, precheck_claims
+
+    source = {'workId': 'paper', 'versionId': 'v1', 'contentHash': 'hash', 'accessLevel': 'fulltext'}
+    evidence = make_evidence(source, quote, quote, location={'page': 5}, obligation_ids=[])
+    claim = {'claimId': 'fact', 'kind': 'reported', 'detailLevel': 'fulltext',
+             'text': supported, 'evidenceRefs': [evidence['evidenceId']]}
+    assert precheck_claims([claim], [evidence], quantity_spelling_version=24)['rejected']
+    assert not precheck_claims([claim], [evidence], quantity_spelling_version=24,
+                               training_measurement_spelling=True)['rejected']
+    assert precheck_claims([{**claim, 'text': unsupported}], [evidence], quantity_spelling_version=24,
+                           training_measurement_spelling=True)['rejected'][0]['reason'] == 'numeric_mismatch'
+
+
 def test_fact_packet_explains_its_scope_and_binding_limit():
     from services.deep_research.shared_experiment_review import (
         FACT_PACKET_SCOPE_MARKER, REFERENCE_MARKER, SCOPED_PACKET_MARKER, _scoped_packet_policy,

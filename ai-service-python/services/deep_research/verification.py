@@ -147,7 +147,8 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                     cited_passage_scope=False, named_revision_question=None, test_image_sampling=False,
                     dataset_scene_membership=False, comparison_baseline_scope=False,
                     wrapped_iteration_units=False, qualified_revision_locators=False,
-                    named_dataset_numbers=False, pdf_numeric_spelling=False) -> dict:
+                    named_dataset_numbers=False, pdf_numeric_spelling=False,
+                    training_measurement_spelling=False) -> dict:
     """Pure hard checks shared by publication and pre-classification edits.
 
     Candidates still require a separate semantic verdict; nothing is accepted
@@ -296,6 +297,11 @@ def precheck_claims(claims: list[dict], evidence: list[dict], *, absence_scope_v
                     return _BY_DIMENSIONS.sub(lambda match: re.sub(r'[-‐‑]by[-‐‑]', '×', match[0], flags=re.I), text)
                 claim_text = dimensions(claim_text)
                 source_texts = [_PDF_ASSIGNED_DECIMAL.sub(r'\1\2', dimensions(text)) for text in source_texts]
+            if training_measurement_spelling:
+                from services.deep_research.measurement_numbers import normalize_training_measurement_spelling
+
+                claim_text = normalize_training_measurement_spelling(claim_text)
+                source_texts = [normalize_training_measurement_spelling(text) for text in source_texts]
             if wrapped_iteration_units:
                 from services.deep_research.measurement_numbers import unfold_iteration_unit
                 source_texts = [unfold_iteration_unit(text) for text in source_texts]

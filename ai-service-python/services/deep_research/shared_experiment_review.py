@@ -899,7 +899,8 @@ def _fact_prechecks(record, aliases, input_data, *, passed_bindings=None):
               'cited_passage_scope': record.get(CITED_PASSAGE_SCOPE_MARKER) == 1,
               'dataset_scene_membership': record.get(FACT_CONTEXT_MARKER) == 5,
               'named_dataset_numbers': record.get(NAMED_DATASET_NUMBERS_MARKER) == 1,
-              'pdf_numeric_spelling': record.get(PDF_NUMERIC_SPELLING_MARKER) == 1,
+              'pdf_numeric_spelling': record.get(PDF_NUMERIC_SPELLING_MARKER) in (1, 2),
+              'training_measurement_spelling': record.get(PDF_NUMERIC_SPELLING_MARKER) == 2,
               'test_image_sampling': record.get('sharedExperimentTestSamplingVersion') == 1}
     if _fact_context_enabled(record):
         from services.deep_research.shared_experiment_generation import fact_boundary_enabled
