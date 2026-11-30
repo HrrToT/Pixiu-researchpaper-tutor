@@ -16,6 +16,7 @@ SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
 SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT = "shared_binary_factorial_strict_v2"
 SHARED_EXPERIMENT_STRICT_STATE_FORMAT = "shared_binary_factorial_strict_v3"
 SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT = "shared_binary_factorial_strict_v4"
+SHARED_EXPERIMENT_STRICT_CLONE_FORMAT = "shared_binary_factorial_strict_v5"
 SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT = "shared_experiment_scoped_replacements_v2"
 
 
@@ -158,7 +159,8 @@ class OpenAIResearchLLM(CompletionHTTPClient):
                 format_spec = {**format_spec, "schema": scoped_experiment_schema(format_spec["schema"])}
             strict_plan = format_name in (SHARED_EXPERIMENT_STRICT_FORMAT, SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT,
                                           SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
-                                          SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT)
+                                          SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT,
+                                          SHARED_EXPERIMENT_STRICT_CLONE_FORMAT)
             effort = payload["reasoning"]["effort"]
             return {
                 "model": self.model,

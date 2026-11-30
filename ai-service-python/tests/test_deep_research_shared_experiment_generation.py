@@ -1151,6 +1151,23 @@ def test_new_openai_experiment_requires_complete_native_response_and_keeps_local
                                     'scope': 'arm', 'groups': ['00'], 'budgetId': None,
                                     'reads': ['T_raw', 'E_splitok']})
 
+    clone_descriptor = descriptor_for({**strict_record, 'sharedExperimentOpenAIStrictFormatVersion': 5}, NODE)
+    clone_native = request_format(clone_descriptor)
+    assert clone_native == {**clone_descriptor, 'strict': True}
+    clone_schema = clone_native['schema']
+    Draft202012Validator.check_schema(clone_schema)
+    clone_steps = Draft202012Validator(clone_schema).evolve(schema=clone_schema['properties']['steps']['items'])
+    clone = {**training, 'kind': 'clone', 'dataUse': 'none', 'scope': 'arm', 'groups': ['00', '10', '01', '11'],
+             'budgetId': None, 'creates': [{**certificate, 'id': 'T_copy', 'fixed': False}]}
+    assert budgeted_steps.is_valid({**clone, 'creates': []})
+    assert clone_steps.is_valid(clone)
+    assert not clone_steps.is_valid({**clone, 'creates': []})
+    assert not clone_steps.is_valid({**clone, 'reads': []})
+    assert not clone_steps.is_valid({**clone, 'dataUse': 'training', 'creates': []})
+    assert not clone_steps.is_valid({**clone, 'scope': 'shared'})
+    assert not clone_steps.is_valid({**clone, 'updates': ['T_raw']})
+    assert not clone_steps.is_valid({**prepare_row, 'budgetId': None})
+
 
 def test_call_floor_counts_both_spent_pools_and_stops_without_waiving_reviews():
     r, data, aliases = context(); r['budget'].update(modelCalls=10, reservedModelCalls=3)

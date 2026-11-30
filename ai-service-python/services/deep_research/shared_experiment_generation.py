@@ -148,6 +148,22 @@ EVALUATION_BUDGET_GUIDANCE = (
     'evaluation_prepare is shared and must reference a positive wall_seconds budget. '
     'Use the common deadline if this step is part of shared preparation. Stop on split overlap.'
 )
+CLONE_PROTOCOL_GUIDANCE = (
+    'Unexecuted 2×2; meet all requirements. sourceFacts: cited paper claims and numbers; no P/E prose aliases.\n'
+    'Only supplied assets own initialStates. Missing assets: inputsToPrepare with shared acquisition/checks/stops. '
+    'Prepare names inputIds. unresolved holds open decisions.\n'
+    'Use state IDs in reads/updates. One creator per state, scoped to its arms. Clone reads shared starting IDs and '
+    'creates distinct arm IDs with equal values and independent storage. Fit/intervention update only arm copies. '
+    'pairing: identityChecks only.\n'
+    'Intervene A0,A1,B0,B1: arm, groups=[], operation=null. Server fills arms and operations. '
+    'Set affectedStateIds; off retains, update mutable only. Other steps have operation and factor=null.\n'
+    'One shared_preparation_total clock through covered prep and shared fit. Bind prep; fit keeps its cap. '
+    'Abort expired work/writes; clone only validated timely state. Use single caps once per arm or shared step. '
+    'Match updates and seed blocks.\n'
+    'Read-only measureOnSteps after treatment; count persisted storage. Whole-training peak fits go in '
+    'fitMemoryCaptures as {stepId,recordStateId}. List and read peak states by arm; specify device, allocator, '
+    'window, reset, sync and aggregation. Otherwise [].\n'
+)
 PREREQUISITE_PLACEMENT_MARKER = 'sharedExperimentPrerequisitePlacementVersion'
 SHARED_PREPARATION_CLOCK_GUIDANCE = (
     '"shared_preparation_total": time continuously from the first covered step through all pre-clone '
@@ -467,9 +483,9 @@ def instructions(record, *, required_domains=()):
                 evaluation_guidance = SPLIT_PREPARATION_GUIDANCE
             elif record.get('sharedExperimentSplitPreparationVersion') == 2:
                 evaluation_guidance = SPLIT_ISOLATION_GUIDANCE
-            if record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4):
+            if record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4, 5):
                 evaluation_guidance = TYPED_SPLIT_GUIDANCE
-            if record.get('sharedExperimentOpenAIStrictFormatVersion') == 4:
+            if record.get('sharedExperimentOpenAIStrictFormatVersion') in (4, 5):
                 evaluation_guidance = EVALUATION_BUDGET_GUIDANCE
             prompt = prompt.replace(
                 '  For example, declare arm_optimizer once; each arm reads/updates its own arm_optimizer under that same ID.\n',
@@ -625,7 +641,7 @@ def instructions(record, *, required_domains=()):
                           'no mutation or refit.\n' + prompt)
             if record[FIT_BUDGET_SCOPE_MARKER] == 2:
                 prompt = FIXED_EPOCH_GUIDANCE + '\n' + prompt
-        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4):
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4, 5):
             prompt = prompt.replace(
                 'For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
                 'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
@@ -700,7 +716,7 @@ def instructions(record, *, required_domains=()):
                 'matching count and matched controls. Estimate uncertainty across independent paired blocks; '
                 'one block supports descriptive contrasts only.',
             )
-        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 4:
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') in (4, 5):
             prompt = prompt.replace(
                 FIXED_EPOCH_GUIDANCE,
                 'For full passes with one update per batch, type train_samples, batch_size, epochs and last_batch '
@@ -772,6 +788,22 @@ def instructions(record, *, required_domains=()):
                 'Use independent blocks for uncertainty; a single block is descriptive.',
                 'Separate cited scenes/cadence, proposed settings and checked manifests. Fix split origin/count and matched controls. '
                 'Use independent blocks for uncertainty; one is descriptive.',
+            )
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 5:
+            start = 'Design one unexecuted 2×2 protocol meeting all requirements.'
+            end = '- Separate native and matched budgets.'
+            prefix, found, body = prompt.partition(start)
+            _, closing, tail = body.partition(end)
+            if found and closing:
+                prompt = prefix + CLONE_PROTOCOL_GUIDANCE + closing + tail
+            prompt = prompt.replace(
+                EVALUATION_BUDGET_GUIDANCE,
+                'E_ states and split certificates are held-out only; ordinary states use T_. '
+                'evaluation_prepare needs a shared positive wall_seconds cap. Reuse the common cap when covered. '
+                'Stop on overlap or empty splits.',
+            ).replace(
+                'Shared steps and budgets use groups:[]. Declare only factorial metrics; omit analysis.metricIds.',
+                'Shared scope: groups=[]. Omit analysis.metricIds.',
             )
         return prompt
     if version == 4:
@@ -1005,11 +1037,15 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
     if not issues and built.get(FIT_BUDGET_SCOPE_MARKER) == 2:
         issues = fixed_epoch_budget_issues(value)
     if not issues:
-        from llm.openai_research import SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT, SHARED_EXPERIMENT_STRICT_STATE_FORMAT
+        from llm.openai_research import (
+            SHARED_EXPERIMENT_STRICT_CLONE_FORMAT, SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT,
+            SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
+        )
 
         response_format = built.get('request', {}).get('extra', {}).get('response_format', {})
         if response_format.get('name') in (SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
-                                           SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT):
+                                           SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT,
+                                           SHARED_EXPERIMENT_STRICT_CLONE_FORMAT):
             from jsonschema import Draft202012Validator
 
             error = next(Draft202012Validator(response_format['schema']).iter_errors(wire_value), None)

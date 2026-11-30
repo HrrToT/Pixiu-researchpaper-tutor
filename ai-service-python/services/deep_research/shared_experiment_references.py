@@ -64,7 +64,7 @@ def wire_schema(profile=3, *, derive_pairing=False, derive_analysis=False, evalu
     return wire
 
 
-def partition_state_references(wire, *, require_evaluation_budget=False):
+def partition_state_references(wire, *, require_evaluation_budget=False, require_clone_outputs=False):
     """Give constrained decoding separate reference types for training and held-out states."""
     defs = wire['$defs']
     defs['trainingStateId'] = {'type': 'string', 'pattern': r'^T_[A-Za-z0-9_-]{1,46}$'}
@@ -90,6 +90,11 @@ def partition_state_references(wire, *, require_evaluation_budget=False):
     defs['allStateReads'] = {**row['reads'], 'items': {'anyOf': [ref('trainingStateId'), ref('heldOutStateId')]}}
     initial = root['data']['properties']['providedInputs']['items']['properties']
     initial['initialStates'] = ref('trainingStates')
+    if require_clone_outputs:
+        defs['trainingState'] = defs['trainingStates']['items']
+        defs['trainingStates']['items'] = ref('trainingState')
+        defs['stepInputs'] = row['inputIds']
+        row['inputIds'] = ref('stepInputs')
     fields_by_name = {name: value for name, value in row.items() if name != 'dataUse'}
     empty_states = {**row['reads'], 'maxItems': 0}
 
@@ -100,6 +105,14 @@ def partition_state_references(wire, *, require_evaluation_budget=False):
         step(['training', 'none'], reads=ref('trainingReads'), creates=ref('trainingStates'),
              updates=ref('trainingReads')),
     ]
+    if require_clone_outputs:
+        variants[0]['properties']['kind'] = {'enum': ['prepare', 'intervene', 'fit', 'measure']}
+        defs['emptyStepList'] = empty_states
+        variants.append(step(
+            ['none'], kind={'enum': ['clone']}, scope={'enum': ['arm']},
+            reads={**defs['trainingReads'], 'minItems': 1},
+            creates={**defs['trainingStates'], 'minItems': 1}, updates=ref('emptyStepList'),
+        ))
     if require_evaluation_budget:
         defs['emptyStepList'] = empty_states
         variants.extend([
