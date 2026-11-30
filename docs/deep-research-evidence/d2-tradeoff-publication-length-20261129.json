@@ -1,0 +1,87 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "d91463e13a6d06444ac614fe6a76fd334687d11d",
+    "runId": "dr_run_c08bf3b51ee35b32a85ea6b5d82cdba2",
+    "outcome": "partial",
+    "artifactSha256": "94206981d159ca42811aeee2f030b8714f9dac615fc6c44503296b4219500481",
+    "providerGenerations": 14,
+    "generationsByModel": {
+      "gpt-6-luna": 6,
+      "gpt-6.1-terra": 8
+    },
+    "providerTokens": 72789,
+    "elapsedSeconds": 130.0,
+    "visibleAnswerCharacters": 353,
+    "publishedClaimCount": 4,
+    "physicallyCheckedReferences": 5,
+    "exactNumericCells": 9,
+    "publicationCharacterLimit": {
+      "limit": 500,
+      "verifiedCharacters": 703,
+      "omittedClaimIds": [
+        "cmp_conclusion_0",
+        "cmp_conclusion_1"
+      ]
+    },
+    "coverageBeforeRelease": "checked",
+    "coherenceBeforeRelease": "released",
+    "semanticAuditBoundary": "The published four statements have page and numeric locator checks. Both synthesis points were omitted at release; the same-table comparison must still distinguish cited baseline results from a controlled rerun."
+  },
+  "offlineCompactionReplay": {
+    "providerCalls": 0,
+    "originalDraftCharacters": 703,
+    "repeatResponseCharacters": 610,
+    "candidateCharacters": 497,
+    "candidateFitsLimit": true,
+    "measuredBudget": {
+      "completeAnswerLimit": 500,
+      "currentCompleteCharacters": 610,
+      "minimumSavingsRequired": 110,
+      "reservedWithCurrentScopeAndTableCoordinates": 199,
+      "availableForAllOrdinaryProse": 301
+    },
+    "claimIdentitiesPreserved": true,
+    "citationAndTableIdentitiesPreserved": true,
+    "scopeExpressionPreserved": true,
+    "candidateEditedByOperator": true,
+    "candidateClaims": [
+      {
+        "claimId": "cmp_0_0",
+        "text": "LightGaussian，Mip-NeRF 360：Ours 45MB，3D-GS∗[16] 782MB。"
+      },
+      {
+        "claimId": "cmp_1_0",
+        "text": "3DGS，Mip-NeRF360：Ours-30K存储734MB。"
+      },
+      {
+        "claimId": "cmp_2_0",
+        "text": "LightGaussian，Mip-NeRF 360：Ours 237 FPS；PSNR 27.13、SSIM 0.806、LPIPS 0.237。"
+      },
+      {
+        "claimId": "cmp_3_0",
+        "text": "3DGS，Mip-NeRF360：Ours-30K 134 FPS，PSNR 27.21。"
+      },
+      {
+        "claimId": "cmp_conclusion_0",
+        "text": "已报告设置：LightGaussian（评测GPU：A6000）；3DGS（评测GPU：A6000）。当前引用不足以比较LightGaussian与3DGS的跨论文测试场景与图像分辨率的对齐。"
+      },
+      {
+        "claimId": "cmp_conclusion_1",
+        "text": "LightGaussian表1的Mip-NeRF 360组，3D-GS [16]引述原值：734MB、134 FPS，PSNR/SSIM/LPIPS为27.21、0.815、0.214。Ours为45MB、237 FPS，对应27.13、0.806、0.237。表中存储、速度占优，画质略降。"
+      }
+    ],
+    "scientificallyAccepted": false,
+    "published": false,
+    "draftWithFoldedCoordinates": 610,
+    "conversationSummary": {
+      "beforeCharacters": 486,
+      "candidateCharacters": 461,
+      "tradeoffAndComparabilityRetained": true,
+      "providerCalls": 0,
+      "targetedOfflineTestsPassed": 101
+    }
+  },
+  "fullOfflineRegressionBeforeSummaryChange": "research-d2-publication-length-full-20261129.json"
+}

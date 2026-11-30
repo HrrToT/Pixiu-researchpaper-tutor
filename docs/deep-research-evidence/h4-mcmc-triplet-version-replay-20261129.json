@@ -1,0 +1,95 @@
+{
+  "case": "H4-MCMC-SPLATTING-VERSIONS",
+  "originalRunId": "dr_run_46579f6a96385b8e9c8b54d1b7b73d63",
+  "providerCalls": 0,
+  "offline": true,
+  "anchors": {
+    "v1": {
+      "page": 6,
+      "evidenceId": "ev_8f7fc571205824f41a4b695e3fff02b703ca545095987e568fe0cc59fa595339",
+      "sourceWorkId": "4dfa2f93a6188c83e24484bc2cdc615e6f14d44b5916af673b73eb7f95feb4c3.pdf",
+      "tableData": {
+        "groups": [
+          [
+            "MipNeRF 360",
+            [
+              "PSNR",
+              "SSIM",
+              "LPIPS"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            8,
+            "3DGS / random",
+            [
+              "27.89",
+              "0.84",
+              "0.26"
+            ]
+          ],
+          [
+            9,
+            "Ours / random",
+            [
+              "29.58",
+              "0.89",
+              "0.19"
+            ]
+          ]
+        ]
+      }
+    },
+    "v3": {
+      "page": 7,
+      "evidenceId": "ev_bd9415df811b31b8148443f264574c3bd849e9eab6ac0727ccc17fcbb86c04ac",
+      "sourceWorkId": "68acd3b5bb39e7445970892386196cc93a1ae318faf90737a2d276d7f1bc5bc2.pdf",
+      "tableData": {
+        "groups": [
+          [
+            "MipNeRF 360",
+            [
+              "PSNR",
+              "SSIM",
+              "LPIPS"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            8,
+            "3DGS / random",
+            [
+              "27.89",
+              "0.84",
+              "0.26"
+            ]
+          ],
+          [
+            9,
+            "Ours / random",
+            [
+              "29.72",
+              "0.89",
+              "0.19"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "namedTablePremiseBundle": {
+    "obligationId": "v1_values",
+    "criterionId": "explicit_table_context_across_versions",
+    "requirement": "只用任务中的 arXiv:2404.09591v1 和 v3。分别核对两版表 1 的 MipNeRF 360 上，原始 3DGS 与作者方法采用随机初始化时的 PSNR 和 LPIPS。说明修订后哪些数值变了、哪些没变，以及两版共同支持怎样的结论。引用两版原文，400 字以内。",
+    "source": "4dfa2f93a6188c83e24484bc2cdc615e6f14d44b5916af673b73eb7f95feb4c3.pdf",
+    "evidenceIds": [
+      "ev_8f7fc571205824f41a4b695e3fff02b703ca545095987e568fe0cc59fa595339",
+      "ev_bd9415df811b31b8148443f264574c3bd849e9eab6ac0727ccc17fcbb86c04ac"
+    ]
+  },
+  "boundedAllocationBytes": 11612,
+  "changed": "Author method PSNR only, 29.58 in v1 to 29.72 in v3. Comparison is among the specified random-init rows.",
+  "scope": "LocalTaskRetriever PDF route and indexed-hit supplement, exact cited rows and source identity, graph-equivalent named table prioritization, bounded allocator with a replay rendering. No generation, final semantic approval, or new independent credit."
+}

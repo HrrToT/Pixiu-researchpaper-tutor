@@ -1,0 +1,35 @@
+{
+  "runId": "dr_run_ba7a42b817fb528b95fdd8bfb42444ff",
+  "originalRunSha256": "ee980aa76bd783d9d735fa9f7b1500679c3d121abc0f37e2acd6add7b3515370",
+  "originalOutcome": "partial",
+  "candidateText": "BERT LARGE 在GLUE测试集的QNLI得分为92.7；采用单模型、单任务设置。",
+  "retainedTableBinding": {
+    "evidenceId": "ev_5cca18577ee5c21443e4d7127fb5528f86bf6d1a0324bfb6026746086bfc2708",
+    "rowNumber": 7,
+    "groupIndex": 0,
+    "metric": "QNLI",
+    "value": "92.7"
+  },
+  "repairAudit": [
+    {
+      "claimId": "cmp_0_0",
+      "original": "QNLI准确率为92.7%",
+      "replacement": "QNLI得分为92.7",
+      "tableBinding": {
+        "evidenceId": "ev_5cca18577ee5c21443e4d7127fb5528f86bf6d1a0324bfb6026746086bfc2708",
+        "rowNumber": 7,
+        "groupIndex": 0,
+        "metric": "QNLI",
+        "value": "92.7"
+      },
+      "scientificApproval": false
+    }
+  ],
+  "hardCheckPassed": true,
+  "alteredNumberRejected": true,
+  "crossVersionBindingRefused": true,
+  "additionalCheckPreventsLocalRepair": true,
+  "providerCalls": 0,
+  "semanticReviewPerformed": false,
+  "independentCredit": 0
+}

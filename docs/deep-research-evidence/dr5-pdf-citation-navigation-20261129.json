@@ -1,0 +1,42 @@
+{
+  "gate": "DR5 task-owned PDF citation navigation and recovery",
+  "testedApplicationCommit": "5f1c6dab8fa5a7c9b154900db2c1d7e1c8a716df",
+  "frontendSourceTree": "860393b8b0208713b2fb5a46f468d81c3ad0792d",
+  "backendTree": "af100c3aebff863769dcc16ea9b79c312d5219ac",
+  "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "localPdf": {
+    "synthetic": true,
+    "sha256": "590c7d3977327918712149d859c3aacc674ed9b23986d29b68b591a5ef7bc7a2",
+    "pages": 4,
+    "citedPhysicalPage": 3,
+    "visibleQuoteAfterFreshOpenAndReload": true,
+    "crossTaskFileStatus": 404,
+    "hashUnchangedAfterJavaRestart": true
+  },
+  "isolatedRestart": {
+    "failedWithRunnerDefaultDelayedWrites": true,
+    "missingTaskBeforeRunnerFix": "isolated-other-task",
+    "existingReportPreservedDuringFailure": true,
+    "matchedPackagedH2WriteDelayMilliseconds": 0,
+    "allTasksPreservedAfterRunnerFix": true
+  },
+  "browserPassed": {
+    "taskPdfCitation": 1,
+    "externalQuotePreviewRegression": 1
+  },
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "productionCutover": false,
+  "artifacts": {
+    "tmp/dr5-pdf-citation-scope-v2-20261129/receipt.json": "c2191006f9df64ec6c90fca9bd539c0e1dedeef4abc00b5fa75d345b9eeaf589",
+    "tmp/dr5-pdf-citation-scope-v2-20261129/restart-difference.json": "8d19b248b36b3de5ced3f1399fc8ce6b117aa8a432fba11c333ea7f27a9823e8",
+    "tmp/dr5-pdf-citation-durable-20261129/receipt.json": "f012c7046ffc8acb05577a8627f194ef524a7181708d3176bbf287bff62bec1b",
+    "tmp/dr5-pdf-citation-durable-20261129/playwright.json": "80fb3909916dc7fa2fd12546723efdc460af422a3f0a7f0febb6427245b5defe",
+    "tmp/dr5-external-citation-regression-20261129/receipt.json": "efb9ec99d48e0adca9147ae6c516605745e2dcc72147d11abb09fb15c45dd7ab",
+    "tmp/dr5-external-citation-regression-20261129/playwright.json": "f99f2000c0fd90eb22663d65588d0d59560fb257c97d04ad16a8435dab592174",
+    "tmp/dr5-pdf-citation-durable-20261129/citation-fixture.pdf": "590c7d3977327918712149d859c3aacc674ed9b23986d29b68b591a5ef7bc7a2",
+    "tmp/dr5-pdf-citation-durable-20261129/browser/research-document-live-pub-b406b-nal-restore-and-stale-write/citation-page-after-reload.png": "959c0f794e6ab7161395f714ddaa23747f21a23aaa71b07cf47ac0bf919d4144",
+    "tmp/dr5-pdf-citation-durable-20261129/browser/research-document-live-pub-b406b-nal-restore-and-stale-write/citation-page.png": "d00ddcb17628ebbb243b4898a8df55460b8f627a427503e915f615a937f5a59e"
+  }
+}

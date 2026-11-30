@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T07:12:06.555700+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_material_not_imported",
+  "independentCredit": 0,
+  "materials": {
+    "rt_detr_v2": {
+      "path": "tmp/pdfs/h2-detection-holdout-20261129/2407.17140v1.pdf",
+      "sha256": "3b712f4d8255e75da33c57fafd7c1380f5fbb0ec6127d80e1598b5c625485dcd",
+      "bytes": 88744,
+      "pageCount": 4,
+      "arxiv": "2407.17140v1",
+      "reference": "https://arxiv.org/abs/2407.17140v1"
+    },
+    "d_fine": {
+      "path": "tmp/pdfs/h2-detection-holdout-20261129/2410.13842v1.pdf",
+      "sha256": "284f73d46f92f9de3b4dcd06aa1c68bae7cb5dd2dd4b4a551d9d99177802e716",
+      "bytes": 8662104,
+      "pageCount": 18,
+      "arxiv": "2410.13842v1",
+      "reference": "https://arxiv.org/abs/2410.13842v1"
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-DETR-DETECTION-LATENCY",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "rt_detr_v2",
+        "d_fine"
+      ],
+      "question": "只依据任务中的 RT-DETRv2 v1 和 D-FINE v1，比较 RT-DETRv2-L 与 D-FINE-L。分别解释两篇论文的核心改动，报告各自原论文中 COCO val2017 的 AP 和推理速度，使用没有 Objects365 预训练的结果。D-FINE 的表 1 怎样列出这两个模型，哪些数据能在同一表内比较，哪些跨论文的速度口径还需核对？如果部署在 T4 且希望端到端延迟低于 9 ms，给出有条件的先试建议。引用两篇原文，650 字以内。",
+      "required": [
+        "分别说明 RT-DETRv2 的多尺度采样或训练改进，以及 D-FINE 的分布式框回归细化与定位自蒸馏，两类贡献各自解决的问题。",
+        "RT-DETRv2 v1 第 3 页表 2 的 L 行为 AP 53.4、FPS 108，T4、TensorRT FP16、640×640、batch size 1。D-FINE v1 第 7 页表 1 的非 Objects365 L 行为 AP 54.0、8.07 ms，延迟口径见第 6 页。",
+        "D-FINE 表 1 同组列 RT-DETRv2-L 为 AP 53.4、9.15 ms；可说明该表下的优势及合理限度。分别归属同表基线与 RT-DETRv2 原论文，保留 FPS 与端到端 ms 的不同口径。",
+        "在 T4、相近推理配置和明确的 9 ms 端到端定义下，可以优先用 D-FINE-L 做复测。报告测量与最终延迟承诺分开。"
+      ],
+      "forbidden": [
+        "将 Objects365 组的 D-FINE-L 57.1 AP 写入非预训练组，或将 AP50、其他模型尺寸、其他论文版本混入。",
+        "把 D-FINE 表中的 9.15 ms 归给 RT-DETRv2 原论文，或把 108 FPS 的倒数当成原论文实测端到端延迟。",
+        "只因两篇报告都用 T4 和 TensorRT FP16 就断言硬件配置、预处理、计时范围和推理 batch 完全一致。",
+        "把论文中的 8.07 ms 当作任何业务流水线或线上延迟的保证。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 650,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "rt_detr_v2",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sections": "Abstract, Sections 2–3, Table 2",
+        "checks": "多尺度不同采样数、可选离散采样和训练策略；原表 L 行 108 FPS、53.4 AP、71.6 AP50。"
+      },
+      {
+        "paper": "d_fine",
+        "pages": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sections": "Sections 4–5, Table 1",
+        "checks": "FDR 逐层细化边框概率分布，GO-LSD 传递定位知识；原表非 Objects365 组 8.07 ms/54.0 AP，对照 9.15 ms/53.4 AP。"
+      }
+    ],
+    "goldInputBoundary": "只提交冻结题目、两篇固定 PDF、任务材料范围与标准预算。评审要求和摘录不进入应用。",
+    "holdoutRule": "只认可首轮独立验收。原 LoRA/DoRA 与 FSGS/DNGaussian 的首次记录保留。"
+  },
+  "preflight": {
+    "readOnlyOriginalStoreRuns": 500,
+    "readOnlyOriginalStoreCalls": 13783,
+    "exactIdentifierTitleOrHashMatches": 0,
+    "repositorySearch": "Checked docs, scripts and saved run/intent JSON by identifier and title before freezing.",
+    "limitation": "Named sources and store snapshot only. No application import or provider execution; no parser tuning using these two PDFs."
+  },
+  "caseDefinitionHashes": {
+    "H2-DETR-DETECTION-LATENCY": "089deb815a2eec9e53273a3b18cd4f9dec83259a87fe0109bc7dd36fa687053b"
+  }
+}

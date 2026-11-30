@@ -1,0 +1,320 @@
+{
+  "case": "H5-LORAPLUS-RSLORA-FACTORIAL",
+  "intent": {
+    "runId": "dr_run_afb7844d75ef5b6880bea14a8d7865ae",
+    "case": "H5-LORAPLUS-RSLORA-FACTORIAL",
+    "materials": [
+      "isolated-loraplus_v1",
+      "isolated-rslora_v1"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "sharedExperimentProfile": 8,
+    "automaticRetry": false,
+    "sourceCommit": "15c1c18ba992d05f88da67741236d480239a61b7",
+    "definitionHash": "0643b4e8749d0d39b09e670d8fdbfe6582451e567449cace454ef1a935476192",
+    "networkSources": 0,
+    "productionWrites": 0,
+    "reusedStageReceipts": 0
+  },
+  "status": "completed",
+  "outcome": "inconclusive",
+  "errorCode": "",
+  "applicationClaims": [],
+  "applicationGaps": [
+    {
+      "wholeQuestion": true,
+      "question": "仅依据任务中的 LoRA+ 和 rsLoRA 两篇论文，设计一套固定秩的小规模 2×2 微调实验。检验 A/B 学习率是否分开、固定秩下采用哪种适配器缩放公式，各自及交互怎样影响验证集效果与训练开销。请给出四组的可实现配置、共同训练和预算条件、执行与重复、指标、效应与交互的计算方式、能推翻预期的判据及资源不足时的处理。标明原文依据和新增实验选择。这是待执行方案，不用外部资料。",
+      "missingEvidence": "实验方案尚有未通过或未完成的核验，草稿与原材料已保留。 已定位 1 项待修订检查，另有 4 项未获得有效结论。"
+    }
+  ],
+  "pageChecks": [
+    {
+      "id": "ev_716feb6f24354d364ed2866eecff95316cd78276d35e8c194ce9dcd4e49d50af",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "331014ec14eaf4446fb3352e6e529c1571ad953584f9ddddb92b2c18cc5c7eba"
+    },
+    {
+      "id": "ev_b5d552ce4e53ff57a4ceeb1219085cd54139f44540518321729fec83cfdd1091",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "4ce5980ed2737d72f8ada89871346db1c320f489277c0580016207770c67612e"
+    },
+    {
+      "id": "ev_eedb4c6fa75f6f5665ba98e5b7a8589f131781135fd5ca0b5ca77e52b90668ae",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "40d0e569a4a7e6e20836d019f4bc6891595a348b98d71a0b990337c7123b6b25"
+    },
+    {
+      "id": "ev_ee836f59af7d82e916bac62bf875846e348e1a2c6cd507fa203c64a54ac7b479",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "e00ab8651340061d72c9ce5342093982a9157f2508e1db372adb8dc94f364330"
+    },
+    {
+      "id": "ev_8939e8e91e34e9feaedf3f7c50d0934f65a77fe8c295daf8d2e515bbbdb49dd6",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "f26f442ed4fdb5b6c475edb1b6b75bab6627ee0ca5a19d810bb5877d321bed74"
+    },
+    {
+      "id": "ev_85bd3bb9d05660a8edad46b5d88cf77f5c7c50ad5a24595cebbfe6da9c1e7f38",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "adf14f268ef367880c880f305a60d8a59a3fef2d22a74ebb9d5642a5b34a05b1"
+    },
+    {
+      "id": "ev_bb15fa8fd220f1c455f4307f996022748c04af2b5a8a533b47836937af47095e",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "6aaf75a3273e1cd23603b8733987de0e70ea8e11472ef64664332eccb6f17e13"
+    },
+    {
+      "id": "ev_633aa1a75e81e6b0d347f5e4e1da37cd7658be7fabdd9232e2085f9c7355d0c2",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "0d6448887b0e5ada80c9752eb798b6337d83039f71fb3d1428bffa4f837c68dc"
+    },
+    {
+      "id": "ev_f1e2810439e3a997fe4a1875d2b1db9c22ca95cdfead9c37dc29327677e03c15",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "946ccda3807c47a81779394ed5590d325930057b123c453a211093a75e8d561f"
+    },
+    {
+      "id": "ev_57400a65913076d207af05186866ca489949065be53c579ef9cc43c11ce85596",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "18535ebe013ad385a8b1670a273674f4b7ae123a8749452f07081c79ce2e2ef6"
+    },
+    {
+      "id": "ev_75a5f8642d5d57a26cd13c975c39069b0dc41c2f2f59a1224d372acd3a43c030",
+      "materialId": "isolated-rslora_v1",
+      "page": 3,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "ad79880cca78db34a3d1b5427e9991fa6497c3885e8ed49a0136ecd838b2c772"
+    },
+    {
+      "id": "ev_994456af9a2ff21f5f4dd2dc85d363dcc4fb6a70d3dfc223f2e47573840e0ef8",
+      "materialId": "isolated-loraplus_v1",
+      "page": 11,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "82f0dfe9db2b6ef39476cec76018d317cbb3e9013383abf569b07cde4ecfb603"
+    },
+    {
+      "id": "ev_479b95218f0be1527fcf97e6cc7d12dbe9a6314f1d940e51df86dcebb225debd",
+      "materialId": "isolated-loraplus_v1",
+      "page": 11,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "fd07986e8f8b14f0b512847cff435849da2b98609e013371e9fbcf47f96ab97d"
+    },
+    {
+      "id": "ev_da875809afd89d2ebd6d11194f5706c0c2334383a3d4f86818f0eb9a9235c8e2",
+      "materialId": "isolated-loraplus_v1",
+      "page": 11,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "1f56c7512ca36eb285ad34a245b2418c364eab4f9426b5efb114c74bde7bd84e"
+    },
+    {
+      "id": "ev_46c7aed539e400214f924bb65d89cf62c7f411039e66927651f29e6782d1b5c7",
+      "materialId": "isolated-loraplus_v1",
+      "page": 11,
+      "isCited": false,
+      "directPhysicalMatch": true,
+      "quoteSha256": "11cb5d3a08390621d4c35a3879f086b3ccfac7d2527a7e5f0eaf39e57756ce34"
+    }
+  ],
+  "stages": [
+    {
+      "node": "resolve_brief",
+      "status": "succeeded",
+      "count": 1
+    },
+    {
+      "node": "plan",
+      "status": "succeeded",
+      "count": 1
+    },
+    {
+      "node": "acquire",
+      "status": "succeeded",
+      "count": 20
+    },
+    {
+      "node": "read",
+      "status": "succeeded",
+      "count": 36
+    },
+    {
+      "node": "assess_relevance",
+      "status": "succeeded",
+      "count": 3
+    },
+    {
+      "node": "plan_experiment_shared",
+      "status": "succeeded",
+      "count": 1
+    },
+    {
+      "node": "review_experiment_shared",
+      "status": "succeeded",
+      "count": 2
+    },
+    {
+      "node": "repair_experiment_shared",
+      "status": "succeeded",
+      "count": 1
+    }
+  ],
+  "usage": {
+    "providerRequests": 9,
+    "generationRequests": 9,
+    "generationRequestsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 4
+    },
+    "inputCountRequestsRecorded": 0,
+    "providerTokens": 54997,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360,
+      "reserveModelCalls": 5,
+      "reserveTokens": 50000,
+      "maxExternalSearches": 6,
+      "maxFulltextFetches": 6,
+      "finalizationBudgetVersion": 1,
+      "releasedReserveTokens": 0,
+      "explorationAllocationVersion": 1,
+      "modelCalls": 5,
+      "tokens": 54997,
+      "normalTokens": 17725,
+      "elapsedSeconds": 126.0,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "reservedModelCalls": 4,
+      "exhausted": "",
+      "profile": "standard",
+      "elapsedMeasurement": "wall_clock"
+    }
+  },
+  "artifacts": {
+    "calls.json": "7850fc214d1710bfa8d0b67edc0f8ac6376ed85d9771592d3a3004ab069206a3",
+    "intent.json": "2998ad6a7a85f59e51c8e72cc90f37ee0ea89676db8fd51bd36387ef4e3917ab",
+    "provider.jsonl": "008f3a4cf2c99b0eb88a1b9b7821de4ffa3249dfdbb9b7398e3d9b02dd41d274",
+    "result.json": "c01f53c6b993799a6a413b6593c104579955e7020c4087c57cada5ab07ca73eb",
+    "run.json": "69b5a3b4eb908397a7d466448e340c186de51702bcb6b621c31c96f1553f1bbe",
+    "transport.json": "17b97cde57b7dc58a82cbb4e68b2f74fef8cfdc5f66e6b46072b4e50fb23a47b"
+  },
+  "assessment": {
+    "independentCredit": 0,
+    "initialProposalArms": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "scientificReviewStatus": "stopped_design_failure",
+    "failedChecks": [
+      {
+        "checkId": "section_7",
+        "status": "failed",
+        "planBindings": [
+          "/estimand",
+          "/analysis/lossConvention",
+          "/analysis/contrasts/0/weights",
+          "/analysis/contrasts/1/weights",
+          "/analysis/contrasts/2/weights",
+          "/analysis/uncertainty",
+          "/analysis/decisionRule",
+          "/metrics/0/direction",
+          "/metrics/1/direction",
+          "/data/independentUnit"
+        ],
+        "evidenceBindings": [],
+        "reason": "主效应和交互权重、配对重复及质量阈值正确，但仅给出边际主效应与交互，没有指定计算或报告各因素在另一因素各水平下的条件效应。"
+      }
+    ],
+    "revisionStatus": "invalid_response",
+    "revisionAttemptedPaths": [
+      "/estimand",
+      "/analysis/contrasts",
+      "/analysis/decisionRule"
+    ],
+    "offlineInputReplay": {
+      "providerCalls": 0,
+      "canonicalContrastRows": [
+        {
+          "kind": "A",
+          "weights": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "kind": "B",
+          "weights": [
+            -0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "kind": "interaction",
+          "weights": [
+            1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      ],
+      "conditionalEffectsVisibleDuringReview": true,
+      "preservedLegacyPayload": true,
+      "preservedReviewCheckIds": true,
+      "reviewBytesBefore": [
+        24695,
+        31386,
+        30604
+      ],
+      "reviewBytesAfter": [
+        25179,
+        31870,
+        31088
+      ],
+      "boundary": "Input replay only, retains first scientific verdict and does not simulate a passing review."
+    },
+    "diagnosis": "The plan stores three canonical contrasts and the version-2 final renderer supplies conditional effects, but that derivation was missing from review input. The first revision tried to add noncanonical contrast rows, so validation rejected the replacement."
+  }
+}

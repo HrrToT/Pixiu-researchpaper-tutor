@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "caseId": "H3-LAZYLLM-AUX-CACHE",
+  "sourceCommit": "ed80d81d7227610ac0c7dd58d58238e60fdd5072",
+  "originalRunId": "dr_run_7da3f586b677513d9466b36c96f28ef2",
+  "rawRunSha256": "58d7cd24bce025b2529aaba65e41dad107311d021907753c17a60a02aae3e3f8",
+  "targetedRegression": {
+    "tests": 273,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junitSha256": "ad5fd9dd568eb4ff0f31d3cbf1d3f3c0b6677337db20c72996f737ddeb2a74b1"
+  },
+  "originalReaderContract": 5,
+  "newReaderContract": 6,
+  "preservedSynthesisClaimIds": [
+    "C2"
+  ],
+  "otherReaderEditsRetained": [
+    "C1"
+  ],
+  "originalReadback": "Aux Cache 保存被剪掉、且下一层 KV 缓存中没有其 KV 的 token 的隐藏状态。解码时若某层缺该 token 的 KV，就从 Aux Cache 取出它在上一层的隐藏状态，供该层继续计算，无须从头经过前面的层。所给正文摘录标有第 5 页；未联网核验其他页码。",
+  "protectedReadback": "Aux Cache 保存被剪掉词元的隐藏状态（中间表示），当下一层缺少其 KV（键和值）缓存时，可从上一层的 Aux Cache 取回该状态，在当前层继续计算，无需从头经过前面各层。",
+  "precheck": {
+    "candidates": [
+      "C2"
+    ],
+    "rejected": []
+  },
+  "freshModelCalls": 0,
+  "independentCredit": 0,
+  "firstAttemptOutcome": "partial",
+  "scope": "Original settled reader response replay, per-claim fallback and deterministic factual precheck. Semantic review and publication were not replayed."
+}

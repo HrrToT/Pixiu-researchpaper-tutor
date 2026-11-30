@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "a45596e61feb828a96c16d1fa8e6f637ae8b7852",
+  "definitionHash": "b8a528cde7b36641352ea32ac3239b44d1a6bcc5dcd50f8bfb9b5eb07fe31fe7",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "label_smoothing": {
+      "hard targets": true,
+      "uniform distribution": true,
+      "weighted average": true
+    },
+    "stochastic_depth": {
+      "For each mini-batch we randomly select sets of layers": true,
+      "only keeping the identity skip connec": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1,
+  "strictFormatVersion": 5
+}

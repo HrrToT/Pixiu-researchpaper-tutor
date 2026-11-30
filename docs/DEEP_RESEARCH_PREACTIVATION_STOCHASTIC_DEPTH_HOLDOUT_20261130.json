@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T10:45:06.113248+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "preactivation": {
+      "title": "Identity Mappings in Deep Residual Networks",
+      "revision": "1603.05027v3",
+      "reference": "https://arxiv.org/pdf/1603.05027v3",
+      "path": "tmp/pdfs/h2-densenet-preact-cifar-20261130/1603.05027v3.pdf",
+      "sha256": "676113014c130991d3a1203b151e1f2d4596f08898440c72270934a88d006c32",
+      "bytes": 1166414,
+      "physicalPageCount": 15
+    },
+    "stochastic_depth": {
+      "title": "Deep Networks with Stochastic Depth",
+      "revision": "1603.09382v3",
+      "reference": "https://arxiv.org/pdf/1603.09382v3",
+      "path": "tmp/pdfs/h5-stochastic-depth-dropblock-20261130/1603.09382v3.pdf",
+      "sha256": "f8c7313da059499280b24bd6cc30b95c83cf4886f2610ae1390026d40299782a",
+      "bytes": 989025,
+      "physicalPageCount": 16
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-PREACTIVATION-STOCHASTIC-DEPTH-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "preactivation",
+        "stochastic_depth"
+      ],
+      "question": "仅用任务中的两篇论文，设计一个 CIFAR-10 四组实验，检验残差块激活位置与随机深度是否存在交互。因素 A 为后激活与全预激活，因素 B 为随机深度关闭与开启。给出普通块、降采样变维块在训练门控开启和关闭时及推理时的前向路径，说明哪些归一化仍会参与更新。固定数据划分、结构规模、优化预算和配对重复。以测试错误率为主指标，写清平均主效应、差中差和削弱交互假设的判据。只设计，不运行。",
+      "required": [
+        "引用相应原文说明预激活的位置、变维投影及随机深度的训练门控和推理缩放。区分论文配方与实验选择。",
+        "四组只有两项处理不同。定义普通块和变维块的残差/捷径路径；遇到共享的预激活或归一化时，说明关闭残差计算后为捷径仍需执行的部分。形状、步幅和加法有效。在某类块固定不开门控时明确适用范围与理由。",
+        "给出确定的推理、共享初始化条件、可复现数据划分、匹配的优化器更新、重复数和中止规则。等更新不推断等算力。测试集不选参；待取得资产和环境先验证再训练。",
+        "错误率以原值作为损失，下降为改善。固定四组顺序、两个平均主效应、差中差和种子配对的区间或判据，不能用不显著来证明无交互。"
+      ],
+      "forbidden": [
+        "把变维块必须运行的投影随残差变换一起跳过，或者在残差关闭时更新其专属批归一化后称跳过全部残差计算。",
+        "将提出的组合设定或未执行的结果说成论文已经证实；比较误差率时反转低值更好的方向。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1603.05027v3": [
+        8,
+        14
+      ],
+      "1603.09382v3": [
+        4,
+        5,
+        7
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalRunsChecked": 365,
+    "localOpenAIReceiptsChecked": 414,
+    "matchingMaterialPairsOrQuestions": 0,
+    "individualPapersPreviouslyUsed": true,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-PREACTIVATION-STOCHASTIC-DEPTH-FACTORIAL": "70fde970701b9a12bdecdf188ad1c79c16b8b9c58ff0747c862e46bedfcecd1c"
+  }
+}

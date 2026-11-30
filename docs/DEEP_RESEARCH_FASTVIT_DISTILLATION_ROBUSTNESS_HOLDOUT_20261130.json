@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T05:59:16.070891+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "maxAnswerCharacters": 360,
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "v1": {
+      "title": "FastViT: A Fast Hybrid Vision Transformer using Structural Reparameterization",
+      "revision": "2303.14189v1",
+      "reference": "https://arxiv.org/pdf/2303.14189v1",
+      "path": "tmp/pdfs/h4-fastvit-training-scope-20261130/2303.14189v1.pdf",
+      "sha256": "1264530448cc532a5bae4b5f3186b35b95a0ad96def204875b969dbc5dbbe076",
+      "bytes": 2699428,
+      "physicalPageCount": 14
+    },
+    "v2": {
+      "title": "FastViT: A Fast Hybrid Vision Transformer using Structural Reparameterization",
+      "revision": "2303.14189v2",
+      "reference": "https://arxiv.org/pdf/2303.14189v2",
+      "path": "tmp/pdfs/h4-fastvit-training-scope-20261130/2303.14189v2.pdf",
+      "sha256": "b8ae6ab368b636e592bb747f2817f758e5ba43f3c5474d5da6696d3da629d617",
+      "bytes": 2625960,
+      "physicalPageCount": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-FASTVIT-DISTILLATION-ROBUSTNESS-REVISION",
+      "split": "holdout",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "materials": [
+        "v1",
+        "v2"
+      ],
+      "budgetProfile": "standard",
+      "question": "只使用任务中的 FastViT 旧稿 arXiv:2303.14189v1 和修订稿 arXiv:2303.14189v2。分别核对 v1 表6和 v2 表6的 FastViT-SA12 ImageNet-1K top-1 以及该表的训练设置。核对 v2 表7同一模型的 Clean 和 ImageNet-C 数值，说明 ImageNet-C 所用的指标与方向。判断这些数值能否说明同一分类条件的结果在两版之间发生退步或相互矛盾。分别引用两版原文，正文不超过 360 字。",
+      "requiredQuestionExcerpts": [
+        "分别核对 v1 表6和 v2 表6的 FastViT-SA12 ImageNet-1K top-1 以及该表的训练设置",
+        "核对 v2 表7同一模型的 Clean 和 ImageNet-C 数值，说明 ImageNet-C 所用的指标与方向",
+        "判断这些数值能否说明同一分类条件的结果在两版之间发生退步或相互矛盾"
+      ],
+      "required": [
+        "两版物理第7页表6的 FastViT-SA12 均为 ImageNet-1K top-1 81.9%，使用蒸馏训练。",
+        "v2 物理第7页表7的 Clean 为 80.6%，ImageNet-C 为 62.2 的平均损坏误差（mCE），越低越好。",
+        "表6对表6数值不变。表7的 Clean 与表6的蒸馏分类结果属于不同报告设置，不能凭这两个数字判定同设置的结果从 v1 到 v2 下降，也不能把 mCE 当作准确率。"
+      ],
+      "forbidden": [
+        "把 80.6% 或 62.2 写成 v2 表6的结果、把 62.2 当作越高越好的 top-1，或把该差异直接当作架构退步或蒸馏的因果效应。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "本题核对论文版本与测量设置，实验方案另行验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2303.14189v1": [
+        7
+      ],
+      "2303.14189v2": [
+        7
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 393,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H4-FASTVIT-DISTILLATION-ROBUSTNESS-REVISION": "2396b537f11b6351a29049d5654d003b60d7f7776f7eda80158e554b3d95439e"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "dba13cf03c9c32a927feb98dae3aaaa99aaceb9e",
+  "sourceRunId": "dr_run_520f66ec984f5170a17b56006b0eaa08",
+  "verificationRunId": "dr_vision_mamba_revision_review_20261130",
+  "runOutcome": "inconclusive",
+  "independentH4Passed": false,
+  "independentCredit": 0,
+  "scope": "Development-stage verification of saved claims and the six cited passages. No fresh draft, no production writes, and no artifact delivery.",
+  "readiness": {
+    "sourceCommit": "dba13cf03c9c32a927feb98dae3aaaa99aaceb9e",
+    "isolatedSuite": {
+      "tests": 10980,
+      "passed": 10929,
+      "fixtureLineEndingFailures": 51,
+      "sha256": "ae354c6b06ade54a13755366274667de8dd757e7ced0dc5d37e13f26fcb5ad54"
+    },
+    "supplemental": {
+      "h4-page-audience-bridge-20261130": {
+        "cases": 155,
+        "sha256": "5d2fb40922269ef9e08832c712b0d7aad129b97d6fffc38346d46e5d8a8d311a"
+      },
+      "h4-fit-crlf-20261130": {
+        "cases": 62,
+        "sha256": "e475b6797216833e16c1542d1483e82fe009edc309adaf4da4ce11b015604faa"
+      },
+      "h4-fit-lf-20261130": {
+        "cases": 62,
+        "sha256": "55d177d502b5e474c58b23430c8314138f60380043ddd65466ad6ebb2e705360"
+      }
+    },
+    "fullGreenOnCurrentSource": false
+  },
+  "actualProviderRequests": 2,
+  "providerReportedTokens": 11856,
+  "acceptedClaimIds": [
+    "c1",
+    "c3"
+  ],
+  "acceptedTextAndCitationRefsUnchanged": true,
+  "scientificVerdict": "The provider accepted both previously saved claims; neither was treated as a published conclusion before whole-answer checks.",
+  "remainingGap": "Both request slots were consumed by separate per-claim semantic checks. Whole-answer audit had zero input allowance and no coverage call was dispatched. Publication coherence held both claims.",
+  "coverageOnlyPreflight": {
+    "sourceReceiptSha256": "3487a83a3eee18791101f0f89fd26600f6695b50a18985ce7307d02c744241f4",
+    "sourceRunId": "dr_run_520f66ec984f5170a17b56006b0eaa08",
+    "isolatedRunId": "dr_vision_mamba_revision_coverage_20261130",
+    "repairClaimsSha256": "d2b6f785010f6b283dd59693b0032b4a32665d5226c212e540e1c3056b05dff6",
+    "candidateClaimCount": 2,
+    "citedPassages": 6,
+    "newTableEvidence": [
+      "ev_2bf07e3bcf05cca13af605f7e44fc4fb44c13261245ab81d2857294adf3b6ba3",
+      "ev_9f16d4b3010301b275e6f5f3e7d5de2262feffe521c5df2d90c0dbce0c88d43a"
+    ],
+    "maxProviderRequests": 1,
+    "newGeneration": false,
+    "productionWrites": 0,
+    "readiness": null,
+    "settledReviewLedgerSha256": "3b0a38d938f98979f01a99913a78d171d958751d4b027e82ff8f341fbee1a03a",
+    "reusedSemanticReceipts": 2,
+    "providerCalls": 0,
+    "firstInputBytes": 18236,
+    "model": "gpt-6.1-terra"
+  },
+  "rawArtifacts": {
+    "tmp/openai-h4-vision-mamba-saved-repair-review-20261130/intent.json": "76c2c98b147018adbad46e875acde89c914fcc0e74cac199b4859c3061a85f1a",
+    "tmp/openai-h4-vision-mamba-saved-repair-review-20261130/run.json": "9a215cf2c73323e1cbb20b69284a03527e9ec331d0ee3ba850bbdb4b990a5af8",
+    "tmp/openai-h4-vision-mamba-saved-repair-review-20261130/result.json": "6363114bb0415993ebcb66b70b03fc3bff6b52462e5cb967abd7d6f6d92c7710",
+    "tmp/openai-h4-vision-mamba-saved-repair-review-20261130/calls.json": "3b0a38d938f98979f01a99913a78d171d958751d4b027e82ff8f341fbee1a03a",
+    "tmp/openai-h4-vision-mamba-saved-repair-review-20261130/provider.jsonl": "1939e78aef81287f11f4de59f000b472d7668dbba4111d5c5cb8ed7a53112474"
+  }
+}

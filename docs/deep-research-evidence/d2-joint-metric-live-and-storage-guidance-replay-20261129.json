@@ -1,0 +1,217 @@
+{
+  "case": "D2",
+  "runId": "dr_run_f0b36fdf2b515b50add486cc1b218929",
+  "sourceCommit": "b4aa75ce4902fee194df197994b42b134238fe65",
+  "status": "completed",
+  "outcome": "partial",
+  "usage": {
+    "generationCalls": 13,
+    "providerTokens": 71764,
+    "serviceSeconds": 103.0,
+    "externalSearches": 0
+  },
+  "automaticRetry": false,
+  "visibleReportCharacters": 440,
+  "publishedClaims": 4,
+  "physicalCitationChecks": [
+    {
+      "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_8cfd9135620773a1116e34240e6ca9441658a283c30fa7a51634d15fb49f9159",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 2,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f2aba2c1d5b012a607747a5058ec5346f942ed59b2575fc090d302ac170bc382",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "numericBindings": [
+    {
+      "claimId": "cmp_0_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "3D-GS [16]",
+          "metric": "Size↓",
+          "value": "734MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "Size↓",
+          "value": "45MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_2_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "3D-GS [16]",
+          "metric": "FPS↑",
+          "value": "134",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "FPS↑",
+          "value": "237",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "3D-GS [16]",
+          "metric": "PSNR↑",
+          "value": "27.21",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "PSNR↑",
+          "value": "27.13",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_3_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "FPS",
+          "value": "134",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        },
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "PSNR",
+          "value": "27.21",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "checked": true,
+      "bindings": []
+    }
+  ],
+  "wholeAnswerAudit": "checked",
+  "remainingGaps": [
+    [
+      "Report the storage-related results each paper actually presents, identifying them by paper and preserving the reported experimental context."
+    ],
+    [
+      "必须区分各自论文的实验"
+    ]
+  ],
+  "initialRejectedStoragePoint": [
+    {
+      "claimId": "cmp_1_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "2e5",
+        "5e5"
+      ],
+      "detail": "本条引用原文未直接报告这些数值：200000、500000。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+    }
+  ],
+  "repairStatus": "response_received",
+  "repairResult": "empty",
+  "offlineStorageTableGuidance": {
+    "case": "D2",
+    "sourceRunId": "dr_run_f0b36fdf2b515b50add486cc1b218929",
+    "providerCalls": 0,
+    "stages": {
+      "P1": 23830,
+      "P2": 23927,
+      "joint": 23929
+    },
+    "paperGuidance": {
+      "P1": "Size",
+      "P2": "Mem"
+    },
+    "jointPromptUnchanged": true,
+    "requiredEvidenceUnchanged": true,
+    "scientificApproval": false
+  },
+  "offlineSourceScopedDraftReplay": {
+    "providerCalls": 0,
+    "draftClaims": 5,
+    "draftCharacterCount": 497,
+    "storageBinding": {
+      "group": "Mip-NeRF360",
+      "method": "Ours-30K",
+      "metric": "Mem",
+      "value": "734MB"
+    },
+    "literalTableBindingPassed": true,
+    "scientificApproval": false,
+    "publication": false,
+    "boundary": "Replaced the original paper's storage stage with a local exact-cell fixture, retained the other saved stage responses, and passed the production compiler's declared reference and table-binding checks."
+  },
+  "focusedTestsPassed": 211,
+  "scientificApproval": false,
+  "boundary": "Original question now has both papers’ FPS and PSNR and a bounded comparison judgment, but the original paper’s storage result is missing. The supported column Mem is present in the frozen page table; the generator used an unrelated unsupported count. Offline guidance replay stops before dispatch.",
+  "artifacts": {
+    "tmp/openai-original-d2-joint-metric-goals-20261129/run.json": "f4f9ebe1fb248d6d6d7a59eb5e80aca779691314a74c8ec50508bc03f40dd3b3",
+    "tmp/openai-original-d2-joint-metric-goals-20261129/intent.json": "3394bbd269315a756d24e392ca0236e051cb53c90287136ea3ec2a2acab4c347",
+    "tmp/openai-original-d2-joint-metric-goals-20261129/calls.json": "e40db92378472ec297bcd53eff657d9859dd96c5f27dbba76db2990ea85cfe89",
+    "tmp/openai-original-d2-joint-metric-goals-20261129/result.json": "a1d7aba5a9e0d629f2c777f7c6c0cc487475af58291864b23111546a2e770d14",
+    "tmp/openai-original-d2-joint-metric-goals-20261129/provider.jsonl": "532d349e1d7b7acff0e2ceb6f30707f36f13819ff4a4fa04c3d3396f38358aba",
+    "tmp/d2-joint-metric-goals-live-pdf-audit-20261129.json": "4828e4b85b8f1dd04daf8243048f517910b18cbe127cf1985effeaa370dba276",
+    "tmp/d2-storage-exact-table-prompt-replay-20261129.json": "8563e0cc0b828dbee062af2e1f58abed5eaf87646b1168f1a94ef5dacca28f25",
+    "tmp/replay-d2-storage-exact-table-prompt-20261129.py": "c794795a461aec5e23e1adc7056374f475ae7024dc2f91ad7b2839546c0f9881",
+    "tmp/d2-storage-table-focus-20261129.xml": "bb8cd1674332a2dc0495aa4f3b7e3ee127089e73690ef8650e2e6323740d1c23",
+    "tmp/d2-storage-source-scoped-five-claim-replay-20261129.json": "6706502c319462dc7451cc41882c231a7659a874137bb143d14d079380b11e6a",
+    "tmp/replay-d2-storage-source-scoped-five-claims-20261129.py": "fb26db9460065fa2b1eb3ef0c838810458f5fbbe063bcd40d94c23a09dde95a0"
+  }
+}

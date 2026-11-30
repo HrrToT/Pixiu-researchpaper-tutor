@@ -1,0 +1,39 @@
+{
+  "gate": "DR5 current isolated publication and workbench verification",
+  "sourceCommit": "cba9f61eb2a7c3640a8e290038710af4f3dccdaf",
+  "frontendTree": "9eb4d5c8a83ec2d0deab5d1970534105be4cc1df",
+  "backendTree": "af100c3aebff863769dcc16ea9b79c312d5219ac",
+  "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "isolatedServiceChecks": {
+    "lostAckPersistedInJava": true,
+    "duplicateDeliveryDidNotChangeTask": true,
+    "publicationReplayedWithoutNewOutbox": true,
+    "userEditBetweenDeliveriesPreserved": true,
+    "originalAndProvenanceProtectedThroughHttp": true,
+    "pythonRollbackRestartReadVerified": true,
+    "newEntryDisabledThroughJava": true,
+    "javaRestartPersistenceVerified": true,
+    "deniedStartPreservedWorkspace": true,
+    "reenabledStartReusedPreviouslyDeniedIntent": true,
+    "duplicateReenabledStartDidNotCreateSecondRun": true,
+    "originalReportAndEditedArtifactPreservedAfterReenable": true
+  },
+  "browser": {
+    "passed": 6,
+    "checkedBehavior": [
+      "paused research never submits an automatic action",
+      "controls fit 1366x768, 1440x900, 1093x614 and 1152x720",
+      "saved edits survive reload and the original can be recovered"
+    ],
+    "testSpec": "frontend/tests/e2e/deep-research-workbench.spec.js",
+    "applicationApi": "in-browser synthetic fixtures only"
+  },
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "productionRolloutVerified": false,
+  "scientificApproval": false,
+  "artifacts": {
+    "tmp/dr5-alpha-scope-browser-20261129.json": "e5036d2690b4775359638394ee579a55364b11a5cbc09f079878b098bad4bbbf",
+    "docs/deep-research-evidence/publication-integration-dr5-alpha-scope-current-20261129.json": "c86f36393bc46f4ede484006ca3f3de9f0acd76fe6d737d4472beb770580b6b4"
+  }
+}

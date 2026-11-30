@@ -1,0 +1,489 @@
+{
+  "sourceCommit": "451b09c84",
+  "runId": "dr_h5_canonical_material_identity_replay_20261130",
+  "providerResult": {
+    "verification": {
+      "claim_ids": [],
+      "report_version_id": "report_dr_h5_canonical_material_identity_replay_20261130_shared_incomplete"
+    },
+    "providerPosts": 3,
+    "additionalTokens": 26889,
+    "cumulativeTokens": 70390,
+    "elapsedNewSeconds": 48.73,
+    "productionWrites": 0,
+    "revisionStatus": "awaiting_scientific_review",
+    "reviewStatus": "invalid_response",
+    "completeCertificate": false
+  },
+  "carriedTokens": 43501,
+  "carriedCalls": 9,
+  "cumulativeModelCalls": 12,
+  "revisionChangedPaths": [
+    "/budgets/0/stopRule",
+    "/steps/1/operation/action",
+    "/steps/2/operation/action",
+    "/unresolved"
+  ],
+  "removedUnresolvedEntries": [
+    "官方 CIFAR-10 归档的可信预期 SHA-256 尚未从独立发布清单固定；固定并验证前不得运行。",
+    "具体 GPU、CUDA、驱动、包构建及代码摘要尚未固定；须在取得测试预测前锁定并验证兼容性。",
+    "论文 PDF 摘要与数据成员清单尚未实际核验；任一必要输入无法获取、超时或校验失败即停止。"
+  ],
+  "inputPreparationChecksPreserved": true,
+  "rawArtifacts": {
+    "tmp/openai-h5-factorial-deadline-repair-20261130/intent.json": "f3baff2a86bd0dc2850c1cfc2051ef74268b0f99e4397eeddb1188015ae05fce",
+    "tmp/openai-h5-factorial-deadline-repair-20261130/provider.jsonl": "b4aae4b6a1f5cab6f000d3f21a826ac98c7c1ae92ed23bfc72be186757e424c5",
+    "tmp/openai-h5-factorial-deadline-repair-20261130/run.json": "0a76ae310d9c210632d76be4b0217c70a3981298e63a46b25e26b358c378234d",
+    "tmp/openai-h5-factorial-deadline-repair-20261130/calls.json": "c4d5174c37de8366d3f5b733444909703449abeb2dcdb881b318f612bfb33fdd",
+    "tmp/openai-h5-factorial-deadline-repair-20261130/result.json": "7f1ce7ea3f1f298aa82a34d6bf0889c4945e822d3cb8c500d11764534eec94ec"
+  },
+  "decoderReplay": {
+    "priorReviewStatus": "invalid_response",
+    "priorInvalidBatchIndex": 2,
+    "providerPosts": 0,
+    "valid": true,
+    "complete": false,
+    "reviewDigest": "fa16a24322c414b6902a55c34dee57eecff88f26674a8b0d53d6f1bd6f7214ca",
+    "checks": [
+      {
+        "checkId": "fact_0",
+        "status": "passed",
+        "planBindings": [
+          "/sourceFacts/0/text"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          }
+        ],
+        "reason": "原文支持逐小批次随机移除残差变换、保留跳接，以及门控和测试时全路径存活概率缩放。"
+      },
+      {
+        "checkId": "fact_1",
+        "status": "passed",
+        "planBindings": [
+          "/sourceFacts/1/text"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          }
+        ],
+        "reason": "原文支持硬目标与均匀标签分布的加权平均；混合系数和交叉熵明确标为拟议选择。"
+      },
+      {
+        "checkId": "fact_2",
+        "status": "passed",
+        "planBindings": [
+          "/sourceFacts/2/text"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "原文给出图像尺寸、类别数及训练和测试集数量；文件具体成员未被该描述验证。"
+      },
+      {
+        "checkId": "section_0",
+        "status": "passed",
+        "planBindings": [
+          "/hypothesis",
+          "/estimand",
+          "/sourceFacts/0/text",
+          "/sourceFacts/1/text",
+          "/sourceFacts/2/text",
+          "/data/splitPrecheck",
+          "/data/inputs/0/availability",
+          "/steps/0/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "Paper-supported facts are distinguished from the proposed configuration and unverified assets; no results are claimed."
+      },
+      {
+        "checkId": "section_1",
+        "status": "passed",
+        "planBindings": [
+          "/data/trainingSplit",
+          "/data/evaluationSplit",
+          "/data/splitPrecheck",
+          "/data/selectionUses",
+          "/data/inputs/0/preparation",
+          "/data/inputs/1/preparation",
+          "/data/inputs/2/preparation",
+          "/steps/1/operation/action",
+          "/steps/8/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "after"
+          }
+        ],
+        "reason": "Acquisition and identity checks have stop conditions; the specified splits are checked for membership and overlap, and test data are not used for training or selection."
+      },
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/states/1/representation",
+          "/states/1/source/id",
+          "/states/3/representation",
+          "/states/3/source/id",
+          "/states/4/representation",
+          "/states/4/source/id",
+          "/steps/0/operation/action",
+          "/steps/2/operation/action",
+          "/steps/7/operation/action",
+          "/pairing/identityChecks",
+          "/data/inputs/1/preparation"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "The transition blocks use a projected skip, but the A=1 rule says to skip residual computation and BN updates when dropped without specifying that the projection remains active. The resulting transition behavior is not fully executable."
+      },
+      {
+        "checkId": "section_3",
+        "status": "unresolved",
+        "planBindings": [
+          "/factors/0/offOperation/action",
+          "/factors/0/onOperation/action",
+          "/factors/1/offOperation/action",
+          "/factors/1/onOperation/action",
+          "/groups/0/levels",
+          "/groups/1/levels",
+          "/groups/2/levels",
+          "/groups/3/levels",
+          "/steps/0/operation/action",
+          "/steps/7/operation/action",
+          "/steps/8/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          }
+        ],
+        "reason": "The gate, inference scaling, soft targets and loss are specified, including the double-on arm. However, the projected skip at channel-changing blocks is not explicitly preserved when the residual branch is dropped."
+      },
+      {
+        "checkId": "section_4",
+        "status": "passed",
+        "planBindings": [
+          "/pairing/identityChecks",
+          "/pairing/sharedStateIds",
+          "/pairing/cloneStepIds",
+          "/states/1/representation",
+          "/states/1/fixed",
+          "/states/3/representation",
+          "/states/3/fixed",
+          "/states/4/representation",
+          "/steps/2/operation/action",
+          "/steps/2/creates"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          }
+        ],
+        "reason": "Per-seed initial checkpoints are shared and deeply copied, with tensor equality, independent storage and random-stream checks; arm state and configuration are mutable copies."
+      },
+      {
+        "checkId": "section_5",
+        "status": "passed",
+        "planBindings": [
+          "/budgets/0/cap",
+          "/budgets/0/stopRule",
+          "/budgets/1/cap",
+          "/budgets/1/groups",
+          "/budgets/1/stopRule",
+          "/steps/0/budgetId",
+          "/steps/1/budgetId",
+          "/steps/1/operation/action",
+          "/steps/2/operation/action",
+          "/steps/7/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E11",
+            "field": "before"
+          },
+          {
+            "evidenceId": "E6",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "The continuous preparation clock aborts covered steps including the test manifest, and cloning requires a complete pre-expiry commit. Each arm has ceil(50000/128)×100=39100 updates with a retained tail and matched SGD settings."
+      },
+      {
+        "checkId": "section_6",
+        "status": "passed",
+        "planBindings": [
+          "/metrics/0/unit",
+          "/metrics/0/direction",
+          "/metrics/0/procedure",
+          "/steps/8/operation/action",
+          "/steps/8/reads",
+          "/states/2/representation"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          }
+        ],
+        "reason": "The common quality metric is full-test error in percentage points, evaluated under fixed inference settings. No disk, memory or latency measurement is proposed, so their measurement-window requirements do not apply."
+      },
+      {
+        "checkId": "section_7",
+        "status": "failed",
+        "planBindings": [
+          "/estimand",
+          "/data/seeds",
+          "/data/independentUnit",
+          "/metrics/0/direction",
+          "/metrics/0/unit",
+          "/analysis/lossConvention",
+          "/analysis/contrasts/0/weights",
+          "/analysis/contrasts/1/weights",
+          "/analysis/contrasts/2/weights",
+          "/analysis/uncertainty",
+          "/analysis/decisionRule"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "Weights correctly express error-rate effects in [00,10,01,11] order, and the paired interval rule has a practical threshold. But lossConvention says to negate a higher-better metric while M_error is lower-better, leaving the operational sign inconsistent."
+      },
+      {
+        "checkId": "requirement_0_0",
+        "status": "passed",
+        "planBindings": [
+          "/hypothesis",
+          "/estimand",
+          "/sourceFacts/0/text",
+          "/sourceFacts/1/text",
+          "/sourceFacts/2/text",
+          "/groups/0/levels",
+          "/groups/1/levels",
+          "/groups/2/levels",
+          "/groups/3/levels",
+          "/steps/4/operation/action",
+          "/steps/6/operation/action",
+          "/steps/7/operation/action",
+          "/steps/8/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "明确四组、无预设方向的交互假设及双开训练和测试路径；原文门控、测试缩放、软目标和数据事实有依据，拟议参数未冒称原文配置。"
+      },
+      {
+        "checkId": "requirement_0_1",
+        "status": "passed",
+        "planBindings": [
+          "/data/trainingSplit",
+          "/data/evaluationSplit",
+          "/data/splitPrecheck",
+          "/data/inputs/0/preparation",
+          "/data/inputs/1/preparation",
+          "/data/inputs/2/preparation",
+          "/data/seeds",
+          "/pairing/identityChecks",
+          "/states/1/representation",
+          "/steps/0/operation/action",
+          "/steps/7/operation/action",
+          "/budgets/1/cap",
+          "/budgets/1/groups",
+          "/budgets/1/stopRule",
+          "/budgets/0/stopRule"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "after"
+          }
+        ],
+        "reason": "给出初始化、固定模型和优化器、配对、数据获取核验及失败停止规则；每臂每种子按 100 epoch、每 epoch 391 步计算 39100 步。资源和环境均为待准备而非声称已验证。"
+      },
+      {
+        "checkId": "requirement_0_2",
+        "status": "passed",
+        "planBindings": [
+          "/steps/7/operation/action",
+          "/steps/8/operation/action",
+          "/metrics/0/procedure",
+          "/analysis/contrasts/0/weights",
+          "/analysis/contrasts/1/weights",
+          "/analysis/contrasts/2/weights",
+          "/analysis/uncertainty",
+          "/analysis/decisionRule",
+          "/data/evaluationSplit",
+          "/data/independentUnit"
+        ],
+        "evidenceBindings": [],
+        "reason": "同一测试错误率用于四臂；按 [00,10,01,11] 的权重给出两个平均主效应和差中差。以配对种子区间完全落入预设实质边界作为削弱大交互的判据，测试集不用于选参。"
+      },
+      {
+        "checkId": "requirement_0_3",
+        "status": "passed",
+        "planBindings": [
+          "/hypothesis",
+          "/estimand",
+          "/analysis/limitations",
+          "/analysis/uncertainty",
+          "/data/inputs/0/availability",
+          "/data/inputs/1/availability",
+          "/data/inputs/2/availability",
+          "/data/splitPrecheck",
+          "/sourceFacts/0/text",
+          "/sourceFacts/1/text",
+          "/sourceFacts/2/text"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E10",
+            "field": "quote"
+          }
+        ],
+        "reason": "明确未执行、资产和环境待核验，区分论文依据与拟议设置，不声称复现或结果；限定固定测试集、少量种子和配置范围。"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "The dropped transition-block path does not explicitly preserve its projected skip, leaving shape-compatible execution unresolved.",
+        "planBindings": [
+          "/steps/0/operation/action",
+          "/factors/0/onOperation/action",
+          "/steps/4/operation/action"
+        ]
+      },
+      {
+        "reason": "The loss convention conflicts with the lower-better error metric and the stated contrast signs.",
+        "planBindings": [
+          "/analysis/lossConvention",
+          "/metrics/0/direction",
+          "/analysis/decisionRule"
+        ]
+      }
+    ]
+  },
+  "targetedRegressionsPassed": 196,
+  "independentAcceptance": false,
+  "productionWrites": 0
+}

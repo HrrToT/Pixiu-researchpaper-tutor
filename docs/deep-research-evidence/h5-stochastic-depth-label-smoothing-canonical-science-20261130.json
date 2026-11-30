@@ -1,0 +1,245 @@
+{
+  "sourceCommit": "82a060cad6d5a1cdaa0e68dc32e562eb22b10d20",
+  "runId": "dr_h5_canonical_material_identity_replay_20261130",
+  "scope": "isolated development continuation of a spent holdout",
+  "priorProviderPosts": 7,
+  "priorTokens": 30924,
+  "review": {
+    "scienceStatus": "stopped_design_failure",
+    "scienceAssessment": {
+      "valid": false,
+      "complete": false,
+      "scientificApproval": false
+    },
+    "providerPosts": 2,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360,
+      "reserveModelCalls": 5,
+      "reserveTokens": 50000,
+      "maxExternalSearches": 6,
+      "maxFulltextFetches": 6,
+      "finalizationBudgetVersion": 1,
+      "releasedReserveTokens": 0,
+      "explorationAllocationVersion": 1,
+      "modelCalls": 5,
+      "tokens": 43501,
+      "normalTokens": 17235,
+      "elapsedSeconds": 50.0,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "reservedModelCalls": 4,
+      "exhausted": "",
+      "profile": "standard",
+      "elapsedMeasurement": "wall_clock"
+    },
+    "elapsedSeconds": 25.25,
+    "rawArchiveUnchanged": true,
+    "productionWrites": 0,
+    "independentAcceptance": false
+  },
+  "cumulativeProviderPosts": 9,
+  "incrementalReviewTokens": 12577,
+  "verdicts": [
+    {
+      "node": "review_experiment_shared",
+      "totalTokens": 2592,
+      "checks": [
+        {
+          "checkId": "fact_0",
+          "status": "passed",
+          "planBindings": [
+            "/sourceFacts/0/text"
+          ],
+          "reason": "原文支持逐小批次随机移除残差变换、保留跳接，以及门控和测试时全路径存活概率缩放。"
+        },
+        {
+          "checkId": "fact_1",
+          "status": "passed",
+          "planBindings": [
+            "/sourceFacts/1/text"
+          ],
+          "reason": "原文支持硬目标与均匀标签分布的加权平均；混合系数和交叉熵明确标为拟议选择。"
+        },
+        {
+          "checkId": "fact_2",
+          "status": "passed",
+          "planBindings": [
+            "/sourceFacts/2/text"
+          ],
+          "reason": "原文给出图像尺寸、类别数及训练和测试集数量；文件具体成员未被该描述验证。"
+        }
+      ]
+    },
+    {
+      "node": "review_experiment_shared",
+      "totalTokens": 9985,
+      "checks": [
+        {
+          "checkId": "section_0",
+          "status": "passed",
+          "planBindings": [
+            "/sourceFacts/0/text",
+            "/sourceFacts/1/text",
+            "/sourceFacts/2/text",
+            "/hypothesis",
+            "/estimand",
+            "/data/inputs/0/availability",
+            "/data/inputs/0/preparation",
+            "/data/inputs/1/preparation",
+            "/data/inputs/2/preparation",
+            "/data/splitPrecheck"
+          ],
+          "reason": "论文事实有原文支持；拟议配置、待获取资产及未执行状态均有区分，未虚构结果。"
+        },
+        {
+          "checkId": "section_1",
+          "status": "passed",
+          "planBindings": [
+            "/data/trainingSplit",
+            "/data/evaluationSplit",
+            "/data/splitPrecheck",
+            "/data/inputs/0/preparation",
+            "/data/inputs/1/preparation",
+            "/data/inputs/2/preparation",
+            "/steps/1/operation/action",
+            "/steps/2/operation/action",
+            "/steps/7/operation/action",
+            "/steps/8/operation/action"
+          ],
+          "reason": "资产身份和环境须预先核验；训练与测试成员、非空及不重叠检查明确，测试仅在训练和配置锁定后评分。"
+        },
+        {
+          "checkId": "section_2",
+          "status": "failed",
+          "planBindings": [
+            "/states/1/representation",
+            "/steps/0/creates",
+            "/steps/0/operation/action",
+            "/states/2/source/id",
+            "/steps/1/creates",
+            "/steps/2/reads",
+            "/steps/2/operation/action",
+            "/budgets/0/stopRule"
+          ],
+          "reason": "状态和生产者大体明确，但克隆只要求共享准备及时通过校验，未要求完整状态在墙钟到期前提交；计时器过期的中止规则也未明确覆盖最终测试清单步骤。"
+        },
+        {
+          "checkId": "section_3",
+          "status": "passed",
+          "planBindings": [
+            "/factors/0/offOperation/action",
+            "/factors/0/onOperation/action",
+            "/factors/1/offOperation/action",
+            "/factors/1/onOperation/action",
+            "/groups/0/levels",
+            "/groups/1/levels",
+            "/groups/2/levels",
+            "/groups/3/levels",
+            "/steps/7/operation/action",
+            "/steps/8/operation/action"
+          ],
+          "reason": "两因素的开关、训练损失和双开组测试路径均明确；残差门控与推理缩放、均匀混合软目标符合所引论文依据。"
+        },
+        {
+          "checkId": "section_4",
+          "status": "failed",
+          "planBindings": [
+            "/states/1/representation",
+            "/states/1/fixed",
+            "/states/3/representation",
+            "/states/4/representation",
+            "/steps/0/creates",
+            "/steps/1/creates",
+            "/steps/2/reads",
+            "/steps/2/creates",
+            "/steps/2/operation/action",
+            "/pairing/identityChecks",
+            "/budgets/0/stopRule"
+          ],
+          "reason": "初值、独立复制和逐张量核验明确，但未要求全部共享准备状态在时限前完整提交后才克隆，也未明确最终测试清单步骤在计时器到期时中止。"
+        },
+        {
+          "checkId": "section_5",
+          "status": "failed",
+          "planBindings": [
+            "/budgets/0/cap",
+            "/budgets/0/stopRule",
+            "/steps/0/budgetId",
+            "/steps/1/budgetId",
+            "/steps/1/operation/action",
+            "/steps/2/operation/action",
+            "/budgets/1/cap",
+            "/budgets/1/stopRule",
+            "/steps/7/operation/action"
+          ],
+          "reason": "每轮 ceil(50000/128)=391 步，100 轮共 39100 步；优化器及匹配预算明确。但墙钟到期规则未明确中止包括 S_test_manifest 在内的每个覆盖步骤，克隆也未要求完整状态在到期前提交。"
+        },
+        {
+          "checkId": "section_6",
+          "status": "passed",
+          "planBindings": [
+            "/metrics/0/unit",
+            "/metrics/0/direction",
+            "/metrics/0/procedure",
+            "/steps/8/operation/action",
+            "/analysis/limitations"
+          ],
+          "reason": "主质量指标为全测试集错误率，口径和推理条件一致。方案不比较训练时间，也未提出磁盘、内存或延迟指标，相关资源窗口要求不适用。"
+        },
+        {
+          "checkId": "section_7",
+          "status": "passed",
+          "planBindings": [
+            "/estimand",
+            "/data/independentUnit",
+            "/data/seeds/0",
+            "/data/seeds/1",
+            "/data/seeds/2",
+            "/data/seeds/3",
+            "/data/seeds/4",
+            "/metrics/0/procedure",
+            "/analysis/contrasts/0/weights",
+            "/analysis/contrasts/1/weights",
+            "/analysis/contrasts/2/weights",
+            "/analysis/uncertainty",
+            "/analysis/decisionRule"
+          ],
+          "reason": "权重按 00、10、01、11 顺序正确给出平均主效应和差中差；条件效应可由四臂推导。配对种子、百分点单位、区间及实质阈值明确，未将不显著视为无交互。"
+        }
+      ]
+    }
+  ],
+  "unreviewedChecks": [
+    "requirement_0_0",
+    "requirement_0_1",
+    "requirement_0_2",
+    "requirement_0_3"
+  ],
+  "localRepairFixture": {
+    "status": "awaiting_scientific_review",
+    "inputBytes": 31878,
+    "reviewInputBytes": 28087,
+    "reviewBatches": [
+      9200,
+      28087,
+      27027
+    ],
+    "changedPaths": [
+      "/budgets/0/stopRule",
+      "/steps/1/operation/action",
+      "/steps/2/operation/action"
+    ],
+    "preservedAllOtherProposalFields": true,
+    "providerPosts": 0,
+    "scientificApproval": false
+  },
+  "rawArtifacts": {
+    "tmp/openai-h5-canonical-material-identity-science-20261130/intent.json": "dd813b96fbbe82c72a614d0a7d28cf67a0e4b670ca1a06665c2511b69692e104",
+    "tmp/openai-h5-canonical-material-identity-science-20261130/run.json": "01d2960688005a984fce6ef44e8f331c18f5044db62203a329e661b760c7fb21",
+    "tmp/openai-h5-canonical-material-identity-science-20261130/calls.json": "b2c0ba38446d642fa9ac2d66c5273fec12344a63c05d5162fc24b5fd577412ad",
+    "tmp/openai-h5-canonical-material-identity-science-20261130/result.json": "faabbc9464ad546d2be0de0fe101550f6999de56a8003d485c0821830744c937",
+    "tmp/openai-h5-canonical-material-identity-science-20261130/provider.jsonl": "6510371fb971e5e16569a8b16048cd17154c4a38b6aff960f86e679255986955"
+  }
+}

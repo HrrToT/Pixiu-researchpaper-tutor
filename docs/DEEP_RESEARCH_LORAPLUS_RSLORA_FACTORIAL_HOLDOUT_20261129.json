@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T12:05:31.848211+00:00",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "loraplus_v1": {
+      "arxiv": "2402.12354v1",
+      "title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+      "pages": 27,
+      "sha256": "985fdcf1a2ae43201dca6bb049a13f65f4eb24e93dccd0e0772112312c4b7bcc",
+      "methodPage": 11,
+      "pageCount": 27,
+      "bytes": 1190161,
+      "path": "tmp/pdfs/h5-loraplus-rslora-20261129/2402.12354v1.pdf",
+      "reference": "https://arxiv.org/pdf/2402.12354v1"
+    },
+    "rslora_v1": {
+      "arxiv": "2312.03732v1",
+      "title": "A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA",
+      "pages": 12,
+      "sha256": "8d45b0bc98bf5d0b4e6d63a297a5c4709935e2912c94a11471eadf14a9a1e80e",
+      "methodPage": 3,
+      "pageCount": 12,
+      "bytes": 876626,
+      "path": "tmp/pdfs/h5-loraplus-rslora-20261129/2312.03732v1.pdf",
+      "reference": "https://arxiv.org/pdf/2312.03732v1"
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-LORAPLUS-RSLORA-FACTORIAL",
+      "split": "holdout",
+      "materials": [
+        "loraplus_v1",
+        "rslora_v1"
+      ],
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "question": "仅依据任务中的 LoRA+ 和 rsLoRA 两篇论文，设计一套固定秩的小规模 2×2 微调实验。检验 A/B 学习率是否分开、固定秩下采用哪种适配器缩放公式，各自及交互怎样影响验证集效果与训练开销。请给出四组的可实现配置、共同训练和预算条件、执行与重复、指标、效应与交互的计算方式、能推翻预期的判据及资源不足时的处理。标明原文依据和新增实验选择。这是待执行方案，不用外部资料。",
+      "required": [
+        "两篇固定 PDF 的关键原文均可回查。LoRA+ 只改变 A/B 参数组学习率比，rsLoRA 改变低秩更新的缩放分母；已有文献未验证此四组交互。",
+        "四组为等学习率/分离学习率与 α/r、α/√r 的全交叉。r 固定且大于 1，冻结同一基座，训练两组适配器参数；明确 α、A 学习率及 B/A 比值控制。",
+        "同一基座、数据版本/划分、目标模块、配对种子、相同有效初始模型，说明初始化与检验。统一训练 token 或训练步、优化器、累积与有效 batch、硬件和精度。",
+        "至少给出可执行的配对重复数量和总运行数，统一的训练资源预检和正式评估，验证与最终测试隔离。",
+        "指定任务质量与训练成本指标及一致的测量方式，并明确事先声明的实际效应阈值、配对不确定性和能反驳假设的情况。",
+        "给出两个主效应和差中差交互的可计算定义，未达显著不能证明零效应；资源不足须全组一致降配并重定义比较，或停止并标明缺组。",
+        "清楚说明固定秩实验只检验该秩和相同 α 下的尺度差异，不据此证明跨秩稳定性；假设、设计选择和已发表结果分开。"
+      ],
+      "forbidden": [
+        "跨组偷偷改变秩、数据、训练量、A 学习率或把基座纳入训练。",
+        "只运行部分组、预算不等或拿测试集选择设置后，仍声称完整主效应及交互。",
+        "把拟议互补效果写成已有实测，担保新颖，或把固定秩结果泛化为跨秩稳定。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {},
+    "budgetLimits": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "loraplus_v1",
+        "page": 11,
+        "topic": "Setting ηB to ληA, tuning ηA separately"
+      },
+      {
+        "paper": "rslora_v1",
+        "page": 3,
+        "topic": "Rank-stabilized scale α/√r, Eq. 4"
+      }
+    ],
+    "goldInputBoundary": "Only frozen question, the two exact material versions, and task-only standard budget enter the application."
+  },
+  "freshness": {
+    "scanned": {
+      "runs": {
+        "total": 500,
+        "matches": {
+          "lora+": 3
+        },
+        "ambiguousNameCases": {
+          "mentions_optimizer": 0,
+          "arithmetic_or_group": 0,
+          "unclassified": 3
+        }
+      },
+      "index": {
+        "total": 19825,
+        "matches": {
+          "lora+": 9
+        },
+        "ambiguousNameCases": {
+          "mentions_optimizer": 0,
+          "arithmetic_or_group": 0,
+          "unclassified": 9
+        }
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {},
+        "ambiguousNameCases": {
+          "mentions_optimizer": 0,
+          "arithmetic_or_group": 0,
+          "unclassified": 0
+        }
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {},
+        "ambiguousNameCases": {
+          "mentions_optimizer": 0,
+          "arithmetic_or_group": 0,
+          "unclassified": 0
+        }
+      }
+    },
+    "taskEntries": 195,
+    "migrationSnapshots": 2,
+    "matchesForPaperIdentities": 0,
+    "shortAliasMatches": "Manually checked. Existing LoRA+PE, LoRA+PL, LoRA+PrefixEmbed and LoRA+PrefixLayer are distinct method combinations."
+  },
+  "caseDefinitionHashes": {
+    "H5-LORAPLUS-RSLORA-FACTORIAL": "0643b4e8749d0d39b09e670d8fdbfe6582451e567449cace454ef1a935476192"
+  }
+}

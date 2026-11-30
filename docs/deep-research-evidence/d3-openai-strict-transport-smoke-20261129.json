@@ -1,0 +1,25 @@
+{
+  "case": "OpenAI strict schema synthetic transport smoke test",
+  "model": "gpt-6.1-terra",
+  "outputCap": 4096,
+  "schemaName": "shared_binary_factorial_strict_v1",
+  "schemaSha256": "7705d8b23799d061a99c94bfc54cab33a7beb863f93949178a201bc0f037f5ca",
+  "sourceCommit": "c46c661bd1c203724f0a6d22916a8dd3f0202da7",
+  "sourceMaterials": [],
+  "automaticRetry": false,
+  "scientificApproval": false,
+  "providerAcceptedSchema": true,
+  "finishReason": "stop",
+  "inputTokens": 1458,
+  "outputTokens": 529,
+  "totalTokens": 1987,
+  "responseSchemaErrors": [],
+  "complete": true,
+  "artifacts": {
+    "tmp/openai-d3-strict-transport-smoke-20261129/intent.json": "5077c3447d14e8e824d92dfce1e92e9e3c90edcdfd448c3d0851591cbce60552",
+    "tmp/openai-d3-strict-transport-smoke-20261129/response.json": "ad0042412373e024b20c92382285995cd0a6b5d98ca7c3ab7970008f37eeda3e",
+    "tmp/openai-d3-strict-transport-smoke-20261129/result.json": "85e991adc505879b5b4c4a1e3cfa5715634ef47ee65ffd6fa5633136e2f66d40"
+  },
+  "focusedTestsPassed": 195,
+  "boundary": "The real OpenAI Responses endpoint accepted the exact strict profile-8 schema and returned valid synthetic JSON. The fixture is for the transport only and conveys no scientific acceptance."
+}

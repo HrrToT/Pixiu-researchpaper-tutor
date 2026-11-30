@@ -1,0 +1,218 @@
+{
+  "case": "H3-SWIFTKV-PREFILL-SHARING",
+  "intent": {
+    "case": "H3-SWIFTKV-PREFILL-SHARING",
+    "commit": "2a39ff3820a5634545b847d75e420be0e5f25728",
+    "runId": "dr_run_940349e8686758baadcc5a5e575322e3",
+    "coldSourceCache": true,
+    "definitionHash": "983c18a170e508510972b63f512d9685621806e939430048ad7017dac60ef99a",
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    }
+  },
+  "status": "completed",
+  "outcome": "partial",
+  "errorCode": "",
+  "fulltextDownloadedExact": true,
+  "externalEvents": {
+    "requests": [
+      {
+        "host": "export.arxiv.org",
+        "path": "/api/query?start=0&max_results=3&id_list=2410.03960v1",
+        "mime": "application/atom+xml",
+        "bytes": 3193,
+        "sha256": "5d99419a62e7043ded23459ae2c81cfaca63cb3e1784c196e16467b7915c8e0f"
+      },
+      {
+        "host": "arxiv.org",
+        "path": "/pdf/2410.03960v1",
+        "mime": "application/pdf",
+        "bytes": 735146,
+        "sha256": "5ae48e848ea2821cfdfe6f44615803a39f4e530f6b633c9edcfdce513e8f7a9b"
+      }
+    ],
+    "blocked": []
+  },
+  "claims": [
+    {
+      "claimId": "C1",
+      "text": "SingleInputKV 正常处理到选定层，用该层输出分别建立后续各层的键值缓存；之后只有输入的最后一个 token 继续经过后续层，以生成首个新 token，从而减少预填计算。",
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_6b12c0e2b73e95257025c0e3a67813c3c8e594b5c790d40f31e384293a2838b1"
+      ],
+      "conditions": {},
+      "obligationIds": [
+        "singleinputkv-operation",
+        "acrosskv-operation"
+      ],
+      "detailLevel": "brief",
+      "tableBindings": [],
+      "verification": "semantic_passed"
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev_6b12c0e2b73e95257025c0e3a67813c3c8e594b5c790d40f31e384293a2838b1",
+      "page": 4,
+      "directPageMatch": true,
+      "accessLevel": "fulltext",
+      "versionId": "arxiv:2410.03960v1",
+      "contentHash": "5ae48e848ea2821cfdfe6f44615803a39f4e530f6b633c9edcfdce513e8f7a9b",
+      "quoteSha256": "f29a89e89b217cd7c8f02c29d2568a391aa677c0d617b9d4026eafe357092226"
+    }
+  ],
+  "gaps": [
+    {
+      "obligationId": "acrosskv-operation",
+      "sourceWorkId": "arxiv:2410.03960v1",
+      "question": "AcrossKV 额外共享的是什么，两种机制分别节省哪些资源？",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：AcrossKV 额外共享的是什么；两种机制分别节省哪些资源"
+    },
+    {
+      "obligationId": "version-pages-access",
+      "sourceWorkId": "arxiv:2410.03960v1",
+      "question": "核实实际获取的版本、相关正文页码，以及是否只获取到摘要。",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：报告实际获取的版本，并指出所引正文页；若实际只获取到摘要，明确注明。"
+    },
+    {
+      "obligationId": "acrosskv-operation",
+      "question": "AcrossKV 额外共享的是什么，两种机制分别节省哪些资源？",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "missingAspects": [
+        "AcrossKV 额外共享的是什么",
+        "两种机制分别节省哪些资源"
+      ],
+      "aspectEvidenceRefs": [],
+      "gapDetail": {
+        "criterionIds": [
+          "human_aspect_1",
+          "human_aspect_2"
+        ],
+        "aspectIds": [
+          "criterion:human_aspect_1",
+          "criterion:human_aspect_2"
+        ],
+        "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+        "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+      }
+    },
+    {
+      "obligationId": "version-pages-access",
+      "question": "核实实际获取的版本、相关正文页码，以及是否只获取到摘要。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "missingAspects": [
+        "报告实际获取的版本，并指出所引正文页；若实际只获取到摘要，明确注明。"
+      ],
+      "aspectEvidenceRefs": [],
+      "gapDetail": {
+        "criterionIds": [
+          "acquisition-label"
+        ],
+        "aspectIds": [
+          "criterion:acquisition-label"
+        ],
+        "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+        "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+      }
+    },
+    {
+      "obligationId": "answer_scope",
+      "question": "请联网查找 arXiv:2410.03960v1 的 SwiftKV 正文。用 350 字以内给初学者解释 §3.2 和 §3.3。SingleInputKV 用哪一层的输出为后续层建立缓存，输入的最后一个 token 如何处理？AcrossKV 额外共享的是什么，两种机制分别节省哪些资源？请标明版本和所引正文页，若只取到摘要请注明。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "missingAspects": [
+        "请联网查找 arXiv:2410.03960v1 的 SwiftKV 正文。用 350 字以内给初学者解释 §3.2 和 §3.3。SingleInputKV 用哪一层的输出为后续层建立缓存，输入的最后一个 token 如何处理？AcrossKV 额外共享的是什么，两种机制分别节省哪些资源？请标明版本和所引正文页，若只取到摘要请注明。"
+      ],
+      "aspectEvidenceRefs": [],
+      "gapDetail": {
+        "criterionIds": [],
+        "aspectIds": [
+          "request"
+        ],
+        "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+        "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+      },
+      "wholeQuestion": true
+    }
+  ],
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 0,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 7,
+    "tokens": 43260,
+    "normalTokens": 26167,
+    "elapsedSeconds": 67.0,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "reservedModelCalls": 4,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "providerRequestCount": 11,
+  "providerTokens": 43260,
+  "rawArtifacts": {
+    "intent.json": "52ddd3403a51f4d74a6fa24a423cd573bb40ff35f6f35c465cc8495a2a3a5c2c",
+    "external.json": "5d57fea1f9c7037e56a5b3e12d5a78b3633089b2f02a7981ffd1a5813e8132ed",
+    "run.json": "69c53126240def9f70dced79219508b84a75acbbd591e1623a97695d29032d2f",
+    "calls.json": "640241856660cea1c4fc18c2684531dee4d205c36595b240881d78a8ce425b56",
+    "result.json": "cf5e25a60e69179f79c3d7cfc671e8c8b6684ca34b997187a37c46ffcd34865e",
+    "provider.jsonl": "8388eda353b5cfdb287412abee57a4fa6a136b0edd88539f161ac02b00b129df"
+  },
+  "publishedAccessLabel": "本回答引用：全文片段。",
+  "assessment": {
+    "independentCredit": 0,
+    "requiredMechanismMissing": "AcrossKV",
+    "actualRepairRejections": [
+      {
+        "claimId": "C1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "4e0"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：4。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "C2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "5e0"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：5。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    ],
+    "offlineReplayProviderCalls": 0,
+    "offlineInitialHardChecks": [
+      {
+        "claimId": "C2",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "§3.2"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      }
+    ],
+    "offlineRepairHardCheckCandidates": [
+      "C1",
+      "C2"
+    ],
+    "boundary": "Precheck replay only. No semantic re-review or complete published answer was verified."
+  }
+}

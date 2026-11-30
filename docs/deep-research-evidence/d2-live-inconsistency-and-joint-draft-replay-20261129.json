@@ -1,0 +1,133 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "6f4f17dd900f22dc4818778784c469541433596a",
+    "runId": "dr_run_f7cbcff82140534a8a33a95cb1170468",
+    "outcome": "inconclusive",
+    "providerGenerations": 13,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 8
+    },
+    "providerTokens": 69260,
+    "elapsedSeconds": 118.0,
+    "publishedClaims": 0,
+    "initialDraftCharacters": 576,
+    "characterLimit": 500,
+    "rejectedPaperPoints": [
+      {
+        "claimId": "cmp_0_0",
+        "reason": "semantic_unresolved",
+        "detail": "证据说明了剪枝、恢复、球谐蒸馏及向量量化，但未明确建立其均在拟合后进行的时序。"
+      },
+      {
+        "claimId": "cmp_1_0",
+        "reason": "semantic_unresolved",
+        "detail": "表中给出Mem数值，但所引证据不足以断定该指标在论文中定义未明。"
+      }
+    ],
+    "repairAdmission": {
+      "kind": "repairPromptBytes",
+      "limit": 6503,
+      "used": 8080
+    },
+    "coherence": {
+      "contractVersion": 2,
+      "status": "checked",
+      "answerDigest": "79c7e2602ed9a0a3d1d942f251c8149626dd5adcece148e74e5db23aef88511e",
+      "coherent": false,
+      "issues": [
+        {
+          "kind": "contradiction",
+          "bindings": [
+            {
+              "claimId": "cmp_conclusion_0",
+              "field": "text",
+              "excerpt": "当前引用不足以比较LightGaussian与3D-GS的两篇论文的评测硬件与渲染设置是否对齐。"
+            },
+            {
+              "claimId": "cmp_2_0",
+              "field": "text",
+              "excerpt": "LightGaussian论文在A6000上测得"
+            },
+            {
+              "claimId": "cmp_3_0",
+              "field": "text",
+              "excerpt": "3DGS原论文在A6000上测得"
+            }
+          ],
+          "reason": "两项实验均明确使用A6000，却称引用不足以比较评测硬件是否对齐；渲染设置是否对齐仍可存疑。"
+        }
+      ]
+    }
+  },
+  "offlineReplay": {
+    "case": "D2",
+    "sourceRunId": "dr_run_f7cbcff82140534a8a33a95cb1170468",
+    "sourceArtifactSha256": "4094821ec073d899a9cac7fb10e04cd55f99a65bf1f67ad8ed0acfc8c37608a6",
+    "providerCalls": 0,
+    "stageInputBytes": {
+      "P1": 23781,
+      "P2": 23910,
+      "joint": 23125
+    },
+    "requiredEvidenceUnchanged": true,
+    "jointReportsBothQualifiedProtocols": true,
+    "jointDispatchPromptDigest": "75d90dd532c9b3a88abace1981fd0f9ea15a6734fb6ee3481ffaa74aa2ad06ef",
+    "visibleDraftCharacters": 451,
+    "pointCount": 5,
+    "scientificApproval": false,
+    "publication": false,
+    "boundary": "Used local wording fixtures and frozen real-run coordinates. No statement about future model output or its semantic approval.",
+    "physicalCitationsChecked": 4,
+    "exactNumericCells": 9
+  },
+  "focusedTestsPassed": 277,
+  "coldVolumeReleasePreflight": {
+    "databases": {
+      "research.sqlite3": {
+        "bytes": 400797696,
+        "walBytes": 0,
+        "quickCheck": "ok",
+        "rows": {
+          "deep_research_actions_v2": 543,
+          "deep_research_calls_v2": 13783,
+          "deep_research_outbox_v2": 328,
+          "deep_research_publications_v2": 328,
+          "deep_research_runs_v2": 500
+        }
+      },
+      "research.sqlite3.checkpoints": {
+        "bytes": 85078016,
+        "walBytes": 0,
+        "quickCheck": "ok",
+        "rows": {
+          "checkpoints": 7784,
+          "writes": 36723
+        }
+      }
+    },
+    "runStates": {
+      "completed": 328,
+      "failed": 153,
+      "paused": 19
+    },
+    "network": false,
+    "productionWrites": 0,
+    "boundary": "Cold research volume inspected read-only. No production control-plane switch."
+  },
+  "boundary": "The real draft was held for content and internal coherence. The local replacement draft and paused-dispatch unit test establish exact binding and safe recovery, not model or release acceptance. The cold DB counts precede any traffic switch.",
+  "artifacts": {
+    "tmp/openai-original-d2-protocol-qualification-20261129/run.json": "4094821ec073d899a9cac7fb10e04cd55f99a65bf1f67ad8ed0acfc8c37608a6",
+    "tmp/openai-original-d2-protocol-qualification-20261129/intent.json": "5464ff49e9d8a8ccf26dc8b5a21667baf4977806738418e4d47f10db7955afe3",
+    "tmp/openai-original-d2-protocol-qualification-20261129/provider.jsonl": "08d3da73319831a4f7545560ba8673f2c61de6650547f56515e5a60e4c8a7908",
+    "tmp/openai-original-d2-protocol-qualification-20261129/calls.json": "6f55c7a92e840f02ed9be993cc254280b1e8bc649c1afff08698b3537b1dbe81",
+    "tmp/openai-original-d2-protocol-qualification-20261129/result.json": "62041f8b0cdabc361939e3dbf4185a702eb8a333bea15cd6d6b55c415a28fe57",
+    "tmp/d2-joint-draft-context-replay-20261129.json": "18d75be12a662e473c0f4398cc7c53c99144b20c0c81df04e9cdc105b2d3c1c2",
+    "tmp/d2-joint-draft-context-pdf-audit-20261129.json": "a2d80f14c06b9cb594ca12cec9ced1cb277e5f55b7c397fb0ac31d7a524502a1",
+    "tmp/d2-joint-draft-context-focus-v2-20261129.xml": "04937b6ad27c787ca724201b132dad27bd91cbd00afb27d1ba84a3b3bc6bf79f",
+    "tmp/replay-d2-joint-draft-context-20261129.py": "19d90d66dcead8f3089d7f293ee03e4eaaa01f2d9010fa5fbefc7cc549bb49ca",
+    "tmp/cold-research-volume-release-baseline-20261129.json": "6c6513db1245c28f2f8fb57cadcaac358ba0626d79015c7dc088adb1c84aea64"
+  }
+}

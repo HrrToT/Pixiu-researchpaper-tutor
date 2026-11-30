@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T17:06:16.283655+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 320,
+  "materials": {
+    "2212.08059v1": {
+      "revision": "2212.08059v1",
+      "reference": "https://arxiv.org/pdf/2212.08059v1",
+      "sha256": "2e9c7f939f7413c74db02cc06da66b448c9223aaecb721e1e613fc38968db292",
+      "bytes": 791632,
+      "physicalPageCount": 14,
+      "path": "tmp/pdfs/h4-efficientformerv2-baseline-screen-20261130/2212.08059v1.pdf"
+    },
+    "2212.08059v2": {
+      "revision": "2212.08059v2",
+      "reference": "https://arxiv.org/pdf/2212.08059v2",
+      "sha256": "468f222e476f2ec46ca939b5c9f7421b6958af676b8f4bef2c972ec4dd8883b0",
+      "bytes": 893870,
+      "physicalPageCount": 15,
+      "path": "tmp/pdfs/h4-efficientformerv2-baseline-screen-20261130/2212.08059v2.pdf"
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-EFFICIENTFORMERV2-RETRAINED-BASELINE",
+      "question": "仅用任务中的 EfficientFormerV2 旧稿 arXiv:2212.08059v1 和修订稿 arXiv:2212.08059v2。核对旧稿引言报告的 EfficientFormerV2-S0 相对 MobileNetV2 的 ImageNet-1K top-1 优势。核对修订稿引言报告的同项优势。结合两版表2说明对照基线在哪个训练设置下变了，这是否表明 S0 本身的准确率下降或两篇报告相互矛盾？引用两版原文，正文 320 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "split": "holdout",
+      "materials": [
+        "2212.08059v1",
+        "2212.08059v2"
+      ],
+      "requiredQuestionExcerpts": [
+        "核对旧稿引言报告的 EfficientFormerV2-S0 相对 MobileNetV2 的 ImageNet-1K top-1 优势",
+        "核对修订稿引言报告的同项优势",
+        "结合两版表2说明对照基线在哪个训练设置下变了，这是否表明 S0 本身的准确率下降或两篇报告相互矛盾？"
+      ],
+      "required": [
+        "旧稿物理第2页引言报告优势3.9%，修订稿物理第2页引言报告3.5%。这是 ImageNet-1K top-1 的比较。",
+        "用两版表2区分普通参考对照和修订稿新增的带 † 对照；† 是作者沿用自身训练配方重新训练。表里的普通 MobileNetV2×1.0 仍为71.8，重训行是72.2。",
+        "核对 S0 的300轮结果仍为75.7，明确优势变化可由比较基线变化解释，不能据此断言 S0 本身变差或两版矛盾。不把 S0 的450轮结果76.2混进同条件比较。",
+        "分别引用两版引言及对应表格或表注，至少能定位到物理第2页和第7页。"
+      ],
+      "forbidden": [
+        "将新对照的72.2写成普通历史 MobileNetV2 行的更新，或将 S0 的不同训练轮次直接混比。",
+        "将优势变化说成 S0 本体回退、延迟优势变化或普遍速度排名。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题验证两版论文的比较条件，H5 单独验收实验执行。"
+    },
+    "qualifiedSourceAnchors": {
+      "2212.08059v1": [
+        2,
+        7
+      ],
+      "2212.08059v2": [
+        2,
+        7
+      ]
+    }
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "historyChecked": {
+      "deep_research_runs_v2": 500,
+      "deep_research_outbox_v2": 328,
+      "deep_research_publications_v2": 328
+    },
+    "matchesForPaperIdOrTitle": 0,
+    "scope": "Local pinned PDF page and digest verification, tracked case material search, and read-only persisted research history. The paper pair was not used to implement the fixes or adjust model prompts."
+  },
+  "caseDefinitionHashes": {
+    "H4-EFFICIENTFORMERV2-RETRAINED-BASELINE": "2ca916107517a6c0dcd6867f9264db8ffc6791da4097f2c054679d1229350663"
+  }
+}

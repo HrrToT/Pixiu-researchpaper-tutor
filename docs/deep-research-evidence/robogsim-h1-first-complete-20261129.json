@@ -1,0 +1,161 @@
+{
+  "case": "H1-ROBOGSIM",
+  "attempt": 1,
+  "definitionHash": "fad516d265929d8c5c87f480cab5c88100ce1b01772940bf63152a079aba6847",
+  "sourceCommit": "ec9feca14d83190ed087d69e996ffb5f82c9176c",
+  "runId": "dr_run_89a73bbf8dc55fcf8499153366912d35",
+  "materialSha256": "7293d076a8949ba52ea0446d1911757819a6738850c020049c33020699ef3d0f",
+  "applicationResult": {
+    "status": "completed",
+    "outcome": "complete",
+    "visibleCharacters": 225,
+    "verifiedClaims": [
+      {
+        "claimId": "c1",
+        "kind": "reported",
+        "evidenceRefs": [
+          "ev_c9f91c41aa5d266899ef7ffff75b3988fd441ddc5e4693f632f89f7481529227"
+        ],
+        "obligationIds": [
+          "camera-localization-procedure"
+        ],
+        "detailLevel": "fulltext",
+        "tableBindings": [],
+        "text": "相机定位：固定已有高斯地图，从候选相机位姿渲染图像，与真实图像比较；调整位姿以减小像素差，得到定位结果。原文说“only the current camera pose is optimized”。",
+        "conditions": {},
+        "verification": "semantic_passed"
+      },
+      {
+        "claimId": "c2",
+        "kind": "inference",
+        "evidenceRefs": [
+          "ev_6309199039dc364b8183381dd8945b9de42f508c22254349409591f4aea7ecf8"
+        ],
+        "detailLevel": "fulltext",
+        "text": "物体编辑：原文公式为“µ′=R(µ−µ0) +µ0+t”。µ是物体上高斯点的位置，µ0是物体中心；减去中心得到点相对中心的位置，经R变换后加回中心，转回原坐标系，最后加平移量t。这样变换以物体中心为基准；加回中心不意味着点回到原位置。",
+        "conditions": {},
+        "obligationIds": [
+          "object-edit-centering-explanation"
+        ],
+        "verification": "semantic_passed"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "camera-localization-procedure",
+        "status": "covered"
+      },
+      {
+        "id": "object-edit-centering-explanation",
+        "status": "covered"
+      },
+      {
+        "id": "answer_scope",
+        "status": "covered"
+      }
+    ],
+    "automaticRetry": false
+  },
+  "independentReview": {
+    "passed": true,
+    "credit": 1,
+    "content": {
+      "case": "H1-ROBOGSIM",
+      "runSha256": "e85c3b40d7e7c4c685d509d4ec13dec467607dca701f6a73886350a884160369",
+      "contentAccepted": true,
+      "visibleCharacters": 225,
+      "citations": [
+        {
+          "id": "ev_c9f91c41aa5d266899ef7ffff75b3988fd441ddc5e4693f632f89f7481529227",
+          "page": 5,
+          "directPageMatch": true,
+          "allMatches": [
+            5
+          ]
+        },
+        {
+          "id": "ev_6309199039dc364b8183381dd8945b9de42f508c22254349409591f4aea7ecf8",
+          "page": 5,
+          "directPageMatch": true,
+          "allMatches": [
+            5
+          ]
+        }
+      ],
+      "dimensions": {
+        "taskAdherence": 5,
+        "evidenceSupport": 5,
+        "conditions": 5,
+        "synthesis": 5,
+        "readability": 4
+      },
+      "notApplicable": {
+        "actionability": "The task explains an existing method, without an implementation request."
+      },
+      "hardFailures": [],
+      "claimChecks": [
+        {
+          "claimId": "c1",
+          "verdict": "supported",
+          "reason": "The page 5 camera localization paragraph and Eq. (8) explicitly freeze the learned Gaussian map, optimize only the current camera extrinsics, and minimize pixel differences between its render and the observation."
+        },
+        {
+          "claimId": "c2",
+          "verdict": "supported",
+          "reason": "Page 5 Eq. (15) and Object Editing define the center offset: subtract the target object center before the linear transform, re-add that center, then apply translation. This is a coordinate re-centering operation, not a return to the point’s original position."
+        }
+      ],
+      "scope": "Direct content review of the first frozen run. Workspace delivery is tested independently."
+    },
+    "boundary": "First frozen single-paper holdout. Workspace delivery uses the exact report from that same first run."
+  },
+  "isolatedDelivery": {
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "sourceCommit": "ec9feca14d83190ed087d69e996ffb5f82c9176c",
+    "verifierSha256": "311854fed1b290f4d410cba8ac0b6a34bf834abfdeec0c0c5df08ffcd95993eb",
+    "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+    "contentBoundary": "Exact saved report from the frozen first run; grading is recorded separately.",
+    "originalRunId": "dr_run_89a73bbf8dc55fcf8499153366912d35",
+    "replayRunId": "dr_run_373283fcf836555583cbed345d5f3e7d",
+    "sourceArtifactSha256": "e85c3b40d7e7c4c685d509d4ec13dec467607dca701f6a73886350a884160369",
+    "reportOutcome": "complete",
+    "reportClaims": 2,
+    "reportedCitationPages": {
+      "ev_6309199039dc364b8183381dd8945b9de42f508c22254349409591f4aea7ecf8": 5,
+      "ev_c9f91c41aa5d266899ef7ffff75b3988fd441ddc5e4693f632f89f7481529227": 5
+    },
+    "duplicateDeliverySuppressed": true,
+    "exactPaperHash": true,
+    "crossTaskReadDenied": true,
+    "restartedAndReadAgain": true,
+    "editAndOriginalBothPreserved": true,
+    "exitCode": 0,
+    "javaStopped": true,
+    "pythonStopped": true
+  },
+  "usage": {
+    "generationCalls": 11,
+    "generationCallsByModel": {
+      "gpt-6-luna": 4,
+      "gpt-6.1-terra": 7
+    },
+    "providerTokens": 44375,
+    "runtimeSeconds": 64.0,
+    "externalSearches": 0,
+    "additionalDeliveryModelCalls": 0,
+    "productionWrites": 0
+  },
+  "artifacts": {
+    "docs/DEEP_RESEARCH_ROBOGSIM_EXPLANATION_HOLDOUT_20261129.json": "383fc08c6a570df3358362e94cacbbb5455bbbba4349760921ad27123572daa1",
+    "tmp/robogsim-h1-first-content-check-20261129.json": "1ae7741538402de8516002150fca77f38aa0c3cfb8487e0fe52956cde021f905",
+    "tmp/publication-integration-h1-robogsim-frozen-complete-v2-20261129/receipt.json": "f26f1efddb46e2da53e2930e2dd24a24977e27e41d0c82010aad18830c1a1707",
+    "tmp/openai-h1-robogsim-first-20261129/intent.json": "ebd4d4a63a5eb14b79e329bfbce06c9c5e588d09cb435678c3cd585717ce6786",
+    "tmp/openai-h1-robogsim-first-20261129/run.json": "e85c3b40d7e7c4c685d509d4ec13dec467607dca701f6a73886350a884160369",
+    "tmp/openai-h1-robogsim-first-20261129/calls.json": "36a126e7189517b84ab8fcbaca0c3cfed0847d74b28cdb82b2fe6c6b9232bf10",
+    "tmp/openai-h1-robogsim-first-20261129/result.json": "f0c78342f895b529f0a6e7442cdd3aaa8400ad91469ef2aab28e6cba5bd8f575",
+    "tmp/openai-h1-robogsim-first-20261129/provider.jsonl": "b8ef1d2061f5cf0fbf6d30468879c4235cc7717ec0efa6c40f2c43bef76af9b3",
+    "tmp/run-h1-robogsim-workspace-delivery-20261129.py": "80064444093b9048911a4a65719149c6acf8c78ba4a1d24a544a6bb9f0286384"
+  }
+}

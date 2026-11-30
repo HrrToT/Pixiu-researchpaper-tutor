@@ -1,0 +1,30 @@
+{
+  "caseId": "H5-RANDOM-ERASING-MIXUP-FACTORIAL",
+  "definitionHash": "6a25645fb7483c53eb56b435178f430b11ee505e192a13eac9e982b89c104b01",
+  "caseDisposition": "development_preflight",
+  "planOrigin": "locally supplied requirements for a cold dry run",
+  "fullPipelineThroughInputValidation": true,
+  "inputBytes": 31859,
+  "inputCapBytes": 32000,
+  "anchors": {
+    "random_erasing": {
+      "page": 3,
+      "ownerMaterialId": "isolated-random_erasing",
+      "contentHash": "de875bc1d50c0212ff007e6ad20e0b9b4bfd1eebfff4c1cac4bd99089c36c10b",
+      "evidenceId": "ev_95d6be9235e848c97381809f0d94a090a4c18f1ee4a08dd5226f3b6b5524d4a3",
+      "literalSha256": "4d431f6089975929d7c9730bd2541f47745f68886320229c8c8ccce5751259c9"
+    },
+    "mixup": {
+      "page": 3,
+      "ownerMaterialId": "isolated-mixup",
+      "contentHash": "d477fc9b3c5232669126d84406f17ae8261d19db8ebddfcb25ad995ca09b47e3",
+      "evidenceId": "ev_deb5679a107e524daabec66dab42ad56fc8c772e890f4bd30eef7d5e8aa72c6e",
+      "literalSha256": "e9be088f0bbaca2d6725c48eec6543d9f7297372612a62b47a7c325f64ca76aa"
+    }
+  },
+  "erasingContextOmitted": true,
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "independentAcceptance": false
+}

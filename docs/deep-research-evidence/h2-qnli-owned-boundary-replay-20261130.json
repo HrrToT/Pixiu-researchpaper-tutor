@@ -1,0 +1,22 @@
+{
+  "firstRun": "dr_run_4909b5314a265fc7b8f0de4e27d58592",
+  "firstOutcome": "partial",
+  "rawRunSha256": "a484d9d1ac3ab52e2bbe711deeb81e4684c5b6f4af98af9e9027c43329f8fb15",
+  "draftClaims": 3,
+  "visibleDraftCharacters": 246,
+  "scopedPublications": [
+    "P1",
+    "P2"
+  ],
+  "jointPacketBytes": 21662,
+  "oneForeignSettingIsolated": [
+    {
+      "targetId": "joint_ob2",
+      "reason": "stage_cross_paper_setting_owner"
+    }
+  ],
+  "providerCalls": 0,
+  "semanticApproval": false,
+  "independentAcceptance": false,
+  "boundary": "Local draft fixtures on frozen actual sources. No scientific verdict or delivery replay."
+}

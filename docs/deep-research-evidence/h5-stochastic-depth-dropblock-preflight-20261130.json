@@ -1,0 +1,55 @@
+{
+  "definitionHash": "a41478b1d6c0e90ac6bbf76d2bd280bd79d04714561b22a53d3c86ba05347e05",
+  "sourceCommit": "e7eafdf5ee9039b61861169322825efd45bf22a9",
+  "scientificGrade": null,
+  "anchors": {
+    "stochastic_depth:4": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "foreachmini-batchwerandomlyselectsetsoflayers": true
+      },
+      "inRankedPassages": {
+        "foreachmini-batchwerandomlyselectsetsoflayers": true
+      }
+    },
+    "stochastic_depth:5": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "denoteabernoullirandomvariable": true
+      },
+      "inRankedPassages": {
+        "denoteabernoullirandomvariable": true
+      }
+    },
+    "dropblock:2": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "contiguousregionsfromafeaturemap": true
+      },
+      "inRankedPassages": {
+        "contiguousregionsfromafeaturemap": true
+      }
+    },
+    "dropblock:3": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "normalizethefeatures": true,
+        "wedonotapplydropblockduringinference": true
+      },
+      "inRankedPassages": {
+        "normalizethefeatures": true,
+        "wedonotapplydropblockduringinference": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "fitBudgetScopeVersion": 2,
+  "clockScopeVersion": 2,
+  "prerequisiteVersion": 6,
+  "modelCalls": 0,
+  "productionWrites": 0
+}

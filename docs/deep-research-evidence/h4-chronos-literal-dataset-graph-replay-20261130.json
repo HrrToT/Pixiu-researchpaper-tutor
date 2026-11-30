@@ -1,0 +1,66 @@
+{
+  "caseDefinitionHash": "ab474eb61e32f724ffd4a5690ec49375d1404349c5d228cf2419257b23491f6a",
+  "sourceReceiptSha256": "67ce82011402b1b9b2f2462803d4e25e4b50ab1971513547615345e7d9aae152",
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "comparison": {
+    "saved-policy": {
+      "acquired": 10,
+      "read": 10,
+      "rawEvidence": 38,
+      "exactTargetPageEvidence": []
+    },
+    "new-policy": {
+      "acquired": 10,
+      "read": 10,
+      "rawEvidence": 32,
+      "exactTargetPageEvidence": [
+        {
+          "version": "2403.07815v3",
+          "page": 8,
+          "pageResolution": "exact",
+          "literal": "passed",
+          "semantic": "unchecked",
+          "completeCaptionHeadingAndRow": true,
+          "evidenceId": "ev_482db08bde50304028d0f5e26395bf79d08c2ce107c9766b1647d7f5b8aab4f1",
+          "obligations": [
+            "v3-counts"
+          ],
+          "hasStructuredCells": false
+        },
+        {
+          "version": "2403.07815v1",
+          "page": 8,
+          "pageResolution": "exact",
+          "literal": "passed",
+          "semantic": "unchecked",
+          "completeCaptionHeadingAndRow": true,
+          "evidenceId": "ev_246dc05e2d404e85e0b6caed42ce8084f1a21564dab559b31cb6ea3fe9ce8950",
+          "obligations": [
+            "v1-counts"
+          ],
+          "hasStructuredCells": false
+        }
+      ],
+      "combinedTableEvidenceContainsBothVersions": true,
+      "synthesisDispatchIntercepted": true,
+      "synthesisInputBytes": 23904,
+      "synthesisSuppliedBothExactRows": true
+    }
+  },
+  "scope": "Saved count item in isolation, real application PDF parsing, acquisition, reading, literal extraction, and the dispatched synthesis request intercepted before the provider. In-memory state over the original owned PDFs. No model relevance, synthesis, scientific approval or delivery.",
+  "sourceCommit": "d22a09fb566201470847d043bc38966a2396bc4a",
+  "replayRunnerSha256": "9e2852e87d12a9cf7f7a8af08e81a461eb16c6c97b0a7d770ad30b4c0747078b",
+  "focusedTests": {
+    "passed": 137,
+    "junitSha256": "96d9e5ce6b3a2ef35de9e6f906f2dd4315e419ccf3bb1f3efad7eec198f57d30"
+  },
+  "verificationBoundary": "The original real outcome remains inconclusive. The replay proves navigation, quote identity, and allocation, with both exact page-eight excerpts in the captured synthesis prompt. It does not approve the counts semantically or validate a generated comparison or delivery.",
+  "unchangedPolicyControls": [
+    "A saved run without the new policy cannot take the new navigation path.",
+    "Duplicate caption is rejected; unrequested rows do not trigger the fallback.",
+    "No tableData is synthesized; literal and semantic checks remain distinct."
+  ],
+  "scopeClarification": "The count item was isolated for this diagnostic. The live run activated both root items in wave 0, which is replayed in h4-chronos-two-active-items-replay-20261130.json."
+}

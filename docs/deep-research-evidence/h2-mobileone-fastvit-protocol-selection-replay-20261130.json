@@ -1,0 +1,43 @@
+{
+  "runId": "dr_run_7b571667bd625b0fa6408ac30fcd74ae",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "mobileone": {
+      "7": {
+        "MobileOne-S4": true,
+        "79.4": true,
+        "1.86": true,
+        "without distillation": true
+      },
+      "6": {
+        "iPhone 12": true,
+        "Core ML": true,
+        "preallocated": true,
+        "full round-trip latency": true
+      }
+    },
+    "fastvit": {
+      "6": {
+        "FastViT-SA24": true,
+        "82.6": true,
+        "2.6": true,
+        "iPhone12 Pro Max": true,
+        "iOS 16": true,
+        "batch size is set to 1": true
+      }
+    }
+  },
+  "verifiedFastViTTableColumns": true,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "d4426df0fe9ea2ea3868d3510cf81de0cd1a3a1f",
+  "caseDefinitionHash": "82c06df9d7c359adce4bd8fe49dae4668760aead7ac9e9512542b838f37b9bbf",
+  "protocolQueryReplayed": "MobileOne FastViT phone and latency measurement settings comparability",
+  "targetedTestsPassed": 152,
+  "boundary": "Local frozen-paper acquisition and table anchors using the live plan query. Does not verify synthesis, semantic review, answer coverage, or scientific release acceptance."
+}

@@ -1,0 +1,32 @@
+{
+  "definitionHash": "c86167b39188a97a0b2b32e29206030dc4cf6d1fc0e6a07ec3086d1b82086a0f",
+  "sourceCommit": "88e8be954ee7b978d37c17477b9602f57841ff18",
+  "anchors": {
+    "smoothing:6": {
+      "resnet-56 teacher": true,
+      "alexnet": true,
+      "fixed temperature": true
+    },
+    "smoothing:7": {
+      "resnet-56": true,
+      "trained with label smoothing": true
+    },
+    "distillation:3": {
+      "correct labels": true,
+      "multiply them by": true,
+      "same high temperature": true
+    }
+  },
+  "ownedPageRead": {
+    "distillationPage3SameHighTemperature": true
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "matchingNormalization": "Unicode NFKC and whitespace-insensitive matching for fused PDF words in the same-temperature anchor.",
+  "independentAcceptance": false
+}

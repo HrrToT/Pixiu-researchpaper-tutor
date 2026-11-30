@@ -1,0 +1,175 @@
+{
+  "case": "H2-SPARSE-VIEW-DEPTH-PRIORS",
+  "split": "holdout",
+  "attempt": 1,
+  "sourceCommit": "6144bd0a96e03afc3f01fd8b8ebc3aa916f9da9e",
+  "runId": "dr_run_d7214de82ea25ae49942a58195cf2ade",
+  "frozenDefinitionDigest": "b37e307d97be7f8cf583b021337b5986c07fb1f2b23b96ec8c6257412cdffc09",
+  "materials": {
+    "fsgs": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa",
+    "dngaussian": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97"
+  },
+  "runArtifactSha256": "9170f0fcc444620b7f48c3ed2bcf13822702aec72df39fcf45122acf95210a38",
+  "rawArtifactDirectory": "tmp/openai-h2-sparse-view-cold-first-20261129",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "providerGenerations": 15,
+  "generationsByModel": {
+    "gpt-6-luna": 6,
+    "gpt-6.1-terra": 9
+  },
+  "providerTokens": 64133,
+  "graphSeconds": 116.0,
+  "budgetLimits": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "externalSearches": 0,
+  "fulltextFetches": 0,
+  "automaticRetry": false,
+  "visibleCharacters": 346,
+  "publishedPoints": [
+    {
+      "claimId": "cmp_0_0",
+      "kind": "reported",
+      "text": "使用预训练DPT进行零样本单目深度估计；将估计深度与渲染深度的相关性项作为几何正则，约束训练视图及合成伪视图。",
+      "directSourceReview": "supported",
+      "reason": "FSGS physical page 5 supports DPT and the rendered/estimated depth correlation in training and pseudo views."
+    },
+    {
+      "claimId": "cmp_1_0",
+      "kind": "reported",
+      "text": "用粗略单目深度正则化稀疏视图场景几何；硬、软深度正则化均包含全局与局部归一化项，局部尺度突出小误差。软正则化从第1000次迭代后启用。",
+      "directSourceReview": "supported",
+      "reason": "DNGaussian physical pages 5–6 support the local/global hard/soft regularization and 1000-iteration soft start; the coarse-depth description is also on page 13."
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "kind": "inference",
+      "text": "已报告设置：FSGS（评测：LLFF，3个训练视图）；DNGaussian（评测：LLFF，3个输入视图）。当前引用不足以比较FSGS与DNGaussian的图像分辨率和测速平台的对齐。",
+      "directSourceReview": "partially_supported",
+      "reason": "Both LLFF three-view contexts are supported. Measurement pairs and the two GPU settings are absent, so the response does not substantively compare the reported conditions."
+    },
+    {
+      "claimId": "cmp_conclusion_1",
+      "kind": "proposal",
+      "text": "若照片拍摄的是静态场景，且能获得所需初始化点云，可先试FSGS；它利用单目深度约束训练与伪视图。若此条件不满足，可考虑以粗单目深度正则化几何的DNGaussian；实际效果仍需测试。",
+      "directSourceReview": "partially_supported",
+      "reason": "The static-scene and depth mechanisms are cited. The attached excerpts omit FSGS sparse SfM initialization (physical pages 3–4) and DNGaussian random initialization (physical page 6), so the suggested trigger lacks its key premise in the report."
+    }
+  ],
+  "physicalPageChecks": [
+    {
+      "evidenceId": "ev_0979be447cbf22e19ae268e68aba88ea02cebf747bf21869fdba72873ba86bd9",
+      "owner": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa.pdf",
+      "page": 6,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_2225d59fc89cd10bec5be1d3584e225a6bc0bf8df8bc7dd493db79a4250e8e4a",
+      "owner": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa.pdf",
+      "page": 5,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_2945bbdd83f8227e4e76c143125cd5946192441bfbae2da4f46246b902e4dbf2",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 5,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_2b06c704a55eb3192107b2d6e85b2687164a88d94c69696f054bbe3937f9cc78",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 5,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_31a74c1808782bdcb5bab7f32989532d7b5034021d5a23ce2185d6d6708f5b61",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 6,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_6056f1c3c018127d0fb6e84160e602aa3092a187e2432b22adf250da2dd5133e",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 13,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_716485634f0182a0655c8b255604edfa15275d241b878240a3e3410debb00aa9",
+      "owner": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa.pdf",
+      "page": 5,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_9737775fc1cd19a6cf27b17c2be77f09430d1be918fc5474fda4db570754926e",
+      "owner": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa.pdf",
+      "page": 5,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_b470cc0dacaaba1e5826eeaa45694e53141c2d965b10136f518f55055fedd921",
+      "owner": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa.pdf",
+      "page": 3,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_ccbda4cbeaa48a7c7843ff8798f1926c56fe72fff9c5598c7996f43ac04f8ae6",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 13,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_d9c8cf04695700266aad4759967894f9e9b8b0869f28779a835b598f5993e557",
+      "owner": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "exactNumericCells": 0,
+  "caseReview": {
+    "targetResponse": 2,
+    "evidenceSupport": 3,
+    "conditionCompleteness": 2,
+    "synthesisValue": 3,
+    "actionability": 3,
+    "readability": 4,
+    "passed": false,
+    "reason": "Both LLFF paired result rows are missing. Conditional recommendation lacks its key initialization citations. The first result stays failed for release acceptance."
+  },
+  "diagnostics": {
+    "decodedTablePackets": 0,
+    "unresolvedObligationIds": [
+      "o2"
+    ],
+    "repairStop": {
+      "batch": 1,
+      "kind": "repairEvidenceBytes",
+      "limit": 9435,
+      "used": 9669
+    }
+  }
+}

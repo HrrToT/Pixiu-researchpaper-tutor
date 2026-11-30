@@ -1,0 +1,67 @@
+{
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "sourcePdfSha256": "2e9c7f939f7413c74db02cc06da66b448c9223aaecb721e1e613fc38968db292",
+  "affectedPhysicalPages": [
+    2,
+    3,
+    4,
+    8,
+    13
+  ],
+  "headlinePage": 2,
+  "headlineVerifiedFromSamePhysicalPage": true,
+  "legacyHeadlineLocationRejected": true,
+  "alteredPercentageLocationRejected": true,
+  "correctedPercentagePassedHardPrecheck": true,
+  "fitPreflight": {
+    "prepared": true,
+    "modelCalls": 0,
+    "versionAnchorsVerified": true,
+    "anchors": {
+      "arxiv:2212.08059v1": {
+        "anchorChecks": {
+          "headline": true,
+          "baseline": true,
+          "s0": true
+        },
+        "physicalPages": [
+          2,
+          7
+        ]
+      },
+      "arxiv:2212.08059v2": {
+        "anchorChecks": {
+          "headline": true,
+          "baseline": true,
+          "s0": true,
+          "retrainedBaseline": true,
+          "retrainingNote": true
+        },
+        "physicalPages": [
+          2,
+          7
+        ]
+      }
+    },
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    },
+    "models": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "caseDefinitionHash": "2ca916107517a6c0dcd6867f9264db8ffc6791da4097f2c054679d1229350663"
+  },
+  "scope": "Development replay using a frozen candidate that exposed the parser defect. No independent acceptance credit and no provider generation.",
+  "sourceCommit": "320c0f38453d4004f236afa18274813ab359ea6e",
+  "candidateDefinition": "DEEP_RESEARCH_EFFICIENTFORMERV2_BASELINE_REVISION_HOLDOUT_20261130.json",
+  "independentCredit": 0,
+  "candidateDisposition": "Offline diagnostic only. Prior to any model use, the pinned v1 PDF exposed a legacy decoding defect and was used in development verification. The frozen definition is preserved and will not be counted as a fresh holdout.",
+  "focusedTests": {
+    "passed": 94,
+    "junitSha256": "f9b84b11fe0b94519b10ab6d2b4156faa62f72ef070ec0a312a4f87a701bfa86"
+  }
+}

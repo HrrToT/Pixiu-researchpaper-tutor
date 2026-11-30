@@ -1,0 +1,44 @@
+{
+  "runId": "dr_run_45e1cc2735595a1181b4fa758e6fe86c",
+  "archiveSha256": "8eadcff7859f3a8473ac4a75918cec60206a94451036ebb2f1d586eab6ac3c30",
+  "oldTerminalOutcome": "inconclusive",
+  "reviewPacketsBytes": [
+    12177,
+    31058,
+    30092
+  ],
+  "reusedSourceFactBatch": true,
+  "capturedScienceBatchUnmodified": true,
+  "syntheticRequirementsCheckCount": 4,
+  "finalRequest": {
+    "node": "verify_answer_coverage",
+    "inputBytes": 28185,
+    "outputTokenCap": 2500,
+    "counted": true,
+    "useReserve": true
+  },
+  "spentTokensAtRealStop": 74708,
+  "remainingTokensAtRealStop": 25292,
+  "requiredAdditionalGenerationsAtRealStop": 2,
+  "poolAtIllustrative12000TokenScienceReservation": "normal_pool_candidate",
+  "budgetFitEstablished": false,
+  "providerCalls": 0,
+  "scientificApproval": false,
+  "sourceCommit": "60bf4d614a9b595b4d097e647b838f3754e42ca3",
+  "reservationBoundary": {
+    "remainingGenerations": 7,
+    "remainingTokens": 25292,
+    "scienceOutputCap": 4096,
+    "finalOutputCap": 2500,
+    "inputMarginPerRequest": 1024,
+    "maximumCombinedInputsIfBothUseTheirEntireOutputCap": 16648,
+    "measuredInputOfPriorScienceBatch": 8288,
+    "note": "The previously sent review batch is only a measurement reference. The two missing provider input counts and real admissions are unknown."
+  },
+  "artifacts": {
+    "tmp/preflight-d3-state-source-release-20261129.py": "4872fc4fe29f76b22c23ef8fc02b6886ef88b3092a6294c445d2978dd8bdba60",
+    "tmp/d3-state-source-release-preflight-20261129.json": "bacde755a63ec565dac2442b368128c1da4368e732ddf81300d1e3f81f4605dd",
+    "tmp/openai-original-d3-execution-boundaries-20261129/run.json": "8eadcff7859f3a8473ac4a75918cec60206a94451036ebb2f1d586eab6ac3c30",
+    "tmp/openai-original-d3-execution-boundaries-20261129/provider.jsonl": "e6dae481cdc52c537ef155fcb8b696b235484e06bcadfc7aa37309f89a467c66"
+  }
+}

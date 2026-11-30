@@ -1,0 +1,119 @@
+{
+  "originalRunId": "dr_run_8fd28e3ee2585316b994263695c132df",
+  "rawRunSha256": "bc12c499be82e4648a951676735a03e1a6e1140fd0be53ae3ab08621bcf0ae75",
+  "providerCalls": 0,
+  "networkCalls": 0,
+  "originalOutcome": "inconclusive",
+  "before": {
+    "version": 5,
+    "stats": {
+      "retrieved": {
+        "count": 40,
+        "sectionCount": 2,
+        "markers": {
+          "minimum compression level": 1,
+          "from scratch": 1,
+          "isstill part of ttft": 1,
+          "isoffline": 1
+        }
+      },
+      "read": {
+        "count": 12,
+        "sectionCount": 0,
+        "markers": {
+          "minimum compression level": 0,
+          "from scratch": 0,
+          "isstill part of ttft": 0,
+          "isoffline": 0
+        }
+      },
+      "evidence": {
+        "count": 46,
+        "sectionCount": 0,
+        "markers": {
+          "minimum compression level": 0,
+          "from scratch": 0,
+          "isstill part of ttft": 0,
+          "isoffline": 0
+        }
+      },
+      "supplied": {
+        "count": 17,
+        "sectionCount": 0,
+        "markers": {
+          "minimum compression level": 0,
+          "from scratch": 0,
+          "isstill part of ttft": 0,
+          "isoffline": 0
+        }
+      }
+    },
+    "inputBytes": 23968,
+    "selectedSectionCitations": []
+  },
+  "after": {
+    "version": 6,
+    "stats": {
+      "retrieved": {
+        "count": 40,
+        "sectionCount": 2,
+        "markers": {
+          "minimum compression level": 1,
+          "from scratch": 1,
+          "isstill part of ttft": 1,
+          "isoffline": 1
+        }
+      },
+      "read": {
+        "count": 12,
+        "sectionCount": 2,
+        "markers": {
+          "minimum compression level": 1,
+          "from scratch": 1,
+          "isstill part of ttft": 1,
+          "isoffline": 1
+        }
+      },
+      "evidence": {
+        "count": 42,
+        "sectionCount": 2,
+        "markers": {
+          "minimum compression level": 1,
+          "from scratch": 1,
+          "isstill part of ttft": 1,
+          "isoffline": 1
+        }
+      },
+      "supplied": {
+        "count": 14,
+        "sectionCount": 2,
+        "markers": {
+          "minimum compression level": 1,
+          "from scratch": 1,
+          "isstill part of ttft": 1,
+          "isoffline": 1
+        }
+      }
+    },
+    "inputBytes": 23959,
+    "selectedSectionCitations": [
+      {
+        "evidenceId": "ev_4a01bdcdcae50dfdb90f9e3632d9c8e0477f91d5b4aa67ec9fd7891766f1715d",
+        "sourceId": "src_aee48c9fb633c33430e9a9969ab15ad0e2bb378ab28df5eb1c52a5ea783023d6",
+        "section": "4.3 Context-Loading Controller",
+        "page": 8,
+        "literal": "passed"
+      },
+      {
+        "evidenceId": "ev_b3f3b035a025cb2d44a44b0b41d6f230ede4414e83eb8b63a262fa91d45f80cf",
+        "sourceId": "src_bb6f880459df3ff02aedd98377f9455abe7a3429bc56e360971e7b91fb6c50a3",
+        "section": "4.3 Context-Loading Controller",
+        "page": 8,
+        "literal": "passed"
+      }
+    ]
+  },
+  "sourceCommit": "2a39ff3820a5634545b847d75e420be0e5f25728",
+  "targetedChecks": 96,
+  "boundary": "Reads archived sources and stored actual plan, stopping before model dispatch. Source identity, physical page, access type, reading cap and literal checks are preserved. Does not alter the original first outcome."
+}

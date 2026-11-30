@@ -1,0 +1,163 @@
+{
+  "case": "H1-GAUSSNAV",
+  "attempt": 1,
+  "definitionHash": "d0bacc37431b4805143a46353d3875fbdb39e941b293555a3a95466f48aef12b",
+  "sourceCommit": "bba7fc5f8de1833bc0003f5ff6e46bf13fb3962a",
+  "originalRunId": "dr_run_cd8b7b9ef01f51a396ea22828e2cfe14",
+  "materialSha256": "25890f238b02faed2f0ad02ea228d4287d60ebbdd4c6fe1ed72f94342334ca9b",
+  "applicationResult": {
+    "status": "completed",
+    "outcome": "partial",
+    "claims": [
+      {
+        "claimId": "c1",
+        "kind": "reported",
+        "text": "论文的方法是在已观察到的同类椅子中选目标：先把照片分类为椅子，再为各候选生成图像；从生成图和目标照片提取特征点，用 DISK 和 LightGlue 提取并匹配，选匹配点最多的候选。原文称“highest number of matched keypoints”。",
+        "evidenceRefs": [
+          "ev_b4b6e0a5a891bef2f7ff6dd38f21cd9336e93b1dff23b57490518f14b38d3dd2",
+          "ev_eabed55db12b043ab509cdc03ecfb48907afd849a6c1adf6c9f87aaed6116ae5",
+          "ev_515a3188a878b332f2ab8c370e63198c4eda1bbb0de2b49322164c247ac97308",
+          "ev_046ea825e5f10b95c4a168c12ca19a80c2cb8f0695f26d458afb8e23a3247d98"
+        ]
+      },
+      {
+        "claimId": "c2",
+        "kind": "reported",
+        "text": "选中后，为减少语义分割错误产生的离群点，对地图中的实例聚类；把该实例定位到语义高斯地图中，得到预测目标位置；原文称“ground the object in the Semantic Gaussian”。",
+        "evidenceRefs": [
+          "ev_b4b6e0a5a891bef2f7ff6dd38f21cd9336e93b1dff23b57490518f14b38d3dd2",
+          "ev_046ea825e5f10b95c4a168c12ca19a80c2cb8f0695f26d458afb8e23a3247d98"
+        ]
+      }
+    ],
+    "claimCitationPages": [
+      {
+        "id": "ev_b4b6e0a5a891bef2f7ff6dd38f21cd9336e93b1dff23b57490518f14b38d3dd2",
+        "page": 5,
+        "directPageMatch": true,
+        "allMatches": [
+          5
+        ]
+      },
+      {
+        "id": "ev_eabed55db12b043ab509cdc03ecfb48907afd849a6c1adf6c9f87aaed6116ae5",
+        "page": 6,
+        "directPageMatch": true,
+        "allMatches": [
+          6
+        ]
+      },
+      {
+        "id": "ev_515a3188a878b332f2ab8c370e63198c4eda1bbb0de2b49322164c247ac97308",
+        "page": 6,
+        "directPageMatch": true,
+        "allMatches": [
+          6
+        ]
+      },
+      {
+        "id": "ev_046ea825e5f10b95c4a168c12ca19a80c2cb8f0695f26d458afb8e23a3247d98",
+        "page": 6,
+        "directPageMatch": true,
+        "allMatches": [
+          6
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "obligationId": "obl-2",
+        "question": "认出后又怎样得到导航目标位置",
+        "missingEvidence": "最终回答尚未完整回应这一问题",
+        "stage": "answer",
+        "missingAspects": [
+          "认出后又怎样得到导航目标位置"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [
+            "human_aspect_1"
+          ],
+          "aspectIds": [
+            "criterion:human_aspect_1"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        }
+      },
+      {
+        "obligationId": "answer_scope",
+        "question": "只依据当前 GaussNav v3 论文，用不超过 300 字给初学者解释：房间里有几把同类椅子时，机器人怎样从一张目标照片认出对应的那把椅子？认出后又怎样得到导航目标位置？引用原文，不用外部资料。",
+        "missingEvidence": "最终回答尚未完整回应这一问题",
+        "stage": "answer",
+        "missingAspects": [
+          "只依据当前 GaussNav v3 论文，用不超过 300 字给初学者解释：房间里有几把同类椅子时，机器人怎样从一张目标照片认出对应的那把椅子？认出后又怎样得到导航目标位置？引用原文，不用外部资料。"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [],
+          "aspectIds": [
+            "request"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        },
+        "wholeQuestion": true
+      }
+    ],
+    "workspaceDeliveryExercised": false,
+    "automaticRetry": false
+  },
+  "independentReview": {
+    "passed": false,
+    "credit": 0,
+    "findings": [
+      "The answer describes category filtering and matching keypoints, but does not explain the max over views within each candidate.",
+      "The localization statement does not explain DBSCAN density-based outlier filtering followed by treating the located instance as a PointGoal.",
+      "All four cited passages have their exact PDF page match. The two passages supporting the clustering and goal conversion were acquired but do not appear in the released citations."
+    ]
+  },
+  "inputDiagnosis": {
+    "selectedCandidates": 20,
+    "suppliedPassages": 10,
+    "inputBytes": 23899,
+    "immutableSourcePage": 6,
+    "directAcquiredPassagesOmittedBeforeBudgetPacking": [
+      {
+        "id": "ev_4e5e50124716f82e3a890a5b6106ccd4e8f8a5011d7503d889ff59205168690e",
+        "page": 6,
+        "operation": "DBSCAN and semantic segmentation outliers",
+        "literalVerification": "passed",
+        "wasCandidate": false,
+        "suppliedToSynthesis": false
+      },
+      {
+        "id": "ev_b88e0a23cba565f41396e853e282046eea2eeb70e846f4009a003446f0875128",
+        "page": 6,
+        "operation": "convert localized instance to PointGoal",
+        "literalVerification": "passed",
+        "wasCandidate": false,
+        "suppliedToSynthesis": false
+      }
+    ]
+  },
+  "usage": {
+    "generationCalls": 11,
+    "generationCallsByModel": {
+      "gpt-6-luna": 4,
+      "gpt-6.1-terra": 7
+    },
+    "providerTokens": 41197,
+    "runtimeSeconds": 74.0,
+    "externalSearches": 0,
+    "productionWrites": 0
+  },
+  "artifacts": {
+    "tmp/openai-h1-gaussnav-first-20261129/intent.json": "ca69a4e1744ed6eadcb44181e24437d7a18a78bbac96aded62baca2a0287b7fd",
+    "tmp/openai-h1-gaussnav-first-20261129/run.json": "673f1c601771f372137ace6fc0d5d4cc72ab0d37a5d308c6d3fcd61175d8cbed",
+    "tmp/openai-h1-gaussnav-first-20261129/calls.json": "9f7b912e32c2d942f53cd52c411f5c278da994fdc8b55b16a9cfbd1b354724c3",
+    "tmp/openai-h1-gaussnav-first-20261129/result.json": "cf9ba78ff46fcd45ce2376d746d9463470258aa7ba7b0801b1f2811dd366cf5e",
+    "tmp/openai-h1-gaussnav-first-20261129/provider.jsonl": "9963870c1efd3203f3c066ad07f3063891fbdbd6489f07a2f71efd192f269fdf",
+    "tmp/audit-gaussnav-h1-physical-20261129.py": "4b3cbd88a3f76d1faed9f0153c9fff52fa9314be1c875d370442141d3974efaa"
+  }
+}

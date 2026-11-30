@@ -1,0 +1,43 @@
+{
+  "caseId": "H5-CUTMIX-DROPOUT-FACTORIAL",
+  "definitionHash": "90f7b0b1197a75ed5c06cfd8b57baee7a5a98d3391597a700d390f3b7079212d",
+  "sourceCommit": "cfdde9b6edd078344dd8a1ea51e4b36a2e46e206",
+  "runId": "dr_run_782f67af077a5d71885cdc4d6c49d1b3",
+  "status": "failed",
+  "errorCode": "invalid_shared_experiment_response",
+  "providerCalls": 6,
+  "routineCalls": 5,
+  "generationCalls": 1,
+  "tokens": 30234,
+  "elapsedSeconds": 98.0,
+  "generationInputBytes": 31981,
+  "nativeSchemaStatus": "valid",
+  "failedStructureChecks": [
+    {
+      "code": "plan.evaluation_preparation_scope",
+      "path": "/steps/2"
+    }
+  ],
+  "heldOutStatesSeparated": true,
+  "scienceReviewStarted": false,
+  "offlineDiagnostic": {
+    "providerCalls": 0,
+    "pathChanged": "/steps/2/budgetId",
+    "boundToExistingBudget": "bp",
+    "budgetCapSecondsUnchanged": 86400,
+    "passedStructure": true,
+    "boundForReview": true
+  },
+  "rawArtifactsSha256": {
+    "intent.json": "21cc6a28068d091470be588dc025e1e550b688202edc35b0f7ea8597f55cb783",
+    "run.json": "5c2518489e835f051aa0530a0535056e8c65e3673a857df437629788fa0b34ba",
+    "result.json": "6985c6e383fdd9881eab0ce6945063dc197a82166f520c9741a8894129d69900",
+    "calls.json": "5afa4577b652a2c465db7f6b38e84571c4c913dfdb237e7fac93563285628bb2",
+    "provider.jsonl": "bec40ea2924f872e40614e3b121a72c173e09088c0e40acca12e15af1845eb15",
+    "transport.json": "567d491467797b34ac6ed0a2bb44f81125bb93c3972e564072102905690ec942"
+  },
+  "productionWrites": 0,
+  "independentAcceptance": false,
+  "caseDisposition": "retired_to_development",
+  "boundary": "First live proposal failed. The offline control adds the missing reference to an existing budget; it was not scientifically reviewed, executed or published."
+}

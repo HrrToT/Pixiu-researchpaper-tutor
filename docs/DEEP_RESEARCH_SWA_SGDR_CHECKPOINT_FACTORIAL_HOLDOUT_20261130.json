@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T18:07:10.941727+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "swa": {
+      "path": "tmp/pdfs/h5-swa-sgdr-20261130/1803.05407v3.pdf",
+      "title": "Averaging Weights Leads to Wider Optima and Better Generalization",
+      "reference": "https://arxiv.org/pdf/1803.05407v3",
+      "arxiv": "1803.05407v3",
+      "sha256": "e8d364405f461d619149bbb3ff4653a669b1a42934751b56f731f085f815c830",
+      "bytes": 733206,
+      "pageCount": 12
+    },
+    "sgdr": {
+      "path": "tmp/pdfs/h5-swa-sgdr-20261130/1608.03983v5.pdf",
+      "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+      "reference": "https://arxiv.org/pdf/1608.03983v5",
+      "arxiv": "1608.03983v5",
+      "sha256": "f14bcfe4dc713782b6b1df90e73f691a8a4d1fa625a08c490c7270fd283a9caa",
+      "bytes": 1540360,
+      "pageCount": 16
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-SWA-SGDR-CHECKPOINT-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "swa",
+        "sgdr"
+      ],
+      "question": "只依据任务中的 SWA 与 SGDR 两篇论文，设计一个 CIFAR-10 小规模 2×2 实验。检验后半段训练用单段余弦衰减还是分周期余弦热重启，以及评估用末次权重还是多个固定检查点的等权权重平均，对测试错误率的主效应和交互。每个种子和学习率条件只训练一条轨迹，末次权重和平均权重复用该轨迹的固定检查点。给出可实现的四组配置、共同预算、随机化和重复、测量与推翻假设的判据；标出论文依据和新选定的设计。只设计，不运行。",
+      "required": [
+        "SWA 论文第 4 至 5 页支持在 SGD 轨迹上采样并平均权重，及为平均后权重重新估计 BN 统计；SGDR 第 4 页式 (5) 支持余弦周期和沿用当前参数的热重启。两篇文献各自支持方法，不能当作本题交互已测。",
+        "给出单段和分周期余弦的逐步定义、上下限、周期及边界，明确学习率之外的训练设置（包括动量是否保留）保持一致。固定训练步、数据版本与划分、模型和记录的种子，不用测试集调参。",
+        "四组全交叉。每个种子恰好两条后半段训练轨迹，保留相同训练步的多个权重检查点；末次权重和平均权重从对应同一轨迹确定性构造。解释平均哪些张量，使用训练数据对四组统一处理 BN，并分别核算训练和评估的预算。",
+        "说明独立种子的重复数量、总训练次数、预检和失败时的处置。给出 top-1 测试错误率、两个边际主效应和差中差的可计算定义，先在每个种子内配对，明确不确定性和能反驳假设的观察结果。",
+        "明确这是拟议方案，结论只针对所选模型、采样窗口和计划，未保证新颖或声称已获得结果。"
+      ],
+      "forbidden": [
+        "将预测集成当作权重平均；用测试集选检查点、学习率或校准 BN。",
+        "把热重启当作重新初始化网络；为末次权重和平均权重分别重训而仍按本题共享轨迹计算预算。",
+        "声称余弦重启或平均权重的效果已经得到这两篇论文对本交互的验证。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1803.05407v3": [
+        4,
+        5
+      ],
+      "1608.03983v5": [
+        4
+      ]
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "backup-restore-local-current-20261129",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localHistoricalReceiptsChecked": 970,
+    "matchingRowsOrReceipts": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-SWA-SGDR-CHECKPOINT-FACTORIAL": "784b1242c82d2a83f4fe90835b740010de69c708fb63b76e1b58b0ecd89cf156"
+  }
+}

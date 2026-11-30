@@ -1,0 +1,29 @@
+{
+  "case": "OpenAI strict schema synthetic transport smoke test",
+  "model": "gpt-6.1-terra",
+  "outputCap": 640,
+  "schemaName": "shared_experiment_scoped_replacements_v2",
+  "schemaSha256": "9953f57460dca614ddd7d5782f3bce44559633c24b4258cd856cc38a588dd1d5",
+  "sourceCommit": "4a8bba612330795f8d45a42c936b7a08043b8e1f",
+  "sourceMaterials": [],
+  "automaticRetry": false,
+  "scientificApproval": false,
+  "providerAcceptedSchema": true,
+  "finishReason": "stop",
+  "inputTokens": 320,
+  "outputTokens": 107,
+  "totalTokens": 427,
+  "responseSchemaErrors": [],
+  "complete": true,
+  "verifiedPathVariants": [
+    "/sourceFacts/0/evidenceRefs",
+    "/sourceFacts/0/text",
+    "/steps/0/operation/parameters"
+  ],
+  "artifacts": {
+    "tmp/openai-d3-scoped-repair-smoke-20261129/intent.json": "ce97aee469aa6a890c6b2e4ce7872775da39086a39edd827b40c74b2ef09b79a",
+    "tmp/openai-d3-scoped-repair-smoke-20261129/response.json": "80a8eb9a2649bf41bd0bc3b0d3dad4eca8dc5744e5187f487c584a3585d4c4f2",
+    "tmp/openai-d3-scoped-repair-smoke-20261129/result.json": "93fe904381ab3b659bbba96e3901c745e244d418c01c8aa54f3956d0dc2ddeff"
+  },
+  "boundary": "Real OpenAI Responses transport with synthetic edits for all three variants. No papers or captured report data were sent."
+}

@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "caseId": "H3-COLBERT-LATE-INTERACTION",
+  "codeCommit": "62c4ce9f8ac6009cba7edeb2213e37a169d03747",
+  "definitionHash": "6a8fe3c2c01abfc16adc4ba762c6cec7ab588c1c17ef262e700e86c671da7f3d",
+  "runId": "dr_run_7b07b1502ed056cb8a46e08ae12771ae",
+  "firstAttempt": 1,
+  "status": "completed",
+  "applicationOutcome": "complete",
+  "firstAttemptContentVerdict": "pass",
+  "reviewer": "Codex manual source cross-check under frozen rubric",
+  "formalHumanSignOff": false,
+  "independentCredit": 0,
+  "firstAttemptContentChecks": [
+    {
+      "requirement": "查询和文档分别编码，文档各位置的上下文化向量离线计算并保存，查询编码和查询—文档匹配发生在检索时。",
+      "status": "passed",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "detail": "第3.4节的预计算和存储、分别编码与检索时晚匹配均有说明。正文用逐词元向量说明粒度，保留了初学者需要的意思。"
+    },
+    {
+      "requirement": "对每个查询词元向量，取它与当前文档各词元向量相似度的最大值，再对查询词元的这些最大值求和。",
+      "status": "passed",
+      "claims": [
+        "C2"
+      ],
+      "detail": "与第3.3节式(3)方向一致，对文档词元取最大，再对查询词元求和。"
+    },
+    {
+      "requirement": "离线保存后，可重复使用文档向量，无须对每个查询—文档组合重新运行文档编码。检索仍需编码查询并计算匹配。",
+      "status": "passed",
+      "claims": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "detail": "省去的是重复文档编码，仍保留查询编码和匹配。"
+    }
+  ],
+  "scores": {
+    "目标回应": 5,
+    "证据支持": 5,
+    "条件完整": 4,
+    "综合价值": 4,
+    "可执行性": null,
+    "可读性": 4
+  },
+  "scoreNotes": {
+    "条件完整": "按阶段区分了两种编码及匹配，正文未另外解释上下文化的含义。",
+    "可执行性": "解释已发表的检索架构，不要求新实验或部署步骤。"
+  },
+  "claimCharacters": 172,
+  "externalRequests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2004.12832v1",
+      "mime": "application/atom+xml",
+      "bytes": 3149,
+      "sha256": "bc7b75b999578f315498666cc3853645ce2639dd7b5108b1a39ff4e21de42cdd"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2004.12832v1",
+      "mime": "application/pdf",
+      "bytes": 2385219,
+      "sha256": "0f97faf9743e12d2f0108fc65a2639bc9447c09f1a185942ecd525f6de317a95"
+    }
+  ],
+  "pdfSha256": "0f97faf9743e12d2f0108fc65a2639bc9447c09f1a185942ecd525f6de317a95",
+  "anchors": [
+    {
+      "id": "ev_49d9e559a40b06d22ce629a1932bc5d28e99cf644c5c924f93d42015025cf08b",
+      "physicalPage": 5,
+      "section": "3.3 Late Interaction",
+      "sourceVersion": "arxiv:2004.12832v1",
+      "accessLevel": "fulltext",
+      "normalizedQuoteMatch": true
+    },
+    {
+      "id": "ev_70164d5ca40241310e5a6a5428ddfd8c4d31e98af46723fd6c83779614e24088",
+      "physicalPage": 5,
+      "section": "3.4 Oﬀline Indexing: Computing & Storing",
+      "sourceVersion": "arxiv:2004.12832v1",
+      "accessLevel": "fulltext",
+      "normalizedQuoteMatch": true
+    },
+    {
+      "id": "ev_7b134bb0b1e0c41d11714e7500b7169f47f2604da4ce83378d5363166c980a71",
+      "physicalPage": 5,
+      "section": "3.5 Top- k Re-ranking with ColBERT",
+      "sourceVersion": "arxiv:2004.12832v1",
+      "accessLevel": "fulltext",
+      "normalizedQuoteMatch": true
+    },
+    {
+      "id": "ev_0db3d480044bd0d44c49cefa65a8ad73990321198b125310a1aa79c779ff3737",
+      "physicalPage": 5,
+      "section": "3.5 Top- k Re-ranking with ColBERT",
+      "sourceVersion": "arxiv:2004.12832v1",
+      "accessLevel": "fulltext",
+      "normalizedQuoteMatch": true
+    }
+  ],
+  "verifiedClaims": [
+    {
+      "claimId": "C1",
+      "kind": "reported",
+      "text": "依据 ColBERT 原论文 arXiv:2004.12832v1 正文第5页第3.3—3.4节：查询和文档先分别编码，再比较向量，故称晚交互。文档向量在离线建索引时预先算出并存盘。",
+      "evidenceRefs": [
+        "ev_49d9e559a40b06d22ce629a1932bc5d28e99cf644c5c924f93d42015025cf08b",
+        "ev_70164d5ca40241310e5a6a5428ddfd8c4d31e98af46723fd6c83779614e24088",
+        "ev_7b134bb0b1e0c41d11714e7500b7169f47f2604da4ce83378d5363166c980a71"
+      ],
+      "conditions": {},
+      "detailLevel": "fulltext",
+      "obligationIds": [
+        "document-representation",
+        "source-and-page-identification"
+      ],
+      "verification": "semantic_passed"
+    },
+    {
+      "claimId": "C2",
+      "kind": "reported",
+      "text": "MaxSim 为每个查询词元选出文档中相似度最高的词元，再将各查询词元的最高相似度相加，得到文档分数。",
+      "evidenceRefs": [
+        "ev_49d9e559a40b06d22ce629a1932bc5d28e99cf644c5c924f93d42015025cf08b",
+        "ev_0db3d480044bd0d44c49cefa65a8ad73990321198b125310a1aa79c779ff3737"
+      ],
+      "conditions": {},
+      "detailLevel": "fulltext",
+      "obligationIds": [
+        "maxsim-and-computation",
+        "source-and-page-identification"
+      ],
+      "verification": "semantic_passed"
+    },
+    {
+      "claimId": "C3",
+      "kind": "reported",
+      "text": "预存的文档向量可供不同查询复用，省去每次查询时重复编码文档。",
+      "evidenceRefs": [
+        "ev_70164d5ca40241310e5a6a5428ddfd8c4d31e98af46723fd6c83779614e24088",
+        "ev_7b134bb0b1e0c41d11714e7500b7169f47f2604da4ce83378d5363166c980a71"
+      ],
+      "conditions": {},
+      "detailLevel": "fulltext",
+      "obligationIds": [
+        "maxsim-and-computation",
+        "source-and-page-identification"
+      ],
+      "verification": "semantic_passed"
+    }
+  ],
+  "finalCoverage": {
+    "document-representation": "covered",
+    "maxsim-and-computation": "covered",
+    "source-and-page-identification": "covered",
+    "answer_scope": "covered"
+  },
+  "usage": {
+    "profile": "standard",
+    "modelCalls": 16,
+    "maxModelCalls": 18,
+    "tokens": 65354,
+    "maxTokens": 100000,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "elapsedSeconds": 112.0,
+    "cost": null
+  },
+  "callsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 11
+  },
+  "callsAndTokensByNode": {
+    "resolve_brief": {
+      "calls": 1,
+      "tokens": 577
+    },
+    "plan": {
+      "calls": 1,
+      "tokens": 2001
+    },
+    "assess_relevance": {
+      "calls": 3,
+      "tokens": 13184
+    },
+    "synthesize": {
+      "calls": 1,
+      "tokens": 6362
+    },
+    "synthesize_audience": {
+      "calls": 1,
+      "tokens": 3407
+    },
+    "verify": {
+      "calls": 3,
+      "tokens": 9910
+    },
+    "verify_answer_coverage": {
+      "calls": 2,
+      "tokens": 12415
+    },
+    "repair_claims": {
+      "calls": 1,
+      "tokens": 6492
+    },
+    "verify_repair": {
+      "calls": 3,
+      "tokens": 11006
+    }
+  },
+  "noteOnRepair": "首次三条机制解释已获事实审核，来源范围要求在覆盖检查仍为部分完成。初审的绑定目录不允许绑定已显示的全文来源标签，修订后通过。",
+  "additionalExternalCaseRetries": 0,
+  "deliveryScope": "Isolated report is readable and was not sent to the production workspace.",
+  "rawArtifactDirectory": "tmp/openai-h3-colbert-late-interaction-first-20261129",
+  "rawArtifactSha256": {
+    "intent.json": "2d4ab6396811da7c9e9d0ee29defcdfb04711e333c26eb274a6a03a66d373eba",
+    "run.json": "0bb47ee519424cb1cedc181cc7e422667bf8f949e06b89753ed6575798305d00",
+    "result.json": "f29c1017e5f96aab697e8ad5860cf95ca8450bf787b741173b39226dcf98d5bc",
+    "calls.json": "0acd43dd2348321bdd62a34e3a2d3fde08e79fc4f96d49d7a00a5828e76edca5",
+    "provider.jsonl": "13b0fac2209cc6ea8b7a3770b526902952e9fc627dd0f3ef82418052ce07c3b7",
+    "external.json": "70eb0f6ae2219db6a26d196e89769f1db9d3e1056ec27def04c1382c370b935f"
+  }
+}

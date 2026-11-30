@@ -1,0 +1,391 @@
+{
+  "case": "D2",
+  "caseDefinitionHash": "8c0edb8264cd584edb1a92e2c7a9337b860a0317f95962b971ec10a27ad09e1f",
+  "runId": "dr_run_e37752399370513ab8f434f46f7c8b96",
+  "sourceCommit": "8443650c39ab8fbb5c9db78908e062541c52f0b0",
+  "regressionReadiness": {
+    "method": "comparison-focused-suite",
+    "focusedTests": 388,
+    "focusedJUnitSha256": "86a9a41fdfec4971e7af78a8362315b43d69a1f1f03bdc9184ef4f27e17e8f82",
+    "priorFullSuiteCommit": "05980058176516ea86c99de8dfe6c66bc226a82d"
+  },
+  "firstIndependentCase": false,
+  "status": "completed",
+  "outcome": "partial",
+  "characterLimit": 500,
+  "visibleCharacters": 237,
+  "claims": [
+    {
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_33e0dc2b642da4fcbda38f206dd96a28f873aeeb009abd3074b6d7bb8cd80587",
+        "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [
+        {
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+          "rowNumber": 7,
+          "groupIndex": 0,
+          "metric": "Mem",
+          "value": "734MB"
+        }
+      ],
+      "claimId": "cmp_0_0",
+      "obligationIds": [
+        "storage"
+      ],
+      "text": "Ours-30K 在 Mip-NeRF360 数据集上的 Mem 为 734 MB；论文称该指标为存储优化参数所用内存。",
+      "conditions": {
+        "原表测量": "Mip-NeRF360 / Ours-30K：Mem 734MB"
+      },
+      "verification": "semantic_passed"
+    },
+    {
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [
+        {
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "rowNumber": 10,
+          "groupIndex": 0,
+          "metric": "Size↓",
+          "value": "45MB"
+        },
+        {
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+          "rowNumber": 8,
+          "groupIndex": 0,
+          "metric": "Size↓",
+          "value": "734MB"
+        }
+      ],
+      "claimId": "cmp_1_0",
+      "obligationIds": [
+        "storage"
+      ],
+      "text": "表1中Ours在Mip-NeRF 360数据集上的Size为45 MB，3D-GS为734 MB。",
+      "conditions": {
+        "原表测量": "Mip-NeRF 360 Datasets / Ours：Size↓ 45MB；Mip-NeRF 360 Datasets / 3D-GS [16]：Size↓ 734MB"
+      },
+      "verification": "semantic_passed"
+    },
+    {
+      "kind": "inference",
+      "evidenceRefs": [
+        "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+        "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+        "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+        "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [],
+      "claimId": "cmp_conclusion_0",
+      "obligationIds": [
+        "speed-quality"
+      ],
+      "text": "已报告设置：3DGS（评测GPU：A6000）；LightGaussian（评测GPU：A6000）。当前引用不足以比较3DGS与LightGaussian的跨论文场景与渲染测速设置的对齐。",
+      "conditions": {},
+      "verification": "semantic_passed"
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_33e0dc2b642da4fcbda38f206dd96a28f873aeeb009abd3074b6d7bb8cd80587",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "verifiedCells": [
+    {
+      "claimId": "cmp_0_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "Mem",
+          "value": "734MB",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_1_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "Size↓",
+          "value": "45MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "3D-GS [16]",
+          "metric": "Size↓",
+          "value": "734MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "checked": true,
+      "bindings": []
+    }
+  ],
+  "plan": [
+    {
+      "itemId": "comparison",
+      "question": "Compare storage, rendering speed, and image quality while keeping each paper’s experiments distinct.",
+      "obligations": [
+        {
+          "obligationId": "storage",
+          "question": "What storage representation and storage results does each paper report for its own experiments?",
+          "requiredSources": [
+            "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+            "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+          ],
+          "searchQuery": "3D Gaussian Splatting LightGaussian representation storage results experiments",
+          "purpose": "answer_requirement",
+          "requestExcerpt": "表示存储、渲染速",
+          "completionCriteria": [
+            {
+              "criterionId": "storage-facts",
+              "requirement": "Report each paper’s own storage representation and relevant experimental storage results, identifying the source and conditions for each.",
+              "responseType": "identification"
+            }
+          ],
+          "comparisonRole": {
+            "kind": "per_paper",
+            "label": "Storage",
+            "requestExcerpt": "表示存储"
+          }
+        },
+        {
+          "obligationId": "speed-quality",
+          "question": "指出能否直接比较",
+          "requiredSources": [
+            "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+            "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+          ],
+          "searchQuery": "3D Gaussian Splatting LightGaussian rendering speed image quality experimental conditions comparison",
+          "purpose": "answer_requirement",
+          "requestExcerpt": "渲染速度和画质上的取舍",
+          "completionCriteria": [
+            {
+              "criterionId": "human_aspect_1",
+              "requirement": "指出能否直接比较",
+              "responseType": "explanation"
+            }
+          ],
+          "comparisonRole": {
+            "kind": "joint",
+            "label": "Speed, quality, and comparability",
+            "requestExcerpt": "指出能否直接比较"
+          }
+        },
+        {
+          "obligationId": "requested_tradeoff",
+          "question": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+          "requestExcerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+          "searchQuery": "3D Gaussian Splatting LightGaussian representation storage results experiments",
+          "requiredSources": [
+            "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+            "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf"
+          ],
+          "purpose": "answer_requirement",
+          "comparisonRole": {
+            "kind": "joint",
+            "label": "取舍",
+            "requestExcerpt": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍"
+          },
+          "completionCriteria": [
+            {
+              "criterionId": "requested_tradeoff",
+              "requirement": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍",
+              "responseType": "explanation"
+            }
+          ]
+        }
+      ],
+      "searchQuery": "3D Gaussian Splatting LightGaussian storage rendering speed image quality comparison",
+      "dependencies": [],
+      "priority": 1,
+      "status": "gap"
+    }
+  ],
+  "planRequirementNormalization": [
+    {
+      "obligationId": "speed-quality",
+      "change": "anchored_literal_human_aspects",
+      "criterionCount": 1
+    },
+    {
+      "obligationId": "requested_tradeoff",
+      "change": "preserved_requested_tradeoff"
+    }
+  ],
+  "stageInputs": [
+    {
+      "stageId": "P1",
+      "inputBytes": 23959,
+      "targetIds": [
+        "cell_0_0"
+      ],
+      "requiredEvidenceIds": [
+        "E1",
+        "E2",
+        "E3",
+        "E6",
+        "E8"
+      ]
+    },
+    {
+      "stageId": "P2",
+      "inputBytes": 23926,
+      "targetIds": [
+        "cell_0_1"
+      ],
+      "requiredEvidenceIds": [
+        "E4",
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "stageId": "joint",
+      "inputBytes": 22477,
+      "targetIds": [
+        "joint_speed-quality",
+        "joint_requested_tradeoff"
+      ],
+      "requiredEvidenceIds": [
+        "E1",
+        "E10",
+        "E4",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "obligationId": "storage",
+      "reason": "联合前提尚未就绪：Report each paper’s own storage representation and relevant experimental storage results, identifying the source and conditions for each."
+    },
+    {
+      "obligationId": "storage",
+      "reason": "联合前提尚未就绪：Report each paper’s own storage representation and relevant experimental storage results, identifying the source and conditions for each."
+    },
+    {
+      "obligationId": "requested_tradeoff",
+      "reason": "联合前提尚未就绪：比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍"
+    },
+    {
+      "obligationId": "requested_tradeoff",
+      "reason": "联合前提尚未就绪：比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍"
+    },
+    {
+      "obligationId": "storage",
+      "reason": "最终回答尚未完整回应这一问题"
+    },
+    {
+      "obligationId": "requested_tradeoff",
+      "reason": "尚未形成通过核验的联合比较结论"
+    },
+    {
+      "obligationId": "answer_scope",
+      "reason": "最终回答尚未完整回应这一问题"
+    }
+  ],
+  "semanticRejections": [
+    {
+      "claimId": "cmp_conclusion_1",
+      "reason": "semantic_unresolved",
+      "detail": "表内比较支持所述大小、速度和画质指标方向。\n证据称高斯协同适配中进行微调，但未确立其与原始训练的关系；表内 Size 也未被明确界定为非峰值显存。"
+    }
+  ],
+  "scientificContentAccepted": false,
+  "generations": 15,
+  "generationByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 10
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 14022,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 10,
+    "tokens": 75838,
+    "normalTokens": 39860,
+    "elapsedSeconds": 116.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "wallSeconds": 119.22,
+  "externalSources": 0,
+  "productionWrites": 0,
+  "automaticRetry": false,
+  "artifacts": {
+    "tmp/openai-original-d2-target-aware-20261129/run.json": "8530dc557e7d815029def600f5a72bfa752c2d98bdd80f6bf21b97021e35967b",
+    "tmp/openai-original-d2-target-aware-20261129/result.json": "dbc0bec8806d6d6642b51d4ffa4a46e4c7d745664b1b8e30e9425af82c8aab91",
+    "tmp/openai-original-d2-target-aware-20261129/calls.json": "e4a986b2fb784fdbedecc8a3b6376efdfff15240640b60a39ae820c8a07459a0",
+    "tmp/openai-original-d2-target-aware-20261129/provider.jsonl": "11d0f7ff01d8d5ef195bd391fe30f6f8d727db09e777fea58c511c57d9ca9a84",
+    "tmp/openai-original-d2-target-aware-20261129/intent.json": "8bc306733a9ab5cf8ccfa63ffa39c3c2e7b22c510e36857bff8dd455ec1136c3",
+    "tmp/openai-original-d2-target-aware-20261129/physical-audit.json": "f76c8de596c05b5210be31eaeca8613faf8448fdcede1be9376ff5e34e8ab16b"
+  },
+  "diagnosis": "All three synthesis stages were admitted. Each paper had only a storage target. Joint trade-off prose mixed a supported within-table trend and unsupported process/VRAM assertions."
+}

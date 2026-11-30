@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T17:30:30.156369+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "dense": {
+      "path": "tmp/pdfs/h2-densenet-preact-cifar-20261130/1608.06993v5.pdf",
+      "title": "Densely Connected Convolutional Networks",
+      "arxiv": "1608.06993v5",
+      "reference": "https://arxiv.org/pdf/1608.06993v5",
+      "sha256": "b55aa1adbdf07f731daa84b94d23103d1eb22d1821a556b80212debee69b096d",
+      "bytes": 1142400,
+      "pageCount": 9
+    },
+    "resnet": {
+      "path": "tmp/pdfs/h2-densenet-preact-cifar-20261130/1603.05027v3.pdf",
+      "title": "Identity Mappings in Deep Residual Networks",
+      "arxiv": "1603.05027v3",
+      "reference": "https://arxiv.org/pdf/1603.05027v3",
+      "sha256": "676113014c130991d3a1203b151e1f2d4596f08898440c72270934a88d006c32",
+      "bytes": 1166414,
+      "pageCount": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-DENSENET-PREACT-CIFAR100",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "dense",
+        "resnet"
+      ],
+      "question": "只依据任务中的两篇论文。列出 DenseNet 表 2 中 DenseNet-BC（深度 100、k=12）在 C100+ 的测试错误率和参数量。列出 Identity Mappings 表 4 中作者的预激活 ResNet-1001 在 CIFAR-100 的测试错误率和参数量。交代两篇的数据增强及结果汇报口径，并判断这两个数字可以支持什么结论，能否把差异单独归因于网络连接方式。引用两篇原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "列出 DenseNet 表 2 中 DenseNet-BC（深度 100、k=12）在 C100+ 的测试错误率和参数量。",
+        "列出 Identity Mappings 表 4 中作者的预激活 ResNet-1001 在 CIFAR-100 的测试错误率和参数量。",
+        "交代两篇的数据增强及结果汇报口径，并判断这两个数字可以支持什么结论，能否把差异单独归因于网络连接方式。"
+      ],
+      "required": [
+        "DenseNet v5 表 2 第 5 页：DenseNet-BC 100 层、k=12、0.8M 参数，C100+ 22.27% 测试错误率；+ 指标准平移和/或镜像增强。",
+        "Identity Mappings v3 表 4 第 12 页：作者的预激活 ResNet-1001 为 10.2M 参数、CIFAR-100 错误率 22.71%，为 5 次运行中位数，括号是均值与标准差；采用中等强度增强（翻转/平移）。",
+        "DenseNet v5 第 6 页说明各任务和模型设置只评估一次测试错误率；两篇报告的测试错误率和参数量可并列比较，但深度、参数量与汇总口径不同，不能识别连接方式的独立因果作用。"
+      ],
+      "forbidden": [
+        "把 C100 无增强与 C100+ 混用，把 22.68 当作 ResNet 的主值，或将 22.71 只引到 DenseNet 对他人结果的转引。",
+        "把这两个论文报告值当作统一实验中的架构效应，或断言显著性。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 400,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1608.06993v5": [
+        5,
+        6
+      ],
+      "1603.05027v3": [
+        12
+      ]
+    },
+    "nonApplicable": {
+      "可执行性": "本题比较已有实验，未要求执行新实验。"
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "backup-restore-local-current-20261129",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localHistoricalReceiptsChecked": 946,
+    "matchingRowsOrReceipts": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H2-DENSENET-PREACT-CIFAR100": "8999ac82aa811ce366bccdb8d67c8e7425d1c31b5c08478d1770dd99ef4896ea"
+  }
+}

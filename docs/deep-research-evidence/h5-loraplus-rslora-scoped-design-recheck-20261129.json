@@ -1,0 +1,286 @@
+{
+  "intent": {
+    "sourceCommit": "f6e5807509f5f984141f574a02f6dce788e03c9f",
+    "firstRunId": "dr_run_afb7844d75ef5b6880bea14a8d7865ae",
+    "originalRunSha256": "69b5a3b4eb908397a7d466448e340c186de51702bcb6b621c31c96f1553f1bbe",
+    "inputBytes": 31870,
+    "inputDigest": "6f10d5e68074be607560fd56989ed4c08845d244724292cd87ad335ecfe6a863",
+    "bindingDigest": "f6c3fec84538af1070cb4da2394181971c37f0bcc1b1271289199e858a5fa375",
+    "carriedTokens": 54997,
+    "carriedSeconds": 126,
+    "originalProviderRequests": 9,
+    "maxNewProviderRequests": 1,
+    "scopedChecks": [
+      "section_0",
+      "section_1",
+      "section_2",
+      "section_3",
+      "section_4",
+      "section_5",
+      "section_6",
+      "section_7"
+    ],
+    "independentCredit": 0,
+    "productionWrites": 0,
+    "automaticRetry": false
+  },
+  "assessment": {
+    "checks": [
+      {
+        "checkId": "section_0",
+        "status": "passed",
+        "planBindings": [
+          "/sourceFacts/0/text",
+          "/sourceFacts/1/text",
+          "/sourceFacts/2/text",
+          "/sourceFacts/3/text",
+          "/sourceFacts/4/text",
+          "/hypothesis",
+          "/analysis/limitations",
+          "/data/inputs/0/availability",
+          "/data/inputs/1/availability",
+          "/data/inputs/2/availability"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E1",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E11",
+            "field": "quote"
+          }
+        ],
+        "reason": "论文事实有对应原文；假设、超参数与待取得资产明确标为拟议，未声称已有实验结果。"
+      },
+      {
+        "checkId": "section_1",
+        "status": "passed",
+        "planBindings": [
+          "/data/trainingSplit",
+          "/data/evaluationSplit",
+          "/data/splitPrecheck",
+          "/data/selectionUses",
+          "/data/inputs/0/preparation",
+          "/data/inputs/1/preparation",
+          "/steps/3/operation/action",
+          "/steps/10/operation/action"
+        ],
+        "evidenceBindings": [],
+        "reason": "数据和模型须锁定版本、许可及哈希；预检非空和不重叠，验证集仅用于末步只读评估，不用于训练或选择。"
+      },
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/data/inputs/1/description",
+          "/data/inputs/1/preparation",
+          "/steps/0/operation/action",
+          "/steps/2/operation/action",
+          "/states/3/source/id"
+        ],
+        "evidenceBindings": [],
+        "reason": "编码、适配器形状和初始化有明确规则，但预训练模型及分词器未指定具体身份或可执行的选择规则；待取得资产的验收不能替代该实验选择。"
+      },
+      {
+        "checkId": "section_3",
+        "status": "passed",
+        "planBindings": [
+          "/factors/0/offOperation/action",
+          "/factors/0/onOperation/action",
+          "/factors/1/offOperation/action",
+          "/factors/1/onOperation/action",
+          "/groups/0/levels",
+          "/groups/1/levels",
+          "/groups/2/levels",
+          "/groups/3/levels",
+          "/steps/2/operation/action"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E2",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E3",
+            "field": "quote"
+          },
+          {
+            "evidenceId": "E4",
+            "field": "quote"
+          }
+        ],
+        "reason": "四组覆盖两种学习率配置和两种固定秩缩放；秩、α和其余训练控制保持一致。论文支持缩放公式和学习率比较，具体数值是实验选择。"
+      },
+      {
+        "checkId": "section_4",
+        "status": "passed",
+        "planBindings": [
+          "/pairing/identityChecks",
+          "/pairing/sharedStateIds",
+          "/steps/2/operation/action",
+          "/steps/4/reads",
+          "/steps/4/creates",
+          "/steps/9/updates",
+          "/states/1/fixed",
+          "/states/3/representation",
+          "/states/5/representation",
+          "/states/6/representation",
+          "/states/7/representation"
+        ],
+        "evidenceBindings": [],
+        "reason": "每个种子块共享初值并核对身份，四臂独立存储；基模型冻结，适配器、优化器和控制分别克隆后更新。无代码本或索引状态需要创建。"
+      },
+      {
+        "checkId": "section_5",
+        "status": "passed",
+        "planBindings": [
+          "/budgets/0/cap",
+          "/budgets/0/stopRule",
+          "/budgets/1/cap",
+          "/budgets/1/stopRule",
+          "/steps/2/operation/action",
+          "/steps/4/operation/action",
+          "/steps/9/operation/action",
+          "/factors/0/offOperation/action",
+          "/factors/0/onOperation/action",
+          "/analysis/decisionRule"
+        ],
+        "evidenceBindings": [],
+        "reason": "共享准备有连续墙钟上限，失败时不克隆；各臂同为200次成功更新，优化器和学习率明确，资源不足不单独缩短某臂。"
+      },
+      {
+        "checkId": "section_6",
+        "status": "passed",
+        "planBindings": [
+          "/metrics/0/procedure",
+          "/metrics/1/procedure",
+          "/steps/9/operation/action",
+          "/steps/10/operation/action",
+          "/steps/11/operation/action",
+          "/analysis/limitations"
+        ],
+        "evidenceBindings": [],
+        "reason": "验证损失按响应及EOS token计权；训练速度有同步计时窗口、排除项和失败处理。用户要求训练开销，速度是明确限定的开销指标；未声称测量磁盘或内存。"
+      },
+      {
+        "checkId": "section_7",
+        "status": "passed",
+        "planBindings": [
+          "/estimand",
+          "/analysis/contrasts/0/weights",
+          "/analysis/contrasts/1/weights",
+          "/analysis/contrasts/2/weights",
+          "/analysis/uncertainty",
+          "/analysis/decisionRule",
+          "/data/independentUnit",
+          "/data/seeds",
+          "/metrics/0/unit",
+          "/metrics/1/unit",
+          "/hypothesis"
+        ],
+        "evidenceBindings": [],
+        "reason": "对比权重与指定组序和交互方向一致，条件效应可由四臂损失计算；按种子块配对并报告区间、实际阈值和资源不足时的描述性限制。"
+      }
+    ],
+    "coherent": false,
+    "issues": [
+      {
+        "reason": "模型及分词器仅描述为可用的预训练因果语言模型，没有指定具体身份或预先确定的选择规则，因而方案尚不能确定实际执行对象。",
+        "planBindings": [
+          "/data/inputs/1/description",
+          "/data/inputs/1/preparation"
+        ]
+      }
+    ],
+    "bindingErrors": [],
+    "usage": {
+      "total_tokens": 9768,
+      "input_tokens": 8504,
+      "output_tokens": 1264,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 8501
+    },
+    "providerRequests": 1,
+    "activeSeconds": 17.31,
+    "boundary": "One scientific design packet on the saved proposal. Not final answer, delivery, or independent credit."
+  },
+  "conditionalEffectsCheckPassed": true,
+  "completeDesignPassed": false,
+  "independentCredit": 0,
+  "measuredCumulativeProviderTokens": 64765,
+  "rawArtifacts": {
+    "intent.json": "11ae5d95e320a2bd33386d1f99416fd8f513011e669dec734c38b58a6bf89674",
+    "result.json": "41c50379a5e51c9874418add44753d9073e787e2f5afbbe15faf87f342f8c83b",
+    "provider-result.json": "151d7455ef17cb38061e4ee3a64bc9a085f49769586f338b76a8124196388f96",
+    "calls.json": "43a3f29f63e47c39f6e2f0c7f5a637a53e569f1483b5bcafa9a18e7cad2df747",
+    "transport.json": "949c6531deaeddc6ed77cf2a357b23df1e826f7257d52584b0e952175ec60fed"
+  },
+  "subsequentAssetIdentityReplay": {
+    "providerCalls": 0,
+    "before": {
+      "assetIdentityGuidance": false,
+      "inputBytes": 31968,
+      "ownedMethodPages": [
+        [
+          "isolated-rslora_v1",
+          3
+        ]
+      ],
+      "allFrozenPremisesRetained": true,
+      "requiredEvidenceIds": [
+        "ev_23a7505a06ccd1cc3e2fc5a1e24e03be00b0ef167f120a18d0ef0b5ceb34edae",
+        "ev_3c4fc0a001ee8cb092cd5bf6a794d2f52578871e207d9f6c748e0af4c03aa142",
+        "ev_4f43efb522351e9429cc755b75248ffa23c7ef350e9ffc3a136f532f373ac925",
+        "ev_633aa1a75e81e6b0d347f5e4e1da37cd7658be7fabdd9232e2085f9c7355d0c2",
+        "ev_7e59a716bde1b335a757ebd333aab38ae9affe273187139ea175da3e4e375d3c",
+        "ev_85bd3bb9d05660a8edad46b5d88cf77f5c7c50ad5a24595cebbfe6da9c1e7f38",
+        "ev_d134de8c9346898521b73a0c78638f065881076063946493e2677df67f5c8430"
+      ],
+      "requiredDomains": [
+        "quality",
+        "speed"
+      ]
+    },
+    "after": {
+      "assetIdentityGuidance": true,
+      "inputBytes": 31936,
+      "ownedMethodPages": [
+        [
+          "isolated-rslora_v1",
+          3
+        ]
+      ],
+      "allFrozenPremisesRetained": true,
+      "requiredEvidenceIds": [
+        "ev_23a7505a06ccd1cc3e2fc5a1e24e03be00b0ef167f120a18d0ef0b5ceb34edae",
+        "ev_3c4fc0a001ee8cb092cd5bf6a794d2f52578871e207d9f6c748e0af4c03aa142",
+        "ev_4f43efb522351e9429cc755b75248ffa23c7ef350e9ffc3a136f532f373ac925",
+        "ev_633aa1a75e81e6b0d347f5e4e1da37cd7658be7fabdd9232e2085f9c7355d0c2",
+        "ev_7e59a716bde1b335a757ebd333aab38ae9affe273187139ea175da3e4e375d3c",
+        "ev_85bd3bb9d05660a8edad46b5d88cf77f5c7c50ad5a24595cebbfe6da9c1e7f38",
+        "ev_d134de8c9346898521b73a0c78638f065881076063946493e2677df67f5c8430"
+      ],
+      "requiredDomains": [
+        "quality",
+        "speed"
+      ]
+    },
+    "boundary": "Actual synthesis input replay; no revised proposal or content assessment was produced.",
+    "sourceCommit": "2c755f4fa4a6383a48bf727e0eef7db65fa90a9a",
+    "rawReplaySha256": "a1cbb17417e37474a433c88d541b35cba3dc912f4abaa36d7f78681d961e06c9",
+    "focusedTests": 163
+  }
+}

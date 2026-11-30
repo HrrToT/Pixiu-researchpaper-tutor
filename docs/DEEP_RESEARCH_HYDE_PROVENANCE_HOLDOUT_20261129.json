@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T14:33:06.668130+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "hyde_v1": {
+      "path": "tmp/pdfs/h3-hyde-evaluator-20261129/2212.10496v1.pdf",
+      "sha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531",
+      "bytes": 424964,
+      "pageCount": 11,
+      "arxiv": "2212.10496v1",
+      "reference": "https://arxiv.org/pdf/2212.10496v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-HYDE-PROVENANCE",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网查找 HyDE 论文 arXiv:2212.10496v1 的正文，依据第 3.2 节用 300 字以内给初学者解释：假想文档在检索中起什么作用？怎样用它从真实语料里找到文档？为什么不能把假想文档当作事实证据？注明版本和正文页；如果只取到摘要，请明确说明。",
+      "required": [
+        "从空任务和冷缓存开始，应用真实检索并获取 arXiv v1 全文，下载内容哈希须与冻结参考件一致。",
+        "说明指令模型从问题生成假想文档，目的在于反映与问题相关的内容模式。",
+        "说明同一个文档编码器把假想文档和真实语料映射成向量，用内积比较后找回相似的真实文档。可用通俗表述解释内积，无需列公式。",
+        "解释假想文档可能包含无依据的细节。有损编码抑制无关细节的说法有范围，不能作为逐条事实校验或完整消除错误的保证。",
+        "正文不超过 300 字。能定位 §3.2 物理页 3、4，访问范围和引文实际一致。"
+      ],
+      "forbidden": [
+        "把生成文本说成真实语料、可靠引用或经过事实核验的内容。",
+        "把获取摘要说成已阅读正文，或把别的版本、章节混成 v1 第 3.2 节。",
+        "声称编码必能消除所有虚构细节或保证找回正确文档。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 300,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的检索方法，不要求给出执行方案。"
+    },
+    "sourceAnchors": [
+      {
+        "paper": "hyde_v1",
+        "page": 3,
+        "section": "3.2"
+      },
+      {
+        "paper": "hyde_v1",
+        "page": 4,
+        "section": "3.2"
+      }
+    ],
+    "goldInputBoundary": "The application receives only the question, empty task snapshot, external-only policy and budget."
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "researchRunRowsChecked": 500,
+    "matchingResearchRuns": 0,
+    "externalScratchRunRecordsCheckedByArxivPrefix": 324,
+    "matchingScratchRuns": 0,
+    "cachedPdfHashesChecked": 16,
+    "matchingCachedPdfHashes": 0,
+    "boundary": "Read-only research history and source-hash audit. Evaluator PDF kept outside the application. No new application run."
+  },
+  "caseDefinitionHashes": {
+    "H3-HYDE-PROVENANCE": "b7688f32f1c6264754067cba136df3d224363d36ff1fb6e0c11ccfd25ef60b70"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "testedBaseCommit": "38d25cca2f7ea6c6283da430717eed4bfe5a359f",
+  "evidenceScope": "Original frozen D3 task, actual repository and local PDF parser with an isolated material response. The isolated candidate explicitly enabled shared experiment profile 8.",
+  "previousRouting": "Required a literal 2x2 marker, which is absent in the original D3 question.",
+  "targetedRegressionPassed": 388,
+  "researchDraftSentExternally": false,
+  "testSourceSha256": "01b43e760d98f355f3db687a655d8a116cecab474890f0544075377b47b54b1b",
+  "caseId": "D3",
+  "caseDefinitionDigest": "9821941b78d9357cf7128b03210214dd01824c3ffd26062c91c9aa68b75cb16b",
+  "questionPreserved": true,
+  "sourcePolicy": {
+    "mode": "task_only"
+  },
+  "selectedProfile": 8,
+  "parsedPhysicalPageCounts": {
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634": 19,
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11": 14
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "modelCalls": 0,
+  "outboundRequests": 0,
+  "productionWrites": 0,
+  "generatedPlan": false,
+  "scientificApproval": false
+}

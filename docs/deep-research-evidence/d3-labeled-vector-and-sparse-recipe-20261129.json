@@ -1,0 +1,73 @@
+{
+  "case": "D3",
+  "sourceCommit": "6dac349d5a00afe16eed9ed875b29f7bac267bf2",
+  "runId": "dr_run_08e5ca116cc45b7c81152ca7e44ab7e2",
+  "materialSha256": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 7,
+    "maxModelCalls": 18,
+    "tokens": 35106,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 133.0,
+    "cost": null
+  },
+  "automaticRetry": false,
+  "structure": {
+    "format": "shared_binary_factorial_strict_v2",
+    "topLevelFields": 13,
+    "groups": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "sharedClockNativeMatching": true,
+    "canonicalCompilationPassed": true
+  },
+  "precheck": {
+    "sourceAliasIssueCount": 5,
+    "labeledVector": "alpha=0.25,fg=0.8,bg=0.2,out=0.35",
+    "reportedFixtureIssue": "invalid_alpha_fixture",
+    "mathIsCorrect": true,
+    "scientificReviewReached": false
+  },
+  "revision": {
+    "status": "invalid_response",
+    "introducedUnrelatedParameters": [
+      "split_and_evaluation",
+      "fixed_controls"
+    ],
+    "factEditsPreservedAliases": true
+  },
+  "offline": {
+    "labeledVectorAccepted": true,
+    "labeledVectorArithmeticStillChecked": true,
+    "releasedReport": false,
+    "sparseParameterPatchDoesNotChangeProtectedFields": true,
+    "sparsePatchRejectsUnrelatedNames": true,
+    "sourceCorrectionsAreLocallySupplied": true,
+    "sourceOnlyRevisionInputBytes": 9930,
+    "combinedRevisionInputBytes": 14561,
+    "focusedTestsPassed": 283,
+    "externalCalls": 0,
+    "scientificApproval": false
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-alpha-fixture-20261129/run.json": "e47a7b621cc9c7da8b08b0eed0dcd71cde70f2bb282b70079977328d070299df",
+    "tmp/openai-original-d3-alpha-fixture-20261129/result.json": "55c972f04b81cb24d2746259db36da9b348f9c7f7b5bbec3b47223f3956de2ec",
+    "tmp/openai-original-d3-alpha-fixture-20261129/calls.json": "ee783e5d6d9f6b065e664b112658ee8cdcde135cfe19df20299a20771f22c770",
+    "tmp/openai-original-d3-alpha-fixture-20261129/intent.json": "c870e2b161d8f72678569bcb492822ec972f17c1cf18000f8c74efd8e2e15cbf",
+    "tmp/openai-original-d3-alpha-fixture-20261129/provider.jsonl": "700fe5c75ddbbb88eb382f3b9ceb499a2af5426a0b718208d653eb2400f2cdba",
+    "tmp/d3-sparse-recipe-focus-junit-20261129.xml": "f0f37219bd3502a0b36798e6e438f95baa6cfc5755135467c17db1c6e7125a67",
+    "tmp/replay-d3-sparse-recipe-20261129.py": "678bde200b5530d18b147d0c6b1cf1b7fd343b0d7444aad3588199646096cf70"
+  },
+  "boundary": "The live budget constraint passed but precheck and the limited revision prevented scientific review. The saved response and synthetic edits exercise local acceptance and protected-field preservation. Sparse mode has not undergone a live provider run."
+}

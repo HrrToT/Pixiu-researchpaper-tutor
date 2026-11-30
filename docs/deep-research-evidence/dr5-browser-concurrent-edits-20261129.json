@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-29",
+  "testedBaselineCommit": "fc0da0daa75a271d26bc11aa6a6baedeab07b07c",
+  "frontendSourceTree": "860393b8b0208713b2fb5a46f468d81c3ad0792d",
+  "browserSpecSha256": "3b531f6f217dead6bce44a970a403180939225223b0c9b904d24bdcc9aadd0d0",
+  "relevantFrontendUnitTestsPassed": 66,
+  "verified": [
+    "A separate writer saved a new version using the actual workspace PUT endpoint.",
+    "The browser save returned HTTP 409 and left the remote edit and local draft intact.",
+    "After reload the browser displayed the conflict, recovered the draft and exposed the latest saved text.",
+    "Saving after explicit review put the prior server text in history and preserved the machine original.",
+    "Final versions and cited PDF remained available after restarting the isolated Java instance."
+  ],
+  "artifacts": {
+    "tmp/dr5-browser-concurrent-edits-v2-20261129/receipt.json": "9947d47aa82986b9ddef55d649f11d9911f6b1fbe53fe442888041c0f2946898",
+    "tmp/dr5-browser-concurrent-edits-v2-20261129/playwright.json": "df8e874ec5b614d18784a661efb3583ebc7d8cb91a007ea503efaaea825a4fc9"
+  },
+  "result": {
+    "boundary": "Synthetic upstream + actual Java publication/H2/browser; no scientific or model quality credit",
+    "runId": "dr5-browser-concurrent-edits-v2-20261129",
+    "productionWrites": 0,
+    "modelRequests": 0,
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "h2WriteDelayMilliseconds": 0,
+    "unrelatedTaskCannotReadCitationPdf": true,
+    "citationPdfId": "590c7d3977327918712149d859c3aacc674ed9b23986d29b68b591a5ef7bc7a2.pdf",
+    "citationPhysicalPage": 3,
+    "pdfPersistsAcrossJavaRestart": true,
+    "browserPassed": true,
+    "restartPersistenceVerified": true,
+    "taskCount": 2,
+    "exitCode": 0,
+    "ownedJavaStopped": true
+  }
+}

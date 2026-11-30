@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "00219fae38853dbf3d857910b6e5df5cd2c663f9",
+  "scope": "DR4 live unpinned topic discovery via the application arXiv adapter and current Windows system proxy.",
+  "boundaries": [
+    "Isolated run with no task materials and no title or arXiv identifier in the search query.",
+    "Response retained arXiv order. Two titles concern geometric reconstruction, and the first concerns compression.",
+    "Full text was disabled for this single outbound request. Abstract rows carried no PDF page locations.",
+    "arXiv:2403.17888v3 also appears in the separate full-text and task replay recorded in dr4-public-acquisition-and-material-replay-20261129.json.",
+    "No model-generated query, independent holdout, deployed container or same-run report was verified."
+  ],
+  "query": "Gaussian Splatting geometric radiance",
+  "requests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&search_query=all%3A%22Gaussian%22+AND+all%3A%22Splatting%22+AND+all%3A%22geometric%22+AND+all%3A%22radiance%22",
+      "mime": "application/atom+xml",
+      "bytes": 8799,
+      "sha256": "09a57b2453b95d853e423f31520b15f41b8f2b8c200e7aaae1a769f25f7861ff"
+    }
+  ],
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "works": [
+    {
+      "versionId": "arxiv:2407.09510v5",
+      "title": "3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods",
+      "accessLevel": "abstract"
+    },
+    {
+      "versionId": "arxiv:2403.17888v3",
+      "title": "2D Gaussian Splatting for Geometrically Accurate Radiance Fields",
+      "accessLevel": "abstract"
+    },
+    {
+      "versionId": "arxiv:2506.13508v1",
+      "title": "Multiview Geometric Regularization of Gaussian Splatting for Accurate Radiance Fields",
+      "accessLevel": "abstract"
+    }
+  ],
+  "cacheReplayUsedLedger": true,
+  "ledger": [
+    {
+      "tool": "external_discover",
+      "status": "succeeded",
+      "error": null,
+      "settled": true
+    }
+  ],
+  "budget": {
+    "externalSearches": 1,
+    "fulltextFetches": 0,
+    "tokens": 0
+  }
+}

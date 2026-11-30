@@ -1,0 +1,65 @@
+{
+  "case": "H5-PREACTIVATION-STOCHASTIC-DEPTH-FACTORIAL",
+  "caseDefinitionHash": "70fde970701b9a12bdecdf188ad1c79c16b8b9c58ff0747c862e46bedfcecd1c",
+  "runId": "dr_run_99c10d604b44550594f3c7fa8adff904",
+  "sourceCommit": "0de415c12678319cb4e4ab1f642b8ba95790007e",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "errorCode": "",
+  "providerPosts": 7,
+  "modelRequestCounts": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 2
+  },
+  "providerTokens": 32256,
+  "ledgerTokens": 32256,
+  "ledgerElapsedSeconds": 122.0,
+  "automaticRetries": 0,
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "generation": {
+    "status": "awaiting_scientific_review",
+    "inputBytes": 31951,
+    "issues": []
+  },
+  "scientificReview": {
+    "status": "not_started_precheck",
+    "complete": false,
+    "checks": [],
+    "issues": [],
+    "hardIssues": [
+      {
+        "claimId": "shared_fact_0",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "12e0",
+          "492e-2%",
+          "546e-2%",
+          "593e-2%",
+          "637e-2%",
+          "661e-2%",
+          "761e-2%",
+          "891e-2%",
+          "99e-1%"
+        ],
+        "factId": "F_post_pre",
+        "evidenceRefs": [
+          "E9",
+          "E13"
+        ]
+      }
+    ],
+    "stoppedAfterInvalidBatch": null
+  },
+  "completeCertificate": false,
+  "independentCredit": 0,
+  "independentContentAudit": "No complete report to score",
+  "rawArtifacts": {
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/intent.json": "68efa6e803af03a2411a0a55bb3cc68556534a97b820268cb0c6692a9fb383ca",
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/run.json": "80b38a39fb103a796f3bb55e0a22255289eb9161ceda64e33c1b6c09ff81659a",
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/calls.json": "79b8a101fc0d629f6a500aa29e57a8b190a243d8c207103e7f8bf12b8253f8ce",
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/result.json": "f7432ff5f98d1c0c2f7459c01b44ca06a59b9308384ea257a92c7fef6937c834",
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/transport.json": "3603e02a40363a2a4480ac5deadbc70174422fb2ab24f205130ee6ac9c1e1325",
+    "tmp/openai-h5-preactivation-stochastic-depth-first-20261130/provider.jsonl": "43dda784616d1f326c8bcf9f7a2ee9893a067cba39b15021219543744bf8fa83"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "6da557d3b732e51d7eddd8abc2caccfc04d7dcb2",
+  "singleNamedTableFallbackActive": true,
+  "prepared": true,
+  "modelCalls": 0,
+  "versionAnchorsVerified": true,
+  "anchors": {
+    "arxiv:2206.10589v1": {
+      "anchorChecks": {
+        "6": {
+          "row": true,
+          "caption": true
+        }
+      },
+      "physicalPages": [
+        6
+      ]
+    },
+    "arxiv:2206.10589v3": {
+      "anchorChecks": {
+        "9": {
+          "row": true,
+          "caption": true
+        },
+        "10": {
+          "training": true,
+          "accuracy": true
+        }
+      },
+      "physicalPages": [
+        9,
+        10
+      ]
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "models": [
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "caseDefinitionHash": "1658526f6bc2bded0e316330a15f2854b9b6e21eab53b9a4368e9e83cec7c865",
+  "independentCredit": 0,
+  "boundary": "Frozen documents read locally. No report generated. Candidate did not inform parser changes."
+}

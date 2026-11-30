@@ -1,0 +1,94 @@
+{
+  "case": "D3",
+  "sourceCommit": "09ffa087a8b82b819d612d6f4857e82749fd4193",
+  "runId": "dr_run_aedd4af0bb975db2bbddee1d44c8c82b",
+  "materialSha256": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 7,
+    "maxModelCalls": 18,
+    "tokens": 32758,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 123.0,
+    "cost": null
+  },
+  "automaticRetry": false,
+  "liveChecks": {
+    "compiledCandidate": true,
+    "precheckIssues": [
+      {
+        "claimId": "shared_fact_5",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1e0",
+          "3e4"
+        ],
+        "factId": "f6",
+        "evidenceRefs": [
+          "E18"
+        ]
+      },
+      {
+        "path": "/steps",
+        "reason": "shared_training_recipe_missing",
+        "trainingFitStepIds": [
+          "pretrain",
+          "fit"
+        ],
+        "explicitChoiceParameters": [
+          "training_loss",
+          "renderer_convention",
+          "sh_convention",
+          "model_initialization",
+          "pixel_alpha_rule",
+          "sh_rgb_mapping",
+          "render_test_vector"
+        ],
+        "pinnedImplementationChoiceParameters": [
+          "fit_implementation_pin",
+          "fit_entrypoint",
+          "fit_config"
+        ],
+        "binding": "Create a fixed persisted shared state in training or data-free prep. Set fit_recipe_state to its ID; every training fit reads it."
+      }
+    ],
+    "disallowedRecipeParameter": "data_split_and_scoring",
+    "repairAccepted": false,
+    "scientificReviewReached": false,
+    "completeReportReleased": false
+  },
+  "offlineRepairTransport": {
+    "strictFormat": "shared_experiment_scoped_replacements_v2",
+    "allowedPaths": [
+      "/sourceFacts/5/text",
+      "/sourceFacts/5/evidenceRefs",
+      "/steps/0/operation/parameters",
+      "/steps/1/operation/parameters"
+    ],
+    "transportSchemaBytes": 1486,
+    "revisionInputBytes": 9113,
+    "originalOffscopeParameterRejectedBySchema": true,
+    "correctedFixtureReadyForScientificReview": true,
+    "focusedTestsPassed": 333,
+    "externalCalls": 0,
+    "providerSchemaCompatibilityVerified": false,
+    "scientificApproval": false
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-sparse-recipe-20261129/intent.json": "cdd7a83117c8c76ff720663e629ea71d87b2e3aad4e7fb283b292573729c7fa9",
+    "tmp/openai-original-d3-sparse-recipe-20261129/run.json": "4e3b8dff16506e1bfe0b2afc4d1dc98f7ac8e719cd1744529e3148a6cf8de790",
+    "tmp/openai-original-d3-sparse-recipe-20261129/calls.json": "b592c1c8b89fda87400d44695569dd4c582932eb28361062012c86970dacf7fb",
+    "tmp/openai-original-d3-sparse-recipe-20261129/result.json": "c89685a6ae85e870afb5f82161f7c7c8b868f2ef611a1969f9ffa68b2f4bad4b",
+    "tmp/openai-original-d3-sparse-recipe-20261129/provider.jsonl": "abfdeee7d57552d864d756484051d26b7a8ef0d865e5c9089f390b5ba89cc2de",
+    "tmp/d3-scoped-strict-focus-junit-20261129.xml": "170262237fe0ffa02983b976986ed230c41741e0a6a496ba5c4ee307908bc290",
+    "tmp/replay-d3-scoped-strict-repair-20261129.py": "061b06e0e4a2cb99be11dec51801fc6acf2cf0d03918afa884af83d362da39cc"
+  },
+  "boundary": "The known D3 development case reached a constrained revision but did not reach scientific review. The new strict schema and exact path bindings were tested against the actual returned edit locally. The corrected reply is a synthetic fixture; no historical draft was sent."
+}

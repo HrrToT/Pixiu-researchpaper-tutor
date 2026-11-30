@@ -1,0 +1,51 @@
+{
+  "case": "H5-STOCHASTIC-DEPTH-DROPBLOCK-FACTORIAL",
+  "runId": "dr_run_9e28e7fc254a53cf9d6c3b7bb77e8e54",
+  "sourceCommit": "a1678dd2719a9b40e93e20e1cb57c1b575bda004",
+  "status": "failed",
+  "errorCode": "invalid_shared_experiment_response",
+  "outcome": "none",
+  "providerPosts": 6,
+  "modelRequestCounts": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 1
+  },
+  "providerTokens": 29251,
+  "elapsedSeconds": 102.0,
+  "automaticRetries": 0,
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "originalIssues": [
+    {
+      "code": "plan.step_input_unavailable",
+      "path": "/steps/1/inputIds"
+    },
+    {
+      "code": "plan.evaluation_state_leakage",
+      "path": "/steps/2/reads"
+    },
+    {
+      "code": "plan.evaluation_state_leakage",
+      "path": "/steps/8/reads"
+    }
+  ],
+  "rawDirectory": "tmp/openai-h5-stochastic-depth-dropblock-first-20261130",
+  "rawRunSha256": "a085f28341ec5eec59dbe6838ec03b84cd649df2ca6123470eeeeefb0a9ac218",
+  "independentCredit": 0,
+  "diagnosticReplay": {
+    "fixtureChanges": [
+      "Verify raw archive in an earlier shared acquisition step",
+      "Create only the training state in training preparation",
+      "Create only the held-out state in evaluation preparation"
+    ],
+    "unmodifiedFactorsAndBudgets": true,
+    "hardCheckPassed": true,
+    "trainingReadOfTestStateRejected": true,
+    "modelCalls": 0,
+    "scientificReviewPerformed": false,
+    "promptBytesBefore": 31776,
+    "promptBytesAfter": 31786,
+    "unchangedEvidenceAndSchema": true,
+    "productionPromptUpdated": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "sourceCommit": "3794baf3d879dd27ac5a9aa4714bfd6eb9da7db8",
+  "singleNamedTableFallbackActive": false,
+  "prepared": true,
+  "modelCalls": 0,
+  "versionAnchorsVerified": true,
+  "anchors": {
+    "arxiv:2206.04040v1": {
+      "anchorChecks": {
+        "8": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        }
+      },
+      "physicalPages": [
+        8
+      ],
+      "captionWindowUsed": {
+        "8": false
+      }
+    },
+    "arxiv:2206.04040v2": {
+      "anchorChecks": {
+        "9": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        },
+        "10": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        }
+      },
+      "physicalPages": [
+        7
+      ],
+      "captionWindowUsed": {
+        "9": false,
+        "10": false
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "models": [
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "caseDefinitionHash": "90a0d40781b0c58c2b2acfc77ef98cc5754511021d8f6bd305798dc603fdab46",
+  "earlierScreen": {
+    "case": "H4-MOBILEONE-BASELINE-DISTILLATION-REVISION",
+    "outcome": "S4 baseline row missing in v2 preflight",
+    "readiness": {
+      "sourceCommit": "3794baf3d879dd27ac5a9aa4714bfd6eb9da7db8",
+      "singleNamedTableFallbackActive": false,
+      "prepared": true,
+      "modelCalls": 0,
+      "versionAnchorsVerified": false,
+      "anchors": {
+        "arxiv:2206.04040v1": {
+          "anchorChecks": {
+            "8": {
+              "row": true,
+              "caption": true,
+              "recipe": true
+            }
+          },
+          "physicalPages": [
+            8
+          ],
+          "captionWindowUsed": {
+            "8": false
+          }
+        },
+        "arxiv:2206.04040v2": {
+          "anchorChecks": {
+            "9": {
+              "row": false,
+              "caption": true,
+              "recipe": true
+            },
+            "10": {
+              "row": true,
+              "caption": true,
+              "recipe": true
+            }
+          },
+          "physicalPages": [
+            7
+          ],
+          "captionWindowUsed": {
+            "9": false,
+            "10": false
+          }
+        }
+      },
+      "budget": {
+        "maxModelCalls": 18,
+        "maxTokens": 100000,
+        "maxWallClockSeconds": 360
+      },
+      "models": [
+        "gpt-6.1-terra",
+        "gpt-6-luna"
+      ],
+      "caseDefinitionHash": "cdd1fc8300e766f5371f87b6eb6bebf36649adf6327c5faa51af340a4c0f42e1"
+    }
+  },
+  "boundary": "Production local retrieval against frozen PDFs. The prior S4 screen used the same articles but did not inform code changes or model tuning. No provider or answer tested."
+}

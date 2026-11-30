@@ -1,0 +1,30 @@
+{
+  "runId": "dr_run_60e356a040dc5672b4c3156332f48c13",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "bert": {
+      "6": {
+        "92.7": true,
+        "GLUE Test results": true,
+        "single task": true
+      }
+    },
+    "roberta": {
+      "8": {
+        "98.9": true,
+        "not directly comparable": true,
+        "ranking approach": true,
+        "ensembles of single-task models": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "9ece81822183622361ffb3740bebe0cdd66ba7c8",
+  "caseDefinitionHash": "6ba7c648ab68933f93c19447495f9bd1f13358f85e72b6cc4c1f49978aa713b1"
+}

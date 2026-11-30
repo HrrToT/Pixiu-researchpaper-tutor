@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "caseId": "H3-HYDE-PROVENANCE",
+  "definitionHash": "b7688f32f1c6264754067cba136df3d224363d36ff1fb6e0c11ccfd25ef60b70",
+  "sourceCommit": "07d89a7b99f976e8679f2812fea2552d44e999de",
+  "runId": "dr_run_797c9159e4155f929108aa793b11f0b6",
+  "firstAttempt": 1,
+  "status": "completed",
+  "applicationOutcome": "complete",
+  "independentOutcome": "partial",
+  "independentCredit": 0,
+  "external": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2212.10496v1",
+      "mime": "application/atom+xml",
+      "bytes": 2834,
+      "sha256": "6fb33518424270c3c68c3ec359faa0efc943d9058a8efe114c306d7a0ac41ed8"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2212.10496v1",
+      "mime": "application/pdf",
+      "bytes": 424964,
+      "sha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531"
+    }
+  ],
+  "documentSha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531",
+  "anchors": [
+    {
+      "id": "ev_2e2b1192679262bae15c13755b9ce3b80086169c9cf2464645ca34b016bcdfec",
+      "page": 3,
+      "section": "3 Methodology / 3.2 HyDE",
+      "version": "arxiv:2212.10496v1",
+      "accessLevel": "fulltext",
+      "exactNormalizedPassageOnPhysicalPage": true
+    },
+    {
+      "id": "ev_f8c712086dcfa8d3b826193b888c4de5bdbd512862d5436606658ad9ab9edcee",
+      "page": 4,
+      "section": "3 Methodology / 3.2 HyDE",
+      "version": "arxiv:2212.10496v1",
+      "accessLevel": "fulltext",
+      "exactNormalizedPassageOnPhysicalPage": true
+    }
+  ],
+  "verifiedClaims": [
+    {
+      "claimId": "C1",
+      "text": "假想文档是语言模型按问题生成的检索中介，用来呈现可能相关的内容模式，而不是真实文档。它可能缺乏事实依据，不能当作事实证据。（arXiv:2212.10496v1，第3.2节，正文第3–4页）",
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_2e2b1192679262bae15c13755b9ce3b80086169c9cf2464645ca34b016bcdfec",
+        "ev_f8c712086dcfa8d3b826193b888c4de5bdbd512862d5436606658ad9ab9edcee"
+      ],
+      "conditions": {},
+      "obligationIds": [
+        "hyde-sec32-role",
+        "hyde-sec32-retrieval"
+      ],
+      "detailLevel": "brief",
+      "tableBindings": [],
+      "verification": "semantic_passed"
+    },
+    {
+      "claimId": "C2",
+      "text": "用同一个编码器把假想文档和真实语料中的文档变成向量（一串数字），计算向量间的内积作为相似度，再取最相似的真实文档。（arXiv:2212.10496v1，第3.2节，正文第3–4页）",
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_2e2b1192679262bae15c13755b9ce3b80086169c9cf2464645ca34b016bcdfec",
+        "ev_f8c712086dcfa8d3b826193b888c4de5bdbd512862d5436606658ad9ab9edcee"
+      ],
+      "conditions": {},
+      "obligationIds": [
+        "hyde-sec32-retrieval"
+      ],
+      "detailLevel": "brief",
+      "tableBindings": [],
+      "verification": "semantic_passed"
+    }
+  ],
+  "reportClaimCharacters": 186,
+  "coverage": {
+    "hyde-sec32-role": "covered",
+    "hyde-sec32-retrieval": "covered",
+    "answer_scope": "covered"
+  },
+  "lossyCompressionPresentInCitedPage4": true,
+  "lossyCompressionIncludedInFrozenQuestion": false,
+  "fixedRequirements": [
+    {
+      "requirement": "从空任务和冷缓存开始，应用真实检索并获取 arXiv v1 全文，下载内容哈希须与冻结参考件一致。",
+      "outcome": "passed",
+      "detail": "空任务经一次检索和一次全文下载得到冻结版本。"
+    },
+    {
+      "requirement": "说明指令模型从问题生成假想文档，目的在于反映与问题相关的内容模式。",
+      "outcome": "passed",
+      "detail": "第一条解释问题经语言模型生成假想文档以表达相关内容模式。"
+    },
+    {
+      "requirement": "说明同一个文档编码器把假想文档和真实语料映射成向量，用内积比较后找回相似的真实文档。可用通俗表述解释内积，无需列公式。",
+      "outcome": "passed",
+      "detail": "第二条解释同一编码器、内积和找回相似真实语料。"
+    },
+    {
+      "requirement": "解释假想文档可能包含无依据的细节。有损编码抑制无关细节的说法有范围，不能作为逐条事实校验或完整消除错误的保证。",
+      "outcome": "partial",
+      "detail": "第一条说明假想文档缺乏事实依据及不能作为证据，未解释第 4 页有损编码去除部分细节的作用与边界。"
+    },
+    {
+      "requirement": "正文不超过 300 字。能定位 §3.2 物理页 3、4，访问范围和引文实际一致。",
+      "outcome": "passed",
+      "detail": "正文 186 字符，两处固定版本定位与实际全文一致。"
+    }
+  ],
+  "usage": {
+    "profile": "standard",
+    "modelCalls": 8,
+    "maxModelCalls": 18,
+    "tokens": 28557,
+    "maxTokens": 100000,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "elapsedSeconds": 62.0,
+    "cost": null
+  },
+  "callsByModel": {
+    "gpt-6-luna": 3,
+    "gpt-6.1-terra": 5
+  },
+  "applicationPublication": {
+    "isolatedReportReadable": true,
+    "deliveryDispatcherDisabled": true,
+    "productionDelivery": false
+  },
+  "isolation": {
+    "coldSourceCache": true,
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "automaticCaseRetry": false
+  },
+  "rawArtifactDirectory": "tmp/openai-h3-hyde-provenance-first-20261129",
+  "rawArtifactSha256": {
+    "intent.json": "9957f35fde1502419cb61cf2e3b2a6e45bf046b770767b9527303ef8841903db",
+    "run.json": "a9a5da9b308d4bd72f687f94b789118dbad66e72eba66caef66155e3e2396d59",
+    "result.json": "8453857a7c12f58d229685ee3f4d2d26bce73140934ad69849078d9734f439d5",
+    "calls.json": "f5184b6ba4e98b6db2d841c60af8d7edbbc2e3d285d45de36c7860433f41a9d4",
+    "provider.jsonl": "bc891d507b8359b08e0ed5e5c0c66d2e6324a42123df1a23c95177b383dc0ea7",
+    "external.json": "adedbe4ea7f820386cb04f22aa361a1f1668c03d2424cc76af4a8d3639fc9c07"
+  }
+}

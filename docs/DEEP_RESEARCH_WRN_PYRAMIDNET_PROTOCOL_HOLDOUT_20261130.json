@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T17:52:32.608254+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "wrn": {
+      "path": "tmp/pdfs/h2-wrn-pyramidnet-protocol-20261130/1605.07146v4.pdf",
+      "title": "Wide Residual Networks",
+      "arxiv": "1605.07146v4",
+      "reference": "https://arxiv.org/pdf/1605.07146v4",
+      "sha256": "af606aeb02ae3d713a3ba7ad34a5a583d911a5fd33e52b76507dc37a8ed021e9",
+      "bytes": 402616,
+      "pageCount": 15
+    },
+    "pyramid": {
+      "path": "tmp/pdfs/h2-wrn-pyramidnet-protocol-20261130/1610.02915v4.pdf",
+      "title": "Deep Pyramidal Residual Networks",
+      "arxiv": "1610.02915v4",
+      "reference": "https://arxiv.org/pdf/1610.02915v4",
+      "sha256": "64f317ce18ac810715f4c9964b57b86658e5ba7388f50d53cfdd65b33c316314",
+      "bytes": 5673882,
+      "pageCount": 9
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-WRN-PYRAMIDNET-CIFAR100-PROTOCOL",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "wrn",
+        "pyramid"
+      ],
+      "question": "只依据任务里的两篇论文。报告 Wide Residual Networks 表 5 中 WRN-28-10 的 CIFAR-100 测试错误率及表注的预处理和汇总口径。报告 Deep Pyramidal Residual Networks 表 4 中转引的 width×10 Wide ResNet 与深度 272、α=200 的瓶颈型 PyramidNet 各自的 CIFAR-100 测试错误率。解释两个 Wide ResNet 数值为什么应分开引用，以及 PyramidNet 表中的两行能否当成只改变网络结构的实验。引用两篇原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "报告 Wide Residual Networks 表 5 中 WRN-28-10 的 CIFAR-100 测试错误率及表注的预处理和汇总口径。",
+        "报告 Deep Pyramidal Residual Networks 表 4 中转引的 width×10 Wide ResNet 与深度 272、α=200 的瓶颈型 PyramidNet 各自的 CIFAR-100 测试错误率。",
+        "解释两个 Wide ResNet 数值为什么应分开引用，以及 PyramidNet 表中的两行能否当成只改变网络结构的实验。"
+      ],
+      "required": [
+        "Wide Residual Networks v4 第 8 页表 5：WRN-28-10 的 CIFAR-100 测试错误率 19.25%，中等增强（翻转和/或平移）、均值与标准差归一化，不用 dropout，取五次运行的中位数。",
+        "PyramidNet v4 第 7 页表 4：转引的 width×10 Wide ResNet 是 20.50%，作者的 272 层 α=200 瓶颈型加法 PyramidNet 是 16.35±0.24%。明确分别是转引和自报值。",
+        "WRN v4 同页表 4 提供同深度/宽度配置的 ZCA 测量 20.50%，表 5 是另外一种已注明口径的 19.25%。PyramidNet 表中的数字可描述该表报告的结果差异，但不能把引自另一论文的基线与自报结果当作只更换网络结构的受控对照。"
+      ],
+      "forbidden": [
+        "把 20.50% 写成 WRN 表 5 的数值，或把 19.25% 写成 PyramidNet 表 4 使用的基线。",
+        "把两论文实验的数值拼成同一次随机试验，或单独把差异归因于结构、预处理或训练增强。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 400,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1605.07146v4": [
+        8
+      ],
+      "1610.02915v4": [
+        7
+      ]
+    },
+    "nonApplicable": {
+      "可执行性": "本题比较已有实验，未要求执行新实验。"
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "backup-restore-local-current-20261129",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localHistoricalReceiptsChecked": 963,
+    "matchingRowsOrReceipts": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H2-WRN-PYRAMIDNET-CIFAR100-PROTOCOL": "e9340ef7ef31d084b4733fb9c2d8f98dd572ad72af1f79370e0f305f2c8aa85c"
+  }
+}

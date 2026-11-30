@@ -1,0 +1,220 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "6785d6eee1fed2ab1e48dc492511b8637d45328e",
+  "javaMainSourceTree": "e799c29aa2b34e6bf9f552977b349712b595cb9f",
+  "scope": "DR4 development preflight for one pinned public arXiv revision. Host system proxy for live acquisition and isolated loopback product replay.",
+  "acceptanceBoundary": [
+    "Live retrieval used exact arXiv ID and version. Topic keyword discovery and other source providers were outside this run.",
+    "Public acquisition and product replay were separate isolated runs, linked by the stored source identity and matching SHA-256 for the PDF.",
+    "The ordinary material processing HTTP handoff received the exact PDF. Downstream indexing readiness was simulated.",
+    "The replay restarted Java with synchronous H2 writes while Python stayed running. This does not verify the deployed container, scientific output or an independent holdout."
+  ],
+  "liveAcquisition": {
+    "revision": "2403.17888v3",
+    "expectedPdfSha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7",
+    "requests": [
+      {
+        "host": "export.arxiv.org",
+        "path": "/api/query?start=0&max_results=3&id_list=2403.17888v3",
+        "mime": "application/atom+xml",
+        "bytes": 2968,
+        "sha256": "66c84b70f82c1052048fc21e15afc7883004c8e46fa73617725e45a16a2ac0ec"
+      },
+      {
+        "host": "arxiv.org",
+        "path": "/pdf/2403.17888v3",
+        "mime": "application/pdf",
+        "bytes": 24830200,
+        "sha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7"
+      }
+    ],
+    "isolatedPublicDevelopmentSample": true,
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "independentHoldoutCredit": false,
+    "retainedAccessLevels": [
+      "fulltext"
+    ],
+    "selectedPhysicalPages": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "replayDidNotRequestSameHostAgain": true,
+    "exportedExactCachedPdf": true,
+    "ledger": [
+      {
+        "tool": "external_discover",
+        "status": "succeeded",
+        "settled": true,
+        "error": null
+      },
+      {
+        "tool": "external_fulltext",
+        "status": "succeeded",
+        "settled": true,
+        "error": null
+      }
+    ],
+    "budget": {
+      "externalSearches": 1,
+      "fulltextFetches": 1,
+      "tokens": 0
+    }
+  },
+  "isolatedMaterialReplay": {
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "workerBoundary": "Stored acquisition rows replayed into an isolated run. Graph and model disabled.",
+    "contentBoundary": "Real acquired arXiv PDF. Ordinary indexing readiness callback simulated after verifying byte identity.",
+    "sourcePdfMatchesAcquiredBytes": true,
+    "crossTaskDenied": true,
+    "materialAddedOnceWithMatchingBytes": true,
+    "javaRestartRecoveredTaskAndPdf": true,
+    "externalCallsDuringReplay": 0,
+    "sourceVersion": "arxiv:2403.17888v3",
+    "pdfSha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7",
+    "indexingHandoffs": 1,
+    "passed": true,
+    "blockedCalls": [],
+    "http": [
+      {
+        "method": "GET",
+        "path": "/probe",
+        "port": 8193,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces",
+        "port": 8189,
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces",
+        "port": 8189,
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces/external-paper-workspace/research/start",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/scope-check",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/sources/src_de65f1793cd1176938680c9dff13f5855217af1adbd2af1a081920b90ee14919/file",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/unrelated-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/sources/src_de65f1793cd1176938680c9dff13f5855217af1adbd2af1a081920b90ee14919/file",
+        "port": 8189,
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/unrelated-workspace/materials/f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7.pdf/file",
+        "port": 8189,
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/sources/src_de65f1793cd1176938680c9dff13f5855217af1adbd2af1a081920b90ee14919/add",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace/materials/f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7.pdf/file",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/sources/src_de65f1793cd1176938680c9dff13f5855217af1adbd2af1a081920b90ee14919/add",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace/materials/f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7.pdf/file",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/scope-check",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/external-paper-workspace/research/dr_run_c9e54499688b54249da3d767e58c90a6/sources/src_de65f1793cd1176938680c9dff13f5855217af1adbd2af1a081920b90ee14919/file",
+        "port": 8189,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/task-workspaces/unrelated-workspace/materials/f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7.pdf/file",
+        "port": 8189,
+        "status": 404
+      }
+    ]
+  },
+  "relatedOfflineRegression": {
+    "passed": 231,
+    "subtestsPassed": 29
+  }
+}

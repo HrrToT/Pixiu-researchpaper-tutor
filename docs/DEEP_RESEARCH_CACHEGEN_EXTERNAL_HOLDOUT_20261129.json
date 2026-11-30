@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T11:10:11.435277+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "cachegen_v1": {
+      "path": "tmp/pdfs/h3-cachegen-20261129/2310.07240v1.pdf",
+      "sha256": "93b15245832813f769c457924a4120c8d63483700b6533f0a0cd2c3fde1b6d00",
+      "bytes": 942889,
+      "pageCount": 20,
+      "arxiv": "2310.07240v1",
+      "reference": "https://arxiv.org/pdf/2310.07240v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-CACHEGEN-CONTEXT-CONTROLLER",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请从空任务联网查找 arXiv:2310.07240v1 的 CacheGen 正文，依据 §4.3 用 350 字以内给初学者解释：为什么它在请求前准备多档压缩的 KV 缓存，运行时怎样比较传输压缩缓存与获取原文后重算，有首 Token 等待预算时怎样选择压缩档位？区分离线压缩与在线解压的耗时，标注指定版本与原文页，若只取到摘要请如实注明。",
+      "required": [
+        "从无任务材料及空的独立缓存取得指定 arXiv v1。全文哈希及版本与评审件一致。",
+        "预先为同一文档准备多档压缩 KV，允许按可用带宽、等待预算和信息损失权衡；压缩在请求前，解压仍计入首 Token 等待。",
+        "在线比较两条路的估计首 Token 等待。压缩 KV 路包括传输、解压和处理当前提示；原文路按网络往返时间加 GPU 重算上下文与提示估计。可选原文，不能断言压缩 KV 总是更快。",
+        "指定等待预算时，在可满足预算的压缩档中使用压缩最轻的一档；不把压缩量直接等同于生成质量保证。",
+        "正文 350 字以内，区分获得的全文与摘要水平，核心机制引用 §4.3 的物理页 8。"
+      ],
+      "forbidden": [
+        "把压缩安排到每次在线请求或把解压描述为零成本。",
+        "把原文本的传输与 GPU 重算说成同一项费用，或声称带宽越低越一定应加载压缩 KV。",
+        "承诺加速后续每个 Token、保证等效质量、使用别的版本或评审文件作为应用已经获取的来源。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 350,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的策略，无需生成部署方案。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "cachegen_v1",
+        "page": 8,
+        "section": "4.3 Context-Loading Controller"
+      }
+    ],
+    "goldInputBoundary": "Only case question, empty material snapshot, source policy and budget reach the application."
+  },
+  "preflight": {
+    "containerInventory": {
+      "runs": {
+        "total": 500,
+        "matches": {}
+      },
+      "index": {
+        "total": 19825,
+        "matches": {}
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {}
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {}
+      }
+    },
+    "taskRows": 195,
+    "taskMatches": 0,
+    "migrationSnapshots": 2,
+    "externalProbeProviderCalls": 0,
+    "externalProbeBoundary": "Transport-only check in a separate cache never read by the live evaluation."
+  },
+  "caseDefinitionHashes": {
+    "H3-CACHEGEN-CONTEXT-CONTROLLER": "4e444da1c8478f27e1e4220f215b072ba8f2d9eaeae02a15958f647f05321b58"
+  }
+}

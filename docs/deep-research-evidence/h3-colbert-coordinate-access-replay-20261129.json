@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "originalRunId": "dr_run_7b07b1502ed056cb8a46e08ae12771ae",
+  "originalLiveOutcome": "complete",
+  "codeCommit": "66c6c7e4494aa8b587ce8f464ea07c7b8aa4e769",
+  "originalRunSha256": "0bb47ee519424cb1cedc181cc7e422667bf8f949e06b89753ed6575798305d00",
+  "rawCallLedgerSha256": "0acd43dd2348321bdd62a34e3a2d3fde08e79fc4f96d49d7a00a5828e76edca5",
+  "unmodifiedScientificClaims": true,
+  "localProbeResponseChange": "For the already accepted C1, supplied a sourceAccessSummary binding alongside text at the single originally partial coordinate check.",
+  "scope": "Original draft and original reviewer response replay with one controlled metadata binding. This checks input and validation wiring and does not estimate actual future provider savings.",
+  "replayed": {
+    "originalMissing": [
+      "source-and-page-identification"
+    ],
+    "replayGapCount": 0,
+    "rejectedWrongPage": true,
+    "legacyC1Fields": [
+      "text"
+    ],
+    "currentC1Fields": [
+      "text",
+      "sourceAccessSummary"
+    ]
+  },
+  "targetedRegression": {
+    "tests": 147,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "junitSha256": "3c5a69eefe93a82a0af44edef2263d5c251838736c5f4de2280bda760cbc006d"
+  },
+  "modelCallsThisReplay": 0,
+  "originalRepairSegment": {
+    "calls": 5,
+    "tokens": 23686
+  },
+  "formalHumanSignOff": false
+}

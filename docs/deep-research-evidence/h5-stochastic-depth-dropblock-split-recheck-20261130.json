@@ -1,0 +1,62 @@
+{
+  "intent": {
+    "candidate": "3b52b7dd5434860956c0e0e5e0522c8c45555a75",
+    "runId": "dr_h5_stochastic_depth_dropblock_split_recheck_20261130",
+    "originalRunSha256": "a085f28341ec5eec59dbe6838ec03b84cd649df2ca6123470eeeeefb0a9ac218",
+    "case": "H5-STOCHASTIC-DEPTH-DROPBLOCK-FACTORIAL",
+    "carriedRoutineTokens": 17570,
+    "carriedRoutineCalls": 5,
+    "carriedRoutineSeconds": 54,
+    "inputBytes": 31786,
+    "generationInputDigest": "624f6a35949ded12958cf3f7f805897ded97a8a2ec2355180da238b614cf5ffa",
+    "requiredDomains": [
+      "quality"
+    ],
+    "maxNewCalls": 1,
+    "maxTotalTokens": 100000,
+    "maxWallSeconds": 360,
+    "productionWrites": 0,
+    "independentHoldout": false
+  },
+  "status": "invalid_response",
+  "firstFailurePreserved": true,
+  "independentCredit": 0,
+  "providerPosts": 1,
+  "providerUsage": {
+    "input_tokens": 7792,
+    "output_tokens": 4344,
+    "total_tokens": 12136,
+    "estimated": false,
+    "cached_input_tokens": 1579,
+    "cache_write_input_tokens": 6210
+  },
+  "elapsedSeconds": 52.19,
+  "rawDirectory": "tmp/openai-h5-stochastic-depth-dropblock-split-recheck-20261130",
+  "rawRunSha256": "80a10319c761377a4ec0b724b3f1a76a22caa387c0e139e54c4d4f45405ff35c",
+  "issues": [
+    {
+      "code": "plan.evaluation_state_leakage",
+      "path": "/steps/3/reads"
+    },
+    {
+      "code": "plan.shared_preparation_budget",
+      "path": "/budgets/0"
+    }
+  ],
+  "newDraftSeparatesTrainingAndTesting": true,
+  "datasetReadyBeforeEvaluation": true,
+  "diagnosticReplay": {
+    "changes": [
+      "Remove test-state read from initialization",
+      "Use one uninterrupted shared prepare budget"
+    ],
+    "hardCheckPassed": true,
+    "trainingAndFactorStepsRetained": true,
+    "testStateReadRejected": true,
+    "providerCalls": 0,
+    "scientificReviewPerformed": false,
+    "generationPromptBytesBefore": 31786,
+    "generationPromptBytesAfter": 31814,
+    "unchangedEvidenceAndSchema": true
+  }
+}

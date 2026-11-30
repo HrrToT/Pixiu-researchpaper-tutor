@@ -1,0 +1,125 @@
+{
+  "sourceCommit": "b03012878742571d89908a368b3bd693bb94086f",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "newProviderEnforcementObserved": false,
+  "requestCapBytes": 32000,
+  "maxCandidateInputBytes": 31728,
+  "caseCount": 17,
+  "focusedLatestTestsPassed": 9,
+  "savedRequests": {
+    "dr_run_30be207c602b55888f1082620bae5e30": {
+      "receipt": "openai-h5-cutout-mixup-first-20261130",
+      "originalInputBytes": 31799,
+      "candidateInputBytes": 30976,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_29cd0791f0eb5057a5efd3e1ea653515": {
+      "receipt": "openai-h5-distillation-temperature-first-20261130",
+      "originalInputBytes": 31625,
+      "candidateInputBytes": 30983,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_afb7844d75ef5b6880bea14a8d7865ae": {
+      "receipt": "openai-h5-loraplus-rslora-first-20261129",
+      "originalInputBytes": 31968,
+      "candidateInputBytes": 31495,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_cd43970f236952e091ca08a9be56e668": {
+      "receipt": "openai-h5-randaugment-random-erasing-first-20261130",
+      "originalInputBytes": 31518,
+      "candidateInputBytes": 30657,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_9e28e7fc254a53cf9d6c3b7bb77e8e54": {
+      "receipt": "openai-h5-stochastic-depth-dropblock-first-20261130",
+      "originalInputBytes": 31776,
+      "candidateInputBytes": 30953,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_h5_stochastic_depth_dropblock_split_recheck_20261130": {
+      "receipt": "openai-h5-stochastic-depth-dropblock-split-recheck-20261130",
+      "originalInputBytes": 31786,
+      "candidateInputBytes": 30953,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_8bad456773f355719670378c1b648ae0": {
+      "receipt": "openai-h5-swa-sgdr-first-20261130",
+      "originalInputBytes": 31493,
+      "candidateInputBytes": 30803,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_a300a05d619c52c68860c1490da51290": {
+      "receipt": "openai-h5-weight-decay-label-smoothing-first-20261130",
+      "originalInputBytes": 31157,
+      "candidateInputBytes": 30296,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_08e5ca116cc45b7c81152ca7e44ab7e2": {
+      "receipt": "openai-original-d3-alpha-fixture-20261129",
+      "originalInputBytes": 31501,
+      "candidateInputBytes": 31026,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_fa9b966d17d25b57be03866387438045": {
+      "receipt": "openai-original-d3-alpha-scope-20261129",
+      "originalInputBytes": 31965,
+      "candidateInputBytes": 31728,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_45e1cc2735595a1181b4fa758e6fe86c": {
+      "receipt": "openai-original-d3-execution-boundaries-20261129",
+      "originalInputBytes": 31496,
+      "candidateInputBytes": 31023,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_e49240908f9952f38b1d2c282d685ee0": {
+      "receipt": "openai-original-d3-recipe-echo-20261129",
+      "originalInputBytes": 31621,
+      "candidateInputBytes": 31148,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_b201bb7775985a48924b97ff5ff5c381": {
+      "receipt": "openai-original-d3-render-culling-20261129",
+      "originalInputBytes": 31776,
+      "candidateInputBytes": 31421,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_925846ca47d859ce9177da0c91e3ba45": {
+      "receipt": "openai-original-d3-scoped-strict-repair-20261129",
+      "originalInputBytes": 31996,
+      "candidateInputBytes": 31521,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_2b00bcb5a84254d28e17ea66968d9837": {
+      "receipt": "openai-original-d3-sfm-config-20261129",
+      "originalInputBytes": 31791,
+      "candidateInputBytes": 31554,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_aedd4af0bb975db2bbddee1d44c8c82b": {
+      "receipt": "openai-original-d3-sparse-recipe-20261129",
+      "originalInputBytes": 31758,
+      "candidateInputBytes": 31283,
+      "sameSourceAndContextDigest": true
+    },
+    "dr_run_b1a43f7dac595b02b77feb6e95992785": {
+      "receipt": "openai-original-d3-state-source-20261129",
+      "originalInputBytes": 31508,
+      "candidateInputBytes": 31035,
+      "sameSourceAndContextDigest": true
+    }
+  },
+  "dependencyReplay": {
+    "runId": "dr_run_a300a05d619c52c68860c1490da51290",
+    "sourceRunSha256": "d62c234d38552aa41ae09671a5a3a3a2c93a9d1ceb73d2c8e806e2dc0dc88dba",
+    "originalStateLeakageStillRejected": true,
+    "typedLeakingStepRejectedByNativeSchema": true,
+    "typedIsolatedDraftAcceptedByBothValidators": true,
+    "splitPrecheckPreserved": true,
+    "evaluationProofRelabelledAsTrainingRejectedByBothValidators": true
+  },
+  "boundary": "Rebuilt exact saved requests with identical source material. Validated synthetic drafts locally against the projected native schema and canonical plan checks. No new model response or independent scientific acceptance."
+}

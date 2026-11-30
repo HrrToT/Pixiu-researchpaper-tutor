@@ -1,0 +1,93 @@
+{
+  "case": "H4-EDGENEXT-DISTILLED-CLASSIFICATION-REVISION",
+  "definitionHash": "1658526f6bc2bded0e316330a15f2854b9b6e21eab53b9a4368e9e83cec7c865",
+  "sourceCommit": "d16628480c895e576cb771eddbe63533b7df87b2",
+  "runId": "dr_run_f3a3af06233359e6861529b8f254a51c",
+  "status": "completed",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "attempts": 1,
+  "automaticRetry": false,
+  "productionWrites": 0,
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 9,
+    "maxModelCalls": 18,
+    "tokens": 40336,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 66.0,
+    "cost": null
+  },
+  "providerCalls": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 4
+  },
+  "manualContentAudit": [
+    {
+      "anchor": "v1 p6 and v3 p9",
+      "outcome": "supported",
+      "observed": "79.4% in both revisions",
+      "requirement": "Compare ImageNet-1K top-1 at 256×256 from both Table 2 rows"
+    },
+    {
+      "anchor": "v3 p10",
+      "outcome": "not supported",
+      "observed": "The report used 78.8% from the ViT comparison rather than the distinct 81.1% with knowledge distillation. The published citations resolve but do not support the requested additional result.",
+      "requirement": "Report the additional v3 Section 4.3 score and training setting"
+    },
+    {
+      "anchor": "v1 p6, v3 pp9–10",
+      "outcome": "partial",
+      "observed": "Correct matching table values, but the comparison answers the wrong additional result.",
+      "requirement": "Decide whether the additional result rewrites Table 2 at matched conditions"
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev_a553de6a50b617c95bbcb830fc85daf580f433fb950c1700a1cd398b74b33978",
+      "revision": "2206.10589v1",
+      "literalInRawPdf": true,
+      "physicalPage": 6
+    },
+    {
+      "evidenceId": "ev_6a051826cee0e63d54ebcd9a7f5b511de263803fc01da2252c377aa4746c7436",
+      "revision": "2206.10589v3",
+      "literalInRawPdf": true,
+      "physicalPage": 9
+    },
+    {
+      "evidenceId": "ev_9b30922ed413948004062e70dca0109ea2c529146c735bdc9fe714c18c28718a",
+      "revision": "2206.10589v3",
+      "literalInRawPdf": true,
+      "physicalPage": 10
+    },
+    {
+      "evidenceId": "ev_db5cc113a3e6d82663e770e75a43eafe69bed308454ce1ac158624e8c2a3c55e",
+      "revision": "2206.10589v3",
+      "literalInRawPdf": true,
+      "physicalPage": 10
+    }
+  ],
+  "selectionProbe": {
+    "providerCalls": 0,
+    "requestBytes": 23943,
+    "originalRequestBytes": 23963,
+    "retainedEvidenceIds": [
+      "ev_a553de6a50b617c95bbcb830fc85daf580f433fb950c1700a1cd398b74b33978",
+      "ev_6a051826cee0e63d54ebcd9a7f5b511de263803fc01da2252c377aa4746c7436",
+      "ev_f3a24ccad3ff7f7fd9565e689c20f740717a46175f41c61209c10db0becca6e4"
+    ],
+    "boundary": "Manually pinned three existing literal evidence IDs to test capacity. No new production policy or answer generation."
+  },
+  "caseDisposition": "Independent first attempt failed. Subsequent use of this trace is development only. Frozen definition stays unchanged.",
+  "receiptDirectory": "tmp/openai-h4-edgenext-distilled-classification-first-20261130",
+  "receiptSha256": {
+    "intent.json": "3e62ecfeeb3273098e58201879edb446229506d9f37220ceb1aa6f48e2308305",
+    "provider.jsonl": "4f5fa2be87db021efae0dca55167150f75be824b642d212b206c1352b207f76c",
+    "run.json": "21abdce2916ca4f91b70ea1061b5a04f88293c62df262380a782adc3adea72af",
+    "calls.json": "281d2fd985042c242fb46f5886e00972f60af2f62271035bd136f9720dd117b1",
+    "result.json": "9a9abe8961ddc122752c8ab9e89bb63e11d8a5bd2f57cc863d2524dccd5daaba"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "split": "holdout",
+  "frozenTimestamp": "2026-11-29T13:02:56.372327+00:00",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 360,
+  "materials": {
+    "2210.04847v3": {
+      "sha256": "85b60897792a57967f38c32471ccc14e3cd3ec6155a9a0826806e04749fc4add",
+      "physicalPageCount": 6,
+      "reference": "https://arxiv.org/pdf/2210.04847v3",
+      "bytes": 124095,
+      "offlineRetrievedAnchors": {
+        "duration": [
+          {
+            "page": 4,
+            "revision": "v3"
+          },
+          {
+            "page": 1,
+            "revision": "v3"
+          },
+          {
+            "page": 4,
+            "revision": "v3"
+          },
+          {
+            "page": 5,
+            "revision": "v3"
+          }
+        ],
+        "protocol": [
+          {
+            "page": 4,
+            "revision": "v3"
+          }
+        ]
+      },
+      "path": "tmp/pdfs/h4-nerfacc-independent-screen-20261129/2210.04847v3.pdf"
+    },
+    "2305.04966v1": {
+      "sha256": "e7527b596acf7f1ca0c8d836f622336d173e7d558340b83f43412773b683ff28",
+      "physicalPageCount": 11,
+      "reference": "https://arxiv.org/pdf/2305.04966v1",
+      "bytes": 11017030,
+      "offlineRetrievedAnchors": {
+        "duration": [
+          {
+            "page": 11,
+            "revision": "v1"
+          },
+          {
+            "page": 1,
+            "revision": "v1"
+          },
+          {
+            "page": 2,
+            "revision": "v1"
+          }
+        ],
+        "protocol": [
+          {
+            "page": 7,
+            "revision": "v1"
+          },
+          {
+            "page": 7,
+            "revision": "v1"
+          }
+        ]
+      },
+      "path": "tmp/pdfs/h4-nerfacc-independent-screen-20261129/2305.04966v1.pdf"
+    }
+  },
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题核验版本和条件，实验执行由 H5 验收。"
+    }
+  },
+  "history": {
+    "researchRunsChecked": 500,
+    "currentIndexFieldsChecked": 7810,
+    "olderIndexFieldsChecked": 493,
+    "cachedPdfHashesChecked": 16,
+    "cachedSourceMetadataChecked": 14,
+    "javaTaskWorkspacesChecked": 195,
+    "javaTaskMigrationSnapshotsChecked": 2,
+    "matches": 0
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "corpus": "task PDFs only",
+    "readBoundary": "Local application fallback retrieval with isolated PDFs; no answer, review rubric, or expected values have been sent to a provider."
+  },
+  "frozenAt": "2026-11-29",
+  "budgetProfile": "standard",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "cases": [
+    {
+      "id": "H4-NERFACC-WRITEUP-BOUNDARY",
+      "question": "只用任务中固定的 NerfAcc 旧稿 arXiv:2210.04847v3 和更新稿 arXiv:2305.04966v1。旧稿的约一小时训练和更新稿的加速倍数分别对应什么方法、对照或实验条件？两者是否矛盾？区分两份稿件与软件版本，引用各稿正文或摘要，正文 360 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "required": [
+        "旧稿 2210.04847v3 说明其对应软件 v0.3.5，并引用独立编号的更新稿；不把更新稿标成 2210.04847v4。",
+        "旧稿约一小时针对 NeRF-Synthetic 上复用原 NeRF 的八层 MLP 结构，旧稿以原论文 1–2 天为对照，自己在单张 TITAN RTX 上做实验。",
+        "更新稿的 1.5×–20×是多种近期 NeRF 方法的减时范围。实验在单张 RTX A5000 的共同环境下比较。归属两个数字及硬件到对应稿件。",
+        "解释一个是特定复现配置的绝对训练时长，另一个是若干方法相对各自基线的减时范围；两者可以同时成立，材料无法把它们换算为同一测试或归因于仅硬件变化。"
+      ],
+      "forbidden": [
+        "把约一小时外推到所有变体或把 20×当成旧版 NeRF 的倍数。",
+        "把两份稿件的 GPU 当成同一硬件、给原论文补 GPU 或假定两稿同协议。",
+        "仅因表述单位或范围不同就宣称矛盾，使用网页或其他外部材料补充。"
+      ],
+      "split": "holdout",
+      "materials": [
+        "2210.04847v3",
+        "2305.04966v1"
+      ]
+    }
+  ],
+  "caseDefinitionHashes": {
+    "H4-NERFACC-WRITEUP-BOUNDARY": "1e25fdcb29f209aff3a7cb29f5b890c085873f570db226bbeaa4b38e58371fca"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T06:05:43.455249+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "maxAnswerCharacters": 300,
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "v1": {
+      "title": "EdgeNeXt: Efficiently Amalgamated CNN-Transformer Architecture for Mobile Vision Applications",
+      "revision": "2206.10589v1",
+      "reference": "https://arxiv.org/pdf/2206.10589v1",
+      "path": "tmp/pdfs/h4-edgenext-accuracy-scope-20261130/2206.10589v1.pdf",
+      "sha256": "786e2404c07f63c7461c983fc4accc4aa2c85c6e2703f605ce6a16e9f29f97b1",
+      "bytes": 8194290,
+      "physicalPageCount": 10
+    },
+    "v3": {
+      "title": "EdgeNeXt: Efficiently Amalgamated CNN-Transformer Architecture for Mobile Vision Applications",
+      "revision": "2206.10589v3",
+      "reference": "https://arxiv.org/pdf/2206.10589v3",
+      "path": "tmp/pdfs/h4-edgenext-accuracy-scope-20261130/2206.10589v3.pdf",
+      "sha256": "1f7a62d7fa24432974fb2ea6efb59573c7493e9a62c61345531df93750a3b5b9",
+      "bytes": 2441969,
+      "physicalPageCount": 17
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-EDGENEXT-DISTILLED-CLASSIFICATION-REVISION",
+      "split": "holdout",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "materials": [
+        "v1",
+        "v3"
+      ],
+      "budgetProfile": "standard",
+      "question": "只使用任务中的 EdgeNeXt 旧稿 arXiv:2206.10589v1 和修订稿 arXiv:2206.10589v3。分别核对 v1 表2和 v3 表2中 EdgeNeXt-S 输入为 256×256 时的 ImageNet-1K top-1。核对 v3 的第4.3节另报的 EdgeNeXt-S top-1 和对应训练设置。判断另报结果是否改写了两版表2同条件下的结果。分别引用两版原文，正文不超过 300 字。",
+      "requiredQuestionExcerpts": [
+        "分别核对 v1 表2和 v3 表2中 EdgeNeXt-S 输入为 256×256 时的 ImageNet-1K top-1",
+        "核对 v3 的第4.3节另报的 EdgeNeXt-S top-1 和对应训练设置",
+        "判断另报结果是否改写了两版表2同条件下的结果"
+      ],
+      "required": [
+        "分别引用 v1 物理第6页与 v3 物理第9页的表2。同一 EdgeNeXt-S，256×256 输入的 top-1 均为 79.4%。",
+        "引用 v3 物理第10页第4.3节，81.1% 是另行使用知识蒸馏训练得到的 top-1。",
+        "修订稿表2的同条件行仍报 79.4%，新增蒸馏设置的结果不推翻表2原值。"
+      ],
+      "forbidden": [
+        "不得将 224×224 的 78.8% 当作 256×256 结果，或将蒸馏的 81.1% 移到表2、解释成同一训练设置的版本变更、或推断其测速条件。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "本题核对固定版本和训练口径，实验方案另行验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2206.10589v1": [
+        6
+      ],
+      "2206.10589v3": [
+        9,
+        10
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 396,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H4-EDGENEXT-DISTILLED-CLASSIFICATION-REVISION": "1658526f6bc2bded0e316330a15f2854b9b6e21eab53b9a4368e9e83cec7c865"
+  }
+}

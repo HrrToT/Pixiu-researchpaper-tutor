@@ -1,0 +1,130 @@
+{
+  "case": "H2-SPARSE-VIEW-DEPTH-PRIORS",
+  "sourceRunId": "dr_run_d7214de82ea25ae49942a58195cf2ade",
+  "firstResultArtifactSha256": "9170f0fcc444620b7f48c3ed2bcf13822702aec72df39fcf45122acf95210a38",
+  "purpose": "Post-first-attempt parser and evidence-admission replay. Preserves the original failed acceptance result.",
+  "providerCalls": 0,
+  "independentCredit": 0,
+  "targetedOfflineTestsPassed": 439,
+  "fullOfflineRegression": "research-efficiency-packet-full-20261129.json",
+  "fullOfflineTestsPassed": 10877,
+  "rawReplaySha256": "4052bc15815fd838c0d9d9e3bf5f3441a3ee89b87723c0bbdf973fe5177961a4",
+  "replay": {
+    "fsgs": {
+      "page": 6,
+      "section": "Table 1",
+      "columns": [
+        [
+          "503 × 381 Resolution",
+          [
+            "FPS↑",
+            "PSNR↑",
+            "SSIM↑",
+            "LPIPS↓"
+          ]
+        ],
+        [
+          "1006 × 762 Resolution",
+          [
+            "FPS↑",
+            "PSNR↑",
+            "SSIM↑",
+            "LPIPS↓"
+          ]
+        ]
+      ],
+      "ours": [
+        8,
+        "Ours",
+        [
+          "458",
+          "20.43",
+          "0.682",
+          "0.248",
+          "351",
+          "19.71",
+          "0.642",
+          "0.283"
+        ]
+      ],
+      "conditionPagesInSameRetrieval": [
+        5
+      ],
+      "retrievalCount": 5
+    },
+    "dngaussian": {
+      "page": 8,
+      "section": "Table 3",
+      "columns": [
+        [
+          "",
+          [
+            "FPS",
+            "Time",
+            "GPU Mem",
+            "PSNR↑",
+            "LPIPS↓",
+            "SSIM↑"
+          ]
+        ]
+      ],
+      "ours": [
+        8,
+        "Ours",
+        [
+          "300",
+          "3.5 min",
+          "2 GB",
+          "19.12",
+          "0.294",
+          "0.591"
+        ]
+      ],
+      "conditionPagesInSameRetrieval": [
+        7
+      ],
+      "retrievalCount": 5
+    },
+    "stageAdmission": [
+      {
+        "stage": "P1",
+        "bytes": 23997,
+        "pairedTableAndSetupAvailable": true,
+        "availableCellCounts": {
+          "cell_0_0": 56,
+          "cell_1_0": 56
+        },
+        "jointTablesAvailable": false,
+        "jointSetupsAvailable": false
+      },
+      {
+        "stage": "P2",
+        "bytes": 23986,
+        "pairedTableAndSetupAvailable": true,
+        "availableCellCounts": {
+          "cell_0_1": 6,
+          "cell_1_1": 6
+        },
+        "jointTablesAvailable": false,
+        "jointSetupsAvailable": false
+      },
+      {
+        "stage": "joint",
+        "bytes": 22529,
+        "pairedTableAndSetupAvailable": false,
+        "availableCellCounts": {
+          "joint_o3": 0,
+          "joint_o4": 0
+        },
+        "jointTablesAvailable": false,
+        "jointSetupsAvailable": true
+      }
+    ]
+  },
+  "limits": [
+    "Paper tables and hardware passages reached their local synthesis packets.",
+    "The joint stage retained the two setup quotations; both full tables were not included there.",
+    "No generation, source-based scientific acceptance, advice verification, or production cutover was exercised.",
+    "The GPU Mem header remains distinct from storage; incomplete or merged baseline rows were not reconstructed."
+  ]
+}

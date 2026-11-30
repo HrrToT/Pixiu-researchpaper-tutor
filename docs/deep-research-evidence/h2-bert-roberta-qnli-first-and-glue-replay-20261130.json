@@ -1,0 +1,171 @@
+{
+  "archivedRunId": "dr_run_4909b5314a265fc7b8f0de4e27d58592",
+  "archivedRunSha256": "a484d9d1ac3ab52e2bbe711deeb81e4684c5b6f4af98af9e9027c43329f8fb15",
+  "archivedOutcome": "partial",
+  "oldStructuredTableEvidence": 0,
+  "firstSubmissionCount": 1,
+  "firstRunIntent": {
+    "runId": "dr_run_4909b5314a265fc7b8f0de4e27d58592",
+    "case": "H2-BERT-ROBERTA-QNLI-TEST-COMPARABILITY",
+    "definitionHash": "6ba7c648ab68933f93c19447495f9bd1f13358f85e72b6cc4c1f49978aa713b1",
+    "materials": [
+      "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e.pdf",
+      "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf"
+    ],
+    "modelRouting": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "automaticRetry": false,
+    "networkSources": 0,
+    "productionWrites": 0,
+    "sourceCommit": "efe52a7cf1fb87b8a969716c69d5d9315cdc11e2",
+    "regressionReadiness": {
+      "fullBaselinePassed": 11001,
+      "candidateFullPassedBeforeDispatch": true
+    }
+  },
+  "firstRunUsage": {
+    "providerRequests": 15,
+    "providerTokens": 58238,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360,
+      "reserveModelCalls": 5,
+      "reserveTokens": 50000,
+      "maxExternalSearches": 6,
+      "maxFulltextFetches": 6,
+      "finalizationBudgetVersion": 1,
+      "releasedReserveTokens": 23180,
+      "explorationAllocationVersion": 1,
+      "modelCalls": 10,
+      "tokens": 58238,
+      "normalTokens": 31418,
+      "elapsedSeconds": 91.0,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "reservedModelCalls": 5,
+      "exhausted": "",
+      "profile": "standard",
+      "elapsedMeasurement": "wall_clock"
+    },
+    "requestsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 10
+    }
+  },
+  "firstRunPerPaperPointsNull": [
+    "P1",
+    "P2"
+  ],
+  "firstRunCitations": [
+    {
+      "id": "ev_d67cb8b21725d56e1e327429d2b4dbb848f2ae2473c3ecfbd717520737b24943",
+      "workId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "page": 8,
+      "directPageMatch": true,
+      "allMatches": [
+        8
+      ]
+    },
+    {
+      "id": "ev_ba3fc0fa64290398962fd6fcfd1f965a10330b3890a37beaa9ed3504bbbbfcd3",
+      "workId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "page": 1,
+      "directPageMatch": true,
+      "allMatches": [
+        1
+      ]
+    }
+  ],
+  "firstRunUnanswered": [
+    "\u7ed9\u51fa BERT \u88681\u4e2d BERT-Large \u7684 QNLI \u6d4b\u8bd5\u51c6\u786e\u7387\u3002\u7ed9\u51fa RoBERTa \u88685\u4e2d\u6d4b\u8bd5\u699c\u5355 RoBERTa \u7684 QNLI \u51c6\u786e\u7387\u3002",
+    "\u4ec5\u4f9d\u636e\u4efb\u52a1\u4e2d\u7684 BERT \u548c RoBERTa \u4e24\u7bc7\u8bba\u6587\u3002\u7ed9\u51fa BERT \u88681\u4e2d BERT-Large \u7684 QNLI \u6d4b\u8bd5\u51c6\u786e\u7387\u3002\u7ed9\u51fa RoBERTa \u88685\u4e2d\u6d4b\u8bd5\u699c\u5355 RoBERTa \u7684 QNLI \u51c6\u786e\u7387\u3002\u5bf9\u7167\u4e24\u7bc7\u539f\u6587\u89e3\u91ca\u9884\u6d4b\u4efb\u52a1\u5f62\u5f0f\u4e0e\u5355\u6a21\u578b\u6216\u96c6\u6210\u7684\u5dee\u522b\uff0c\u80fd\u5426\u628a\u5206\u6570\u5dee\u8ddd\u5f52\u56e0\u4e8e\u9884\u8bad\u7ec3\u6539\u8fdb\uff1f\u5206\u522b\u5f15\u7528\u539f\u6587\uff0c\u6b63\u6587\u4e0d\u8d85\u8fc7 400 \u5b57\u3002"
+  ],
+  "structuredTables": {
+    "Table 5": {
+      "page": 8,
+      "table": {
+        "groups": [
+          [
+            "GLUE",
+            [
+              "QNLI"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            10,
+            "RoBERTa / GLUE test / ensemble",
+            [
+              "98.9"
+            ]
+          ]
+        ]
+      }
+    },
+    "Table 1": {
+      "page": 6,
+      "table": {
+        "groups": [
+          [
+            "GLUE",
+            [
+              "QNLI"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            7,
+            "BERT LARGE / GLUE test",
+            [
+              "92.7"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": "P1",
+      "tables": [
+        "Table 1"
+      ],
+      "inputBytes": 23981
+    },
+    {
+      "stage": "P2",
+      "tables": [
+        "Table 5"
+      ],
+      "inputBytes": 23990
+    },
+    {
+      "stage": "joint",
+      "tables": [
+        "Table 5",
+        "Table 1"
+      ],
+      "inputBytes": 22373
+    }
+  ],
+  "typedCellChecks": [
+    {
+      "section": "Table 5",
+      "cellAccepted": true,
+      "mismatchedCellRejected": true
+    },
+    {
+      "section": "Table 1",
+      "cellAccepted": true,
+      "mismatchedCellRejected": true
+    }
+  ],
+  "replayProviderCalls": 0,
+  "independentAcceptance": false,
+  "releaseChanged": false
+}

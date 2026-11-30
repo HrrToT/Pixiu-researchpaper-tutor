@@ -1,0 +1,169 @@
+{
+  "case": "H2-YOLO-TRAINING-AND-LATENCY",
+  "appProviderCalls": 0,
+  "archiveHeldOutResultUnchanged": true,
+  "baselineTableEvidence": 0,
+  "newTableEvidence": [
+    {
+      "sourceWorkId": "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf",
+      "evidenceId": "ev_bf179937eb4284962664f21bd96fa257d51fe8284ce8885f09b1df8fdb8f53a6",
+      "location": {
+        "page": 7,
+        "pageIndex": 6,
+        "pageResolution": "exact",
+        "section": "Table 1",
+        "table": "pdf-page-7-table-1",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          24,
+          25
+        ],
+        "sourcePassageStart": 199,
+        "sourcePassageEnd": 571
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "APval",
+              "Latency (ms)",
+              "Latencyf (ms)"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            24,
+            "YOLOv9-C [59]",
+            [
+              "52.5",
+              "10.57",
+              "6.13"
+            ]
+          ],
+          [
+            25,
+            "YOLOv10-B (Ours)",
+            [
+              "52.5",
+              "5.74",
+              "5.67"
+            ]
+          ]
+        ]
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      }
+    },
+    {
+      "sourceWorkId": "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf",
+      "evidenceId": "ev_4a2cd3109b8a5dfd496b35e9c70d6c6809b03a8c800537ed7a457f116a89633e",
+      "location": {
+        "page": 7,
+        "pageIndex": 6,
+        "pageResolution": "exact",
+        "section": "Table 1",
+        "table": "pdf-page-7-table-1",
+        "tableColumnMappingUnverified": false,
+        "detectionResultRows": [
+          38
+        ],
+        "sourcePassageStart": 0,
+        "sourcePassageEnd": 147
+      },
+      "tableData": {
+        "groups": [
+          [
+            "",
+            [
+              "APval"
+            ]
+          ]
+        ],
+        "rows": [
+          [
+            38,
+            "YOLOv9-C (Ours)",
+            [
+              "53.0"
+            ]
+          ]
+        ]
+      },
+      "verification": {
+        "literal": "passed",
+        "semantic": "unchecked"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "P1",
+      "inputBytes": 21717,
+      "retained": {
+        "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf": "E14"
+      }
+    },
+    {
+      "stage": "P2",
+      "inputBytes": 20560,
+      "retained": {
+        "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf": "E5"
+      }
+    },
+    {
+      "stage": "joint",
+      "inputBytes": 23983,
+      "retained": {
+        "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e.pdf": "E14",
+        "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478.pdf": "E5"
+      }
+    }
+  ],
+  "validatedAgainstPhysicalColumns": true,
+  "boundary": "Actual application stages through bounded comparison input, intercepted before any model call. Independent live and content acceptance are separate.",
+  "jointContext": {
+    "training_and_inference:5273453d": {
+      "page": 5,
+      "evidenceId": "ev_6b684975a86cd446c4317d7fcfb3ebec309067eb3ef60615b7dd7e46192b99be",
+      "quote": "PGI is mainly composed\nof three components: (1) main branch: architecture used for inference, (2) auxiliary reversible branch: generate reliable gradients to supply\nmain branch for backward transmission, and (3) multi-level auxiliary information: control main branch learning plannable multi-level of\nsemantic information."
+    },
+    "retained_inference:5273453d": {
+      "page": 5,
+      "evidenceId": "ev_8e55a76b1a2540667b1099affcb30d0802be0a13b8991e07deacd486e83d5239",
+      "quote": "From Figure 3 (d) we\nsee that the inference process of PGI only uses main branch\nand therefore does not require any additional inference cost."
+    },
+    "training_and_inference:2d891a5a": {
+      "page": 3,
+      "evidenceId": "ev_cbd92ca221434afff125d4ba669fc34bd0e6aac82f04518fd306abf7346babd9",
+      "quote": "During training, two heads are jointly optimized\nwith the model, allowing the backbone and neck to enjoy the rich supervision provided by the one-\nto-many assignment. During inference, we discard the one-to-many head and utilize the one-to-one\nhead to make predictions."
+    },
+    "latency_timing_boundary:2d891a5a": {
+      "page": 15,
+      "evidenceId": "ev_1a8ce2a479de4a3459c661d22ee454f4fffbe001b1c8634b0f60103056bf87cd",
+      "quote": "Since the execution time\nof NMS is affected by the input, we thus measure the latency on the COCO valset, like [ 71]. We\nadopt the same NMS hyperparameters used by the detectors during their validation. The TensorRT\nefficientNMSPlugin is appended for post-processing and the I/Ooverhead is omitted. We report\nthe average latency across all images."
+    },
+    "latency_measurement_platform:2d891a5a": {
+      "page": 6,
+      "evidenceId": "ev_6eda9725313d1c3c4ecfd45df0d994c81853c9ba0a028e538020ca5ea7e0ff72",
+      "quote": "Moreover, the latencies of all models are tested on T4 GPU with TensorRT FP16, following [71]."
+    }
+  },
+  "sourceCommit": "17df8a5ea477dace08e348b2c0ddcc348c303bbe",
+  "independentCredit": 0,
+  "focusedRegression": {
+    "tests": 240,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifacts": {
+    "tmp/pdfs/h2-yolo-comparison-20261129/application-full-context-replay.json": "7c5fea4256a9ec880505355b9e36000db58b03197a4cfa1168aff930c37bf747",
+    "tmp/replay-yolo-h2-context-pipeline-20261129.py": "1f05b7fdd633a943fe276d789d40c611b7728b51ec079683373378d6c1e1e1dc",
+    "tmp/openai-h2-yolo-first-20261129/run.json": "41ba01b6be2e64ec6d95f21e91f15d03b9602aeadf2dcf88c0cf4bed5cf3a128",
+    "tmp/h2-context-focused-20261129.xml": "538a748a61b7f0ea98f5cfe2c91e4a1885d3b7f8137111f11e86857950250497"
+  }
+}

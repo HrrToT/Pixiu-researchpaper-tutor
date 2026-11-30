@@ -1,0 +1,96 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "d075acfe2428a9e8f02e39ff101b97a8a8f3746c",
+    "runId": "dr_run_d8925d9feed05fc68e55ea844a40f44b",
+    "outcome": "partial",
+    "providerGenerations": 14,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 9
+    },
+    "providerTokens": 72322,
+    "elapsedSeconds": 125.0,
+    "visibleAnswerCharacters": 474,
+    "publishedPointCount": 5,
+    "physicallyCheckedReferences": 5,
+    "exactNumericCells": 9,
+    "coherence": {
+      "contractVersion": 2,
+      "status": "checked",
+      "answerDigest": "4b047b873781318184b81e995791d3fff06403d6f445578f6a135c732fbd940a",
+      "coherent": true,
+      "issues": []
+    },
+    "remainingRequestGap": "比较LightGaussian与原始3DGS在表示存储、渲染速度和画质上的取舍。"
+  },
+  "offlineTradeoffReplay": {
+    "case": "D2",
+    "sourceRunId": "dr_run_d8925d9feed05fc68e55ea844a40f44b",
+    "sourceArtifactSha256": "865a6c32eacc8692c622d0362cdfac305ea263c6fe640f5c58382761db1d77c0",
+    "providerCalls": 0,
+    "planRouting": [
+      {
+        "obligationId": "obl2",
+        "change": "anchored_literal_human_aspects",
+        "criterionCount": 1
+      },
+      {
+        "obligationId": "requested_tradeoff",
+        "change": "preserved_requested_tradeoff"
+      }
+    ],
+    "stageBytes": {
+      "P1": 23877,
+      "P2": 23838,
+      "joint": 23149
+    },
+    "jointTargets": [
+      "joint_obl2",
+      "joint_requested_tradeoff"
+    ],
+    "visibleDraftCharacters": 417,
+    "claims": 6,
+    "scientificApproval": false,
+    "publication": false,
+    "boundary": "Replayed the saved planner response, rebound owned evidence and used local concise wording and trade-off fixtures. No new retrieval, authoring model call or scientific approval.",
+    "physicallyCheckedReferences": 5,
+    "exactNumericCells": 9
+  },
+  "focusedTestsPassed": 281,
+  "boundary": "Real D2 published coherent per-paper results and a joint comparability boundary, with the whole-answer trade-off obligation incomplete. The new routing and within-table premise were verified offline with local draft wording. No new model assessment or full-case publication.",
+  "artifacts": {
+    "tmp/openai-original-d2-condition-led-plan-20261129/intent.json": "f69a57943d27d245fafcfc8fce3f4acf38adad7d3a2eda454627f56921201e4c",
+    "tmp/openai-original-d2-condition-led-plan-20261129/run.json": "865a6c32eacc8692c622d0362cdfac305ea263c6fe640f5c58382761db1d77c0",
+    "tmp/openai-original-d2-condition-led-plan-20261129/result.json": "8c6879502a0980f97c8904ceb239e5e167a05b5045459a4d2cc485216d2200b5",
+    "tmp/openai-original-d2-condition-led-plan-20261129/calls.json": "7409393dcfd00deb2b741f94e4c1a8223058449b1d000237310e1561b024b35b",
+    "tmp/openai-original-d2-condition-led-plan-20261129/provider.jsonl": "8fad65fa1f1ba05633edc23334354b65340f194d07ad3ab28645b8c9f6e7afe3",
+    "tmp/d2-condition-led-plan-live-pdf-audit-20261129.json": "7c1a7257611ba610b11d17a573787c47d93ef0436bbcb6c61463818320e6d34a",
+    "tmp/d2-tradeoff-synthesis-replay-20261129.json": "2b1b4663d54f671ab11d43c3be179a125b16960b8c4540456d8ece871ffe0463",
+    "tmp/d2-tradeoff-synthesis-offline-pdf-audit-20261129.json": "fae9625cf3c4d5d65fba7827f3315c99bc76fd0372fb9f4b2d0844aae4521ebd",
+    "tmp/d2-tradeoff-synthesis-focus-v4-20261129.xml": "19c4b5b230a5613fd7737554b570fff6d2dc6dcbaa41a0ce27c23372fec740a2",
+    "tmp/replay-d2-tradeoff-synthesis-20261129.py": "e96f1383b8466558a173ac4e4592e3a5949a247637b5bca2b1fb99f99f3ed18c",
+    "tmp/publication-integration-d2-condition-led-joint-partial-delivery-20261129/receipt.json": "2540402c965e39596543f5e7c8ab8eedaf7de06c459151618d1f0017c3d18986"
+  },
+  "isolatedDelivery": {
+    "reportOutcome": "partial",
+    "reportClaims": 5,
+    "sourcePages": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        6,
+        7
+      ],
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        8,
+        9
+      ]
+    },
+    "documentsMatchHash": true,
+    "duplicateDeliverySuppressed": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "modelCalls": 0,
+    "productionWrites": 0
+  }
+}

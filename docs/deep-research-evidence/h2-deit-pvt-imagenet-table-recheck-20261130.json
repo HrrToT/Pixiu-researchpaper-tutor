@@ -1,0 +1,109 @@
+{
+  "case": "H2-DEIT-PVT-IMAGENET-METRIC-DIRECTION",
+  "runId": "dr_run_0eb2fd8efdf2530fa3e6055edb26baf3",
+  "sourceCommit": "7c2e10f4785f62524854fcc4d14e36a2e15a1353",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "automaticRetries": 0,
+  "providerPosts": 15,
+  "providerTokens": 65803,
+  "elapsedSeconds": 85.0,
+  "modelRequestCounts": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 10
+  },
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "originalRunSha256": "e7a94f386fc30530bf5b8500fcf9c5511c3743bec780921ee1379e147a64d76f",
+  "rawDirectory": "tmp/openai-h2-deit-pvt-imagenet-direction-table-recheck-20261130",
+  "rawFileSha256": {
+    "run.json": "19ae64c0960dc5d495494444da8f2362060e217bf66eedda34bba43a2a4dec7b",
+    "calls.json": "1ad5f55f5a2a0c335d14585bfec92cd1a1174866c0da20fc1b8096c19259c0e8",
+    "provider.jsonl": "7bf95e5241822e0e17f613354de2f49980220cf0919e6c8c346c42f550259026"
+  },
+  "draftBindings": [
+    {
+      "claimId": "cmp_0_0",
+      "page": 12,
+      "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+      "rowNumber": 25,
+      "groupIndex": 0,
+      "metric": "Input size",
+      "value": "224×224"
+    },
+    {
+      "claimId": "cmp_0_0",
+      "page": 12,
+      "evidenceId": "ev_ba9b9504fe5219d38a5ae98d711c67f56c11d8ac4acb9774ea0b68954dee086f",
+      "rowNumber": 25,
+      "groupIndex": 1,
+      "metric": "Top-1 accuracy",
+      "value": "79.8"
+    },
+    {
+      "claimId": "cmp_1_0",
+      "page": 7,
+      "evidenceId": "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b",
+      "rowNumber": 13,
+      "groupIndex": 1,
+      "metric": "Top-1 error (%)",
+      "value": "20.2%"
+    }
+  ],
+  "publishedClaims": [
+    {
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [
+        {
+          "evidenceId": "ev_ba9401dd608c5e7cef1cde3f7ed4018cfc07603837e20e81f47625a6d3e3d37b",
+          "rowNumber": 13,
+          "groupIndex": 1,
+          "metric": "Top-1 error (%)",
+          "value": "20.2%"
+        }
+      ],
+      "claimId": "cmp_1_0",
+      "obligationIds": [
+        "ob-1-pvt"
+      ],
+      "text": "在ImageNet验证集上，PVT-Small的Top-1错误率为20.2%。",
+      "conditions": {
+        "原表测量": "ImageNet-1K / PVT-Small (ours)：Top-1 error (%) 20.2%"
+      },
+      "verification": "semantic_passed"
+    }
+  ],
+  "initialVerificationRejected": [
+    {
+      "claimId": "cmp_0_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "798e-1%"
+      ],
+      "detail": "本条引用原文未直接报告这些数值：79.8%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。",
+      "additionalChecks": [
+        {
+          "reason": "unbound_table_measurement"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "reason": "semantic_unresolved",
+      "detail": "推广命题尚未核实：scope_boundary_entailment_unresolved"
+    }
+  ],
+  "diagnosticReplay": {
+    "originalTextRemainingAfterRemovingPercent": "unbound_table_measurement",
+    "measurementDisplayOriginal": "Input size 224×224",
+    "measurementDisplayFixture": "Input size（输入分辨率 224×224）",
+    "hardCheckPassedAfterBothWordingChanges": true,
+    "productionCodeChanged": false,
+    "providerCalls": 0,
+    "semanticReviewPerformed": false
+  }
+}

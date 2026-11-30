@@ -1,0 +1,211 @@
+{
+  "case": "H5-FLOODING-CONFIDENCE-PENALTY-FACTORIAL",
+  "originalRunId": "dr_run_0c4c58cfea5650e0bea7b2fc2d9e0e51",
+  "reviewRunId": "dr_dev_h5_flooding_evaluation_science_20261130",
+  "sourceCommit": "cda586badb4d65f65e3227c50a5772c3f5388be3",
+  "reviewInputDigest": "24e2ae1b5bfba0cf5b8cb25d52e1f3756ec0acbd7f1e49b8d896b832aba17b4f",
+  "recordedStateReplayed": true,
+  "originalRunRemainsInvalid": true,
+  "independentAcceptance": false,
+  "reviewStatus": "stopped_design_failure",
+  "scope": "Development control with synthetic structural changes only",
+  "providerPostsAdded": 2,
+  "newGenerationCalls": 0,
+  "paperFactChecksPassed": [
+    "fact_0",
+    "fact_1",
+    "fact_2",
+    "fact_3",
+    "fact_4"
+  ],
+  "designSectionResults": {
+    "section_0": "passed",
+    "section_1": "passed",
+    "section_2": "passed",
+    "section_3": "passed",
+    "section_4": "passed",
+    "section_5": "failed",
+    "section_6": "passed",
+    "section_7": "passed"
+  },
+  "designFindings": [
+    {
+      "reason": "共享准备计时与 init 对 prepare_train 产物的依赖使覆盖顺序不清；未明确克隆前完整 T_start 已在共享准备时钟到期前提交。",
+      "planBindings": [
+        "/budgets/0/stopRule",
+        "/steps/0/creates",
+        "/steps/1/reads",
+        "/steps/1/creates",
+        "/steps/2/operation/action"
+      ]
+    }
+  ],
+  "uncheckedUserRequirements": [
+    "requirement_0_0",
+    "requirement_0_1",
+    "requirement_0_2",
+    "requirement_0_3"
+  ],
+  "finalAnswerAuditExecuted": false,
+  "trainingExecuted": false,
+  "productionWrites": 0,
+  "harnessRecovery": {
+    "firstReservedAndSettledCallReused": true,
+    "secondOriginalAttemptNoReservationOrSend": true,
+    "originalHarnessByteCap": 24000,
+    "productionByteCap": 32000
+  },
+  "tokens": {
+    "factReview": 3677,
+    "designReview": 10107,
+    "cumulativeIncludingOriginalRun": 44529
+  },
+  "numericBoundaryReplay": {
+    "oldHardIssues": [
+      {
+        "claimId": "shared_fact_2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1e4",
+          "5e3",
+          "5e4"
+        ],
+        "factId": "f_split",
+        "evidenceRefs": [
+          "E2"
+        ]
+      },
+      {
+        "claimId": "shared_fact_3",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1e1x"
+        ],
+        "factId": "f_cadence",
+        "evidenceRefs": [
+          "E8"
+        ]
+      },
+      {
+        "claimId": "shared_fact_4",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "0e0"
+        ],
+        "factId": "f_error",
+        "evidenceRefs": [
+          "E9"
+        ]
+      }
+    ],
+    "newHardIssues": [],
+    "oldInputDigest": "97bed843acca18a612437253f1531e73fe45b94bc4b947924ef1ec447ac9608d",
+    "candidateInputDigest": "24e2ae1b5bfba0cf5b8cb25d52e1f3756ec0acbd7f1e49b8d896b832aba17b4f",
+    "batches": [
+      {
+        "inputBytes": 12971,
+        "checkIds": [
+          "fact_0",
+          "fact_1",
+          "fact_2",
+          "fact_3",
+          "fact_4"
+        ]
+      },
+      {
+        "inputBytes": 31803,
+        "checkIds": [
+          "section_0",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "section_6",
+          "section_7"
+        ]
+      },
+      {
+        "inputBytes": 31631,
+        "checkIds": [
+          "requirement_0_0",
+          "requirement_0_1",
+          "requirement_0_2",
+          "requirement_0_3"
+        ]
+      }
+    ],
+    "negativeControlsRejected": {
+      "f_split": [
+        {
+          "claimId": "shared_fact_2",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "11e3"
+          ],
+          "factId": "f_split",
+          "evidenceRefs": [
+            "E2"
+          ]
+        }
+      ],
+      "f_cadence": [
+        {
+          "claimId": "shared_fact_3",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "22e1"
+          ],
+          "factId": "f_cadence",
+          "evidenceRefs": [
+            "E8"
+          ]
+        }
+      ],
+      "f_error": [
+        {
+          "claimId": "shared_fact_4",
+          "reason": "numeric_mismatch",
+          "missingReportedNumbers": [
+            "3e-1%"
+          ],
+          "factId": "f_error",
+          "evidenceRefs": [
+            "E9"
+          ]
+        }
+      ]
+    },
+    "providerCalls": 0,
+    "trainingExecuted": false,
+    "scientificReviewExecuted": false,
+    "structuralChangesOnlyInSyntheticDraft": true
+  },
+  "targetedTestsPassed": 275,
+  "clockControl": {
+    "providerCalls": 0,
+    "structuralIssues": [],
+    "checkedControls": {
+      "precloneWindow": [
+        "prepare_train",
+        "init"
+      ],
+      "sharedCapSeconds": 7200,
+      "localInitializationCapSeconds": 600,
+      "armTrainingBudgetUnaffected": true,
+      "evaluationClockStillSeparate": true,
+      "cloneRequiresCommittedStartingStateBeforeDeadline": true,
+      "scientificReviewExecuted": false
+    }
+  },
+  "rawLocalArtifacts": {
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-20261130/intent.json": "b58bf891967f9163c12da566957e19ec0524a81bc7411b15a0be319db4d1e17e",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-20261130/run.json": "025bfcd9b7f3701c96eb5ea5a0a316314a5a470775fc1dace12e4d913e1e5539",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-20261130/calls.json": "d9cc4060fc080c8228473898e471b53fd42e8f012cb98b20831d311f96d4b05e",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-20261130/result.json": "f34cab7047f466e10407d501c235ea46ce3df510aca4e20b5a894d9b0e3dc298",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-continuation-20261130/intent.json": "db8787c7f71034cd4e91f8c75d6c07ced84b6376e65598ede5dcfe190960a866",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-continuation-20261130/run.json": "a4744a7be67e29640969b54660082548f7b50fca5f6760e77847c3958b41b182",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-continuation-20261130/calls.json": "ca2d50bd210e2a4e7542caf1fc2a4caeb606babd45102892d96970aced5b1342",
+    "tmp/openai-h5-flooding-confidence-penalty-control-review-continuation-20261130/result.json": "0a96a35186e6de68ab28b2e82fa24d2bc976607e4eba11babab71448ee4ef0f5"
+  }
+}

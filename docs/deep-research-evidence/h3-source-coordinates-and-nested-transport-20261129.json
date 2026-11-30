@@ -1,0 +1,136 @@
+{
+  "sourceCommit": "7094a612fb57f8c699faf7686ec87ceb4befeb9d",
+  "swiftkvBefore": {
+    "sources": {
+      "P1": {
+        "workId": "arxiv:2410.03960",
+        "title": "SwiftKV: Fast Prefill-Optimized Inference with Knowledge-Preserving Model Transformation"
+      }
+    },
+    "promptSha256": "00b6e04ccf5af836b53f6f482f07f7014785e5739618f6bd28c31cc52b05404d",
+    "pages": [
+      {
+        "id": "E1",
+        "page": 4,
+        "section": "3.2 S INGLE INPUT KV: P ROJECT KV CACHE FROM A SINGLE LAYER",
+        "level": "fulltext"
+      },
+      {
+        "id": "E2",
+        "page": 5,
+        "section": "3.3 A CROSS KV: S HARING KV CACHE FOR CONSECUTIVE LAYERS",
+        "level": "fulltext"
+      },
+      {
+        "id": "E3",
+        "page": 4,
+        "section": "3.2 S INGLE INPUT KV: P ROJECT KV CACHE FROM A SINGLE LAYER",
+        "level": "fulltext"
+      }
+    ],
+    "originalRunId": "dr_run_940349e8686758baadcc5a5e575322e3",
+    "providerCalls": 0,
+    "inputBytes": 23967,
+    "sourcesHavePinnedVersion": false
+  },
+  "swiftkvAfter": {
+    "sources": {
+      "P1": {
+        "workId": "arxiv:2410.03960",
+        "title": "SwiftKV: Fast Prefill-Optimized Inference with Knowledge-Preserving Model Transformation",
+        "versionId": "arxiv:2410.03960v1"
+      }
+    },
+    "explicitLocatorGuidance": true,
+    "promptSha256": "e3b3179204dc9f6cd595e018df87afce2977be5586170227e102ed003fe072fa",
+    "pages": [
+      {
+        "id": "E1",
+        "page": 4,
+        "section": "3.2 S INGLE INPUT KV: P ROJECT KV CACHE FROM A SINGLE LAYER",
+        "level": "fulltext"
+      },
+      {
+        "id": "E2",
+        "page": 5,
+        "section": "3.3 A CROSS KV: S HARING KV CACHE FOR CONSECUTIVE LAYERS",
+        "level": "fulltext"
+      },
+      {
+        "id": "E3",
+        "page": 4,
+        "section": "3.2 S INGLE INPUT KV: P ROJECT KV CACHE FROM A SINGLE LAYER",
+        "level": "fulltext"
+      }
+    ],
+    "sameReadEvidence": true,
+    "originalInputBytes": 23967,
+    "originalRunId": "dr_run_940349e8686758baadcc5a5e575322e3",
+    "providerCalls": 0,
+    "inputBytes": 23951,
+    "sourcesHavePinnedVersion": true
+  },
+  "layerSkipTransport": {
+    "arxivRevision": "2404.16710v1",
+    "providerCalls": 0,
+    "applicationTaskWrites": 0,
+    "outboundAcademicRequests": [
+      {
+        "host": "export.arxiv.org",
+        "path": "/api/query?start=0&max_results=3&id_list=2404.16710v1",
+        "mime": "application/atom+xml",
+        "length": 3455,
+        "sha256": "4e49473ca7e1154fcdeaa5522b20695e5770000ae33492236f048e73d9804003"
+      },
+      {
+        "host": "arxiv.org",
+        "path": "/pdf/2404.16710v1",
+        "mime": "application/pdf",
+        "length": 1527073,
+        "sha256": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599"
+      }
+    ],
+    "isolatedCacheOnly": true,
+    "fulltextFragments": 10,
+    "abstractFragments": 0,
+    "pdfSha256": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599",
+    "pages": [
+      1,
+      8,
+      12
+    ],
+    "ledgerTools": [
+      "external_discover",
+      "external_fulltext"
+    ]
+  },
+  "layerSkipNestedSectionAudit": {
+    "sourceVersionId": "arxiv:2404.16710v1",
+    "sha256": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599",
+    "sections": {
+      "4.3.1": [
+        {
+          "page": 8,
+          "heading": "4.3 Inference using Self-Speculative Decoding / 4.3.1 Self-Drafting",
+          "offset": 951
+        }
+      ],
+      "4.3.2": [
+        {
+          "page": 8,
+          "heading": "4.3 Inference using Self-Speculative Decoding / 4.3.2 Self-Verification",
+          "offset": 1491
+        }
+      ]
+    },
+    "markers": {
+      "draft": true,
+      "verify": true,
+      "mismatch": true
+    },
+    "providerCalls": 0,
+    "additionalNetworkCalls": 0
+  },
+  "modelCalls": 0,
+  "boundary": "Wire and public transport only. SwiftKV first outcome remains partial. LayerSkip is a candidate, not frozen or executed."
+}

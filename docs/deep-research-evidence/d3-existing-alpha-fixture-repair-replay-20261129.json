@@ -1,0 +1,50 @@
+{
+  "case": "D3",
+  "sourceCommit": "60bf4d614a9b595b4d097e647b838f3754e42ca3",
+  "runId": "dr_run_b1a43f7dac595b02b77feb6e95992785",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "usage": {
+    "generatedRequests": 7,
+    "tokens": 32379,
+    "wallClockSeconds": 120.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0
+  },
+  "liveScientificReviewReached": false,
+  "precheck": {
+    "code": "shared_training_recipe_missing",
+    "failedRevisionField": "render_test_vector",
+    "failure": "The sparse replacement appended prose after the same valid four-number alpha fixture."
+  },
+  "offlineReplay": {
+    "oldResponseRejected": true,
+    "newRevisionStatus": "awaiting_scientific_review",
+    "preservedExistingFixtureExactly": true,
+    "unchangedRawResponse": true,
+    "sourceFactsUnchanged": true,
+    "scientificBatchBytes": [
+      11639,
+      35591,
+      34633
+    ],
+    "countedReviewByteLimit": 36000,
+    "modelCalls": 0,
+    "scientificApproval": false,
+    "focusedTestsPassed": 180
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-state-source-20261129/intent.json": "f4fe4af8e0ce29ecf4a50be94af729c3b82db388c3bc4dcd6b39c58d9a277354",
+    "tmp/openai-original-d3-state-source-20261129/run.json": "b147015f97ed8c7e77dfb5a5a566c7a9d849690c4c678dc2a78758a51e064523",
+    "tmp/openai-original-d3-state-source-20261129/result.json": "be1c00dcea176a1fb250d216ca9de6ca059a73753e6a1ed13b273581a4c0d2ce",
+    "tmp/openai-original-d3-state-source-20261129/calls.json": "c2b9e4fa8cf0825b225f28a503352cf288b1fe045d34d31aaa1447aefd18d0d1",
+    "tmp/openai-original-d3-state-source-20261129/provider.jsonl": "f64cd236225db67a7688cb19a9efabfaae23fd21842dd249bb96fafbd6b17bb9",
+    "tmp/d3-recipe-echo-focus-junit-20261129.xml": "9875ad93c2369c4534ccc9fe0e04f1655dbb0a930265766384bc2f293f92cacb"
+  },
+  "boundary": "An archived output reaches scientific request preparation in a local replay only. No original run is modified."
+}

@@ -1,0 +1,97 @@
+{
+  "caseId": "H5-RANDAUGMENT-RANDOM-ERASING-FACTORIAL",
+  "definitionHash": "e8a89983e8ff361aab43245f8e254de58d0cfc15be5ff9b223bbf3dcddbae538",
+  "runId": "dr_run_cd43970f236952e091ca08a9be56e668",
+  "sourceCommit": "2847d04d5eae10f7de9b80d9bed3e57a67d03245",
+  "scopeFixCommit": "f3564f773315f7fb02c895db3ffa910788d06ce2",
+  "live": {
+    "status": "completed",
+    "outcome": "inconclusive",
+    "budget": {
+      "profile": "standard",
+      "modelCalls": 7,
+      "maxModelCalls": 18,
+      "tokens": 35176,
+      "maxTokens": 100000,
+      "externalSearches": 0,
+      "fulltextFetches": 0,
+      "elapsedSeconds": 100.0,
+      "cost": null
+    },
+    "routineCalls": 5,
+    "mainCalls": 2,
+    "generationStatus": "awaiting_scientific_review",
+    "proposal": {
+      "arms": 4,
+      "pairedSeeds": 5,
+      "plannedFits": 20,
+      "stepsPerFit": 78200
+    },
+    "reviewStatus": "invalid_response",
+    "reviewPacketsSent": 1,
+    "rejectedPlanBindings": [
+      "/metrics/0/direction",
+      "/analysis/lossConvention",
+      "/analysis/decisionRule",
+      "/hypothesis",
+      "/analysis/decisionRule"
+    ],
+    "assessment": {
+      "valid": false,
+      "complete": false,
+      "scientificApproval": false,
+      "errors": [
+        "invalid_review_response"
+      ]
+    },
+    "release": {
+      "complete": false,
+      "repairAttempted": false
+    },
+    "experimentExecuted": false
+  },
+  "offline": {
+    "modelCalls": 0,
+    "oldInputDigest": "f661683d6d67444c949a22debb2f4f4f66b59f9112e0fd624978234af131fd54",
+    "newInputDigest": "53f83b5651bcc355857010db03fb6d949a8c638b4bc07af961eeb813e99b0664",
+    "oldPacketBytes": [
+      23930,
+      31953,
+      30636
+    ],
+    "newPacketBytes": [
+      10921,
+      31953,
+      30636
+    ],
+    "sameCheckIds": true,
+    "sameEvidenceAliases": true,
+    "fullDesignRequestsByteIdentical": true,
+    "factPacketOnlySourceFacts": true,
+    "oldDesignIssuePathsResolve": true,
+    "oldIssueRowsAllowedByDesignPacketSchema": true,
+    "schemaControlWithFactRowsOnlyAccepted": true,
+    "syntheticReviewFlow": {
+      "packetsReached": 3,
+      "originalDesignIssuesRetainedInDesignPacket": 2,
+      "status": "checked",
+      "valid": true,
+      "complete": false,
+      "scientificApproval": false
+    },
+    "focusedTestsPassed": 218,
+    "generatedReviewResponse": false,
+    "scientificApproval": false
+  },
+  "rawArtifactsSha256": {
+    "intent.json": "26b882646c254d3ae483b9db9e9fb6cba6e7703b9c0118c2108b3ab31b514e9d",
+    "run.json": "90d0c7e79622cec4fcb0a391674f576ffbf19a01bdbab21e503a4a2c0c702322",
+    "result.json": "9215703dcc6d933ce95758cc726adf280aae8484ee297e20b69314e32e932a63",
+    "calls.json": "0a4011550dbf7c00fa88564785fa76895f866a1b44f6c49ca584b7eab93b3545",
+    "provider.jsonl": "c0ead0ba3b167603a7b277c84f840306c5c6dc4890f790472c3c8d9229cf001e",
+    "transport.json": "3603e02a40363a2a4480ac5deadbc70174422fb2ab24f205130ee6ac9c1e1325"
+  },
+  "independentAcceptance": false,
+  "caseDisposition": "retired_to_development",
+  "boundary": "Same saved proposal and evidence, replayed request construction and schemas only. The two design findings remain unadjudicated. No new reviewer verdict, scientific acceptance or experiment execution."
+}

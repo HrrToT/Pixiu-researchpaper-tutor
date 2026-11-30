@@ -1,0 +1,20 @@
+{
+  "case": "H1-GAUSSNAV",
+  "status": "development_prototype",
+  "sourceCommit": "a0ab971b2403926bbbd2c258fd54ea4371ac45cf",
+  "originalRunSha256": "673f1c601771f372137ace6fc0d5d4cc72ab0d37a5d308c6d3fcd61175d8cbed",
+  "prototypeSha256": "ac3377e0c748eacdc4e0c7663236b100a9b43a72eeae492ddc2e7095f858e57a",
+  "baselineReproducedExactly": true,
+  "result": {
+    "originalBytes": 23899,
+    "prototypeBytes": 23905,
+    "directPairSupplied": [
+      "ev_4e5e50124716f82e3a890a5b6106ccd4e8f8a5011d7503d889ff59205168690e",
+      "ev_b88e0a23cba565f41396e853e282046eea2eeb70e846f4009a003446f0875128"
+    ],
+    "newProviderCalls": 0,
+    "applicationCodeModified": false
+  },
+  "scope": "Original evidence and outline, application synthesis node intercepted before generation. Prototype includes two literal contiguous same-version method excerpts for the requested second navigation step.",
+  "boundary": "No production change, semantic approval, publication, or independent acceptance credit."
+}

@@ -1,0 +1,171 @@
+{
+  "case": "H2-BERT-ROBERTA-QNLI-TEST-COMPARABILITY",
+  "runId": "dr_run_ba7a42b817fb528b95fdd8bfb42444ff",
+  "priorCalls": 15,
+  "cumulativeCalls": 17,
+  "priorTokens": 64939,
+  "observedModelContinuation": {
+    "freshClaimAccepted": true,
+    "finalAuditStatus": "invalid_response",
+    "finalAuditGaps": [
+      {
+        "obligationId": "obl2",
+        "question": "核实 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率，并说明论文所述的 QNLI 预测任务形式及模型设置。",
+        "missingEvidence": "回答完整性尚未核验",
+        "stage": "answer",
+        "missingAspects": [
+          "报告表5中测试榜单 RoBERTa 的 QNLI 准确率，并标明其对应的表格指标。"
+        ],
+        "aspectEvidenceRefs": [],
+        "auditStatus": "invalid_response"
+      },
+      {
+        "obligationId": "obl3",
+        "question": "能否把分数差距归因于预训练改进",
+        "missingEvidence": "回答完整性尚未核验",
+        "stage": "answer",
+        "missingAspects": [
+          "能否把分数差距归因于预训练改进"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [
+            "human_aspect_1"
+          ],
+          "aspectIds": [
+            "criterion:human_aspect_1"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        },
+        "auditStatus": "invalid_response"
+      },
+      {
+        "obligationId": "answer_scope",
+        "question": "仅依据任务中的 BERT 和 RoBERTa 两篇论文。给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率。给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率。对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进？分别引用原文，正文不超过 400 字。",
+        "missingEvidence": "回答完整性尚未核验",
+        "stage": "answer",
+        "missingAspects": [
+          "仅依据任务中的 BERT 和 RoBERTa 两篇论文。给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率。给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率。对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进？分别引用原文，正文不超过 400 字。"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [],
+          "aspectIds": [
+            "request"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        },
+        "auditStatus": "invalid_response",
+        "wholeQuestion": true
+      }
+    ],
+    "finalAuditCoherence": {
+      "contractVersion": 2,
+      "status": "checked",
+      "answerDigest": "e750112c55768b0db9ec33e4766347567232878c29dc1450d48b6e3b5ae33578",
+      "coherent": true,
+      "issues": []
+    },
+    "providerPosts": 2,
+    "additionalTokens": 9481,
+    "cumulativeTokens": 74420,
+    "newWallSeconds": 15.72,
+    "productionWrites": 0,
+    "independentAcceptance": false
+  },
+  "verifiedChangedClaimIds": [
+    "cmp_0_0",
+    "cmp_1_0"
+  ],
+  "unchangedVerifiedClaimIds": [
+    "cmp_conclusion_0"
+  ],
+  "liveDiagnosticErrors": [
+    "obl2"
+  ],
+  "localDiagnosticReplay": {
+    "archiveSha256": "8807d57eb52e383dd573fa5add564ad3a59f3994808cf2c0acde42f71569337a",
+    "auditPromptSha256": "e36b68108c904430ec8bd98bf345ee6c14ce2e9ae3c5c1009726c2cee06f0839",
+    "priorStatus": "invalid_response",
+    "replayStatus": "checked",
+    "replayGaps": [
+      {
+        "obligationId": "obl2",
+        "question": "核实 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率，并说明论文所述的 QNLI 预测任务形式及模型设置。",
+        "missingEvidence": "最终回答尚未完整回应这一问题",
+        "stage": "answer",
+        "missingAspects": [
+          "报告表5中测试榜单 RoBERTa 的 QNLI 准确率，并标明其对应的表格指标。"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [
+            "crit1"
+          ],
+          "aspectIds": [
+            "criterion:crit1"
+          ],
+          "missingContent": "在正文中补全未满足的固定检查项，保留已有的引用和比较条件。",
+          "reason": "已接受的正文绑定未包含该检查项所要求的明确标识或回答内容。"
+        }
+      },
+      {
+        "obligationId": "obl3",
+        "question": "能否把分数差距归因于预训练改进",
+        "missingEvidence": "最终回答尚未完整回应这一问题",
+        "stage": "answer",
+        "missingAspects": [
+          "能否把分数差距归因于预训练改进"
+        ],
+        "aspectEvidenceRefs": [],
+        "gapDetail": {
+          "criterionIds": [
+            "human_aspect_1"
+          ],
+          "aspectIds": [
+            "criterion:human_aspect_1"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        }
+      },
+      {
+        "obligationId": "answer_scope",
+        "question": "仅依据任务中的 BERT 和 RoBERTa 两篇论文。给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率。给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率。对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进？分别引用原文，正文不超过 400 字。",
+        "missingEvidence": "最终回答尚未完整回应这一问题",
+        "stage": "answer",
+        "missingAspects": [
+          "能否把分数差距归因于预训练改进"
+        ],
+        "aspectEvidenceRefs": [],
+        "missingRequestExcerpt": "能否把分数差距归因于预训练改进",
+        "gapDetail": {
+          "criterionIds": [],
+          "aspectIds": [
+            "request"
+          ],
+          "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+          "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+        },
+        "wholeQuestion": true
+      }
+    ],
+    "unchangedVerifiedFacts": true,
+    "providerPosts": 0,
+    "independentAcceptance": false
+  },
+  "remainingScope": "Explicit RoBERTa Table 5 label, and why prediction formulation and model aggregation prevent causal attribution.",
+  "rawArtifacts": {
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/intent.json": "b7e7b6eee7c0d4fb84afc0fbf5159c787e0cf1bd23c10a291d62ec5ccb7c583d",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/run.json": "8807d57eb52e383dd573fa5add564ad3a59f3994808cf2c0acde42f71569337a",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/calls.json": "40f3fc7bf96584672023f70c2f84cf36f1c0f0e66db30415e3bfc13888da4136",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/result.json": "90edd1097ea1665ee3caef123458f654f9b30d1c67038b7121699c0c857c7b51",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/provider.jsonl": "0a296abe1cf5717a4633bc65c187e8dadcfa459e8ee696b705235314558850d5",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/literal-claim-verification.json": "d4842276449f6d32d61bd2ceb887a014984435dcb5359aae51644a10c3b023ca",
+    "tmp/openai-h2-qnli-prediction-objects-science-20261130/verify-return.json": "efb11e82254f875d17cc94c44bdd54dae885c360bd1b1461bbd75bbc4db93ce5"
+  },
+  "independentCredit": 0,
+  "productionWrites": 0
+}

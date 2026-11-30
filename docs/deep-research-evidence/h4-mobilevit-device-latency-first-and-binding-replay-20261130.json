@@ -1,0 +1,89 @@
+{
+  "case": "H4-MOBILEVIT-REVISION-DEVICE-LATENCY",
+  "definitionHash": "a30e81e5be3a1a9c29623c9ebbf22e0a5bf6431f54f0da0a4062d6d567306652",
+  "sourceCommit": "d55bc0038f8a6b54d207cde093f1f9d126826e29",
+  "runId": "dr_run_09bc11b28d9d53638f5aac8d9e779b07",
+  "status": "completed",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "attempts": 1,
+  "automaticRetry": false,
+  "caseDisposition": "Retired from independent acceptance after using the saved plan to repair revision binding. The frozen definition remains unchanged.",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 13,
+    "maxModelCalls": 18,
+    "tokens": 52811,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 116.0,
+    "cost": null
+  },
+  "providerCallsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 8
+  },
+  "productionWrites": 0,
+  "manualContentAudit": [
+    {
+      "requirement": "v1 Table 3 reports 7.28 ms",
+      "status": "supported",
+      "anchor": "v1 physical page 9"
+    },
+    {
+      "requirement": "v2 Table 3 repeats 7.28 ms with FLOPs added",
+      "status": "missing",
+      "anchor": "v2 physical page 9"
+    },
+    {
+      "requirement": "v2 Table 11 per-device times, resolution, batch size and implementation",
+      "status": "missing",
+      "anchor": "v2 physical page 19"
+    },
+    {
+      "requirement": "Determine whether the different contexts contradict the v1 time",
+      "status": "missing",
+      "anchor": "v1 physical page 9, v2 physical pages 9 and 19"
+    }
+  ],
+  "reportCitations": [
+    {
+      "revision": "v1",
+      "physicalPage": 9,
+      "evidenceId": "ev_aaba219f6104c2956176945c8985811aa51cc1c3a50d3a64889a41315ae9cb8e"
+    },
+    {
+      "revision": "v2",
+      "physicalPage": 19,
+      "evidenceId": "ev_6ffae98e1857e41a9ee67179197c17ea13011cf35f84109f755e03f3b2b3e73e"
+    }
+  ],
+  "offlineBindingReplay": {
+    "providerCalls": 0,
+    "change": {
+      "obligationId": "o2",
+      "before": [
+        "ff9e158c0230455ddbe9310e8a28f12e5025a180b3323776e6e1afb073fbbbe8.pdf",
+        "f0257b993891fcc8ebfd17bfe29c949cc5be97af7ae2cbc7fb899165c7533281.pdf"
+      ],
+      "after": [
+        "f0257b993891fcc8ebfd17bfe29c949cc5be97af7ae2cbc7fb899165c7533281.pdf"
+      ],
+      "publicationRevision": "arxiv:2110.02178v2"
+    },
+    "unmodifiedJointObligations": [
+      "o1",
+      "o3"
+    ],
+    "boundary": "Saved plan scope only. Neither generation nor full answer coverage was verified after the change."
+  },
+  "receiptDirectory": "tmp/openai-h4-mobilevit-device-latency-first-20261130",
+  "receiptSha256": {
+    "intent.json": "88037d30890053a955cc2dd37fb18c91d1c3dd2dd9123602540a16eecdc66f77",
+    "provider.jsonl": "5417e9fae0435e85eda6b34536db27b49ba47151e4f3963669fc9fe364335a2f",
+    "calls.json": "53eda8bddb0ac680cd41829b2d7e04762ee776bce2cc6e5556c83dcf0f4a9520",
+    "run.json": "fd69f9c25a5fb78b42b98ed7d604e680b3a6224693ad879c107f10eed22408bc",
+    "result.json": "70267184e5f3f35b29553530445e9ce0b1273fb971afdec93451bf3501b51bb4"
+  }
+}

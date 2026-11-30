@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "02b2bf2dce8746e72bc6656900cf2c9b13dcfc92",
+  "singleNamedTableFallbackActive": false,
+  "prepared": true,
+  "modelCalls": 0,
+  "versionAnchorsVerified": true,
+  "anchors": {
+    "arxiv:2110.02178v1": {
+      "anchorChecks": {
+        "sameModelLatency": true,
+        "namedTable": true,
+        "profile": true
+      },
+      "physicalPages": [
+        9
+      ]
+    },
+    "arxiv:2110.02178v2": {
+      "anchorChecks": {
+        "sameModelLatency": true,
+        "namedTable": true,
+        "profile": true,
+        "cpu": true,
+        "neuralEngine": true,
+        "gpu": true,
+        "gpuBatch": true,
+        "otherBatch": true,
+        "alternativeImplementation": true
+      },
+      "physicalPages": [
+        9,
+        19
+      ]
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "models": [
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "caseDefinitionHash": "a30e81e5be3a1a9c29623c9ebbf22e0a5bf6431f54f0da0a4062d6d567306652"
+}

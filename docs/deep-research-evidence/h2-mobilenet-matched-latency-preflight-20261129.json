@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "caseId": "H2-MOBILENET-MATCHED-LATENCY",
+  "sourceCommit": "f34c48aa886c0ad185b78b50562f7eca518a4bc6",
+  "definitionHash": "885f2be55441d5477c436bdfe036392f6a58d71838bdf93307237df815f3d11d",
+  "runId": "dr_run_9d63f2db0f8d54d392dcb07abe38e51d",
+  "taskMaterials": [
+    "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+    "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f"
+  ],
+  "taskOnly": true,
+  "externalRequests": 0,
+  "freshModelCalls": 0,
+  "initialEvidenceCount": 0,
+  "questionRubricExcerptsVerified": true,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "artifacts": {
+    "intent.json": "ad26db2e942feb9e16f817be6d692993ec1c37bc5ed3e6cc03c0f3be7bf4b338",
+    "run.json": "d3b13536ca4fc97fcc896bab663a13ad6e3498816676c11fcf4cb89431368dc7",
+    "calls.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "result.json": "57fc7bf4afed61fcd6c1d226b3d76eb66de3ba122c5ebfc9845fea90126abe4c"
+  }
+}

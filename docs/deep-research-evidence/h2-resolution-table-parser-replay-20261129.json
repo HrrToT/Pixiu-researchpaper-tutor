@@ -1,0 +1,62 @@
+{
+  "case": "H2-SPARSE-VIEW-DEPTH-PRIORS",
+  "sourceRunId": "dr_run_d7214de82ea25ae49942a58195cf2ade",
+  "purpose": "Post-first-attempt parser diagnostic. No second execution, independent credit or scientific approval.",
+  "providerCalls": 0,
+  "targetedOfflineTestsPassed": 103,
+  "meanings": [
+    "Numerical columns stay bound to the original resolution group.",
+    "The caption baseline and full literal first line must match and overlap the ruled table horizontally.",
+    "DNGaussian efficiency table remains absent from the verified table packets."
+  ],
+  "offlineSourceReplay": {
+    "fsgs": {
+      "selectedVerifiedTablePages": [
+        6,
+        7
+      ],
+      "verifiedTablePages": [
+        6,
+        7,
+        11
+      ],
+      "boundPage6Table1": {
+        "groups": [
+          [
+            "503 × 381 Resolution",
+            [
+              "FPS↑",
+              "PSNR↑",
+              "SSIM↑",
+              "LPIPS↓"
+            ]
+          ],
+          [
+            "1006 × 762 Resolution",
+            [
+              "FPS↑",
+              "PSNR↑",
+              "SSIM↑",
+              "LPIPS↓"
+            ]
+          ]
+        ],
+        "method": "Ours",
+        "values": [
+          "458",
+          "20.43",
+          "0.682",
+          "0.248",
+          "351",
+          "19.71",
+          "0.642",
+          "0.283"
+        ]
+      }
+    },
+    "dngaussian": {
+      "selectedVerifiedTablePages": [],
+      "verifiedTablePages": []
+    }
+  }
+}

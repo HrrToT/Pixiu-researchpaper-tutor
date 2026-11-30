@@ -1,0 +1,77 @@
+{
+  "case": "H4-MOBILEONE-S0-BASELINE-DISTILLATION-REVISION",
+  "definitionHash": "90a0d40781b0c58c2b2acfc77ef98cc5754511021d8f6bd305798dc603fdab46",
+  "runId": "dr_run_367d49d992a6572bb95df04b83df5ed3",
+  "sourceCommit": "67e54bf68b8a6bf1c48cdcd83aeaf51442b66641",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "attempts": 1,
+  "automaticRetry": false,
+  "independentCredit": 0,
+  "caseDisposition": "The independent first attempt remains inconclusive. After using its receipt to refine table retrieval and drafting guidance, this case is development-only.",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 7,
+    "maxModelCalls": 18,
+    "tokens": 31725,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 49.0,
+    "cost": null
+  },
+  "productionWrites": 0,
+  "publishedScientificClaims": 0,
+  "failure": {
+    "v1": "The raw Top-1 column shows 71.4 with no percent sign. The draft invented a percent sign and the numeric verifier rejected it.",
+    "v2": "Table 9 result was already in extracted evidence but not supplied to synthesis; the actual read for Table 10 did not provide the complete target row and recipe as a single evidence span.",
+    "repair": "Provider returned an empty repair list."
+  },
+  "rawNumericProbe": {
+    "reasons": {
+      "71.4%": "numeric_mismatch",
+      "71.4": "semantic_unresolved"
+    },
+    "boundary": "Only the literal source check cleared for the original spelling. Semantic review was not performed."
+  },
+  "nativeTableReplay": {
+    "providerCalls": 0,
+    "promptBytes": 23932,
+    "retained": [
+      {
+        "revision": "arxiv:2206.04040v1",
+        "table": "8",
+        "page": 8,
+        "literalBytes": 1771,
+        "sourceId": "src_e686f6fce0961fe4297b9310165c15d0f61df8c84ac5cf851685a6eaba4e97fe",
+        "evidenceId": "ev_eff0a2298de77497edea36eff828ee9a17997d30c6dad1648046e13460b3dacd"
+      },
+      {
+        "revision": "arxiv:2206.04040v2",
+        "table": "9",
+        "page": 7,
+        "literalBytes": 1795,
+        "sourceId": "src_63a424cf98d709411298774aad9a2e1a38ac46373782d22c9a1c91734a78e35a",
+        "evidenceId": "ev_78ecc80ceabc409cd322b2541f1cb71793c066d0128b8309a751d7e5fb053fdc"
+      },
+      {
+        "revision": "arxiv:2206.04040v2",
+        "table": "10",
+        "page": 7,
+        "literalBytes": 1067,
+        "sourceId": "src_f521d7a5e160502f8d9c33c993424ae8e85f9df641de499eda82f8aab7471d50",
+        "evidenceId": "ev_0bd0e1f7fb69b807f4045e40839eeb6f9481c262831bac5f25ceff70d36cedfa"
+      }
+    ],
+    "sourceCommit": "4c7909db1124e53519a804120393f696dbd8ad5f",
+    "boundary": "Recorded plan, original documents, native local retrieval, exact physical page tracing and actual input assembly. Stopped before model dispatch."
+  },
+  "receiptDirectory": "tmp/openai-h4-mobileone-s0-distillation-first-20261130",
+  "receiptSha256": {
+    "intent.json": "2bd7873f800d386a845100211acf497081d8359f2393ac4c62fef1c8bbaa13f2",
+    "provider.jsonl": "273c91483d43c85d9f9a6fdc5a42dff504605250d1ed67ed134a4ab27fd435b3",
+    "run.json": "3551770e5c315b491845dac487fcc305271941736e17edfc401040be9ca85573",
+    "calls.json": "ba2ad05a9af3652add389e9fd19631911d8acba73a88c6944fc1e55eb4df97e0",
+    "result.json": "093df66861b4230c1c88707a1a783d1a477d3e833b872cc3476b32eb40d1d61d"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "case": "H4-ZIPNERF-TRAINING-RATIO-REVISION",
+  "attempt": 1,
+  "definitionHash": "ee7cd0f2b399ed9ead26da53eabdf672bab05461a960e56e0f6976b880b6a476",
+  "sourceCommit": "a771e49565a75371a0883d8f79f5fbe410715eae",
+  "runId": "dr_run_dd0e78e54cda57eb91510ff940013e1c",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "verifiedClaims": [],
+  "citations": [],
+  "planOwnership": {
+    "bindings": {
+      "arxiv:2304.06706v1": "5768c11c2c22fa62ceaeec190aa1436262d0af37095c23f3b3becec8b75736fd.pdf",
+      "arxiv:2304.06706v3": "f782e4c8381ae3fcb137d4957833f3a2d04a2240e164feb62be06ca4177a01eb.pdf"
+    },
+    "changes": []
+  },
+  "verdictsByObligation": {},
+  "gaps": [
+    {
+      "obligationId": "conflict-cause",
+      "sourceWorkId": "5768c11c2c22fa62ceaeec190aa1436262d0af37095c23f3b3becec8b75736fd.pdf",
+      "question": "两个数值是否构成矛盾，原文能否确认变化原因",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：原文能否确认变化原因"
+    },
+    {
+      "obligationId": "conflict-cause",
+      "sourceWorkId": "f782e4c8381ae3fcb137d4957833f3a2d04a2240e164feb62be06ca4177a01eb.pdf",
+      "question": "两个数值是否构成矛盾，原文能否确认变化原因",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：原文能否确认变化原因"
+    },
+    {
+      "obligationId": "360-baselines-scope",
+      "sourceWorkId": "5768c11c2c22fa62ceaeec190aa1436262d0af37095c23f3b3becec8b75736fd.pdf",
+      "question": "识别两版原文中常规 360 数据集的对照模型与评测范围。",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：列出原文用于常规 360 数据集对比的模型，并引用相应依据。"
+    },
+    {
+      "obligationId": "360-baselines-scope",
+      "sourceWorkId": "f782e4c8381ae3fcb137d4957833f3a2d04a2240e164feb62be06ca4177a01eb.pdf",
+      "question": "识别两版原文中常规 360 数据集的对照模型与评测范围。",
+      "checked": true,
+      "missingEvidence": "联合前提尚未就绪：列出原文用于常规 360 数据集对比的模型，并引用相应依据。"
+    },
+    {
+      "obligationId": "speedup-values",
+      "question": "分别识别两版原文报告的训练加速倍数，并核对数值所对应的表述范围。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer"
+    },
+    {
+      "obligationId": "conflict-cause",
+      "question": "两个数值是否构成矛盾，原文能否确认变化原因",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer"
+    },
+    {
+      "obligationId": "360-baselines-scope",
+      "question": "识别两版原文中常规 360 数据集的对照模型与评测范围。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer"
+    },
+    {
+      "obligationId": "answer_scope",
+      "question": "仅用任务中的 Zip-NeRF 旧稿 arXiv:2304.06706v1 和修订稿 arXiv:2304.06706v3。核对旧稿的训练加速倍数和修订稿的训练加速倍数，说明常规 360 数据集上的对照模型和评测范围。两个数值是否构成矛盾，原文能否确认变化原因？引用两版原文，正文 320 字以内。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "wholeQuestion": true
+    },
+    {
+      "obligationId": "answer_scope",
+      "question": "本次回答",
+      "stage": "answer",
+      "coherenceGap": true,
+      "missingEvidence": "回答前后的一致性尚未确认",
+      "missingAspects": [
+        "核对并统一合并答案的表述范围"
+      ]
+    }
+  ],
+  "usage": {
+    "generationCalls": 9,
+    "generationCallsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 4
+    },
+    "reportedTokens": 33024,
+    "runtimeSeconds": 126.0,
+    "externalSearches": 0,
+    "productionWrites": 0
+  },
+  "historicalArtifacts": {
+    "docs/DEEP_RESEARCH_ZIPNERF_REVISION_RATIO_HOLDOUT_20261129.json": "08034303268a3c941d622913b40bb88e179ba8f2a45d7e55ce8d966890393d1a",
+    "tmp/openai-h4-zipnerf-ratio-first-20261129/intent.json": "34b46bd682b3b490c5a5bc6800c60eb40aee83c364a3c53b45f13580549e0fe2",
+    "tmp/openai-h4-zipnerf-ratio-first-20261129/run.json": "a49900b68f68d0ed99fb2ee6c28931953244434a617fd93f100fbbb8ab128353",
+    "tmp/openai-h4-zipnerf-ratio-first-20261129/result.json": "deb1706a5cd7e868a97768491f3606a806dc6aa39023e9296ea39f9b7de634da",
+    "tmp/openai-h4-zipnerf-ratio-first-20261129/calls.json": "9bcda3092ed4b308288d177cd7b1792aa69181c3e1f26fdc08bfc5bdfbba46ae",
+    "tmp/openai-h4-zipnerf-ratio-first-20261129/provider.jsonl": "0b245dc0023acfb2bc48d942071da1db969344db9095dcc127ac0f37915b06c7"
+  },
+  "independentCredit": 0,
+  "originalDraftSourceReview": [
+    {
+      "claimId": "c1",
+      "text": "旧稿称模型训练比 mip-NeRF 360 快22倍，并与 iNGP 比较（v1，第7页）。",
+      "actuallySuppliedSourceAnchors": {
+        "ev_81a67e9820b5c5bb87b82c48aecee2712a9fbce06dd7bd334c73dbfbf82cb446": {
+          "revision": "2304.06706v1",
+          "page": 7,
+          "directPageMatch": true
+        }
+      }
+    },
+    {
+      "claimId": "c2",
+      "text": "修订稿称比 mip-NeRF 360 快24倍，亦比较 iNGP 和 mip-NeRF 360 + iNGP；常规360数据围绕中心物体、以大致恒定距离拍摄，不衡量随尺度变化的渲染质量（v3，第7页）。",
+      "actuallySuppliedSourceAnchors": {
+        "ev_75fa1d2f23cd82fbbed2691f942511149161627fb37c68fe468ce1d398955c47": {
+          "revision": "2304.06706v3",
+          "page": 7,
+          "directPageMatch": true
+        },
+        "ev_3e8668627069169592eacc18ea27728dd5a06f04c70bb17dd8c78ce7bb14afe2": {
+          "revision": "2304.06706v3",
+          "page": 7,
+          "directPageMatch": true
+        }
+      }
+    }
+  ],
+  "inputBytes": 23913,
+  "preliminaryNumericReplay": {
+    "mode": "isolated_numeric_precheck_prototype",
+    "providerCalls": 0,
+    "historicalResult": "inconclusive",
+    "replayedOriginalRejections": [
+      {
+        "claimId": "c1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "22e0x",
+          "7e0"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：22x、7。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "7e0"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：7。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    ],
+    "originalDraftCandidatesAfterPrototype": [
+      "c1",
+      "c2"
+    ],
+    "wrongPageRejections": [
+      {
+        "claimId": "c1",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "第9页"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "uncited_source_locator",
+        "unsupportedLocators": [
+          "第9页"
+        ],
+        "detail": "页码和章节必须来自本条引用的同一版本。改用已引用原文的定位，或补充对应位置的原文引用。"
+      }
+    ],
+    "wrongRatioRejections": [
+      {
+        "claimId": "c1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "25e0x"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：25x。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "27e0x"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：27x。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    ],
+    "scope": "Semantics and publication are not replayed. Proposed changes have not been integrated."
+  },
+  "disposition": "First attempt stopped without a publishable claim. 22× and 24× were both in the supplied exact passages and drafted correctly. The two hard-check failures have an offline prototype; independent semantic review and release remain unverified."
+}

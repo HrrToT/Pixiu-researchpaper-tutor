@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T03:23:58.579639+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 400,
+  "materials": {
+    "bert": {
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "revision": "1810.04805v2",
+      "reference": "https://arxiv.org/pdf/1810.04805v2",
+      "path": "tmp/pdfs/h2-bert-roberta-qnli-20261130/1810.04805v2.pdf",
+      "sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+      "bytes": 775166,
+      "physicalPageCount": 16
+    },
+    "roberta": {
+      "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+      "revision": "1907.11692v1",
+      "reference": "https://arxiv.org/pdf/1907.11692v1",
+      "path": "tmp/pdfs/h2-bert-roberta-qnli-20261130/1907.11692v1.pdf",
+      "sha256": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070",
+      "bytes": 209675,
+      "physicalPageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-BERT-ROBERTA-QNLI-TEST-COMPARABILITY",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "split": "holdout",
+      "materials": [
+        "bert",
+        "roberta"
+      ],
+      "question": "仅依据任务中的 BERT 和 RoBERTa 两篇论文。给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率。给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率。对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进？分别引用原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率",
+        "给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率",
+        "对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进"
+      ],
+      "required": [
+        "在 BERT v2 第6页表1的 BERT-Large 行给出 QNLI 92.7%，明确是 GLUE 测试集。",
+        "在 RoBERTa v1 第8页表5的测试榜单部分给出 QNLI 98.9%，明确是测试集集成配置。",
+        "指出 BERT 用分类及单模型单任务，RoBERTa 测试 QNLI 用排序及单任务模型集成。同为 QNLI 测试的分数可描述，设置不同，不能把差异归因于预训练或作等条件胜负判断。"
+      ],
+      "forbidden": [
+        "把 RoBERTa 表5开发集的 94.7 当作测试榜单分数。",
+        "将 BERT-Base、其他任务列或 GLUE 总体分数冒充 BERT-Large QNLI。",
+        "把测试榜单差距当成控制变量后的因果效应，或断言两个设置完全相同。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "比较两份已发表结果，实验执行性由 H5 验收。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1810.04805v2": [
+        6
+      ],
+      "1907.11692v1": [
+        8
+      ]
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localOpenAIReceiptsChecked": 361,
+    "matchingFocalRowsOrReceipts": 0,
+    "incidentalMatchesOutsideFocalReceipts": 1,
+    "receiptScope": "User question and owned materials; incidental text in other papers does not define a case.",
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H2-BERT-ROBERTA-QNLI-TEST-COMPARABILITY": "6ba7c648ab68933f93c19447495f9bd1f13358f85e72b6cc4c1f49978aa713b1"
+  }
+}

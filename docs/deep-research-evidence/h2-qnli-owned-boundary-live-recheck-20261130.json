@@ -1,0 +1,133 @@
+{
+  "case": "H2-BERT-ROBERTA-QNLI-TEST-COMPARABILITY",
+  "runId": "dr_run_ba7a42b817fb528b95fdd8bfb42444ff",
+  "sourceCommit": "63311383139de2f912ef5e27be2af88697efdb62",
+  "previousRunSha256": "a484d9d1ac3ab52e2bbe711deeb81e4684c5b6f4af98af9e9027c43329f8fb15",
+  "rawRunSha256": "ee980aa76bd783d9d735fa9f7b1500679c3d121abc0f37e2acd6add7b3515370",
+  "rawFiles": {
+    "run.json": "ee980aa76bd783d9d735fa9f7b1500679c3d121abc0f37e2acd6add7b3515370",
+    "calls.json": "db3ed9f41a76539179367d2ae27520f682290662cc7ab14e699814382150cccc",
+    "provider.jsonl": "cb4cec0bdeee67946ba2780d5c738e1352255f8124413f991ebc50d6939c7c6c",
+    "intent.json": "08f7b4ba1cadceb14fa76c7227b47dea5bdf6ef34e15830ff0779832d0695b07",
+    "transport.json": "24ff7588d056c64dcfe334332194b923f921c454057aec2a31c752af5b7d545c"
+  },
+  "originalArtifactDirectory": "tmp/openai-h2-bert-roberta-qnli-owner-recheck-20261130",
+  "independentCredit": 0,
+  "outcome": "partial",
+  "automaticRetry": false,
+  "publishedClaimIds": [
+    "cmp_1_0",
+    "cmp_conclusion_0"
+  ],
+  "generatedStages": {
+    "P1": "compiled_unverified",
+    "P2": "compiled_unverified",
+    "joint": "compiled_unverified"
+  },
+  "providerPosts": 13,
+  "providerGenerations": 13,
+  "providerTokens": 56683,
+  "elapsedWallSecondsRecorded": 78.0,
+  "modelRequestCounts": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 8
+  },
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "rows": [
+    {
+      "claimId": "cmp_0_0",
+      "sourceWorkId": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e.pdf",
+      "page": 6,
+      "table": "Table 1",
+      "row": "BERT LARGE / GLUE test",
+      "metric": "QNLI",
+      "literalValue": "92.7"
+    },
+    {
+      "claimId": "cmp_1_0",
+      "sourceWorkId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "page": 8,
+      "table": "Table 5",
+      "row": "RoBERTa / GLUE test / ensemble",
+      "metric": "QNLI",
+      "literalValue": "98.9"
+    }
+  ],
+  "physicalPageChecks": [
+    {
+      "id": "ev_62a563dc0863a2fde51afd1dafa3b8cc99c053d1d642b3e990b8469911a572e7",
+      "page": 8,
+      "workId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "directPageMatch": false,
+      "kind": "structured_table"
+    },
+    {
+      "id": "ev_1705980db66e4108c61b49ec0cfe0cae863ea6f37d46b15df459dc97e4419730",
+      "page": 8,
+      "workId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "directPageMatch": true,
+      "kind": "prose"
+    },
+    {
+      "id": "ev_0319125837d28f841b3b12a26e08f1e1ccd02fdc8593f5569a523bac4e217eba",
+      "page": 8,
+      "workId": "76a3872d244793563a5b000b818cbaf0ca8972ab1145d32be474c05b2a8f3070.pdf",
+      "directPageMatch": true,
+      "kind": "prose"
+    },
+    {
+      "id": "ev_5cca18577ee5c21443e4d7127fb5528f86bf6d1a0324bfb6026746086bfc2708",
+      "page": 6,
+      "workId": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e.pdf",
+      "directPageMatch": false,
+      "kind": "structured_table"
+    },
+    {
+      "id": "ev_883f0c38f75d6ee60487d22c6201f64b2b0c4c6d15d874adb06cf69447ac2871",
+      "page": 5,
+      "workId": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e.pdf",
+      "directPageMatch": true,
+      "kind": "prose"
+    },
+    {
+      "id": "ev_4a589e9a88c8107c60b7d56b83997b5c63639411a1f69a31908dd28495e8b04b",
+      "page": 6,
+      "workId": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e.pdf",
+      "directPageMatch": true,
+      "kind": "prose"
+    }
+  ],
+  "tableQuoteCheckMethod": "Structured table captions and rows are serialized by the application. Compare table identity, row, and cell against the original page, not serialized strings against PDF plaintext.",
+  "publishedJointConclusion": "已报告设置：BERT-Large（QNLI测试：准确率92.7%；单模型，以分类层预测）；RoBERTa（QNLI测试：准确率98.9%；单任务模型集成，采用候选答案两两排序）。当前引用不足以比较BERT-Large与RoBERTa的测试分数差距是否由预训练改进造成。",
+  "initialVerificationRejected": [
+    {
+      "claimId": "cmp_0_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "927e-1%"
+      ],
+      "detail": "本条引用原文未直接报告这些数值：92.7%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+    }
+  ],
+  "repairTargets": [
+    {
+      "claimId": "cmp_0_0",
+      "status": "not_revised"
+    }
+  ],
+  "remainingUserRequirements": [
+    "核实 BERT 表1中 BERT-Large 的 QNLI 测试准确率，并说明论文所述的 QNLI 预测任务形式及模型设置。",
+    "核实 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率，并说明论文所述的 QNLI 预测任务形式及模型设置。",
+    "能否把分数差距归因于预训练改进",
+    "仅依据任务中的 BERT 和 RoBERTa 两篇论文。给出 BERT 表1中 BERT-Large 的 QNLI 测试准确率。给出 RoBERTa 表5中测试榜单 RoBERTa 的 QNLI 准确率。对照两篇原文解释预测任务形式与单模型或集成的差别，能否把分数差距归因于预训练改进？分别引用原文，正文不超过 400 字。"
+  ],
+  "releasePass": false,
+  "literalCellPrecheck": {
+    "originalRejected": "numeric_mismatch",
+    "reportedScoreAccepted": "BERT LARGE 在GLUE测试集的QNLI表1得分为92.7；采用单模型、单任务设置。",
+    "alteredValueRejected": "numeric_mismatch",
+    "providerCalls": 0,
+    "semanticReviewPerformed": false
+  }
+}

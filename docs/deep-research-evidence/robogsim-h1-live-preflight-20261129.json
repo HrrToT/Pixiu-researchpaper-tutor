@@ -1,0 +1,18 @@
+{
+  "runs": 500,
+  "runHits": 0,
+  "indexFields": 19825,
+  "indexHits": 0,
+  "cacheManifests": 14,
+  "cacheHits": 0,
+  "tasks": 195,
+  "taskHits": 0,
+  "javaDatabaseSha256": "59a9779738ac4d16a865e9172be99df967115218b1caea5da328c976b13c6384",
+  "sourceUnchanged": true,
+  "repositoryHits": 0,
+  "sourceOrBodyIndexHits": 0,
+  "productionWrites": 0,
+  "modelCalls": 0,
+  "case": "H1-ROBOGSIM",
+  "definitionHash": "fad516d265929d8c5c87f480cab5c88100ce1b01772940bf63152a079aba6847"
+}

@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "f693bf0e293fd1b4a591d368bfbf90db5ab59afe",
+  "singleNamedTableFallbackActive": false,
+  "prepared": true,
+  "modelCalls": 0,
+  "versionAnchorsVerified": true,
+  "anchors": {
+    "arxiv:2206.04040v1": {
+      "anchorChecks": {
+        "8": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        }
+      },
+      "physicalPages": [
+        8
+      ],
+      "captionWindowUsed": {
+        "8": true
+      }
+    },
+    "arxiv:2206.04040v2": {
+      "anchorChecks": {
+        "9": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        },
+        "10": {
+          "row": true,
+          "caption": true,
+          "recipe": true
+        }
+      },
+      "physicalPages": [
+        7
+      ],
+      "captionWindowUsed": {
+        "9": true,
+        "10": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "models": [
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "caseDefinitionHash": "cdd1fc8300e766f5371f87b6eb6bebf36649adf6327c5faa51af340a4c0f42e1"
+}

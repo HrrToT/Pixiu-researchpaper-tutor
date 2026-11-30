@@ -1,0 +1,56 @@
+{
+  "caseId": "H5-STOCHASTIC-DEPTH-LABEL-SMOOTHING-FACTORIAL",
+  "definitionHash": "b8a528cde7b36641352ea32ac3239b44d1a6bcc5dcd50f8bfb9b5eb07fe31fe7",
+  "runId": "dr_run_27d05d100bfa577ea7388fc1fa20a701",
+  "sourceCommit": "a8ab536501cf401848cee2c158fa0739a1f5c7e0",
+  "firstStatus": "failed",
+  "firstErrorCode": "synthesis_evidence_capacity",
+  "firstBudget": {
+    "profile": "standard",
+    "modelCalls": 5,
+    "maxModelCalls": 18,
+    "tokens": 17235,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 50.0,
+    "cost": null
+  },
+  "firstProviderCalls": 5,
+  "firstGenerationCalls": 0,
+  "firstScientificReviewCalls": 0,
+  "caseDisposition": "retired_to_development",
+  "legacyAllocation": {
+    "requiredEvidenceCount": 18,
+    "requiredWireBytes": 36602,
+    "missingBundles": 2,
+    "optionalBundles": 0
+  },
+  "updatedAllocation": {
+    "requiredEvidenceCount": 11,
+    "requiredWireBytes": 28625,
+    "missingBundles": 0,
+    "optionalBundles": 4
+  },
+  "offlineInputBytes": 31966,
+  "requestCapBytes": 32000,
+  "savedPlanAndAllUserRequirementsPreserved": true,
+  "requiredInterventionEvidenceIds": [
+    "ev_1e85fbb53cac35f5f6e6ef46d344f1af2fb85a509cda0b5d3707f2e5eafb8183",
+    "ev_f47aecd783a2ed974e7dd4a155103930da15ecc120caff3101dde9e5a6647ee0",
+    "ev_6681377281a1520c06af8de00c0950fb7282dbfaf6805fc16ad496ef52371ea0",
+    "ev_6de0188cfc14d744ec155318a4fa57bf5c46620a11666dd7152de421d1d9c70c"
+  ],
+  "offlineProviderCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "independentAcceptance": false,
+  "rawArtifactsSha256": {
+    "intent.json": "51a44f9a0df69f37639bade607518542ef0b600252b93756109c3b06af1e2a5c",
+    "run.json": "4c753e9213fac5f11034d3569eb44615a6681d821eb85764f576b3a09bfb3df1",
+    "result.json": "55fce6ff3eba28e0253784b79c476334d2c8e7d0a8b4dc38621a23a81ddcfff8",
+    "calls.json": "759c2c1ffad9a812f04f67d32ee4b698eb23f9bed8bfaa3b3b9c177537290a95",
+    "provider.jsonl": "fe5cce14a04ce3b2e53da83c8ae34cd09485f88de1cdbfec121dc5ed7a66a908",
+    "transport.json": "e7b00d2fd2fa667a819dc3984cfecd95c010c17769d93319458776714d14c01a"
+  }
+}

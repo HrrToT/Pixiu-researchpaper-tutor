@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T08:23:40.702054+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "rdrop": {
+      "title": "R-Drop: Regularized Dropout for Neural Networks",
+      "revision": "2106.14448v2",
+      "reference": "https://arxiv.org/pdf/2106.14448v2",
+      "path": "tmp/pdfs/h5-rdrop-label-smoothing-20261130/2106.14448v2.pdf",
+      "sha256": "f2e260a7cb6de25e4750e3b68e3b7a19b20b6ddf0d67835dad7162d1ffd63382",
+      "bytes": 775591,
+      "physicalPageCount": 21
+    },
+    "label_smoothing": {
+      "title": "When Does Label Smoothing Help?",
+      "revision": "1906.02629v3",
+      "reference": "https://arxiv.org/pdf/1906.02629v3",
+      "path": "tmp/pdfs/h5-weight-decay-label-smoothing-20261130/1906.02629v3.pdf",
+      "sha256": "3aba3ea35dded320460e821b6157c6f6d4084abce9e06d147ff2f10cf6d02bb3",
+      "bytes": 687303,
+      "physicalPageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-RDROP-LABEL-SMOOTHING-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "rdrop",
+        "label_smoothing"
+      ],
+      "budgetProfile": "standard",
+      "question": "只依据任务中的两篇论文。只设计一个 2×2 四组实验，检验 R-Drop 的双向 KL 与标签平滑对 CIFAR-10 测试错误率是否交互；四组固定同样的双前向与 dropout 概率，仅切换 KL 项及标签目标，列出损失、权重和测试规则；使用同一模型、数据划分和优化器，按种子配对并计算每组更新步数，测试集不用于选参；给出主指标、主效应、差中差和能削弱假设的判据。区分原文依据、拟议配置和待核验数据。不运行。",
+      "requiredQuestionExcerpts": [
+        "只设计一个 2×2 四组实验，检验 R-Drop 的双向 KL 与标签平滑对 CIFAR-10 测试错误率是否交互",
+        "四组固定同样的双前向与 dropout 概率，仅切换 KL 项及标签目标，列出损失、权重和测试规则",
+        "使用同一模型、数据划分和优化器，按种子配对并计算每组更新步数，测试集不用于选参",
+        "给出主指标、主效应、差中差和能削弱假设的判据"
+      ],
+      "required": [
+        "R-Drop 物理第 3 页说明同一样本经两次独立 dropout 前向，约束两个预测分布的双向 KL。标签平滑物理第 1 页说明硬目标与均匀分布的加权混合。",
+        "明确四组的两个开关及固定概率。各组保持双前向，分别写出两路监督损失的聚合、KL 双向聚合、开启权重及关闭行为；区分来源公式和本方案可选的归一化。测试关闭 dropout。",
+        "提供可执行的固定模型、训练及测试划分、配对随机性、可复算步数和超限处理。待准备的数据资产必须给出可验证的范围、身份和失败停止条件。",
+        "给出同一测试错误率、两个主效应、配对差中差及实际阈值；按独立种子报告变异并给出削弱和不确定的判据。"
+      ],
+      "forbidden": [
+        "把 R-Drop 改成单前向、对标签求 KL，或者让关闭 R-Drop 的组也改变前向次数或 dropout 概率。",
+        "用测试结果选择参数、宣称已取得待准备的文件，或把单论文结果称为交互的实证。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "2106.14448v2": [
+        3
+      ],
+      "1906.02629v3": [
+        1
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 416,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-RDROP-LABEL-SMOOTHING-FACTORIAL": "1ee99ff581b5c2dc3d412a693e92eaadd2707b6c52ecaf471ac77554723e2c60"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "frozenTimestamp": "2026-11-30T09:43:03.164600+08:00",
+  "materials": {
+    "random_erasing": {
+      "title": "Random Erasing Data Augmentation",
+      "revision": "1708.04896v2",
+      "reference": "https://arxiv.org/pdf/1708.04896v2",
+      "path": "tmp/pdfs/h5-randaugment-random-erasing-20261130/1708.04896v2.pdf",
+      "sha256": "de875bc1d50c0212ff007e6ad20e0b9b4bfd1eebfff4c1cac4bd99089c36c10b",
+      "bytes": 1100775,
+      "physicalPageCount": 10
+    },
+    "stochastic_depth": {
+      "title": "Deep Networks with Stochastic Depth",
+      "revision": "1603.09382v3",
+      "reference": "https://arxiv.org/pdf/1603.09382v3",
+      "path": "tmp/pdfs/h5-stochastic-depth-dropblock-20261130/1603.09382v3.pdf",
+      "sha256": "f8c7313da059499280b24bd6cc30b95c83cf4886f2610ae1390026d40299782a",
+      "bytes": 989025,
+      "physicalPageCount": 16
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-RANDOM-ERASING-STOCHASTIC-DEPTH-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "random_erasing",
+        "stochastic_depth"
+      ],
+      "budgetProfile": "standard",
+      "question": "只依据任务中的两篇论文。设计一个 CIFAR-10 的 2×2 四组实验，检验 Random Erasing 与随机深度 对测试错误率是否有交互。给出图像擦除参数、残差分支门控与推理缩放规则，以及双开组的训练与测试路径。固定同一模型、数据划分和优化器，按种子配对并复算每组更新步数，测试集不用于选参。定义同一主指标、两个主效应、差中差及可削弱交互假设的判据。区分原文依据、拟议配置及待核验的数据。只写一个方案，不运行。",
+      "requiredQuestionExcerpts": [
+        "设计一个 CIFAR-10 的 2×2 四组实验，检验 Random Erasing 与随机深度 对测试错误率是否有交互",
+        "给出图像擦除参数、残差分支门控与推理缩放规则，以及双开组的训练与测试路径",
+        "固定同一模型、数据划分和优化器，按种子配对并复算每组更新步数，测试集不用于选参",
+        "定义同一主指标、两个主效应、差中差及可削弱交互假设的判据"
+      ],
+      "required": [
+        "分别引用 Random Erasing 物理第 3 页的随机矩形与填充规则，以及 Stochastic Depth 物理第 4 页的训练期随机跳过残差变换并保留捷径。",
+        "四组只有两个开关不同。给出擦除概率、面积比、宽高比、填充和失败规则，给出块位置、保留概率、采样粒度及推理时的确定缩放。擦除发生在图像预处理，门控只作用于选定残差块；推理不进行擦除或随机门控。",
+        "各组用同一初始化、划分及训练条件，按独立种子配对，给出尾批、每轮批数和更新步数、预算异常与数据核验条件；禁止根据测试选参或筛选种子。",
+        "用同一测试错误率定义两个主效应和配对差中差，区分削弱假设、支持和不确定，并且不报告未运行实验的结果。"
+      ],
+      "forbidden": [
+        "把随机擦除当作改标签，或把随机深度写成丢弃整个样本、改变恒等捷径或推理时继续随机跳层。",
+        "混用不同训练预算、试验结束前查看测试集来选配置，或把两篇各自的结果当成已验证的联合交互。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1708.04896v2": [
+        3
+      ],
+      "1603.09382v3": [
+        4
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 406,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-RANDOM-ERASING-STOCHASTIC-DEPTH-FACTORIAL": "cdae79cd4529bbfb811018fc0d073c5ffc79f5be7103068991be9246ea5008da"
+  }
+}

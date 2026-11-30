@@ -1,0 +1,40 @@
+{
+  "runId": "dr_run_7b571667bd625b0fa6408ac30fcd74ae",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "mobileone": {
+      "7": {
+        "MobileOne-S4": true,
+        "79.4": true,
+        "1.86": true,
+        "without distillation": true
+      },
+      "6": {
+        "iPhone 12": true,
+        "Core ML": true,
+        "preallocated": true,
+        "full round-trip latency": true
+      }
+    },
+    "fastvit": {
+      "6": {
+        "FastViT-SA24": true,
+        "82.6": true,
+        "2.6": true,
+        "iPhone12 Pro Max": true,
+        "iOS 16": true,
+        "batch size is set to 1": true
+      }
+    }
+  },
+  "verifiedFastViTTableColumns": true,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "d30cc2303c00c43182cc32008f38abc1e1a9e5b1",
+  "caseDefinitionHash": "82c06df9d7c359adce4bd8fe49dae4668760aead7ac9e9512542b838f37b9bbf"
+}

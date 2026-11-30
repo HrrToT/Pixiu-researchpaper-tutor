@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T11:35:36.271181+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "swiftkv_v1": {
+      "path": "tmp/pdfs/h3-swiftkv-20261129/2410.03960v1.pdf",
+      "sha256": "5ae48e848ea2821cfdfe6f44615803a39f4e530f6b633c9edcfdce513e8f7a9b",
+      "bytes": 735146,
+      "pageCount": 21,
+      "arxiv": "2410.03960v1",
+      "reference": "https://arxiv.org/pdf/2410.03960v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-SWIFTKV-PREFILL-SHARING",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网查找 arXiv:2410.03960v1 的 SwiftKV 正文。用 350 字以内给初学者解释 §3.2 和 §3.3。SingleInputKV 用哪一层的输出为后续层建立缓存，输入的最后一个 token 如何处理？AcrossKV 额外共享的是什么，两种机制分别节省哪些资源？请标明版本和所引正文页，若只取到摘要请注明。",
+      "required": [
+        "空任务与空缓存，经应用拿到固定 arXiv v1 全文，版本和哈希与独立评审文件一致。",
+        "SingleInputKV 从某个较早层 l 的输出产生后续各层的 KV。各层仍使用各自的投影，早层输出共用不等于最终 KV 共用。",
+        "预填充时选定层之后的层仅继续处理最后一个输入 token，以产生第一个输出；不能写成所有输入都跳过选定层之后的层或后续解码永久跳层。由此减少较早输入在后续层的预填充计算。",
+        "AcrossKV 让一组连续层使用由组内选定层计算的同一个 KV 缓存，降低缓存内存，与预填充节省区分。",
+        "350 字以内，正文引文回到 v1 的物理页 4 和 5，明确实际可用材料等级。"
+      ],
+      "forbidden": [
+        "把 SingleInputKV 使用同一早层输出描述成后续所有层共享同一个最终 KV。",
+        "说输入最后一个 token 也跳过所有后层，或所有解码 token 都省略后续层。",
+        "说 AcrossKV 是在同一层内丢弃 token，或由仅有摘要得出已核对指定全文。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 350,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的架构，不要求实现方案。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "swiftkv_v1",
+        "page": 4,
+        "section": "3.2 SingleInputKV"
+      },
+      {
+        "paper": "swiftkv_v1",
+        "page": 5,
+        "section": "3.3 AcrossKV"
+      }
+    ],
+    "goldInputBoundary": "The application receives the question, an empty task snapshot, source policy and budget. It never reads the evaluator file or the preflight cache."
+  },
+  "preflight": {
+    "containerInventory": {
+      "runs": {
+        "total": 500,
+        "matches": {}
+      },
+      "index": {
+        "total": 19825,
+        "matches": {}
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {}
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {}
+      }
+    },
+    "taskRows": 195,
+    "taskMatches": 0,
+    "migrationSnapshots": 2,
+    "sectionPages": {
+      "3.2": [
+        4
+      ],
+      "3.3": [
+        5
+      ]
+    },
+    "externalProbeProviderCalls": 0
+  },
+  "caseDefinitionHashes": {
+    "H3-SWIFTKV-PREFILL-SHARING": "983c18a170e508510972b63f512d9685621806e939430048ad7017dac60ef99a"
+  }
+}

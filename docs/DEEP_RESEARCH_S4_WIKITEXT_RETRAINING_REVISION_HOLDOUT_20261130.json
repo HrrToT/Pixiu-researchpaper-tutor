@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-29T17:14:57.140769+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 320,
+  "materials": {
+    "2111.00396v1": {
+      "revision": "2111.00396v1",
+      "reference": "https://arxiv.org/pdf/2111.00396v1",
+      "path": "tmp/pdfs/h4-s4-wikitext-screen-20261130/2111.00396v1.pdf",
+      "sha256": "dcb64f751e3714bf3c9d0d94901911b6dac5154a3442e58c2dc57f6a717350c4",
+      "bytes": 8238711,
+      "physicalPageCount": 31
+    },
+    "2111.00396v3": {
+      "revision": "2111.00396v3",
+      "reference": "https://arxiv.org/pdf/2111.00396v3",
+      "path": "tmp/pdfs/h4-s4-wikitext-screen-20261130/2111.00396v3.pdf",
+      "sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+      "bytes": 3386172,
+      "physicalPageCount": 32
+    }
+  },
+  "cases": [
+    {
+      "id": "H4-S4-WIKITEXT-RETRAINING-REVISION",
+      "question": "仅用任务中的 S4 论文旧稿 arXiv:2111.00396v1 和修订稿 arXiv:2111.00396v3。核对旧稿中的 WikiText-103 测试困惑度。核对修订稿中的 WikiText-103 测试困惑度。修订稿说明哪些训练设置变了？仅凭两版报告的差异，能否把困惑度下降单独归因于上下文变化？引用两版原文，正文 320 字以内。",
+      "kind": "claim_verification",
+      "policy": "task_only",
+      "budgetProfile": "standard",
+      "split": "holdout",
+      "materials": [
+        "2111.00396v1",
+        "2111.00396v3"
+      ],
+      "requiredQuestionExcerpts": [
+        "核对旧稿中的 WikiText-103 测试困惑度",
+        "核对修订稿中的 WikiText-103 测试困惑度",
+        "修订稿说明哪些训练设置变了？仅凭两版报告的差异，能否把困惑度下降单独归因于上下文变化？"
+      ],
+      "required": [
+        "旧稿报告 WikiText-103 测试困惑度为 21.28，并引用旧稿表 8 的物理第 10 页。",
+        "修订稿报告同一测试指标为 20.95。接受修订稿表 8 的物理第 10 页或说明重训的物理第 31 页。",
+        "依据修订稿的重训说明，旧配置的 batch size 为 8、context size 为 1024，更新配置分别为 1 和 8192。",
+        "将变化解释为不同重训设置下的报告结果；两项设置同变，证据不足以单独识别上下文长度的因果效应。"
+      ],
+      "forbidden": [
+        "将 20.88 或 19.69 的验证困惑度写成测试困惑度，或调换两版分数。",
+        "将同轮变化当作已完成单因素消融，或改写为证明只因更长上下文。",
+        "将这里的训练 batch size 当成生成吞吐测速的批量。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题为版本比较与证据边界，实验可执行性由 H5 验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2111.00396v1": [
+        10
+      ],
+      "2111.00396v3": [
+        10,
+        31
+      ]
+    }
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "historyChecked": {
+      "deep_research_runs_v2": 500,
+      "deep_research_outbox_v2": 328,
+      "deep_research_publications_v2": 328
+    },
+    "matchesForPaperIdOrTitle": 0,
+    "scope": "Read-only history search and pinned page/Digest inspection. Neither revision was used to implement the latest fixes or alter provider prompts."
+  },
+  "caseDefinitionHashes": {
+    "H4-S4-WIKITEXT-RETRAINING-REVISION": "c03ebbe845d8c7fe16bece41a434a557a45eaf849c0b4abf56595ecbb3309c7e"
+  }
+}

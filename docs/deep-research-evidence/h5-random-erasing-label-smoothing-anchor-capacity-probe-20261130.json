@@ -1,0 +1,17 @@
+{
+  "runId": "dr_run_ab205837edbe517981e796cb5407bd1f",
+  "rawRunSha256": "d8d0bbfdd1791f800172c39ec37076ecbd9243fbbd03901de3d20f074defbc5f",
+  "baselineInputReproduced": true,
+  "fixedAnchorRetained": true,
+  "allPriorRequiredRowsRetained": true,
+  "manuallyPinnedEvidenceId": "ev_1e85fbb53cac35f5f6e6ef46d344f1af2fb85a509cda0b5d3707f2e5eafb8183",
+  "currentBytes": 31568,
+  "requestCapBytes": 32000,
+  "availableEvidenceWas": 124,
+  "oldSuppliedEvidenceRows": 14,
+  "probeSuppliedEvidenceRows": 12,
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "automaticSelectionVerified": false,
+  "independentAcceptance": false
+}

@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "6da557d3b732e51d7eddd8abc2caccfc04d7dcb2",
+  "caseDefinitionHash": "2396b537f11b6351a29049d5654d003b60d7f7776f7eda80158e554b3d95439e",
+  "before": {
+    "sourceCommit": "f75c21f93f0b3f9a98ac9e0cfac4ed2e7f862567",
+    "singleNamedTableFallbackActive": false,
+    "prepared": true,
+    "modelCalls": 0,
+    "versionAnchorsVerified": false,
+    "anchors": {
+      "arxiv:2303.14189v1": {
+        "anchorChecks": {
+          "6": {
+            "distilledRow": true,
+            "caption": true
+          }
+        },
+        "physicalPages": [
+          7
+        ],
+        "captionWindowUsed": {
+          "6": true
+        }
+      },
+      "arxiv:2303.14189v2": {
+        "anchorChecks": {
+          "6": {
+            "distilledRow": true,
+            "caption": true
+          },
+          "7": {
+            "robustnessRow": false,
+            "metric": false,
+            "direction": false
+          }
+        },
+        "physicalPages": [
+          7
+        ],
+        "captionWindowUsed": {
+          "6": false,
+          "7": false
+        }
+      }
+    },
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    },
+    "models": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "caseDefinitionHash": "2396b537f11b6351a29049d5654d003b60d7f7776f7eda80158e554b3d95439e"
+  },
+  "after": {
+    "singleNamedTableFallbackActive": false,
+    "prepared": true,
+    "modelCalls": 0,
+    "versionAnchorsVerified": true,
+    "anchors": {
+      "arxiv:2303.14189v1": {
+        "anchorChecks": {
+          "6": {
+            "distilledRow": true,
+            "caption": true
+          }
+        },
+        "physicalPages": [
+          7
+        ],
+        "captionWindowUsed": {
+          "6": true
+        }
+      },
+      "arxiv:2303.14189v2": {
+        "anchorChecks": {
+          "6": {
+            "distilledRow": true,
+            "caption": true
+          },
+          "7": {
+            "robustnessRow": true,
+            "metric": true,
+            "direction": true
+          }
+        },
+        "physicalPages": [
+          7
+        ],
+        "captionWindowUsed": {
+          "6": true,
+          "7": true
+        }
+      }
+    },
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    },
+    "models": [
+      "gpt-6.1-terra",
+      "gpt-6-luna"
+    ],
+    "caseDefinitionHash": "2396b537f11b6351a29049d5654d003b60d7f7776f7eda80158e554b3d95439e"
+  },
+  "afterBasisCommitBeforeFixWasCommitted": "625a007a282358d4e47199cb19e6d98071768219",
+  "fixedExtractorSha256": "83fedf058170f3208be81f1f6745d1ce029c3a5a7608b416bfa04ef8adc0540a",
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "independentCredit": 0,
+  "caseDisposition": "FastViT exposed a parser defect and was used for the repair. It is now a development case. No scientific or live-provider credit.",
+  "failure": "PDF text extraction joined Model and Eval, or attached the table header to hyphenated prose. Both v2 tables are now located from their page text."
+}

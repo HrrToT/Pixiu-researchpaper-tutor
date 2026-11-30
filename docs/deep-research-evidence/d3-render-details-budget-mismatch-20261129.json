@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "45a2fb5bc6c5999cc94bc59422578b1aa3caf913",
+  "case": "D3",
+  "runId": "dr_run_e29c408c32d051ccbe1aa7deeca9a186",
+  "status": "failed",
+  "outcome": "none",
+  "errorCode": "invalid_shared_experiment_response",
+  "budget": {
+    "profile": "standard",
+    "modelCalls": 6,
+    "maxModelCalls": 18,
+    "tokens": 29686,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 115.0,
+    "cost": null
+  },
+  "modelCallsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 1
+  },
+  "materialSha256": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "automaticRetry": false,
+  "generation": {
+    "inputBytes": 31838,
+    "responseFormat": "shared_binary_factorial_strict_v1",
+    "topLevelFields": 13,
+    "factorialGroups": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "localValidationIssues": [
+      {
+        "code": "plan.shared_preparation_budget",
+        "path": "/budgets/0"
+      }
+    ],
+    "reviewReached": false,
+    "reportReleased": false
+  },
+  "budgetIssue": {
+    "allocation": "shared_preparation_total",
+    "received": "equal",
+    "required": "native",
+    "capChangedByFix": false
+  },
+  "offlineRepairProof": {
+    "originalRequestDigestPreserved": true,
+    "strictV2SchemaRejectsOriginalBudgetAt": "/budgets/0",
+    "localCanonicalValidatorStillRejects": true,
+    "singleFieldFixturePassesStructure": true,
+    "singleFieldFixtureStillFailsRecipePrecheck": true,
+    "projectedProviderSchemaBytes": 8680,
+    "reservedSchemaBytes": 8694,
+    "focusedTestsPassed": 203,
+    "providerCalls": 0,
+    "strictV2ProviderCompatibilityVerified": false
+  },
+  "renderArithmetic": {
+    "opacity": 0.1,
+    "unitKernel": true,
+    "foregroundRGB": [
+      0,
+      0,
+      0
+    ],
+    "backgroundRGB": [
+      0,
+      0,
+      0
+    ],
+    "claimedOutputRGB": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "computedOutputRGB": [
+      0,
+      0,
+      0
+    ]
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-render-details-20261129/intent.json": "6c42f78d286c277f78a07b3113af4b8860f029a6454c7adf13a29bee2051b602",
+    "tmp/openai-original-d3-render-details-20261129/run.json": "d6d288e702d25917636124fa8767852f536ead9755bf18b014e85c0fbe6b0956",
+    "tmp/openai-original-d3-render-details-20261129/calls.json": "6210525d704708e84a4bb3cae9c964f080ec92081159c37ff84e30fbd399b5ef",
+    "tmp/openai-original-d3-render-details-20261129/result.json": "e7b386f8ef48dc4c91888910e4e104da3d5bcd8c4c74a2e5cc0540dd87b8a2a8",
+    "tmp/openai-original-d3-render-details-20261129/provider.jsonl": "e09ebbdb422966b043eb8cdd7ffa5050df0c965d0e022db34a5610088e376ea4",
+    "tmp/replay-d3-strict-budget-20261129.py": "c0bfbd947e9e358ea063b62e9d3cc41dfa66b1138b15e47e1b95779f51b83674",
+    "tmp/strict-v2-budget-final-focus-junit-20261129.xml": "0015a163c4b5e8b77a03060a0b116a82dc534b4d7ec8a8102dfba711be10e56d"
+  },
+  "boundary": "This known D3 development run failed at canonical compilation. The projected strict version is replayed offline, and the one-field replacement is a fixture. Render test arithmetic is a local calculation, not an executed renderer or independent scientific acceptance."
+}

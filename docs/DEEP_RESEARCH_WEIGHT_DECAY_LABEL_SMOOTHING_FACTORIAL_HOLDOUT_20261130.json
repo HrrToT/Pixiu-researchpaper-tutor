@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T07:04:12.017241+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "weight_decay": {
+      "title": "Decoupled Weight Decay Regularization",
+      "revision": "1711.05101v3",
+      "reference": "https://arxiv.org/pdf/1711.05101v3",
+      "path": "tmp/pdfs/h5-weight-decay-label-smoothing-20261130/1711.05101v3.pdf",
+      "sha256": "9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+      "bytes": 6063896,
+      "physicalPageCount": 19
+    },
+    "label_smoothing": {
+      "title": "When Does Label Smoothing Help?",
+      "revision": "1906.02629v3",
+      "reference": "https://arxiv.org/pdf/1906.02629v3",
+      "path": "tmp/pdfs/h5-weight-decay-label-smoothing-20261130/1906.02629v3.pdf",
+      "sha256": "3aba3ea35dded320460e821b6157c6f6d4084abce9e06d147ff2f10cf6d02bb3",
+      "bytes": 687303,
+      "physicalPageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "weight_decay",
+        "label_smoothing"
+      ],
+      "budgetProfile": "standard",
+      "question": "仅使用任务中的两篇论文。比较 Adam 的耦合 L2 与 AdamW 的解耦衰减，并检验标签平滑是否改变两者的 CIFAR-10 测试错误率差；给出一个 2×2 四组实验方案，写清同一系数分别怎样作用于更新和标签平滑怎样构造训练目标；使用相同数据划分、模型、学习率、步数预算和成对种子，测试集不参与选参；定义主指标、误差差中差和削弱假设的判据。区分原文依据与本实验的规定。不运行。",
+      "requiredQuestionExcerpts": [
+        "比较 Adam 的耦合 L2 与 AdamW 的解耦衰减，并检验标签平滑是否改变两者的 CIFAR-10 测试错误率差",
+        "给出一个 2×2 四组实验方案，写清同一系数分别怎样作用于更新和标签平滑怎样构造训练目标",
+        "使用相同数据划分、模型、学习率、步数预算和成对种子，测试集不参与选参",
+        "定义主指标、误差差中差和削弱假设的判据"
+      ],
+      "required": [
+        "分别定位 AdamW 物理第 3 页 Algorithm 2 与标签平滑物理第 1 页目标分布。区分进入 Adam 梯度与矩估计的耦合 L2，以及直接作用于参数的解耦衰减。标签平滑使用硬标签与均匀分布的混合。",
+        "正交指定四组和非零预注册衰减系数，关闭及开启平滑给出具体目标分布和系数。相同系数只代表匹配名义强度，不能声称实际收缩强度相等。",
+        "选定可执行的模型、训练与测试角色和超限处理。锁定标签、训练配置与更新预算，按种子配对；由样本数及批大小计算更新次数。",
+        "给出同一测试错误率、方向、配对差中差、预注册实际效应阈值及相应的削弱或证据不足判据。"
+      ],
+      "forbidden": [
+        "将 Adam 与 AdamW 的衰减实现当作等价，或把四组中的优化器和标签目标以外设置同时改动。",
+        "使用测试集选择配置或将现有论文结果当成已证明本方案中的交互。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1711.05101v3": [
+        3
+      ],
+      "1906.02629v3": [
+        1
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 403,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-WEIGHT-DECAY-LABEL-SMOOTHING-FACTORIAL-EXPLICIT-2X2": "61f13570bd6b7864e8a5e1ec47aecbd1d5aa26b8d1d56967907e28f7534a1027"
+  }
+}

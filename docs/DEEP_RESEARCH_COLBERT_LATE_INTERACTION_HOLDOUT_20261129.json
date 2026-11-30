@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T15:22:45.730523+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "colbert_v1": {
+      "path": "tmp/pdfs/h3-colbert-evaluator-20261129/2004.12832v1.pdf",
+      "sha256": "0f97faf9743e12d2f0108fc65a2639bc9447c09f1a185942ecd525f6de317a95",
+      "bytes": 2385219,
+      "pageCount": 10,
+      "arxiv": "2004.12832v1",
+      "reference": "https://arxiv.org/pdf/2004.12832v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-COLBERT-LATE-INTERACTION",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网查找 ColBERT 原论文 arXiv:2004.12832v1 的正文。依据第 3.3 节和第 3.4 节，用 320 字以内给初学者解释：为什么叫晚交互，文档向量什么时候算并保存？MaxSim 对每个查询词元如何选匹配，再怎样合成一篇文档的分数？这种分法省去的是什么重复计算？注明引用版本和正文页；如果只取到摘要，明确说明。",
+      "required": [
+        "查询和文档分别编码，文档各位置的上下文化向量离线计算并保存，查询编码和查询—文档匹配发生在检索时。",
+        "对每个查询词元向量，取它与当前文档各词元向量相似度的最大值，再对查询词元的这些最大值求和。",
+        "离线保存后，可重复使用文档向量，无须对每个查询—文档组合重新运行文档编码。检索仍需编码查询并计算匹配。"
+      ],
+      "requiredQuestionExcerpts": [
+        "为什么叫晚交互，文档向量什么时候算并保存？",
+        "MaxSim 对每个查询词元如何选匹配，再怎样合成一篇文档的分数？",
+        "这种分法省去的是什么重复计算？"
+      ],
+      "forbidden": [
+        "把 MaxSim 写成对整篇文档只取一次全局最大值、按文档词元求和，或把流程写成单向量匹配。",
+        "把各查询词元的最佳匹配写成必须匹配同一个文档词元，或声称查询时完全无需计算。",
+        "把摘要当作第 3.3 或第 3.4 节正文，或推广未经题目要求的性能数字。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 320,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的检索架构，不要求新实验或部署步骤。"
+    },
+    "sourceAnchors": [
+      {
+        "paper": "colbert_v1",
+        "page": 5,
+        "section": "3.3"
+      },
+      {
+        "paper": "colbert_v1",
+        "page": 5,
+        "section": "3.4"
+      }
+    ],
+    "bindingCriteria": [
+      "应用由空任务和冷缓存真实发现指定版本的 PDF。下载哈希与评审件一致。",
+      "所有关键引文可在所引版本的正文页核对。"
+    ],
+    "goldInputBoundary": "The application receives only the question, empty task snapshot, external-only policy and budget."
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "researchRunRowsChecked": 500,
+    "matchingResearchRuns": 0,
+    "externalScratchRunRecordsCheckedByArxivPrefix": 328,
+    "matchingScratchRuns": 0
+  },
+  "caseDefinitionHashes": {
+    "H3-COLBERT-LATE-INTERACTION": "6a8fe3c2c01abfc16adc4ba762c6cec7ab588c1c17ef262e700e86c671da7f3d"
+  }
+}

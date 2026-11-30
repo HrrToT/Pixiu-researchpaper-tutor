@@ -1,0 +1,29 @@
+{
+  "caseId": "H5-STOCHASTIC-DEPTH-LABEL-SMOOTHING-FACTORIAL",
+  "definitionHash": "b8a528cde7b36641352ea32ac3239b44d1a6bcc5dcd50f8bfb9b5eb07fe31fe7",
+  "locallySuppliedPlanForDryRun": true,
+  "assembledWithVerifiedInput": true,
+  "anchors": {
+    "label_smoothing": {
+      "physicalPage": 1,
+      "evidenceId": "ev_1e85fbb53cac35f5f6e6ef46d344f1af2fb85a509cda0b5d3707f2e5eafb8183"
+    },
+    "stochastic_depth_training": {
+      "physicalPage": 4,
+      "evidenceId": "ev_f47aecd783a2ed974e7dd4a155103930da15ecc120caff3101dde9e5a6647ee0"
+    },
+    "stochastic_depth_gate": {
+      "physicalPage": 5,
+      "evidenceId": "ev_6681377281a1520c06af8de00c0950fb7282dbfaf6805fc16ad496ef52371ea0"
+    },
+    "stochastic_depth_inference": {
+      "physicalPage": 7,
+      "evidenceId": "ev_6de0188cfc14d744ec155318a4fa57bf5c46620a11666dd7152de421d1d9c70c"
+    }
+  },
+  "inputBytes": 31844,
+  "inputCapBytes": 32000,
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false
+}

@@ -1,0 +1,268 @@
+{
+  "case": "D2",
+  "runId": "dr_run_653e233eaf48515c8bdd601b84853d0c",
+  "sourceCommit": "5d21bfbb074403ce6161517968161156cbeb5524",
+  "status": "completed",
+  "outcome": "partial",
+  "usage": {
+    "generationCalls": 12,
+    "providerTokens": 62397,
+    "serviceSeconds": 85.0,
+    "externalSearches": 0,
+    "generationByReportedModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 7
+    }
+  },
+  "automaticRetry": false,
+  "visibleReportCharacters": 369,
+  "publishedClaims": 3,
+  "physicalCitationChecks": [
+    {
+      "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+      "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+      "page": 8,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 6,
+      "kind": "table",
+      "checked": true,
+      "tableNumber": "1"
+    },
+    {
+      "evidenceId": "ev_89a08c518184fa4a8878cc4eec7a45b3c4a046b5f5d6a596e5bf9677829dc2e0",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_a0fcf2ecd8d129851c8c7c54d43e67d30180189a8a3c608f7ea18f871841442f",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_aa738a8dc00c4e493bc3d30e20164c83b621b410ae0dfd8445a429727f2ee265",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f2aba2c1d5b012a607747a5058ec5346f942ed59b2575fc090d302ac170bc382",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    },
+    {
+      "evidenceId": "ev_f7765a339eb9bd4c609c4c1f61e6d2578c25b5920ac3afab0ba672be0723913e",
+      "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+      "page": 7,
+      "kind": "prose",
+      "checked": true,
+      "tableNumber": null
+    }
+  ],
+  "numericBindings": [
+    {
+      "claimId": "cmp_0_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF360",
+          "method": "Ours-30K",
+          "metric": "Mem",
+          "value": "734MB",
+          "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_1_0",
+      "checked": true,
+      "bindings": [
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "3D-GS [16]",
+          "metric": "Size↓",
+          "value": "734MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        },
+        {
+          "group": "Mip-NeRF 360 Datasets",
+          "method": "Ours",
+          "metric": "Size↓",
+          "value": "45MB",
+          "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+        }
+      ]
+    },
+    {
+      "claimId": "cmp_conclusion_0",
+      "checked": true,
+      "bindings": []
+    }
+  ],
+  "wholeAnswerAuditStatus": "checked",
+  "wholeAnswerCoherence": true,
+  "gaps": [
+    [
+      "指出能否直接比较，不要拼出跨条件百分比"
+    ],
+    [
+      "在表示存储、渲染速度和画质上的取舍"
+    ]
+  ],
+  "wordingCompactionDispatched": false,
+  "repairCapacity": {
+    "kind": "repairEvidenceBytes",
+    "limit": 17508,
+    "used": 20746
+  },
+  "offlinePlannerReplay": {
+    "2": {
+      "obligations": [
+        {
+          "id": "storage_results",
+          "role": "per_paper",
+          "literalAxis": "表示存储",
+          "sources": 2
+        },
+        {
+          "id": "speed_quality_results",
+          "role": "joint",
+          "literalAxis": "指出能否直接比较，不要拼出跨条件百分比",
+          "sources": 2
+        }
+      ],
+      "changes": [
+        {
+          "obligationId": "speed_quality_results",
+          "change": "anchored_literal_human_aspects",
+          "criterionCount": 1
+        }
+      ]
+    },
+    "3": {
+      "obligations": [
+        {
+          "id": "storage_results",
+          "role": "per_paper",
+          "literalAxis": "表示存储",
+          "sources": 2
+        },
+        {
+          "id": "speed_quality_results",
+          "role": "joint",
+          "literalAxis": "指出能否直接比较，不要拼出跨条件百分比",
+          "sources": 2
+        },
+        {
+          "id": "speed_quality_results_per_paper",
+          "role": "per_paper",
+          "literalAxis": "渲染速度和画质",
+          "sources": 2
+        }
+      ],
+      "changes": [
+        {
+          "obligationId": "speed_quality_results_per_paper",
+          "change": "retained_joint_paperwise_metrics",
+          "jointObligationId": "speed_quality_results"
+        },
+        {
+          "obligationId": "speed_quality_results",
+          "change": "anchored_literal_human_aspects",
+          "criterionCount": 1
+        }
+      ]
+    },
+    "offlineCellPlan": [
+      {
+        "targetId": "cell_0_0",
+        "role": "paper_cell",
+        "source": "P1"
+      },
+      {
+        "targetId": "cell_0_1",
+        "role": "paper_cell",
+        "source": "P2"
+      },
+      {
+        "targetId": "cell_2_0",
+        "role": "paper_cell",
+        "source": "P1"
+      },
+      {
+        "targetId": "cell_2_1",
+        "role": "paper_cell",
+        "source": "P2"
+      },
+      {
+        "targetId": "joint_speed_quality_results",
+        "role": "joint",
+        "source": null
+      }
+    ]
+  },
+  "focusedTestsPassed": 285,
+  "offlineProviderCalls": 0,
+  "scientificApproval": false,
+  "boundary": "Real case published a partial answer with separate paper storage points. Offline replay restores the original speed/quality criterion and allocates two paper cells for it; it does not prove subsequent retrieval, review, or publication.",
+  "artifacts": {
+    "tmp/openai-original-d2-scope-first-20261129/run.json": "19d5c0172605bdeb1b7c1dc088ed3d01b33f38295c38d1c76cc812ce4732cd24",
+    "tmp/openai-original-d2-scope-first-20261129/intent.json": "cffc74f6e86f420b72e8ba62ab9b4bf0ee856cbc3eafd6e0326e0eb9042e4aab",
+    "tmp/openai-original-d2-scope-first-20261129/calls.json": "d77371bbe007c678730ac42f41603c03ef5f8fc91fe8932e520bf01629617a9f",
+    "tmp/openai-original-d2-scope-first-20261129/result.json": "effef9f18708e78b76ccd32ef5cff6b5f673c66795dc5cd5afe9e9693831723f",
+    "tmp/openai-original-d2-scope-first-20261129/provider.jsonl": "5ba77037b8a9b59dcf139b714fdc7713a888071884bf3f2764b6d120c8de752c",
+    "tmp/d2-scope-first-live-pdf-audit-20261129.json": "9fe577cc1696a3991abf4736cd51d359590ff9e08b0ab42c706e35a01a8b77dc",
+    "tmp/d2-live-planner-metric-recovery-with-cells-20261129.json": "8cc2fce23be69717e47f7d95bfcc2512aeca91b160a3a92b204cb0c16e846136",
+    "tmp/replay-d2-live-planner-metric-recovery-with-cells-20261129.py": "5e6f9bc457bb9b535bc874466c9b11332a3a3e87056101784b3541635c4fc8fa",
+    "tmp/d2-joint-metrics-focus-20261129.xml": "ce33b70f819c098514911b059ffe087444ed747ca1dc05daf9ec014e65bc2581",
+    "tmp/d2-metric-goal-native-retrieval-preflight-20261129.json": "455f7f756a5670bfd36c06d6bae378051715411a8fa1d6aec78456e3ea43781c",
+    "tmp/replay-d2-metric-goal-native-retrieval-20261129.py": "1155659db54f13067e4d7050a837dc3c2bc22e797b5ca21d491a964e6e7a7858"
+  },
+  "offlineNativeRetrieval": {
+    "case": "D2",
+    "providerCalls": 0,
+    "tableEvidenceForRestoredGoal": [
+      {
+        "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+        "page": 8,
+        "quoteHash": "40a9ce6c7d707d0c7faad7b2642818c7df888c9b8b3310797890584b51259c78"
+      },
+      {
+        "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+        "page": 6,
+        "quoteHash": "f14e084a9e88385a5906888016b70e91478c85a976cd71353f8d4d2760132ee0"
+      }
+    ],
+    "stagedTargets": {
+      "P1": [
+        "cell_0_0",
+        "cell_2_0"
+      ],
+      "P2": [
+        "cell_0_1",
+        "cell_2_1"
+      ],
+      "joint": [
+        "joint_speed_quality_results"
+      ]
+    },
+    "retrievalMode": "two local frozen PDFs",
+    "scientificApproval": false
+  }
+}

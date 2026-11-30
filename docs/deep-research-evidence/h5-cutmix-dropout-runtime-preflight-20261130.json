@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "1f9790c583aa8121f91d1e7bbbfbf063a54f40b4",
+  "definitionHash": "90f7b0b1197a75ed5c06cfd8b57baee7a5a98d3391597a700d390f3b7079212d",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "cutmix": {
+      "binary mask": true,
+      "beta distribution": true
+    },
+    "dropout": {
+      "Bernoulli": true,
+      "at test time": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1,
+  "plannedDataAuditVersion": 1
+}

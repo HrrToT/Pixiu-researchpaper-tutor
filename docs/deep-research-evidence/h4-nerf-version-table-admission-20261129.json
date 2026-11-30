@@ -1,0 +1,100 @@
+{
+  "caseCandidate": "NeRF fixed v1 and v2",
+  "byMaterial": {
+    "fb60e4b1ebb135029764076cab8a7afe3b56302185744aa359821cfb939e60ab.pdf": {
+      "revision": "2003.08934v1",
+      "pdfPage": 10,
+      "literalRowsConfirmed": true,
+      "extraction": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "reason": "unreadable_glyphs",
+        "originalControlCount": 8
+      },
+      "namedPacketFromParser": false,
+      "retrievedPages": [
+        10,
+        21,
+        19,
+        12,
+        20
+      ],
+      "namedPacketInRetrieval": false
+    },
+    "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727.pdf": {
+      "revision": "2003.08934v2",
+      "pdfPage": 10,
+      "literalRowsConfirmed": true,
+      "extraction": {
+        "engine": "pypdf",
+        "version": "6.21.4",
+        "reason": "unreadable_glyphs",
+        "originalControlCount": 8
+      },
+      "namedPacketFromParser": false,
+      "retrievedPages": [
+        10,
+        24,
+        23,
+        12,
+        23
+      ],
+      "namedPacketInRetrieval": false
+    }
+  },
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "decision": "Do not run paid H4 candidate before reliable version-owned row/column binding is available.",
+  "inventory": {
+    "runs": {
+      "total": 500,
+      "matches": {}
+    },
+    "index": {
+      "total": 19825,
+      "matches": {}
+    },
+    "sourceMetadata": {
+      "total": 14,
+      "matches": {}
+    },
+    "pdfHashes": {
+      "total": 16,
+      "matches": {}
+    }
+  },
+  "workspacesScanned": 195,
+  "migrationSnapshotsScanned": 2,
+  "exactVersionAndHashMatches": 0,
+  "verifiedPage10Values": {
+    "v1": {
+      "Ours": [
+        "26.50",
+        "0.935",
+        "0.250"
+      ],
+      "LLFF": [
+        "24.13",
+        "0.909",
+        "0.212"
+      ]
+    },
+    "v2": {
+      "Ours": [
+        "26.50",
+        "0.811",
+        "0.250"
+      ],
+      "LLFF": [
+        "24.13",
+        "0.798",
+        "0.212"
+      ]
+    }
+  },
+  "references": [
+    "https://arxiv.org/pdf/2003.08934v1",
+    "https://arxiv.org/pdf/2003.08934v2"
+  ],
+  "boundary": "The candidate is not frozen or run. Direct inspection confirms versions and values; geometric table proof is unavailable in the current application retrieval route."
+}

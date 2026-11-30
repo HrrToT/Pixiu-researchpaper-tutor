@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T11:52:39.936745+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "layerskip_v1": {
+      "path": "tmp/pdfs/h3-layerskip-20261129/2404.16710v1.pdf",
+      "sha256": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599",
+      "bytes": 1527073,
+      "pageCount": 25,
+      "arxiv": "2404.16710v1",
+      "reference": "https://arxiv.org/pdf/2404.16710v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-LAYERSKIP-DRAFT-AND-VERIFY",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网找 arXiv:2404.16710v1 的 LayerSkip 正文。用 350 字以内给初学者解释 §4.3.1 和 §4.3.2。草稿阶段和核验阶段分别计算同一个模型的哪些层？遇到第一个不一致的 token 时，哪些内容会保留，接下来输出什么？请标明版本和所引正文页，若只取到摘要请注明。",
+      "required": [
+        "空任务和空缓存，经应用取到 arXiv v1 固定全文，版本和哈希与独立评审件匹配。",
+        "草稿阶段自回归运行同一模型的前 E 层，在指定层退出以生成一批候选 token。",
+        "核验复用草稿阶段的前 E 层计算，执行其余层，在一次前向中验证这一批候选。",
+        "保留第一次不一致前已匹配的候选前缀，接上核验给出的正确 token，开始下一轮；不保留不一致处的草稿及其后续。",
+        "350 字以内，注明 arXiv v1，引用可定位到 PDF 第 8 页的两节正文，并给出真实访问范围。"
+      ],
+      "forbidden": [
+        "描述为从头重跑全部层或另用一个独立草稿模型。",
+        "保留不一致 token 后面的草稿，或将所有候选逐个完成一次独立全模型验证。",
+        "把摘要当成两节正文，或把当前版本当成请求的 v1。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 350,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的架构，不要求实现方案。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "layerskip_v1",
+        "page": 8,
+        "section": "4.3.1 Self-Drafting"
+      },
+      {
+        "paper": "layerskip_v1",
+        "page": 8,
+        "section": "4.3.2 Self-Verification"
+      }
+    ],
+    "goldInputBoundary": "The application receives the question, an empty task snapshot, source policy and budget. It never reads the evaluator file or the preflight cache."
+  },
+  "preflight": {
+    "containerInventory": {
+      "runs": {
+        "total": 500,
+        "matches": {}
+      },
+      "index": {
+        "total": 19825,
+        "matches": {}
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {}
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {}
+      }
+    },
+    "taskRows": 195,
+    "taskMatches": 0,
+    "migrationSnapshots": 2,
+    "sectionPages": {
+      "4.3.1": [
+        8
+      ],
+      "4.3.2": [
+        8
+      ]
+    },
+    "externalProbeProviderCalls": 0
+  },
+  "caseDefinitionHashes": {
+    "H3-LAYERSKIP-DRAFT-AND-VERIFY": "53dcd5b32ed040e7c0f6ee260b8e82e154c1d3cf43f51cc64202842cecf60ee9"
+  }
+}

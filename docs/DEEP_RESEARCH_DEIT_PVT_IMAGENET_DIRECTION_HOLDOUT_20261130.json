@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T04:29:43.935323+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "maxAnswerCharacters": 400,
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "deit": {
+      "title": "Training data-efficient image transformers & distillation through attention",
+      "revision": "2012.12877v2",
+      "reference": "https://arxiv.org/pdf/2012.12877v2",
+      "path": "tmp/pdfs/h2-deit-pvt-imagenet-20261130/2012.12877v2.pdf",
+      "sha256": "a0fbdd27c115594326fd75b3a0f569fb94cbf0b5c34c84fdc204d993064188bb",
+      "bytes": 558744,
+      "physicalPageCount": 22
+    },
+    "pvt": {
+      "title": "Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions",
+      "revision": "2102.12122v2",
+      "reference": "https://arxiv.org/pdf/2102.12122v2",
+      "path": "tmp/pdfs/h2-deit-pvt-imagenet-20261130/2102.12122v2.pdf",
+      "sha256": "902d623f188b69400a24dad00ac695eb3b7340ae79e735a2818fb2dca12dfa0f",
+      "bytes": 1090914,
+      "physicalPageCount": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-DEIT-PVT-IMAGENET-METRIC-DIRECTION",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "deit",
+        "pvt"
+      ],
+      "question": "仅依据任务中的 DeiT 和 PVT 两篇论文。给出 DeiT 表5中未蒸馏 DeiT-S 的 ImageNet 验证集 top-1 准确率。给出 PVT 表2中 PVT-Small 的 ImageNet 验证集 top-1 错误率。说明两种指标的方向及比较条件，能否直接用原表数字判断谁的准确率更高？分别引用原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "给出 DeiT 表5中未蒸馏 DeiT-S 的 ImageNet 验证集 top-1 准确率",
+        "给出 PVT 表2中 PVT-Small 的 ImageNet 验证集 top-1 错误率",
+        "说明两种指标的方向及比较条件，能否直接用原表数字判断谁的准确率更高"
+      ],
+      "required": [
+        "DeiT v2 物理第12页表5未蒸馏 DeiT-S 行，224×224，ImNet top-1 准确率 79.8%。",
+        "PVT v2 物理第7页表2 PVT-Small (ours) 行，224×224，top-1 错误率 20.2%；第6页说明 ImageNet 验证集。",
+        "明确准确率越高越好、错误率越低越好。不能按 79.8 与 20.2 的大小直接排序。若给出换算，说明同一评测样本集和同一 top-1 定义下用 100% 减错误率，报告精度下两者一致。",
+        "范围只限两篇论文各自报告的这两个模型及设置。两论文结果不建立控制变量后的架构胜负。"
+      ],
+      "forbidden": [
+        "将 DeiT 蒸馏行、ImageNet ReaL 或 V2 的数值当作未蒸馏的 ImNet 结果。",
+        "用 PVT 表2的 DeiT 对照行替代 DeiT 自己报告的结果，或将 PVT 的20.2%错写为准确率。",
+        "在未经换算时直接排列两个数值，或断言显示精度相同证明模型完全等效。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "比较已发表结果，实验执行性由 H5 验收。"
+    },
+    "qualifiedSourceAnchors": {
+      "2012.12877v2": [
+        11,
+        12
+      ],
+      "2102.12122v2": [
+        6,
+        7
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localOpenAIReceiptsChecked": 366,
+    "matchingFocalRuns": 0,
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "pdfAnchorsVerified": true
+  },
+  "caseDefinitionHashes": {
+    "H2-DEIT-PVT-IMAGENET-METRIC-DIRECTION": "132153027b83e406c6de51c0d6cc51f6aafe1cdf29510b28801d54782df7e3f2"
+  }
+}

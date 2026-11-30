@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-29",
+  "networkedRunSourceCommit": "7b5de5c478d2e1936835b3118b61b31936027162",
+  "scope": "DR4 host preflight. One empty-material development run with keyword discovery and one full-text fetch using the current Windows system proxy.",
+  "passagesMatchStoredPageOffsets": true,
+  "boundaries": [
+    "Uses a fixed public topic and a previously verified public development PDF. No independent holdout.",
+    "The request began without a paper title or identifier. The egress guard allowed only the known development PDF and would reject any other candidate.",
+    "This run exercises the real arXiv client, acquisition ledger, PDF parser and cached source export. It does not exercise a model, a deployed container or report synthesis.",
+    "The run confirmed the configured budget. Rejected reservations for remaining candidates were logged as error traces before the follow-up logging fix."
+  ],
+  "query": "Gaussian Splatting geometric radiance",
+  "requests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&search_query=all%3A%22Gaussian%22+AND+all%3A%22Splatting%22+AND+all%3A%22geometric%22+AND+all%3A%22radiance%22",
+      "mime": "application/atom+xml",
+      "bytes": 8799,
+      "sha256": "09a57b2453b95d853e423f31520b15f41b8f2b8c200e7aaae1a769f25f7861ff"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2403.17888v3",
+      "mime": "application/pdf",
+      "bytes": 24830200,
+      "sha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7"
+    }
+  ],
+  "rejectedRequests": [],
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "expectedPdfSha256": "f3091d687bef0e79ac774743e31678c3deed91c35df7d2b75ae392de5ff8f0c7",
+  "passed": true,
+  "fulltextPassages": 9,
+  "pages": [
+    2,
+    3,
+    7
+  ],
+  "works": [
+    {
+      "versionId": "arxiv:2403.17888v3",
+      "title": "2D Gaussian Splatting for Geometrically Accurate Radiance Fields",
+      "accessLevel": "fulltext"
+    },
+    {
+      "versionId": "arxiv:2506.13508v1",
+      "title": "Multiview Geometric Regularization of Gaussian Splatting for Accurate Radiance Fields",
+      "accessLevel": "abstract"
+    },
+    {
+      "versionId": "arxiv:2407.09510v5",
+      "title": "3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods",
+      "accessLevel": "abstract"
+    }
+  ],
+  "repeatedAcquisitionReusedLedger": true,
+  "exportedExactPdf": true,
+  "ledger": [
+    {
+      "tool": "external_discover",
+      "status": "succeeded",
+      "error": null,
+      "settled": true
+    },
+    {
+      "tool": "external_fulltext",
+      "status": "succeeded",
+      "error": null,
+      "settled": true
+    }
+  ],
+  "budget": {
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "tokens": 0
+  }
+}

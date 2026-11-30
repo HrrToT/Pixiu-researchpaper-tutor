@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "790e1bf796983ef71cebdb7ef48525299acaf683",
+  "definitionHash": "61f13570bd6b7864e8a5e1ec47aecbd1d5aa26b8d1d56967907e28f7534a1027",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "weight_decay": {
+      "Algorithm 2": true,
+      "weight decay step": true
+    },
+    "label_smoothing": {
+      "hard targets": true,
+      "uniform distribution": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1
+}

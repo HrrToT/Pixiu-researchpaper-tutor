@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "6027ee64658c04715b7f186c384638c277f7432f",
+  "definitionHash": "e8a89983e8ff361aab43245f8e254de58d0cfc15be5ff9b223bbf3dcddbae538",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "randaugment": {
+      "Number of augmentation transformations": true,
+      "Magnitude for all the transformations": true,
+      "np.random.choice(transforms, N)": true
+    },
+    "random_erasing": {
+      "Random Erasing randomly selects a rectangle region": true,
+      "erases its pixels with random values": true,
+      "Erasing area ratio range": true,
+      "Erasing aspect ratio range": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  }
+}

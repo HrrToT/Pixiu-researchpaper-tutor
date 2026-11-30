@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T13:58:40.496708+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_no_application_materials",
+  "independentCredit": 0,
+  "materials": {
+    "lazyllm_v1": {
+      "path": "tmp/pdfs/h3-lazyllm-evaluator-20261129/2407.14057v1.pdf",
+      "sha256": "16f7dc6ea13725c0775289bcdb2ac0392c675491c09053e54a5e2b3998136048",
+      "bytes": 1068382,
+      "pageCount": 12,
+      "arxiv": "2407.14057v1",
+      "reference": "https://arxiv.org/pdf/2407.14057v1",
+      "role": "evaluator_reference_only_never_import_for_this_case"
+    }
+  },
+  "cases": [
+    {
+      "id": "H3-LAZYLLM-AUX-CACHE",
+      "split": "holdout",
+      "materials": [],
+      "kind": "direction_survey",
+      "policy": "external_only",
+      "question": "请联网查找 LazyLLM arXiv:2407.14057v1 的正文，依据 §3.2 用 300 字以内给初学者解释：预填充时剪掉的 token 为什么还能在后续解码中被选回？Aux Cache 存什么，某一层缺该 token 的 KV 时怎样恢复计算？请标注版本和正文页；若只取到摘要，请注明。",
+      "required": [
+        "从无任务材料、无预置缓存开始，经应用实际在线发现并取到 arXiv v1 全文，版本及文件哈希与评审件一致。",
+        "每个生成步可从完整输入重新选择 token，某一步或某一层剪掉不意味着永久删除。逐层剪枝使被剪 token 缺少后续层 KV。",
+        "Aux Cache 保存被剪 token 的中间隐藏状态。后续某层若已有缓存 KV 则直接复用；若本层缺 KV，从前一层 Aux Cache 取隐藏状态继续计算所需 KV，而无需从头跑前面各层。",
+        "正文不超过 300 字，可定位 §3.2 物理页 4、5、6，并把已验证全文与摘要范围说准确。"
+      ],
+      "forbidden": [
+        "把 Aux Cache 等同于已计算的 KV Cache、当作整个 prompt 的永久副本，或说恢复时完全无需计算。",
+        "在缺少正文时声称看过指定段落，或从论文推广所有设置下的速度与显存效果。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 300,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "解释已发表的架构，不要求提出执行方案。"
+    },
+    "sourceAnchors": [
+      {
+        "paper": "lazyllm_v1",
+        "page": 4,
+        "section": "3.2"
+      },
+      {
+        "paper": "lazyllm_v1",
+        "page": 5,
+        "section": "3.2"
+      },
+      {
+        "paper": "lazyllm_v1",
+        "page": 6,
+        "section": "3.2"
+      }
+    ],
+    "goldInputBoundary": "The application receives only the question, empty task snapshot, external-only policy and budget."
+  },
+  "preflight": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "currentResearchInventory": {
+      "runs": {
+        "total": 500,
+        "matches": {}
+      },
+      "index": {
+        "total": 7810,
+        "matches": {}
+      },
+      "sourceMetadata": {
+        "total": 14,
+        "matches": {}
+      },
+      "pdfHashes": {
+        "total": 16,
+        "matches": {}
+      }
+    },
+    "olderIndexFieldsChecked": 493,
+    "workspaceRecordsChecked": 195,
+    "workspaceMigrationSnapshotsChecked": 2,
+    "historyMatches": 0,
+    "boundary": "Evaluator PDF and anchors checked locally. Application online discovery and live generation have not been exercised for this holdout."
+  },
+  "caseDefinitionHashes": {
+    "H3-LAZYLLM-AUX-CACHE": "c0ee67dbca6f8b5e519682ae1ce0fb39264d990a1fa1de0c5c2836402dc74826"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+  "sourceCommit": "d55bc0038f8a6b54d207cde093f1f9d126826e29",
+  "verifierSha256": "311854fed1b290f4d410cba8ac0b6a34bf834abfdeec0c0c5df08ffcd95993eb",
+  "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+  "contentBoundary": "Synthetic stored report, not a generated or scientifically accepted research answer",
+  "lostAckPersistedInJava": true,
+  "duplicateDeliveryDidNotChangeTask": true,
+  "publicationReplayedWithoutNewOutbox": true,
+  "userEditBetweenDeliveriesPreserved": true,
+  "originalAndProvenanceProtectedThroughHttp": true,
+  "taskRevision": 3,
+  "artifactCount": 2,
+  "messageCount": 1,
+  "runId": "dr_run_210f112760c757888e2e0d34e8d3b8d0",
+  "pythonRollbackRestartReadVerified": true,
+  "newEntryDisabledThroughJava": true,
+  "javaRestartPersistenceVerified": true,
+  "deniedStartPreservedWorkspace": true,
+  "reenabledStartReusedPreviouslyDeniedIntent": true,
+  "duplicateReenabledStartDidNotCreateSecondRun": true,
+  "originalReportAndEditedArtifactPreservedAfterReenable": true,
+  "reenabledRunId": "dr_run_dcde6a4bc0f85ca3ab31e329d31abf46",
+  "persistedModelCalls": 0,
+  "suppressedWorkerCount": 2,
+  "exitCode": 0,
+  "pythonHttpStopped": true,
+  "javaStopped": true,
+  "blockedRequests": [],
+  "httpRequests": [
+    {
+      "method": "GET",
+      "path": "/probe",
+      "port": 8193,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces",
+      "port": 8189,
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/capabilities",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/start",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/dr_run_210f112760c757888e2e0d34e8d3b8d0/publication-sync",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/dr_run_210f112760c757888e2e0d34e8d3b8d0/publication-sync",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/probe",
+      "port": 8193,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/dr_run_210f112760c757888e2e0d34e8d3b8d0",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/capabilities",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/start",
+      "port": 8189,
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/dr_run_210f112760c757888e2e0d34e8d3b8d0",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/probe",
+      "port": 8193,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/capabilities",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/start",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/task-workspaces/publication-integration/research/start",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration",
+      "port": 8189,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/task-workspaces/publication-integration/research/dr_run_210f112760c757888e2e0d34e8d3b8d0",
+      "port": 8189,
+      "status": 200
+    }
+  ]
+}

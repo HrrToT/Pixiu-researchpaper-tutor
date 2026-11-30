@@ -1,0 +1,48 @@
+{
+  "definitionHash": "2786068969b23071c63f76e037593ce540d8e42aac1c82ad263779e17caa70d0",
+  "sourceCommit": "f86046f8d7cee8e9815971abfb4d2c51a31c4147",
+  "scientificGrade": null,
+  "anchors": {
+    "flooding:2": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "thesamedirection": true,
+        "oppositedirection": true
+      },
+      "inRankedPassages": {
+        "thesamedirection": true,
+        "oppositedirection": true
+      }
+    },
+    "flooding:5": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "absolutevaluefunction": true
+      },
+      "inRankedPassages": {
+        "absolutevaluefunction": true
+      }
+    },
+    "confidence_penalty:3": {
+      "retrievedPage": true,
+      "onOwnedPage": {
+        "negativeentropytothenegativelog-likelihood": true,
+        "controlsthestrength": true
+      },
+      "inRankedPassages": {
+        "negativeentropytothenegativelog-likelihood": true,
+        "controlsthestrength": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "fitBudgetScopeVersion": 2,
+  "clockScopeVersion": 2,
+  "prerequisiteVersion": 6,
+  "modelCalls": 0,
+  "productionWrites": 0
+}

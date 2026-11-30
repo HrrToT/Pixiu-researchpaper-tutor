@@ -1,0 +1,219 @@
+{
+  "case": "H3-LAYERSKIP-DRAFT-AND-VERIFY",
+  "intent": {
+    "case": "H3-LAYERSKIP-DRAFT-AND-VERIFY",
+    "commit": "f6dd24301cbe016b78a3048b07efbf94ff331dd9",
+    "runId": "dr_run_53c5e8dc0af05e32a066038da2f1f60f",
+    "coldSourceCache": true,
+    "definitionHash": "53dcd5b32ed040e7c0f6ee260b8e82e154c1d3cf43f51cc64202842cecf60ee9",
+    "usingSystemProxy": true,
+    "productionWrites": 0,
+    "automaticCaseRetry": false,
+    "budget": {
+      "maxModelCalls": 18,
+      "maxTokens": 100000,
+      "maxWallClockSeconds": 360
+    }
+  },
+  "status": "completed",
+  "outcome": "partial",
+  "errorCode": "",
+  "fulltextDownloadedExact": true,
+  "externalEvents": {
+    "requests": [
+      {
+        "host": "export.arxiv.org",
+        "path": "/api/query?start=0&max_results=3&id_list=2404.16710v1",
+        "mime": "application/atom+xml",
+        "bytes": 3455,
+        "sha256": "4e49473ca7e1154fcdeaa5522b20695e5770000ae33492236f048e73d9804003"
+      },
+      {
+        "host": "arxiv.org",
+        "path": "/pdf/2404.16710v1",
+        "mime": "application/pdf",
+        "bytes": 1527073,
+        "sha256": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599"
+      }
+    ],
+    "blocked": [],
+    "providerPosts": 11
+  },
+  "claims": [
+    {
+      "claimId": "C1",
+      "kind": "reported",
+      "text": "arXiv:2404.16710v1 正文第8页，§4.3.1—4.3.2：草稿阶段逐个生成候选 token，只运行模型前 E 层；核验阶段复用前 E 层的结果，只计算剩余的 L−E 层，一次核验草稿。",
+      "evidenceRefs": [
+        "ev_7a96401927a9e45898e27b0442af307c59cfa686fc5f330a170b367ef21e4f93",
+        "ev_f646f2bba89602d2a21ee2fe93c23d2f9a7d583bc9fc39e68cfd3c64c435fb07"
+      ],
+      "conditions": {},
+      "detailLevel": "fulltext",
+      "obligationIds": [
+        "layer-skip-source",
+        "layer-skip-stages"
+      ],
+      "verification": "semantic_passed"
+    }
+  ],
+  "citations": [
+    {
+      "evidenceId": "ev_7a96401927a9e45898e27b0442af307c59cfa686fc5f330a170b367ef21e4f93",
+      "page": 8,
+      "directPageMatch": true,
+      "accessLevel": "fulltext",
+      "versionId": "arxiv:2404.16710v1",
+      "contentHash": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599",
+      "quoteSha256": "93b09136653a6bffc5a4741d548835bd1ce9ca75b22f2d882d31d3c0922c729b"
+    },
+    {
+      "evidenceId": "ev_f646f2bba89602d2a21ee2fe93c23d2f9a7d583bc9fc39e68cfd3c64c435fb07",
+      "page": 8,
+      "directPageMatch": true,
+      "accessLevel": "fulltext",
+      "versionId": "arxiv:2404.16710v1",
+      "contentHash": "be98d0d385e3049f7bcc3e155580a99e9adb448ec5b5693612181ae62c9a7599",
+      "quoteSha256": "bf8a0d6e47f9e73d6688b02212658067079cd6347f044257dc17fbeee7fe2bf7"
+    }
+  ],
+  "gaps": [
+    {
+      "obligationId": "layer-skip-mismatch",
+      "question": "遇到第一个不一致的 token 时，哪些内容会保留，接下来输出什么？",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "missingAspects": [
+        "哪些内容会保留",
+        "接下来输出什么"
+      ],
+      "aspectEvidenceRefs": [],
+      "gapDetail": {
+        "criterionIds": [
+          "human_aspect_1",
+          "human_aspect_2"
+        ],
+        "aspectIds": [
+          "criterion:human_aspect_1",
+          "criterion:human_aspect_2"
+        ],
+        "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+        "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+      }
+    },
+    {
+      "obligationId": "answer_scope",
+      "question": "请联网找 arXiv:2404.16710v1 的 LayerSkip 正文。用 350 字以内给初学者解释 §4.3.1 和 §4.3.2。草稿阶段和核验阶段分别计算同一个模型的哪些层？遇到第一个不一致的 token 时，哪些内容会保留，接下来输出什么？请标明版本和所引正文页，若只取到摘要请注明。",
+      "missingEvidence": "最终回答尚未完整回应这一问题",
+      "stage": "answer",
+      "missingAspects": [
+        "请联网找 arXiv:2404.16710v1 的 LayerSkip 正文。用 350 字以内给初学者解释 §4.3.1 和 §4.3.2。草稿阶段和核验阶段分别计算同一个模型的哪些层？遇到第一个不一致的 token 时，哪些内容会保留，接下来输出什么？请标明版本和所引正文页，若只取到摘要请注明。"
+      ],
+      "aspectEvidenceRefs": [],
+      "gapDetail": {
+        "criterionIds": [],
+        "aspectIds": [
+          "request"
+        ],
+        "missingContent": "请补全本条固定要求中标为未满足的部分，具体要求见 missingAspects。",
+        "reason": "此缺口由固定检查项的未满足状态汇总；模型说明不作为新增要求或论文事实。"
+      },
+      "wholeQuestion": true
+    }
+  ],
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 0,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 7,
+    "tokens": 37815,
+    "normalTokens": 18914,
+    "elapsedSeconds": 62.0,
+    "externalSearches": 1,
+    "fulltextFetches": 1,
+    "reservedModelCalls": 4,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "providerRequestCount": 11,
+  "providerTokens": 37815,
+  "rawArtifacts": {
+    "intent.json": "c83e527c4345b8946d5257ecff82377efdbd1ecb294451ffb986d7bca1ed6dde",
+    "external.json": "d5884e59db3c66c2ef314cd44f81209aa983cfe8dddc433baf36a66cb4f779ef",
+    "run.json": "82e9ae8ea68977fe2eccb749b8bec5e40226b6fffcf350de1614332dce4f95ea",
+    "calls.json": "87748acef6a05716ec82d5bb91add76c3d95feac57cb9ca4600e06f0896f978d",
+    "result.json": "e5e951b8a700af5f99bc0f9f6233b21afbf1c57a09daf1bcc0e557bf29d0a3fe",
+    "provider.jsonl": "3e86b85577467f82fea993d0b6b9331b616acc9403855817222570ccd8de66e5"
+  },
+  "publishedAccessLabel": "本回答引用：全文片段。",
+  "assessment": {
+    "independentCredit": 0,
+    "missedRequirement": "Handle the first mismatch and continue drafting",
+    "failureCauses": [
+      "audience rewrite replaced correct PDF page with an unsupported absence",
+      "review treated the ordinal next verified token as unbound cardinality"
+    ],
+    "before": [
+      {
+        "claimId": "C1",
+        "reason": "absence_not_established",
+        "detail": "本条引用没有明确建立作者或论文缺少这些验证。把结论限定为本次引用能支持的实验范围及其不能证明的推广；不要写成作者未在其他条件验证、论文没有提供或全文不存在。引用中的其他否定句不构成这项缺席判断的依据。"
+      },
+      {
+        "claimId": "C2",
+        "reason": "semantic_unresolved",
+        "detail": "审核说明中的新增事实未绑定本条可见原文，本条尚未核验；不能据此改动具体参数。",
+        "reviewDiagnosticAudit": {
+          "version": 1,
+          "reportedStatus": "passed",
+          "reasonSha256": "59c16a3142ebd259126334f05a93792210fd92c2e0a04d6875fe5cf2c31d3d11",
+          "bindingCount": 1,
+          "newNumberCount": 1,
+          "unboundNewNumberCount": 1,
+          "errors": [
+            "new_diagnostic_numbers_not_bound"
+          ],
+          "sourceParameterIdentityContractVersion": 1,
+          "reviewTargetStructureContractVersion": 2,
+          "targetStructureReferences": []
+        },
+        "executionState": "received_invalid"
+      }
+    ],
+    "replayCommit": "20000ce9d14e64abfb25a67a32207b533412fdd1",
+    "offlineReplay": {
+      "providerCalls": 0,
+      "synthesisInputsReplayed": [
+        "synthesize",
+        "synthesize_audience"
+      ],
+      "preservedClaim": "C1",
+      "preservedOriginalLocator": true,
+      "hardCheckCandidates": [
+        "C1",
+        "C2"
+      ],
+      "savedMismatchVerdict": "passed",
+      "mismatchDiagnostic": {
+        "version": 1,
+        "reportedStatus": "passed",
+        "reasonSha256": "59c16a3142ebd259126334f05a93792210fd92c2e0a04d6875fe5cf2c31d3d11",
+        "bindingCount": 1,
+        "newNumberCount": 0,
+        "unboundNewNumberCount": 0,
+        "errors": [],
+        "reviewTargetStructureContractVersion": 2,
+        "targetStructureReferences": []
+      },
+      "boundary": "Replays saved drafting and C2 reviewer output. Does not provide a new independent report or whole-answer verification."
+    }
+  }
+}

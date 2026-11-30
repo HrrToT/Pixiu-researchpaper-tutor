@@ -1,0 +1,146 @@
+{
+  "case": "H4-NERFACC-WRITEUP-BOUNDARY",
+  "attempt": 1,
+  "definitionHash": "1e25fdcb29f209aff3a7cb29f5b890c085873f570db226bbeaa4b38e58371fca",
+  "sourceCommit": "d84935d9fb452a4031bf25fabb0089557cb031f7",
+  "runId": "dr_run_0963c85c44ae5741890dd90a0f92ac1a",
+  "status": "completed",
+  "outcome": "partial",
+  "independentCredit": 0,
+  "automaticRetry": false,
+  "confirmedCitationLocations": [
+    {
+      "claimId": "c1",
+      "evidenceId": "ev_ae6addeeaaec5ab9f98372e068f30557aea77d8432c92123d0df4fd9a979a271",
+      "revision": "2210.04847v3",
+      "physicalPage": 4,
+      "directPageMatch": true
+    },
+    {
+      "claimId": "c1",
+      "evidenceId": "ev_67f15a90078c8c1db307eaf9c1e112ab4f29cb5178a0fc534bb9105dd3d801ca",
+      "revision": "2210.04847v3",
+      "physicalPage": 4,
+      "directPageMatch": true
+    },
+    {
+      "claimId": "c1",
+      "evidenceId": "ev_fb326046f078a948ea542774cef9fa5645c67bdda304e27d521a16804958c0f7",
+      "revision": "2210.04847v3",
+      "physicalPage": 4,
+      "directPageMatch": true
+    },
+    {
+      "claimId": "c2",
+      "evidenceId": "ev_af024e876c54c8956ff43ce93397ebfba23ed232444a8ca12398c100906aeabb",
+      "revision": "2305.04966v1",
+      "physicalPage": 11,
+      "directPageMatch": true
+    },
+    {
+      "claimId": "c2",
+      "evidenceId": "ev_5ba65911a275ec472da21a78d68612ead67723cf55ec575ff2927df38dc6c657",
+      "revision": "2305.04966v1",
+      "physicalPage": 11,
+      "directPageMatch": true
+    },
+    {
+      "claimId": "c2",
+      "evidenceId": "ev_438af5e32031d7918d90f0e17dcb9b0f2c803b362341fe5a48261d49df80c90c",
+      "revision": "2305.04966v1",
+      "physicalPage": 11,
+      "directPageMatch": true
+    }
+  ],
+  "publishedClaims": [
+    "旧稿（arXiv:2210.04847v3，§4.1、表1）：单张TITAN RTX上，用单个8层多层感知机训练NeRF-Synthetic，平均52分钟；表中原NeRF约需数天。",
+    "更新稿（arXiv:2305.04966v1，附录A）：使用记录空间占用的网格跳过空域，相对原实现，TiNeuVox在D-NeRF、HyperNeRF上训练分别加速2.8倍、1.7倍；BARF相对原均匀采样加速4倍。"
+  ],
+  "answerCoverage": {
+    "old_training_context": "covered",
+    "updated_speed_context": "covered",
+    "cross_draft_consistency": "partial",
+    "answer_scope": "partial"
+  },
+  "missingRequiredContent": [
+    "新版摘要的 1.5×–20×范围及第 7 页的 RTX A5000 条件",
+    "两份稿件的版本与旧稿标注的软件 v0.3.5 的区分",
+    "两组结果是否矛盾及其可比性边界"
+  ],
+  "diagnosis": {
+    "singleSourceDutiesRequiringBothMaterials": [
+      "old_training_context",
+      "updated_speed_context"
+    ],
+    "firstDraftRepairTargets": [
+      {
+        "claimId": "c1",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "221004847e-5"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：2210.04847。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "c2",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "230504966e-5"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：2305.04966。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      },
+      {
+        "claimId": "c3",
+        "reason": "semantic_unresolved",
+        "detail": "推广命题尚未核实：scope_boundary_entailment_unresolved"
+      }
+    ],
+    "preflightKeyEvidencePages": {
+      "2210.04847v3": [
+        1,
+        4
+      ],
+      "2305.04966v1": [
+        1,
+        7
+      ]
+    },
+    "actualEvidencePages": {
+      "2210.04847v3": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "2305.04966v1": [
+        1,
+        2,
+        4,
+        7,
+        9,
+        11
+      ]
+    }
+  },
+  "usage": {
+    "providerGenerationCalls": 12,
+    "byModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 7
+    },
+    "providerTokens": 49992,
+    "elapsedSeconds": 98.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "productionWrites": 0
+  },
+  "artifacts": {
+    "docs/DEEP_RESEARCH_NERFACC_CONDITIONS_HOLDOUT_20261129.json": "c9aef3dc9e263c5a77766ca3ad220c2f1d30a57b54a00f522cdb8bdcc82a48ce",
+    "tmp/openai-h4-nerfacc-conditions-first-20261129/intent.json": "3c7fb37cd5cf6f83028bcc416954769fd37bbf8c910d1b4d9317817ec2d3dfd2",
+    "tmp/openai-h4-nerfacc-conditions-first-20261129/run.json": "a38e95e29ab0155d2947eecd883bdc2ed5a83ef2c790e4f4dcb5f798279e8589",
+    "tmp/openai-h4-nerfacc-conditions-first-20261129/calls.json": "12b28f7603aac184b3add7071d53a3ddf3cd0ef0bffa9fcb5a35e3828c2e7c33",
+    "tmp/openai-h4-nerfacc-conditions-first-20261129/result.json": "2cd0a9b1bb5152664b33d868b210628407908fb3331a4d5cbdd9b241039115eb",
+    "tmp/openai-h4-nerfacc-conditions-first-20261129/provider.jsonl": "2f40ba9c00d2e6f86e00e6075d921f4f72406dd0fd17ccaa631abf490c50a0d7"
+  }
+}

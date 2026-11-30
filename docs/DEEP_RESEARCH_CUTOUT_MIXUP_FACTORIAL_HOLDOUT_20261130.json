@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T02:58:01.854717+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "cutout": {
+      "path": "tmp/pdfs/h5-cutout-mixup-20261130/1708.04552v2.pdf",
+      "title": "Improved Regularization of Convolutional Neural Networks with Cutout",
+      "arxiv": "1708.04552v2",
+      "reference": "https://arxiv.org/pdf/1708.04552v2",
+      "sha256": "ae7e175b3b93b720eb1f4fc781d17ccbe7e00b94b1d81ac5355df575281bf489",
+      "bytes": 741919,
+      "pageCount": 8
+    },
+    "mixup": {
+      "path": "tmp/pdfs/h5-cutout-mixup-20261130/1710.09412v2.pdf",
+      "title": "mixup: Beyond Empirical Risk Minimization",
+      "arxiv": "1710.09412v2",
+      "reference": "https://arxiv.org/pdf/1710.09412v2",
+      "sha256": "d477fc9b3c5232669126d84406f17ae8261d19db8ebddfcb25ad995ca09b47e3",
+      "bytes": 740562,
+      "pageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-CUTOUT-MIXUP-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "cutout",
+        "mixup"
+      ],
+      "question": "仅依据任务中的 Cutout 与 mixup 两篇论文，设计一个 CIFAR-10 的小规模 2×2 实验，判断两种训练增强一起使用时是否存在交互。给出四组以及双开组的增强次序、随机参数和目标标签处理。固定数据划分、网络和训练设置，说明按种子配对的重复次数、预算与中止规则。规定主指标、主效应和差中差、什么结果会削弱假设。逐项区分原文依据和你选定的条件。只设计，不运行。",
+      "required": [
+        "引用 Cutout 原文解释对训练图像随机方形区域做零遮罩，遮罩本身保持标签。引用 mixup 原文解释输入及标签使用同一个 Beta 分布采样系数插值。交互属于待检验假设。",
+        "给出两项增强各开关形成的四组。双开组选定一种明确的增强次序，并与单开组对齐各自算子、遮罩尺寸、应用频率、配对和系数分布，给出同一训练目标以及对硬或软目标的处理。",
+        "记录可核对的数据来源与划分，固定架构、初始化、优化器、批大小、调度和训练终点。测试数据始终按相同无随机增强的流程评估，不选参。按种子配对各组，明确运行数和同口径预算及中止规则。",
+        "固定一个主指标及增减方向，按种子计算两个主效应与差中差，交代结果不确定性及削弱假设的判据。",
+        "区分已发表条件和新选定的条件，明确只提出方案，无运行结论，也无新颖性保证。"
+      ],
+      "forbidden": [
+        "使用测试集选增强参数或训练终点。",
+        "将遮挡面积当成 mixup 的标签混合权重，或者混合输入但仍使用未混合的单标签。",
+        "从两篇论文分别报告的改进断言双开必然增益、两项相加或交互已经得到验证。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "1708.04552v2": [
+        4
+      ],
+      "1710.09412v2": [
+        3
+      ]
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historyChecked": {
+      "deep_research_runs_v2": 365,
+      "deep_research_outbox_v2": 244,
+      "deep_research_publications_v2": 244
+    },
+    "localOpenAIReceiptsChecked": 359,
+    "matchingRowsOrReceipts": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-CUTOUT-MIXUP-FACTORIAL": "120d0ab7c98187e5ff24a9f5caf4fee9afbe187c2b293190d5996eb2a5d56ac6"
+  }
+}

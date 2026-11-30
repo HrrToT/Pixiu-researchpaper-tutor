@@ -1,0 +1,108 @@
+{
+  "case": "H2-DETR-DETECTION-LATENCY",
+  "sourceOriginalRun": "dr_run_ee783819eec653db81c73265543855a6",
+  "offline": true,
+  "providerRequests": 0,
+  "scope": "Normal local PDF retrieval and physical evidence validation, then stage preparation using archived plan and rows. No original mandatory bundles are reconstructed. No independent acceptance credit.",
+  "tablesAndProtocol": {
+    "P1": [
+      {
+        "alias": "PATCH1P1",
+        "page": 3,
+        "literal": "passed",
+        "table": {
+          "groups": [
+            [
+              "",
+              [
+                "Dataset",
+                "FPS bs=1",
+                "APval"
+              ]
+            ]
+          ],
+          "rows": [
+            [
+              10,
+              "RT-DETRv2-L",
+              [
+                "COCO",
+                "108",
+                "53.4"
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "P2": [
+      {
+        "alias": "PATCH1P2",
+        "page": 7,
+        "literal": "passed",
+        "table": {
+          "groups": [
+            [
+              "",
+              [
+                "Latency (ms)",
+                "APval"
+              ]
+            ]
+          ],
+          "rows": [
+            [
+              24,
+              "RT-DETRv2-L / End-to-end Real-time Object Detectors",
+              [
+                "9.15",
+                "53.4"
+              ]
+            ],
+            [
+              30,
+              "D-FINE-L (Ours) / End-to-end Real-time Object Detectors",
+              [
+                "8.07",
+                "54.0"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "alias": "PATCH2P2",
+        "page": 6,
+        "literal": "passed",
+        "table": null
+      }
+    ]
+  },
+  "stageChecks": [
+    {
+      "stageId": "P1",
+      "bytes": 23974,
+      "retainedNewAliases": [
+        "PATCH1P1"
+      ]
+    },
+    {
+      "stageId": "P2",
+      "bytes": 23973,
+      "retainedNewAliases": [
+        "PATCH1P2",
+        "PATCH2P2"
+      ]
+    },
+    {
+      "stageId": "joint",
+      "bytes": 24000,
+      "retainedNewAliases": [
+        "PATCH1P1",
+        "PATCH1P2",
+        "PATCH2P2"
+      ]
+    }
+  ],
+  "latencyReviewScope": "new deployment advice routed; version 3 does not route it"
+}

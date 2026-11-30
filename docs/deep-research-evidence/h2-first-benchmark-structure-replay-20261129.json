@@ -1,0 +1,467 @@
+{
+  "archivedRunId": "dr_run_ba9bc952e5c35f8e944c62ad465e6077",
+  "providerCalls": 0,
+  "replay": [
+    {
+      "profile": 1,
+      "stages": [
+        {
+          "stage": "P1",
+          "bytes": 23991,
+          "markers": {
+            "abstract": true,
+            "paperResult": true,
+            "ownLatency": false,
+            "comparatorLatency": false,
+            "nms": false,
+            "batch": false,
+            "draftingGuard": false
+          },
+          "tables": [],
+          "context": []
+        },
+        {
+          "stage": "P2",
+          "bytes": 24000,
+          "markers": {
+            "abstract": false,
+            "paperResult": false,
+            "ownLatency": true,
+            "comparatorLatency": true,
+            "nms": true,
+            "batch": true,
+            "draftingGuard": false
+          },
+          "tables": [],
+          "context": [
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_measurement_platform",
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 144,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "The latency of all models is tested\nin the half-precision ﬂoating-point format (FP16) on an\nNVIDIA 3090 GPU with TensorRT 8.4.3 and cuDNN 8.2.0.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ]
+        },
+        {
+          "stage": "joint",
+          "bytes": 23972,
+          "markers": {
+            "abstract": true,
+            "paperResult": false,
+            "ownLatency": true,
+            "comparatorLatency": true,
+            "nms": false,
+            "batch": false,
+            "draftingGuard": false
+          },
+          "tables": [],
+          "context": [
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_measurement_platform",
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 144,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "The latency of all models is tested\nin the half-precision ﬂoating-point format (FP16) on an\nNVIDIA 3090 GPU with TensorRT 8.4.3 and cuDNN 8.2.0.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": 2,
+      "stages": [
+        {
+          "stage": "P1",
+          "bytes": 23997,
+          "markers": {
+            "abstract": true,
+            "paperResult": true,
+            "ownLatency": false,
+            "comparatorLatency": false,
+            "nms": false,
+            "batch": false,
+            "draftingGuard": true
+          },
+          "tables": [
+            {
+              "sourceWorkId": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+              "location": {
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact",
+                "section": "Table 6",
+                "table": "pdf-page-6-table-6",
+                "tableColumnMappingUnverified": false,
+                "detectionResultRows": [
+                  18
+                ],
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 339
+              },
+              "tableData": {
+                "groups": [
+                  [
+                    "COCO 2017 test-dev",
+                    [
+                      "Input size",
+                      "FPS V100",
+                      "AP (%)"
+                    ]
+                  ]
+                ],
+                "rows": [
+                  [
+                    18,
+                    "YOLOX-L",
+                    [
+                      "640",
+                      "69.0",
+                      "50.0%"
+                    ]
+                  ]
+                ]
+              },
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ],
+          "context": []
+        },
+        {
+          "stage": "P2",
+          "bytes": 23983,
+          "markers": {
+            "abstract": false,
+            "paperResult": false,
+            "ownLatency": true,
+            "comparatorLatency": true,
+            "nms": true,
+            "batch": true,
+            "draftingGuard": true
+          },
+          "tables": [
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "page": 7,
+                "pageIndex": 6,
+                "pageResolution": "exact",
+                "section": "Table 2",
+                "table": "pdf-page-7-table-2",
+                "tableColumnMappingUnverified": false,
+                "detectionResultRows": [
+                  18,
+                  22
+                ],
+                "sourcePassageStart": 444,
+                "sourcePassageEnd": 671
+              },
+              "tableData": {
+                "groups": [
+                  [
+                    "COCO val2017",
+                    [
+                      "Input shape",
+                      "Latency (ms)",
+                      "AP (%)"
+                    ]
+                  ]
+                ],
+                "rows": [
+                  [
+                    18,
+                    "YOLOX-l",
+                    [
+                      "640×640",
+                      "2.19",
+                      "49.7%"
+                    ]
+                  ],
+                  [
+                    22,
+                    "RTMDet-l",
+                    [
+                      "640×640",
+                      "2.40",
+                      "51.5%"
+                    ]
+                  ]
+                ]
+              },
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ],
+          "context": [
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_timing_boundary",
+                "comparisonContextRevision": 2,
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 182,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "For a fair comparison, all models are trained on\n300 epochs without distillation nor pruning and the time of\nNon-Maximum Suppression (NMS) is not included in the\nlatency calculation.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            },
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_measurement_platform_and_batch",
+                "comparisonContextRevision": 2,
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 175,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "The latency of all models is tested\nin the half-precision ﬂoating-point format (FP16) on an\nNVIDIA 3090 GPU with TensorRT 8.4.3 and cuDNN 8.2.0.\nThe inference batch size is 1.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ]
+        },
+        {
+          "stage": "joint",
+          "bytes": 23994,
+          "markers": {
+            "abstract": true,
+            "paperResult": true,
+            "ownLatency": true,
+            "comparatorLatency": true,
+            "nms": true,
+            "batch": true,
+            "draftingGuard": true
+          },
+          "tables": [
+            {
+              "sourceWorkId": "e2231bc987d35825ce14309c55c368978361bc426ac8a947bb5626e78eff2174.pdf",
+              "location": {
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact",
+                "section": "Table 6",
+                "table": "pdf-page-6-table-6",
+                "tableColumnMappingUnverified": false,
+                "detectionResultRows": [
+                  18
+                ],
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 339
+              },
+              "tableData": {
+                "groups": [
+                  [
+                    "COCO 2017 test-dev",
+                    [
+                      "Input size",
+                      "FPS V100",
+                      "AP (%)"
+                    ]
+                  ]
+                ],
+                "rows": [
+                  [
+                    18,
+                    "YOLOX-L",
+                    [
+                      "640",
+                      "69.0",
+                      "50.0%"
+                    ]
+                  ]
+                ]
+              },
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            },
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "page": 7,
+                "pageIndex": 6,
+                "pageResolution": "exact",
+                "section": "Table 2",
+                "table": "pdf-page-7-table-2",
+                "tableColumnMappingUnverified": false,
+                "detectionResultRows": [
+                  18,
+                  22
+                ],
+                "sourcePassageStart": 444,
+                "sourcePassageEnd": 671
+              },
+              "tableData": {
+                "groups": [
+                  [
+                    "COCO val2017",
+                    [
+                      "Input shape",
+                      "Latency (ms)",
+                      "AP (%)"
+                    ]
+                  ]
+                ],
+                "rows": [
+                  [
+                    18,
+                    "YOLOX-l",
+                    [
+                      "640×640",
+                      "2.19",
+                      "49.7%"
+                    ]
+                  ],
+                  [
+                    22,
+                    "RTMDet-l",
+                    [
+                      "640×640",
+                      "2.40",
+                      "51.5%"
+                    ]
+                  ]
+                ]
+              },
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ],
+          "context": [
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_timing_boundary",
+                "comparisonContextRevision": 2,
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 182,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "For a fair comparison, all models are trained on\n300 epochs without distillation nor pruning and the time of\nNon-Maximum Suppression (NMS) is not included in the\nlatency calculation.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            },
+            {
+              "sourceWorkId": "a6e48505df2a05a15ecaabf64caa8425640474409650bc63ced999ce9605e50e.pdf",
+              "location": {
+                "comparisonContextRole": "latency_measurement_platform_and_batch",
+                "comparisonContextRevision": 2,
+                "sourcePassageStart": 0,
+                "sourcePassageEnd": 175,
+                "page": 6,
+                "pageIndex": 5,
+                "pageResolution": "exact"
+              },
+              "quote": "The latency of all models is tested\nin the half-precision ﬂoating-point format (FP16) on an\nNVIDIA 3090 GPU with TensorRT 8.4.3 and cuDNN 8.2.0.\nThe inference batch size is 1.",
+              "verification": {
+                "literal": "passed",
+                "semantic": "unchecked"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verificationProbe": {
+    "reportedCellsAdmitted": 4,
+    "claim": {
+      "claimId": "same_table",
+      "kind": "reported",
+      "detailLevel": "fulltext",
+      "evidenceRefs": [
+        "ev_aee71d9627bcac783093b42840c264249def2255b331a9b958c9e2ce07acd4af",
+        "ev_84d27a38d1cd38905fcc3661a940f84d2da706ede2be5ac479c317177354a9ac",
+        "ev_a4607c620e3b6b9f1d1f3a4c2c840cf4d0944d46d5e2e1a34f807e8aeea9b863"
+      ],
+      "tableBindings": [
+        {
+          "evidenceId": "ev_aee71d9627bcac783093b42840c264249def2255b331a9b958c9e2ce07acd4af",
+          "rowNumber": 18,
+          "groupIndex": 0,
+          "metric": "Latency (ms)",
+          "value": "2.19"
+        },
+        {
+          "evidenceId": "ev_aee71d9627bcac783093b42840c264249def2255b331a9b958c9e2ce07acd4af",
+          "rowNumber": 18,
+          "groupIndex": 0,
+          "metric": "AP (%)",
+          "value": "49.7%"
+        },
+        {
+          "evidenceId": "ev_aee71d9627bcac783093b42840c264249def2255b331a9b958c9e2ce07acd4af",
+          "rowNumber": 22,
+          "groupIndex": 0,
+          "metric": "Latency (ms)",
+          "value": "2.40"
+        },
+        {
+          "evidenceId": "ev_aee71d9627bcac783093b42840c264249def2255b331a9b958c9e2ce07acd4af",
+          "rowNumber": 22,
+          "groupIndex": 0,
+          "metric": "AP (%)",
+          "value": "51.5%"
+        }
+      ],
+      "text": "在同一 COCO val2017 表 2 中，RTMDet-l 的 AP 高于 YOLOX-l，延迟也更高。计时使用 NVIDIA 3090 GPU、TensorRT FP16、batch=1，排除 NMS。",
+      "conditions": {
+        "原表测量": "COCO val2017 / YOLOX-l：Latency (ms) 2.19，AP (%) 49.7%；COCO val2017 / RTMDet-l：Latency (ms) 2.40，AP (%) 51.5%"
+      },
+      "scopeExpression": null
+    },
+    "derivedOutsideReportedFacts": {
+      "APPoints": "1.8",
+      "LatencyMs": "0.21"
+    },
+    "mislabelledArithmetic": [
+      {
+        "claimId": "same_table",
+        "reason": "numeric_mismatch"
+      }
+    ]
+  },
+  "sourceCommit": "8723ec991f7eab793146e6bc60b6d6771d0bcf9a",
+  "targetedRegression": 218,
+  "finalPromptRecheck": 66,
+  "boundary": "Archived actual plan and fixed PDFs through acquisition, reading, literal extraction and synthesis input. Hand-authored statement probed only the deterministic verification gate. No provider calls, new answer, acceptance credit or formal release."
+}

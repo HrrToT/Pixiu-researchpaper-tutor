@@ -1,0 +1,102 @@
+{
+  "case": "D3",
+  "sourceCommit": "2326c02a76a73bc73f334ccdbf8ba947bbf8ebc0",
+  "runId": "dr_run_e49240908f9952f38b1d2c282d685ee0",
+  "materials": [
+    "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+    "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf"
+  ],
+  "status": "completed",
+  "outcome": "inconclusive",
+  "automaticRetry": false,
+  "budget": {
+    "generatedRequests": 11,
+    "inputCountRequests": 3,
+    "tokens": 74946,
+    "wallClockSeconds": 195.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0
+  },
+  "initialReview": {
+    "status": "stopped_design_failure",
+    "hardIssues": [],
+    "designIssues": [
+      {
+        "reason": "Clone-time pairing requires byte-identical controls and view order to the shared snapshot while also assigning seed-specific recovery orders. Specify a common-copy verification before resetting recovery order, then verify equality across arms within each seed.",
+        "planBindings": [
+          "/pairing/identityChecks",
+          "/steps/@initialize/operation/action",
+          "/steps/@clone/operation/action",
+          "/states/@ctrl/representation"
+        ]
+      }
+    ]
+  },
+  "revisionReview": {
+    "status": "checked",
+    "valid": true,
+    "batchesReceived": 3,
+    "passedChecks": 18,
+    "totalChecks": 19,
+    "issues": [
+      {
+        "checkId": "section_2",
+        "status": "unresolved",
+        "planBindings": [
+          "/data/inputs/0/preparation",
+          "/data/inputs/1/preparation",
+          "/data/inputs/2/preparation",
+          "/steps/2/operation/action",
+          "/steps/1/creates",
+          "/states/1/source",
+          "/states/3/source",
+          "/states/10/source"
+        ],
+        "evidenceBindings": [
+          {
+            "evidenceId": "E4",
+            "field": "before"
+          },
+          {
+            "evidenceId": "E2",
+            "field": "before"
+          },
+          {
+            "evidenceId": "E8",
+            "field": "after"
+          }
+        ],
+        "reason": "Acquisition, validation and stop rules are concrete, and most representations and producers are specified. However, the custom renderer omits executable visibility, rasterization support and near-plane rules or an immutable implementation fixing them; these can change outputs and gradients."
+      }
+    ],
+    "scientificApproval": false
+  },
+  "wholeAnswerAuditDispatched": false,
+  "offlinePacketReplay": {
+    "newGuidanceRetainedByCompactRevision": true,
+    "promptRevisionInputBytes": [
+      30631,
+      30735
+    ],
+    "generationInputBytesAfter": [
+      31616,
+      31503,
+      31491,
+      31989,
+      31364
+    ],
+    "generationBoundProposalUnchanged": true,
+    "revisionBoundProposalUnchanged": true,
+    "providerCalls": 0,
+    "scientificApproval": false,
+    "focusedTestsPassed": 180
+  },
+  "artifacts": {
+    "tmp/openai-original-d3-recipe-echo-20261129/intent.json": "98c3ddae22a749cfa2857cb71d0c57e482d0f7d74144b1e7f97e3a95c1577230",
+    "tmp/openai-original-d3-recipe-echo-20261129/run.json": "467a8fdec603dab5fc97b77deca988de9714bf9575c87d927e7afc39db09c80b",
+    "tmp/openai-original-d3-recipe-echo-20261129/result.json": "69cd74ee4a7593507906f72aeb12d0e7bbcbbfa709f57121c430c187eca73911",
+    "tmp/openai-original-d3-recipe-echo-20261129/calls.json": "7a29d6323843a77bbdeb72f61b27ce581b6e41415a60257b03c321738109992c",
+    "tmp/openai-original-d3-recipe-echo-20261129/provider.jsonl": "f7acaefab6a2bd103d456661c0fe3bee7bee100956a71b38ac2d949ad9cb235e",
+    "tmp/d3-render-culling-focus-junit-20261129.xml": "f4b3e3e85c4d07c57bc364495f7f5258cc5ef4bbc69ac9ec8bb2badbd496733c"
+  }
+}

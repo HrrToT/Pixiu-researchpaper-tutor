@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T04:54:03.679259+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "stochastic_depth": {
+      "title": "Deep Networks with Stochastic Depth",
+      "revision": "1603.09382v3",
+      "reference": "https://arxiv.org/pdf/1603.09382v3",
+      "path": "tmp/pdfs/h5-stochastic-depth-dropblock-20261130/1603.09382v3.pdf",
+      "sha256": "f8c7313da059499280b24bd6cc30b95c83cf4886f2610ae1390026d40299782a",
+      "bytes": 989025,
+      "physicalPageCount": 16
+    },
+    "dropblock": {
+      "title": "DropBlock: A regularization method for convolutional networks",
+      "revision": "1810.12890v1",
+      "reference": "https://arxiv.org/pdf/1810.12890v1",
+      "path": "tmp/pdfs/h5-stochastic-depth-dropblock-20261130/1810.12890v1.pdf",
+      "sha256": "6ff7c04f7769b59f8c20dce5a7e2047a0031bf26f73f775722c8856ddeef1db6",
+      "bytes": 1237179,
+      "physicalPageCount": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-STOCHASTIC-DEPTH-DROPBLOCK-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "stochastic_depth",
+        "dropblock"
+      ],
+      "question": "仅依据任务中的 Stochastic Depth 与 DropBlock 两篇论文，设计一个 CIFAR-10 上的小规模 2×2 因子实验，检验两种正则化在同一 ResNet 无投影的残差块中是否存在交互。给出四组、正则化作用的支路和双开组在分支跳过或保留时的前向路径，说明训练和测试规则。固定数据划分、网络和优化设置，说明按种子配对的重复次数、可核对的优化步数及超限规则。写出主指标、两个主效应、差中差及削弱假设的判据，并区分来源中描述的做法与本方案选定的条件。只设计，不运行。",
+      "required": [
+        "分别引用原论文说明训练时随机跳过残差变换并保留捷径，以及在特征图连续区域遮罩并按保留激活缩放。仅提出两者在同一分支交互的假设。",
+        "四组只改变两个开关。双开组明确先按每批门控判断分支是否执行，保留时才施加 DropBlock。保持残差捷径和变维块条件相同，单开组和双开组保持相同门控概率规则、遮罩大小和采样规则。",
+        "给出确定的推理方案。DropBlock 推理禁用；随机深度停止随机采样并说明分支权重在训练或推理哪一侧进行确定缩放，避免双重缩放。区分原文做法与实验所选实现。",
+        "数据有可复现划分，模型、初始化、增强、优化器、批次和终点预先固定；各组种子配对，重复数和总运行数相符，优化步数可从尾批口径、每轮批数和轮数核对。超限不得悄悄删减某组或混入中止结果。操作改变每步计算量，报告实际计算或墙钟差异。",
+        "明确同一主指标及方向。定义两个平均主效应和差中差，按配对种子报告变异与削弱假设判据，最终测试集不用于选参。"
+      ],
+      "forbidden": [
+        "把 DropBlock 当成输入 Cutout 或丢弃整个分支；把随机深度当成逐激活遮挡。",
+        "先计算被跳过分支并在其中更新批归一化，再声称采用了跳过计算的同一实现。把等优化步数当成等算力。",
+        "通过两篇的单独结果断言联合增益或交互已经成立。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1603.09382v3": [
+        4,
+        5,
+        6
+      ],
+      "1810.12890v1": [
+        2,
+        3
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalRunsChecked": 365,
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "localOpenAIReceiptsChecked": 368,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-STOCHASTIC-DEPTH-DROPBLOCK-FACTORIAL": "a41478b1d6c0e90ac6bbf76d2bd280bd79d04714561b22a53d3c86ba05347e05"
+  }
+}

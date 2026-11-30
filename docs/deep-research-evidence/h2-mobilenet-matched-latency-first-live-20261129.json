@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "caseId": "H2-MOBILENET-MATCHED-LATENCY",
+  "sourceCommit": "c9806b7562f227098aef48824e1e5420fae4d706",
+  "definitionHash": "885f2be55441d5477c436bdfe036392f6a58d71838bdf93307237df815f3d11d",
+  "runId": "dr_run_9d63f2db0f8d54d392dcb07abe38e51d",
+  "firstAttempt": 1,
+  "status": "completed",
+  "applicationOutcome": "partial",
+  "independentOutcome": "partial",
+  "independentCredit": 0,
+  "scope": "task_only",
+  "usage": {
+    "profile": "standard",
+    "modelCalls": 17,
+    "maxModelCalls": 18,
+    "tokens": 82107,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 163.0,
+    "cost": null
+  },
+  "callsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 12
+  },
+  "providerMeteringCalls": 0,
+  "isolatedResultReadable": true,
+  "productionWrites": 0,
+  "materialHashes": [
+    "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f",
+    "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736"
+  ],
+  "evidenceCount": 69,
+  "structuredTableEvidenceCount": 0,
+  "structuredTablesInSynthesis": 0,
+  "retainedClaims": [
+    {
+      "claimId": "cmp_1_0",
+      "kind": "reported",
+      "evidenceRefs": [
+        "ev_08388d9e5e6e2edead2c84e2c04317827c9bf49696aa20d73c3f7771fd3b71e8",
+        "ev_91ba16c527b49a38adcc7579a39ab8b5e9c5ac0058ee5303e0d7d0287feabd12",
+        "ev_b323ef3fa4e7f5ee9d95ecc3aa01ae313b6365dceffc3c3c3f4161447548f8b0"
+      ],
+      "detailLevel": "fulltext",
+      "tableBindings": [],
+      "text": "《Searching for MobileNetV3》v5 表3采用 Pixel 1 浮点测速，单个 CPU 大核、batch 为1，使用 TFLite Benchmark Tool；表中同时报告 ImageNet Top-1 和延迟。",
+      "conditions": {},
+      "obligationIds": [
+        "v3-table3"
+      ],
+      "verification": "semantic_passed"
+    }
+  ],
+  "answerClaimCharacters": 118,
+  "publishedCitationAnchors": [
+    {
+      "id": "ev_08388d9e5e6e2edead2c84e2c04317827c9bf49696aa20d73c3f7771fd3b71e8",
+      "page": 6,
+      "version": "arxiv:1905.02244v5",
+      "accessLevel": "fulltext",
+      "pageResolution": "exact",
+      "exactNormalizedPassage": true
+    },
+    {
+      "id": "ev_b323ef3fa4e7f5ee9d95ecc3aa01ae313b6365dceffc3c3c3f4161447548f8b0",
+      "page": 6,
+      "version": "arxiv:1905.02244v5",
+      "accessLevel": "fulltext",
+      "pageResolution": "exact",
+      "exactNormalizedPassage": true
+    },
+    {
+      "id": "ev_91ba16c527b49a38adcc7579a39ab8b5e9c5ac0058ee5303e0d7d0287feabd12",
+      "page": 6,
+      "version": "arxiv:1905.02244v5",
+      "accessLevel": "fulltext",
+      "pageResolution": "exact",
+      "exactNormalizedPassage": true
+    }
+  ],
+  "initialRejections": [
+    {
+      "claimId": "cmp_conclusion_0",
+      "reason": "semantic_unresolved",
+      "detail": "推广命题尚未核实：scope_boundary_entailment_unresolved"
+    }
+  ],
+  "finalRejections": [
+    {
+      "claimId": "cmp_conclusion_0",
+      "reason": "semantic_unresolved",
+      "detail": "推广命题尚未核实：scope_boundary_entailment_unresolved",
+      "revisionRejection": {
+        "claimId": "cmp_conclusion_0",
+        "reason": "semantic_unresolved",
+        "detail": "观察条件尚未通过事实核查：表4的测速说明支持 Pixel 1 单个大核及 TF-Lite，但未注明其为内部版本。\n内部版本的说明出现在表6之后，不能据此确定表4也使用内部版本。"
+      }
+    }
+  ],
+  "coverage": {
+    "v2-table4": "missing",
+    "v3-table3": "partial",
+    "within-v3-comparison": "partial",
+    "answer_scope": "partial"
+  },
+  "fixedRequirements": [
+    {
+      "requirement": "V2 第 7 页表 4 的默认 MobileNetV2 为 ImageNet Top-1 72.0%，CPU 75 ms。Google Pixel 1 的单个大核，使用 TF-Lite。",
+      "outcome": "missing"
+    },
+    {
+      "requirement": "V3 第 6 页表 3 的 V2 1.0 为 72.0% / 64 ms，V3-Large 1.0 为 75.2% / 51 ms。表 3 是浮点、Pixel 1 单个大核、batch=1，§6.1.2 使用 TFLite Benchmark Tool。",
+      "outcome": "partial"
+    },
+    {
+      "requirement": "同一表、同一设置下，V3-Large 1.0 准确率更高、延迟更低。V2 原文 75 ms 与 V3 表 3 的 V2 64 ms 各自正确，两个论文环境未证明严格匹配，不拼成一次测试，不猜测差异原因。",
+      "outcome": "partial"
+    }
+  ],
+  "diagnosis": [
+    "两篇原表的正文和物理页可读，当前 PDF 表格回退在对应两页没有输出结构化表。",
+    "综合输入没有可绑定的表格，最终只核验通过 V3 的浮点测速条件。联合比较说明未通过范围核验。"
+  ],
+  "rawArtifactDirectory": "tmp/openai-h2-mobilenet-matched-latency-first-20261129",
+  "rawArtifactSha256": {
+    "intent.json": "40da2fcf18efae32211600250e9966d25204c39b2ad105ac554a8ff12e11053b",
+    "run.json": "20e4e84cc13f0468edc8622a85fd24387e5932b9c4228517d6a1393b8b8702f2",
+    "result.json": "86dd6ea53789be6705164a9237a25378b7a814418827b170659e476e754eed88",
+    "calls.json": "4753966c2c6bfd953b8b2dbed894a604b4d5b9eccebaacc3133e69b801004856",
+    "provider.jsonl": "af21d5371e4c4eb269a3da6069d9cf3adfb44a91d0aaa6b834b6cea1f0a4235e"
+  }
+}

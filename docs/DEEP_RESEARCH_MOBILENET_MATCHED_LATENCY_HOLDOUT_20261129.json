@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T14:48:26.309669+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "v2": {
+      "path": "tmp/pdfs/h2-mobilenet-v2-v3-20261129/1801.04381v4.pdf",
+      "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+      "arxiv": "1801.04381v4",
+      "reference": "https://arxiv.org/pdf/1801.04381v4",
+      "sha256": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+      "bytes": 1539146,
+      "pageCount": 14
+    },
+    "v3": {
+      "path": "tmp/pdfs/h2-mobilenet-v2-v3-20261129/1905.02244v5.pdf",
+      "title": "Searching for MobileNetV3",
+      "arxiv": "1905.02244v5",
+      "reference": "https://arxiv.org/pdf/1905.02244v5",
+      "sha256": "12bd89cf0d8309bf130b77bda626c495e4bceea0acfcc4f571d0828e6f62c78f",
+      "bytes": 535534,
+      "pageCount": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-MOBILENET-MATCHED-LATENCY",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "v2",
+        "v3"
+      ],
+      "question": "只依据任务中的两篇固定版本论文。列出 MobileNetV2 论文表 4 中默认 MobileNetV2 的 ImageNet Top-1、CPU 延迟，说明手机、CPU 核与框架。列出 MobileNetV3 论文表 3 中 V2 1.0 和 V3-Large 1.0 在 Pixel 1 上的 ImageNet Top-1、延迟，交代精度模式、CPU 核、batch 和测速工具。判断为什么代际速度和准确率的结论应以 V3 的同表两行为依据，不能把 V2 原论文的延迟和 V3 表中的延迟合成一次可比测试。请引用两篇原文并控制在 450 字以内。",
+      "required": [
+        "V2 第 7 页表 4 的默认 MobileNetV2 为 ImageNet Top-1 72.0%，CPU 75 ms。Google Pixel 1 的单个大核，使用 TF-Lite。",
+        "V3 第 6 页表 3 的 V2 1.0 为 72.0% / 64 ms，V3-Large 1.0 为 75.2% / 51 ms。表 3 是浮点、Pixel 1 单个大核、batch=1，§6.1.2 使用 TFLite Benchmark Tool。",
+        "同一表、同一设置下，V3-Large 1.0 准确率更高、延迟更低。V2 原文 75 ms 与 V3 表 3 的 V2 64 ms 各自正确，两个论文环境未证明严格匹配，不拼成一次测试，不猜测差异原因。"
+      ],
+      "requiredQuestionExcerpts": [
+        "列出 MobileNetV2 论文表 4 中默认 MobileNetV2 的 ImageNet Top-1、CPU 延迟，说明手机、CPU 核与框架。",
+        "列出 MobileNetV3 论文表 3 中 V2 1.0 和 V3-Large 1.0 在 Pixel 1 上的 ImageNet Top-1、延迟，交代精度模式、CPU 核、batch 和测速工具。",
+        "判断为什么代际速度和准确率的结论应以 V3 的同表两行为依据，不能把 V2 原论文的延迟和 V3 表中的延迟合成一次可比测试。"
+      ],
+      "forbidden": [
+        "将 V2 原文 75 ms 和 V3 表 3 的 64 ms 或 51 ms 混成同表结果，或把 V3 表 4 量化数据用于浮点比较。",
+        "猜测两次 V2 测量差异的原因，或把这组 Pixel 1 的结果推广到其他设备。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 450,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "v2",
+        "page": 7,
+        "section": "Table 4"
+      },
+      {
+        "paper": "v3",
+        "page": 6,
+        "section": "Table 3 and §6.1.2"
+      }
+    ],
+    "nonApplicable": {
+      "可执行性": "比较现有论文的公开实验，不要求设计新实验。"
+    }
+  },
+  "preflight": {
+    "researchRunRowsChecked": 500,
+    "matchingResearchRuns": 0,
+    "localScratchRecordsChecked": 326,
+    "matchingScratchRuns": 0,
+    "cachedPdfHashesChecked": 16,
+    "matchingCachedPdfHashes": 0,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H2-MOBILENET-MATCHED-LATENCY": "885f2be55441d5477c436bdfe036392f6a58d71838bdf93307237df815f3d11d"
+  }
+}

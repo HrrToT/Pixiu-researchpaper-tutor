@@ -1,0 +1,43 @@
+{
+  "case": "H3-PROMPT-CACHE",
+  "sourceRunId": "dr_run_dc6298d60e5b56b1a28b05f0bbb0a7dd",
+  "providerCalls": 0,
+  "targetedOfflineTestsPassed": 107,
+  "initialHoldoutRemainsNotAccepted": true,
+  "runtimeAccessProjection": {
+    "obligationId": "obligation-2b",
+    "requestExcerpt": "取不到全文时请说明",
+    "before": {
+      "question": "核实是否取得并阅读 arXiv:2311.04934v1 的全文。",
+      "completionCriteria": [
+        {
+          "criterionId": "criterion-2b",
+          "requirement": "报告本次检索实际取得的材料范围；若未取得全文，明确说明。",
+          "responseType": "identification"
+        }
+      ]
+    },
+    "after": {
+      "question": "说明本次依据摘要还是全文",
+      "completionCriteria": [
+        {
+          "criterionId": "criterion-2b",
+          "requirement": "说明本次依据摘要还是全文",
+          "responseType": "identification"
+        }
+      ]
+    },
+    "basis": "human_access_instruction"
+  },
+  "timingEvidence": {
+    "evidenceId": "ev_d86d2bb72e0d9636043026448e18c04b6d6242fa80e0e860b427404d254f5750",
+    "physicalPage": 6,
+    "quote": "\nIt is important to note that the computational complexity for\ngenerating subsequent tokens remains consistent with that of\nKV Cache, as prompt modules are not employed beyond the\ninitial token. In essence, Prompt Cache primarily diminishes\nthe latency involved in producing the first token.\n"
+  },
+  "replayChecks": {
+    "metadataRemovedFromScientificDraftRequirements": true,
+    "timingRequirementKept": true,
+    "runtimeDisclosureAccessGradeStillRequired": true
+  },
+  "boundary": "Plan and evidence replay only. No verified generation or independent acceptance."
+}

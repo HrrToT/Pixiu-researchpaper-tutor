@@ -1,0 +1,94 @@
+{
+  "case": "H5-FLOODING-CONFIDENCE-PENALTY-FACTORIAL",
+  "definitionHash": "2786068969b23071c63f76e037593ce540d8e42aac1c82ad263779e17caa70d0",
+  "runId": "dr_run_0c4c58cfea5650e0bea7b2fc2d9e0e51",
+  "firstSourceCommit": "f5cec8797889b8273149e257b60c020256649880",
+  "fixedSourceCommit": "bdc83aeef270999dcab2fa04744451524e1ba04b",
+  "status": "failed",
+  "outcome": "none",
+  "errorCode": "invalid_shared_experiment_response",
+  "caseDisposition": "retired_to_development",
+  "independentAcceptance": false,
+  "firstRun": {
+    "providerPosts": 6,
+    "reportedTokens": 30745,
+    "elapsedSeconds": 126.0,
+    "byModel": {
+      "gpt-6-luna": {
+        "posts": 5,
+        "totalTokens": 18419
+      },
+      "gpt-6.1-terra": {
+        "posts": 1,
+        "totalTokens": 12326
+      }
+    },
+    "paidNodes": {
+      "resolve_brief": 1,
+      "plan": 1,
+      "assess_relevance": 3,
+      "plan_experiment_shared": 1
+    },
+    "externalAcademicRequests": 0,
+    "allRequiredEvidenceBundlesRetained": true,
+    "scientificReviewStarted": false,
+    "trainingExecuted": false,
+    "automaticRetry": false
+  },
+  "diagnosis": [
+    "Held-out asset E_test was used by post-fit evaluation preparation and scoring without appearing in an earlier asset acquisition step.",
+    "The continuous pre-clone clock was also referenced after arm fitting; the typed validator correctly rejected the mixed preparation interval."
+  ],
+  "offlineStructuralReplay": {
+    "providerCalls": 0,
+    "baselineInputDigestReproduced": true,
+    "baselineInputBytes": 31763,
+    "candidateInputBytes": 31972,
+    "unchangedOrderedEvidenceIds": true,
+    "capacityBytes": 32000,
+    "originalIssues": [
+      {
+        "code": "plan.step_input_unavailable",
+        "path": "/steps/8/inputIds"
+      },
+      {
+        "code": "plan.step_input_unavailable",
+        "path": "/steps/9/inputIds"
+      },
+      {
+        "code": "plan.shared_preparation_budget",
+        "path": "/budgets/0"
+      }
+    ],
+    "afterSealedAssetOnly": [
+      {
+        "code": "plan.shared_preparation_budget",
+        "path": "/budgets/0"
+      }
+    ],
+    "afterIndependentClockOnly": [
+      {
+        "code": "plan.step_input_unavailable",
+        "path": "/steps/8/inputIds"
+      },
+      {
+        "code": "plan.step_input_unavailable",
+        "path": "/steps/9/inputIds"
+      }
+    ],
+    "combinedStructuralIssues": [],
+    "trainingLeakageNegativeControlRejected": true,
+    "scientificReviewExecuted": false,
+    "trainingExecuted": false
+  },
+  "targetedTestsPassed": 248,
+  "boundary": "The original response remains invalid. The synthetic control verifies acceptance by the structural validator only. It was not rerun, scientifically reviewed, trained or published.",
+  "rawLocalArtifacts": {
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/intent.json": "0f13e07cf2f47be7526a1813f98edd43ea1320b90c792e6b4f0aab2fb8a2dcf9",
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/provider.jsonl": "fcb0556680f53ed726b221de7b9cdeb99a068da75f9b3f522f405e4ca88e9842",
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/calls.json": "d8a93e1992654f447334c04c00ea71e1ffe0a8bca4ed9680eba395754fc4a0e7",
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/run.json": "327fe50dd245244dc406f753921a01a9fe3af6054cad4d567b0316fbbe16bff2",
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/result.json": "945058660c5187e268f1538cd1bff540f4a11768c94370ad6655d5d0bf26388d",
+    "tmp/openai-h5-flooding-confidence-penalty-first-20261130/transport.json": "567d491467797b34ac6ed0a2bb44f81125bb93c3972e564072102905690ec942"
+  }
+}

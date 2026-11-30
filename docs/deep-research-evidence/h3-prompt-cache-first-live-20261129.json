@@ -1,0 +1,91 @@
+{
+  "case": "H3-PROMPT-CACHE",
+  "runId": "dr_run_dc6298d60e5b56b1a28b05f0bbb0a7dd",
+  "runArtifactSha256": "bce1495c4a7539500d7c8f8ca63285fc83e7f171518f1f828c532ccdd25530dd",
+  "outcome": "partial",
+  "visibleCharacters": 132,
+  "fulltextDownloadedExact": true,
+  "externalRequests": [
+    {
+      "host": "export.arxiv.org",
+      "path": "/api/query?start=0&max_results=3&id_list=2311.04934v1",
+      "mime": "application/atom+xml",
+      "bytes": 2863,
+      "sha256": "19dfd9317852f08ed74eb21da6fe844359e9d9beece183b62ed926a3c78569cd"
+    },
+    {
+      "host": "arxiv.org",
+      "path": "/pdf/2311.04934v1",
+      "mime": "application/pdf",
+      "bytes": 1300376,
+      "sha256": "63b2e4046aa731d749e15e966456cdd9887b4883c2728f01c0ee52c57320bbc6"
+    }
+  ],
+  "separatelyCheckedPhysicalPages": 17,
+  "claimEvidenceChecks": [
+    {
+      "evidenceId": "ev_659764bda6b01041508c3bd5a740b488391a97bdf6f0f9feac7a5b68fa0d5840",
+      "sourceVersionId": "arxiv:2311.04934v1",
+      "sourceKind": "arxiv",
+      "accessLevel": "fulltext",
+      "page": 5,
+      "literalPage": 5,
+      "matchesPhysicalPage": true
+    },
+    {
+      "evidenceId": "ev_a74c918b70163234d51f6e6e11ccf2ea1ba75a82331a20596d3079550d1a23bb",
+      "sourceVersionId": "arxiv:2311.04934v1",
+      "sourceKind": "arxiv",
+      "accessLevel": "fulltext",
+      "page": 6,
+      "literalPage": 6,
+      "matchesPhysicalPage": true
+    },
+    {
+      "evidenceId": "ev_d5b41bde722f49595e1a9b496d6931a72a3d25747424008d8524d62a41017c91",
+      "sourceVersionId": "arxiv:2311.04934v1",
+      "sourceKind": "arxiv",
+      "accessLevel": "fulltext",
+      "page": 6,
+      "literalPage": 6,
+      "matchesPhysicalPage": true
+    }
+  ],
+  "scope": "Physical PDF quote location and acquisition evidence only. Scientific support and citation disclosure need separate review.",
+  "split": "holdout",
+  "attempt": 1,
+  "independentCredit": 0,
+  "sourceCommit": "fb6149c1b4a9b3a78e33b5aa35bbfdd243a39533",
+  "budget": {
+    "providerGenerations": 12,
+    "providerTokens": 44175,
+    "elapsedSeconds": 78.0,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 7
+    }
+  },
+  "sourceAccess": {
+    "applicationStartedEmpty": true,
+    "downloadedBytes": 1300376,
+    "systemProxy": true,
+    "searches": 1,
+    "fulltextFetches": 1
+  },
+  "review": {
+    "evaluation": "Direct primary source comparison by Codex; no user grading.",
+    "contentAccepted": false,
+    "facts": "The published passage correctly describes precomputed attention state but omits explicit keys and values. Its relative-position wording does not explain absolute module position IDs or nonconsecutive IDs.",
+    "omission": "C2 combined first-token latency with an incorrect runtime-access statement and was rejected as a unit. The paper distinguishes first-token benefit from later token processing.",
+    "scores": {
+      "targetResponse": 2,
+      "evidenceSupport": 3,
+      "conditionCompleteness": 2,
+      "synthesisValue": 2,
+      "readability": 4
+    },
+    "nonApplicable": {
+      "actionability": "The question requests a method explanation."
+    }
+  }
+}

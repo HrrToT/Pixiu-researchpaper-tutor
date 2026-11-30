@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "configurationCommit": "0bbf171caf64e1dadd971152653cbe6aa042153b",
+  "applicationSourceCommit": "642eec8043b6c1c8c84e3ddb37ea5d944aba38b5",
+  "compose": {
+    "defaultProfiles": {
+      "DEEP_RESEARCH_V2_ENABLED": "false",
+      "DEEP_RESEARCH_EXTERNAL_ENABLED": "false",
+      "DEEP_RESEARCH_FULLTEXT_ENABLED": "false",
+      "DEEP_RESEARCH_COMPARISON_CELLS": "1",
+      "DEEP_RESEARCH_COMPARISON_REVIEW_BATCHES": "1",
+      "DEEP_RESEARCH_SHARED_EXPERIMENT_PLAN": "8"
+    },
+    "explicitLegacyProfileOverridesVerified": true,
+    "composeFileSha256": "f523041a5b437410b5fd87a67b7a5d94e07dac691e7e4abf66721dc100bdf137"
+  },
+  "runtime": {
+    "sourceCommit": "642eec8043b6c1c8c84e3ddb37ea5d944aba38b5",
+    "originalVolumeHashes": {
+      "research.sqlite3": "a2b03c4d88e226d80ffc1a7ef2b6ea514c8e58bf804a04891b822e6f6f565e60",
+      "research.sqlite3.checkpoints": "b6c9a0462242b52cd08ea7ac11759f8327d394f39cfa67b3bbf7ceb8b614b289"
+    },
+    "allRunIdentitiesAndStatusesPreserved": true,
+    "rowCounts": {
+      "deep_research_runs_v2": 500,
+      "deep_research_calls_v2": 13783,
+      "deep_research_publications_v2": 328,
+      "deep_research_outbox_v2": 328
+    },
+    "pausedPreserved": 19,
+    "unknownResumeDenied": 19,
+    "recentReportsReadExactly": 5,
+    "entryDenied": true,
+    "profilesAfterReopen": {
+      "paper_comparison": {
+        "comparisonCellsContractVersion": 1,
+        "comparisonPlanningContractVersion": 6,
+        "comparisonReviewBatchContractVersion": 4,
+        "experimentSharedPlanContractVersion": 0,
+        "comparisonPdfTableFallbackVersion": 6
+      },
+      "experiment_design": {
+        "comparisonCellsContractVersion": 1,
+        "comparisonPlanningContractVersion": 6,
+        "comparisonReviewBatchContractVersion": 2,
+        "experimentSharedPlanContractVersion": 8
+      }
+    },
+    "duplicateOperationsDeduplicated": 2,
+    "entryDeniedAfterRollbackAndRestart": true,
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "boundary": "Current cold volume cloned into disposable container tmpfs. Closed boot, isolated reopening, two versioned operation receipts, and rollback with restart on copied data."
+  },
+  "dependencyImageId": "sha256:c32d136e40a368cdb1c734db473f03a1a93286cc73186d1a617fe00717d5ed79",
+  "python": {
+    "tests": 10959,
+    "modules": 515,
+    "retainedBaselineCases": 10958,
+    "receipt": "research-h2-classification-device-latency-native-full-20261129.json",
+    "receiptSha256": "1a283a204202cec84661d4ac1289538882df04c2f0074337d2d03c9c3dcf5124"
+  },
+  "frontend": {
+    "typecheckPassed": true,
+    "lintErrors": 0,
+    "lintWarnings": 15,
+    "vitestFiles": 68,
+    "vitestTests": 502,
+    "nodeSmokeScriptsPassed": 19,
+    "builtIndexSha256": "03c37ef5bbb454efd09c2558d56000953f54053b0c8b1a2f44fa8aaf7022adbd",
+    "browserTests": 6,
+    "browserReceiptSha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+  },
+  "java": {
+    "tests": 171,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "buildLogSha256": "c2a914225a21733c0be32a679927b18c8c97ffcb9a3f4ee4e3424d8800a174d4",
+    "jarSha256": "671c5a26c5ddc362608fe822c5326f6548a6ec5eeca69a2133a4f357f529e0e0",
+    "rerunNote": "The backend-only archive omitted the sibling API contract fixture. The verified run used it from the same commit."
+  },
+  "artifacts": {
+    "tmp/research-release-cutover-642eec804/verify.py": "237557cd705d9b28f87538313571329f562843ad34edb107c441735dec13bfd5",
+    "tmp/research-release-cutover-642eec804/source.tar": "08f4dfdd9118746eec7affa4bec74efa1b782f200ce97598adf2e5d8a3aa368e",
+    "tmp/research-release-cutover-642eec804/java-source.tar": "1c89fe1a037afc6f6dc794d66ed7deb4d7993311be6104f91f880d6a17f52334",
+    "tmp/research-release-cutover-642eec804/contracts.tar": "c21dc3695db54ac1a4cd8ea754f0b5fcfb845356bd6792c5d1c9f636b5a2d33a"
+  },
+  "productionSwitchExecuted": false,
+  "scope": "Local release candidate checks, mock browser workflows, and isolated cold-store boot/rollback. Remote CI, content holdout acceptance, and the production switch remain separate."
+}

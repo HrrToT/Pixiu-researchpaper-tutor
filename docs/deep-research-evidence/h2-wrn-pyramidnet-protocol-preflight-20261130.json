@@ -1,0 +1,32 @@
+{
+  "runId": "dr_run_5f79b4b8a03a5ec8986227f1937afcc2",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "wrn": {
+      "8": {
+        "19.25": true,
+        "median over 5 runs": true,
+        "no dropout": true,
+        "20.50": true,
+        "ZCA": true
+      }
+    },
+    "pyramid": {
+      "7": {
+        "20.50": true,
+        "16.35": true,
+        "272": true,
+        "PyramidNet": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "e4aaecfe2179ff4369fdda1aec81f63f6d4a4a64",
+  "caseDefinitionHash": "e9340ef7ef31d084b4733fb9c2d8f98dd572ad72af1f79370e0f305f2c8aa85c"
+}

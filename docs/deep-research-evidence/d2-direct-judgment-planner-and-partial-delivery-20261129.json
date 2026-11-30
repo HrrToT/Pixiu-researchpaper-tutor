@@ -1,0 +1,236 @@
+{
+  "case": "D2",
+  "caseIdentity": "original_frozen_development_case",
+  "liveRun": {
+    "sourceCommit": "99618f5f58c12bf23675d3c7fcc7e7011bf7dd5f",
+    "runId": "dr_run_8efec991fa075103839e9299195b8cf3",
+    "outcome": "partial",
+    "providerGenerations": 12,
+    "generationsByModel": {
+      "gpt-6-luna": 5,
+      "gpt-6.1-terra": 7
+    },
+    "providerTokens": 55316,
+    "elapsedSeconds": 116.0,
+    "publishedClaims": 6,
+    "visibleAnswerCharacters": 363,
+    "physicalCitationsChecked": 4,
+    "exactNumericCells": 8,
+    "jointStageOriginallyMissing": true,
+    "coherence": {
+      "contractVersion": 2,
+      "status": "checked",
+      "answerDigest": "455308a87042eecce273551ac06fa8fcb5f41640372a9cb61c6d7f0bc2e24105",
+      "coherent": true,
+      "issues": []
+    },
+    "repairEvidenceLimit": {
+      "batch": 1,
+      "kind": "repairEvidenceBytes",
+      "limit": 9188,
+      "used": 13847
+    }
+  },
+  "offlinePlanningReplay": {
+    "case": "D2",
+    "sourceRunId": "dr_run_8efec991fa075103839e9299195b8cf3",
+    "sourceArtifactSha256": "a1e1d0839b1d722c988b9ec4efed21442465f6c5901ad6b19c4dadbe2b1407d6",
+    "providerCalls": 0,
+    "planner": {
+      "2": {
+        "paperCriteria": [
+          [
+            {
+              "criterionId": "crit-storage-results",
+              "requirement": "报告两篇论文各自关于表示存储的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            },
+            {
+              "criterionId": "crit-storage-comparability",
+              "requirement": "依据两篇论文报告的实验条件，判断这些存储结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            }
+          ],
+          [
+            {
+              "criterionId": "crit-speed-results",
+              "requirement": "报告两篇论文各自关于渲染速度的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            },
+            {
+              "criterionId": "crit-speed-comparability",
+              "requirement": "依据报告的实验条件判断渲染速度结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            }
+          ],
+          [
+            {
+              "criterionId": "crit-quality-results",
+              "requirement": "报告两篇论文各自关于画质的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            },
+            {
+              "criterionId": "crit-quality-comparability",
+              "requirement": "依据报告的实验条件判断画质结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            }
+          ]
+        ],
+        "jointCriteria": [],
+        "changes": []
+      },
+      "3": {
+        "paperCriteria": [
+          [
+            {
+              "criterionId": "crit-storage-results",
+              "requirement": "报告两篇论文各自关于表示存储的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            }
+          ],
+          [
+            {
+              "criterionId": "crit-speed-results",
+              "requirement": "报告两篇论文各自关于渲染速度的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            }
+          ],
+          [
+            {
+              "criterionId": "crit-quality-results",
+              "requirement": "报告两篇论文各自关于画质的实验结果及其对应条件，明确标示结果出处。",
+              "responseType": "identification"
+            }
+          ]
+        ],
+        "jointCriteria": [
+          [
+            {
+              "criterionId": "crit-storage-comparability",
+              "requirement": "依据两篇论文报告的实验条件，判断这些存储结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            },
+            {
+              "criterionId": "crit-speed-comparability",
+              "requirement": "依据报告的实验条件判断渲染速度结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            },
+            {
+              "criterionId": "crit-quality-comparability",
+              "requirement": "依据报告的实验条件判断画质结果能否直接比较；不拼接跨条件百分比。",
+              "responseType": "explanation"
+            }
+          ]
+        ],
+        "changes": [
+          {
+            "obligationId": "requested_direct_comparison",
+            "sourceObligationId": "ob-storage",
+            "criterionId": "crit-storage-comparability",
+            "change": "placed_direct_comparison_criterion"
+          },
+          {
+            "obligationId": "requested_direct_comparison",
+            "sourceObligationId": "ob-speed",
+            "criterionId": "crit-speed-comparability",
+            "change": "placed_direct_comparison_criterion"
+          },
+          {
+            "obligationId": "requested_direct_comparison",
+            "sourceObligationId": "ob-quality",
+            "criterionId": "crit-quality-comparability",
+            "change": "placed_direct_comparison_criterion"
+          }
+        ]
+      }
+    },
+    "stages": [
+      {
+        "id": "P1",
+        "bytes": 23883,
+        "targets": [
+          "cell_0_0",
+          "cell_2_0",
+          "cell_3_0"
+        ]
+      },
+      {
+        "id": "P2",
+        "bytes": 23938,
+        "targets": [
+          "cell_0_1",
+          "cell_2_1",
+          "cell_3_1"
+        ]
+      },
+      {
+        "id": "joint",
+        "bytes": 22495,
+        "targets": [
+          "joint_requested_direct_comparison"
+        ]
+      }
+    ],
+    "reboundEvidenceCount": 86,
+    "boundary": "Replayed original planner response, then rebound already saved evidence only to verify stage construction; no claim of a new real retrieval, authoring, or approval."
+  },
+  "offlineSevenPointReplay": {
+    "case": "D2",
+    "originalRunId": "dr_run_8efec991fa075103839e9299195b8cf3",
+    "providerCalls": 0,
+    "draftCharacters": 463,
+    "draftClaims": 7,
+    "actualStageBytes": {
+      "P1": 23883,
+      "P2": 23938,
+      "joint": 23129
+    },
+    "scientificApproval": false,
+    "boundary": "Six saved paper-side responses plus one local joint wording fixture. Only compiled and checked local source coordinates and display length."
+  },
+  "isolatedPartialDelivery": {
+    "sourceCommit": "b6c83456dc7e8a5a13ff78263bd518c995c7124e",
+    "reportOutcome": "partial",
+    "reportClaims": 6,
+    "sourcePages": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        6,
+        7
+      ],
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        8
+      ]
+    },
+    "duplicateDeliverySuppressed": true,
+    "documentsMatchHash": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "modelCalls": 0
+  },
+  "isolatedBrowserFixture": {
+    "browserPassed": true,
+    "restartPersistenceVerified": true,
+    "citationPhysicalPage": 3,
+    "unrelatedTaskCannotReadCitationPdf": true,
+    "modelRequests": 0
+  },
+  "focusedTestsPassed": 256,
+  "routingSuiteRerunPassed": 100,
+  "boundary": "Real run earned only partial development-case credit. Offline fixes assign existing criteria to a joint stage and compile a local replacement conclusion; they do not prove future model or scientific approval. Browser checks use a separate synthetic source fixture.",
+  "artifacts": {
+    "tmp/openai-original-d2-joint-draft-context-20261129/run.json": "73fe0c977c1014b693050f62c758b2f0294435a851f04d8eb725b96a7c4bce53",
+    "tmp/openai-original-d2-joint-draft-context-20261129/intent.json": "daeaa7f57c6b60c872373a885757e4b0944c16d0239ceec8ae5f86b54657a110",
+    "tmp/openai-original-d2-joint-draft-context-20261129/calls.json": "a1e1d0839b1d722c988b9ec4efed21442465f6c5901ad6b19c4dadbe2b1407d6",
+    "tmp/openai-original-d2-joint-draft-context-20261129/provider.jsonl": "22074fa28082956a89ae08cd17d447d74a7ba84af219672c071e646540aa2b03",
+    "tmp/openai-original-d2-joint-draft-context-20261129/result.json": "afa6e1f47e2772bbf041dd3badcd74fe87ff2adddc23bcdc6f13de26d06a0feb",
+    "tmp/d2-joint-context-live-pdf-audit-20261129.json": "d0250591ad2e97edd67b098720368c354de4ceb275458017d46171d1bebf15e8",
+    "tmp/d2-condition-led-plan-live-replay-20261129.json": "a34e317121c04450fea597f13caa0d6c071b286c10b35fbc9b6ffc71ce152730",
+    "tmp/d2-condition-led-seven-point-replay-20261129.json": "7a83fe22e281e15001523a01970365e88f8fbd2fdb4b9313710a7ad5966a81c8",
+    "tmp/d2-joint-context-report-preview-20261129/receipt.json": "7bc8916c8dd98c4e98e9c735cfc133f0a24a519417b80d19b1b150f86c46b4b2",
+    "tmp/publication-integration-d2-joint-context-partial-delivery-v3-20261129/receipt.json": "d283e23a78e21d453508eddc053e98036a5ae676697f6b22cbf6f1b5c5ae526c",
+    "tmp/d2-condition-led-plan-focus-20261129.xml": "0059934101468f140ecd34f80f75ca2407e89bf7c2361756b48e63cae2d4edfc",
+    "tmp/d2-condition-led-plan-routing-cases-20261129.xml": "3f9d7aa43f78d262428551e273d2c255ef8b29ecc10a0b02dda9153638a6bb20",
+    "tmp/replay-d2-condition-led-joint-plan-20261129.py": "5a2d148da33a06ef0641d8ddccf2a0edc7b048c9fe4af5cb9a53129c23304138",
+    "tmp/replay-d2-condition-led-seven-point-20261129.py": "72efee0e3d7a1138fb9ff2c8bd3f2104bf9e6ae53f231e97bc97e4868c0aa05d"
+  }
+}

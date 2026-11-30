@@ -1,0 +1,94 @@
+{
+  "case": "H2-MNASNET-FBNET-CVPR-PHONE-SETTINGS",
+  "caseDefinitionHash": "24aa153a1874eec3c2d380e67c760d38f23f4d27c17b57061300f8a9aef88a79",
+  "sourceCommit": "20f4264d6fd85dee0dba6c0a0fafcfe6ca88bb7a",
+  "acceptanceType": "First independent fixed H2 run",
+  "codeTunedToThisPairBeforeModelRun": false,
+  "status": "completed",
+  "outcome": "complete",
+  "releaseDefaultsChanged": false,
+  "contentReview": "All frozen content checks passed on direct source review by the development agent.",
+  "independentHumanSignoff": false,
+  "externalOrProductionPublication": false,
+  "bodyVisibleCharacters": 334,
+  "maxAnswerCharacters": 350,
+  "plainPublishedAnswer": "本回答引用：全文片段。\n\n- 推断：已报告设置：MnasNet-A1（表1：ImageNet Top-1 75.2%，延迟78毫秒）；FBNet-B（表3：ImageNet Top-1 74.1%，CPU延迟23.1毫秒）；MnasNet-A1（测量：Pixel 1大核CPU，批量1）；FBNet-B（测量：Galaxy S8，Caffe2 int8）。当前引用不足以比较MnasNet-A1与FBNet-B的同一设备上的推理速度。    \n\n- 论文1：MnasNet-A1 的 Top-1 在 ImageNet 验证集上测得。 \n\n- 论文2：FBNet-B 在 ImageNet 验证集上的 top-1 准确率为74.1%，计算量295M FLOPs；三星 Galaxy S8 上以 Caffe2 int8 测得 CPU 延迟23.1毫秒。",
+  "answerAudit": {
+    "status": "checked",
+    "checked": 4,
+    "allCovered": true,
+    "openGaps": 0
+  },
+  "checkedCitations": [
+    {
+      "paper": "mnasnet",
+      "physicalPage": 5,
+      "check": "数值行和表号",
+      "verdict": "supported",
+      "evidenceId": "ev_5ab2ebac182b3ec1931150dc0bd5b45d2846c423e7cb58f2cf5ddd63d0612741"
+    },
+    {
+      "paper": "mnasnet",
+      "physicalPage": 5,
+      "check": "设备、大核和批大小",
+      "verdict": "supported",
+      "evidenceId": "ev_87223078f1ffc5bd7ea4849027d5b48a050c540f7939aeca180792b2da7a01c1"
+    },
+    {
+      "paper": "fbnet",
+      "physicalPage": 7,
+      "check": "数值行和表号",
+      "verdict": "supported",
+      "evidenceId": "ev_b5d7e57656dfbfc1c9b13cd78f0767ed7afd329401c076491d28c7b4283d74e3"
+    },
+    {
+      "paper": "fbnet",
+      "physicalPage": 7,
+      "check": "设备与推理实现",
+      "verdict": "supported",
+      "evidenceId": "ev_4f384de94eeb2bb989cbb127d5002fa1d2b112881965cca0cb70e3d97f70f773"
+    }
+  ],
+  "comparisonBoundary": {
+    "verdict": "supported",
+    "reason": "Directly cited measurement setups refer to different phones and different reporting conditions. The answer does not claim a same-device speed ratio."
+  },
+  "scores": {
+    "目标回应": 5,
+    "证据支持": 5,
+    "条件完整": 5,
+    "综合价值": 5,
+    "可读性": 4
+  },
+  "readabilityNote": "正文满足字数要求。逐篇条目与首段部分重复，首段可更直接地将不同设备和实现表述为不可比的原因。",
+  "operationalDetails": {
+    "providerPosts": 16,
+    "reportedTokens": 69363,
+    "elapsedSeconds": 127.0,
+    "externalAcademicRequests": 0,
+    "providerUsage": {
+      "gpt-6-luna": {
+        "calls": 6,
+        "inputTokens": 15475,
+        "outputTokens": 1197,
+        "totalTokens": 16672
+      },
+      "gpt-6.1-terra": {
+        "calls": 10,
+        "inputTokens": 51083,
+        "outputTokens": 1608,
+        "totalTokens": 52691
+      }
+    },
+    "automaticRetry": false,
+    "acquisitionStop": "max_requery"
+  },
+  "rawLocalArtifacts": {
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/intent.json": "a3c385b974d36f491efc5b811a68ccc04bb0b8b4dcba2f122a4e0bd32dbda92d",
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/provider.jsonl": "7f7455bb08684e21c87dd21729529d6011973b616a295ad73b45f09166759bcf",
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/calls.json": "f0f3f8c46d48862d06946de21bd01cba7c504bf965d3e18f84cf119412d59f4f",
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/run.json": "5e72ee907a9ce413af106a4e9be3357d4d538c90ad4a35f74096a8f07c57b337",
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/result.json": "75f67675b61a67fab0891198d3a94d11c8b12c7ced67efe7a003b6cb0c442906",
+    "tmp/openai-h2-mnasnet-fbnet-cvpr-first-20261130/transport.json": "56685145c87b155dddc2505905aee29a7421bc9b529a35f372aa813976d72247"
+  }
+}

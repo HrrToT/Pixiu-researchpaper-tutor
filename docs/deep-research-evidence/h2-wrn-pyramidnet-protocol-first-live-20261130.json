@@ -1,0 +1,168 @@
+{
+  "caseId": "H2-WRN-PYRAMIDNET-CIFAR100-PROTOCOL",
+  "runId": "dr_run_731bf976e80751ec90c417e3667c6a8e",
+  "sourceCommit": "22d415a3e22bc9c0f77831516cbf3273f17c303e",
+  "regressionReadiness": {
+    "fullBaselinePassed": 10996,
+    "currentFocusedPassed": 258,
+    "candidateFullPassedBeforeDispatch": false
+  },
+  "caseDefinitionHash": "e9340ef7ef31d084b4733fb9c2d8f98dd572ad72af1f79370e0f305f2c8aa85c",
+  "firstSubmissionCount": 1,
+  "firstStatus": "completed",
+  "firstOutcome": "partial",
+  "independentAcceptance": false,
+  "completeDeliveryVerified": false,
+  "providerRequests": 15,
+  "providerReportedTokens": 70887,
+  "requestsByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 10
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 18707,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 10,
+    "tokens": 70887,
+    "normalTokens": 39594,
+    "elapsedSeconds": 101.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 5,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "stageSources": {
+    "Deep Pyramidal Residual Networks": {
+      "stage": "P1",
+      "bytes": 23968,
+      "tableCount": 0,
+      "ownedEvidenceWithRequestedResult": [
+        {
+          "evidenceId": "ev_660b72b22dccf8b9b464db0a815f5e05f858d9888f61d1d4bd9e4d22c7f2caa4",
+          "page": 7
+        }
+      ]
+    },
+    "Wide Residual Networks": {
+      "stage": "P2",
+      "bytes": 23977,
+      "tableCount": 0,
+      "ownedEvidenceWithRequestedResult": [
+        {
+          "evidenceId": "ev_0f9c73e8948239038997e7cc6dcf5418993a6827c963f753439162cf562eb1fc",
+          "page": 8
+        }
+      ]
+    },
+    "joint": {
+      "stage": "joint",
+      "bytes": 23974,
+      "tableCount": 0,
+      "ownedEvidenceWithRequestedResult": [
+        {
+          "evidenceId": "ev_660b72b22dccf8b9b464db0a815f5e05f858d9888f61d1d4bd9e4d22c7f2caa4",
+          "page": 7
+        },
+        {
+          "evidenceId": "ev_0f9c73e8948239038997e7cc6dcf5418993a6827c963f753439162cf562eb1fc",
+          "page": 8
+        }
+      ]
+    }
+  },
+  "applicationCoverage": {
+    "obligation1": "partial",
+    "obligation2": "missing",
+    "obligation3": "partial",
+    "obligation4": "missing",
+    "answer_scope": "partial"
+  },
+  "rejectedClaims": [
+    {
+      "claimId": "cmp_0_0",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "11e-2"
+      ],
+      "detail": "本条引用原文未直接报告这些数值：0.11。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。",
+      "revisionRejection": {
+        "claimId": "cmp_0_0",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "1925e-2%"
+        ],
+        "detail": "本条引用原文未直接报告这些数值：19.25%。移除这些数字，保留有依据的属性或机制说明；不要用推算、改kind或改写引文绕过检查。"
+      }
+    },
+    {
+      "claimId": "cmp_conclusion_1",
+      "reason": "semantic_unresolved",
+      "detail": "审核说明中的新增事实未绑定本条可见原文，本条尚未核验；不能据此改动具体参数。",
+      "reviewDiagnosticAudit": {
+        "version": 1,
+        "reportedStatus": "passed",
+        "reasonSha256": "40c9913eb2148af2c193b178942352168c64a0e8b481f5a18f02050848bc7457",
+        "bindingCount": 0,
+        "newNumberCount": 1,
+        "unboundNewNumberCount": 1,
+        "errors": [
+          "new_diagnostic_numbers_not_bound"
+        ],
+        "sourceParameterIdentityContractVersion": 7
+      },
+      "executionState": "received_invalid"
+    }
+  ],
+  "publishedBodyWithoutInlineRefs": "本回答引用：全文片段。\n\n- 推断：已报告设置：WRN-28-10（表5预处理及汇总：翻转、平移增强，均值／标准差归一化；5次运行中位数；表4预处理：ZCA白化）。当前引用不足以比较WRN-28-10表5结果与PyramidNet表4转引的Wide ResNet的训练及评测口径的完整对应关系。",
+  "observations": {
+    "pyramidNetPerPaperPoint": null,
+    "wrnCitedRawTableReportsBareNumber": true,
+    "wrnExplicitPercentOnNearbyOwnedFigure": true,
+    "scopeIssue": "A categorical reference to two models triggered the diagnostic numeric check."
+  },
+  "rawArtifactSha256": {
+    "intent.json": "d14a278f09f8f1cff91fa67d65e55837f8ac28e9c740ae24bc3967ad6689d3af",
+    "run.json": "5792abda9c0969b3cdf2c831990c69fc0c6e85a6dd8e86439f07f17c48905342",
+    "result.json": "5e65978a40c52af8952449208dbfa82c44e7b637ad9fb2a16fbf9549f002649e",
+    "calls.json": "1daa5f5310e0df771a3c5db7fc4b665392c5be7542b852caf7cb248f05de67b7",
+    "provider.jsonl": "32075af6af2eb62a28c98bd5d573beab440900100885d21662b9a6ec9c45aec1",
+    "transport.json": "872b2df11bb1ca85a12c38837df4652c01311dd4634834e333bd7b06a48e552b"
+  },
+  "numericCompanionReplay": {
+    "modelCalls": 0,
+    "check": "numeric precheck only",
+    "sourceEvidenceId": "ev_58cbfc1853a481fcf8ee9caabf4a6a1f987e55677edef9b7ead5f09fba119077",
+    "physicalPage": 9,
+    "results": [
+      {
+        "case": "first",
+        "acceptedForSemanticReview": false,
+        "rejectionReasons": [
+          "numeric_mismatch"
+        ]
+      },
+      {
+        "case": "with_figure",
+        "acceptedForSemanticReview": true,
+        "rejectionReasons": []
+      },
+      {
+        "case": "wrong_value",
+        "acceptedForSemanticReview": false,
+        "rejectionReasons": [
+          "numeric_mismatch"
+        ]
+      }
+    ]
+  }
+}

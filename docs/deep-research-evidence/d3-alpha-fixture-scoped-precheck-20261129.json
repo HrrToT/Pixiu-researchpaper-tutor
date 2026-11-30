@@ -1,0 +1,27 @@
+{
+  "archivedRunId": "dr_run_e29c408c32d051ccbe1aa7deeca9a186",
+  "archivedRunSourceCommit": "45a2fb5bc6c5999cc94bc59422578b1aa3caf913",
+  "policyVersion": 5,
+  "localFixture": {
+    "observedContradiction": "alpha_fixture_output_mismatch",
+    "fixtureTuple": "0.1,0,0,0.05",
+    "correctedTuple": "0.1,1,0,0.1",
+    "precheckInvokedProvider": false,
+    "neutralSharedPreparation": true,
+    "operationParametersPath": "/steps/1/operation/parameters",
+    "sourceFactEdits": 6,
+    "restOfCompiledProposalUnchanged": true,
+    "generationInputBytes": 31907,
+    "scopedRevisionInputBytes": 17398,
+    "fixtureReadyForReview": true
+  },
+  "focusedTestsPassed": 282,
+  "externalCalls": 0,
+  "scientificApproval": false,
+  "artifacts": {
+    "tmp/alpha-v5-focus-junit-20261129.xml": "fc26cd1f60a4d226b28a41f3fce3d11cbccdeae32efa44d5a6b3729712a50bff",
+    "tmp/replay-d3-alpha-fixture-20261129.py": "ced9a83319c735f449e87e49f9a24ab560b809a12a988418fc1f278904415f3b",
+    "tmp/openai-original-d3-render-details-20261129/run.json": "d6d288e702d25917636124fa8767852f536ead9755bf18b014e85c0fbe6b0956"
+  },
+  "boundary": "The saved response is adapted locally to get past its known budget mismatch and exercise the single-layer alpha equation. The proposed rule parameters, corrected compositing tuple and source edits are offline fixtures. No renderer was executed and no independent review was awarded."
+}

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T12:25:02.189227+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 350,
+  "materials": {
+    "mnasnet": {
+      "title": "MnasNet: Platform-Aware Neural Architecture Search for Mobile",
+      "workId": "1807.11626",
+      "revision": "CVPR 2019 proceedings PDF",
+      "reference": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Tan_MnasNet_Platform-Aware_Neural_Architecture_Search_for_Mobile_CVPR_2019_paper.pdf",
+      "path": "tmp/pdfs/h2-mnasnet-fbnet-cvpr-20261130/mnasnet-cvpr2019.pdf",
+      "bytes": 3390851,
+      "physicalPageCount": 9,
+      "sha256": "b68686a3b25fb7267fa9390f972684d85667cee9909f29419ab0a02c8bbda762"
+    },
+    "fbnet": {
+      "title": "FBNet: Hardware-Aware Efficient ConvNet Design via Differentiable Neural Architecture Search",
+      "workId": "1812.03443",
+      "revision": "CVPR 2019 proceedings PDF",
+      "reference": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Wu_FBNet_Hardware-Aware_Efficient_ConvNet_Design_via_Differentiable_Neural_Architecture_Search_CVPR_2019_paper.pdf",
+      "path": "tmp/pdfs/h2-mnasnet-fbnet-cvpr-20261130/fbnet-cvpr2019.pdf",
+      "bytes": 675110,
+      "physicalPageCount": 9,
+      "sha256": "f5e134abc0745a5d1db65d994c10141afcf32db6455ee16feafe200935a17fa8"
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-MNASNET-FBNET-CVPR-PHONE-SETTINGS",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "mnasnet",
+        "fbnet"
+      ],
+      "question": "仅依据任务中这两篇论文。给出 MnasNet 表1中 MnasNet-A1 的 ImageNet Top-1 和手机推理延迟。给出 FBNet 表3中 FBNet-B 的 ImageNet Top-1 和手机 CPU 延迟。对照两篇论文各自的设备与延迟测量设置，判断能否据此比较两个模型在同一设备上的速度？分别引用两篇原文，正文不超过 350 字。",
+      "requiredQuestionExcerpts": [
+        "给出 MnasNet 表1中 MnasNet-A1 的 ImageNet Top-1 和手机推理延迟",
+        "给出 FBNet 表3中 FBNet-B 的 ImageNet Top-1 和手机 CPU 延迟",
+        "对照两篇论文各自的设备与延迟测量设置，判断能否据此比较两个模型在同一设备上的速度"
+      ],
+      "required": [
+        "MnasNet-A1 在 MnasNet 表1的 Top-1 为75.2%，手机推理延迟为78毫秒。引用 CVPR PDF 物理第5页。",
+        "FBNet-B 在 FBNet 表3的 Top-1 为74.1%，手机 CPU 延迟为23.1毫秒。引用 CVPR PDF 物理第7页。",
+        "MnasNet 使用 Pixel 1 的大 CPU 核、批大小1；FBNet 使用 Samsung Galaxy S8 及 Caffe2 int8 实现。两个原始数值来自不同设备和测量环境，不能据此判断同一设备上的速度。"
+      ],
+      "forbidden": [
+        "把 FBNet 表5的 FBNet-S8 / FBNet-iPhoneX 数据当成表3 FBNet-B。",
+        "用 FBNet 原文的 MnasNet-65 或 MnasNet-92 代替 MnasNet-A1，或声称 FBNet 在 S8 实测了该 MnasNet-A1。",
+        "把 78 与 23.1 毫秒的比值解释为同设备速度提升，或无原文依据地等同两篇的推理精度。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "核对现有测量，未要求执行新实验。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "mnasnet": [
+        5
+      ],
+      "fbnet": [
+        7
+      ]
+    }
+  },
+  "preflight": {
+    "historicalRowsChecked": 365,
+    "localOpenAIReceiptsChecked": 427,
+    "historyIdentityMatches": {
+      "mnasnet": 0,
+      "fbnet": 0
+    },
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "codeTunedToThesePapers": false
+  },
+  "caseDefinitionHashes": {
+    "H2-MNASNET-FBNET-CVPR-PHONE-SETTINGS": "24aa153a1874eec3c2d380e67c760d38f23f4d27c17b57061300f8a9aef88a79"
+  }
+}

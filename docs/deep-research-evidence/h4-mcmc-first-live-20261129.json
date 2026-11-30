@@ -1,0 +1,158 @@
+{
+  "case": "H4-MCMC-SPLATTING-VERSIONS",
+  "definitionHash": "48143a3b5d3f1866db390d5e694e176f45689f7abbab6f76e42055417d51ec46",
+  "sourceCommit": "92ef5c846a26e2f87f13b5426e7d2ef8c99e6cc4",
+  "regressionReadiness": {
+    "method": "version-claim-focused-suite",
+    "focusedTests": 121,
+    "focusedJUnitSha256": "64d780998e13601c779b9fb08446766bcc10fcdcf8cc0f51dd5e5c7202d1ada3",
+    "priorFullSuiteCommit": "9a031ff2bd92d48ea78976c196559e9d26b856c0",
+    "releaseFullSuiteRunningSeparately": true
+  },
+  "runId": "dr_run_46579f6a96385b8e9c8b54d1b7b73d63",
+  "firstExecution": true,
+  "holdoutAccepted": false,
+  "status": "completed",
+  "outcome": "inconclusive",
+  "visibleCharacters": 14,
+  "generations": 8,
+  "generationByModel": {
+    "gpt-6-luna": 5,
+    "gpt-6.1-terra": 3
+  },
+  "reserveGenerations": 2,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360,
+    "reserveModelCalls": 5,
+    "reserveTokens": 50000,
+    "maxExternalSearches": 6,
+    "maxFulltextFetches": 6,
+    "finalizationBudgetVersion": 1,
+    "releasedReserveTokens": 0,
+    "explorationAllocationVersion": 1,
+    "modelCalls": 6,
+    "tokens": 40169,
+    "normalTokens": 28597,
+    "elapsedSeconds": 68.0,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "reservedModelCalls": 2,
+    "exhausted": "",
+    "profile": "standard",
+    "elapsedMeasurement": "wall_clock"
+  },
+  "wallSeconds": 70.38,
+  "externalSearchRequests": 0,
+  "automaticRetry": false,
+  "verifiedClaims": 0,
+  "physicalGoldOrder": [
+    "PSNR",
+    "SSIM",
+    "LPIPS"
+  ],
+  "table1Anchors": {
+    "v1": {
+      "page": 6,
+      "original3dgs": [
+        "27.89",
+        "0.84",
+        "0.26"
+      ],
+      "authorsMethod": [
+        "29.58",
+        "0.89",
+        "0.19"
+      ],
+      "fullTableValuePassagesRetrieved": [
+        "ev_258607ce388cc788a9e09afe0e5c3c5b5e7da030c5cf15d1362cab1889b1f0a6"
+      ],
+      "fullTableValuePassagesSupplied": [
+        "ev_258607ce388cc788a9e09afe0e5c3c5b5e7da030c5cf15d1362cab1889b1f0a6"
+      ]
+    },
+    "v3": {
+      "page": 7,
+      "original3dgs": [
+        "27.89",
+        "0.84",
+        "0.26"
+      ],
+      "authorsMethod": [
+        "29.72",
+        "0.89",
+        "0.19"
+      ],
+      "fullTableValuePassagesRetrieved": [
+        "ev_520dc8ab1b5046020153e4a4ad1624e45ba1229de03b5567d11d07166ac8c57f"
+      ],
+      "fullTableValuePassagesSupplied": []
+    }
+  },
+  "diagnosis": {
+    "suppliedEvidenceCount": 11,
+    "structuredTableEvidenceCount": 0,
+    "originalDraft": [
+      "v1 表1在高斯数量相同时，MipNeRF 360 数据集平均结果：随机初始化的原始3DGS为 PSNR 27.89、LPIPS 0.26；作者方法为 PSNR 29.58、LPIPS 0.19。PSNR 越高、LPIPS 越低越好。所提供材料没有 v3 表1对应行，无法核对修订变化或两版共同结论。"
+    ],
+    "initialVerification": {
+      "accepted": [],
+      "rejected": [
+        {
+          "claimId": "c1",
+          "reason": "absence_not_established",
+          "detail": "本条引用没有明确建立作者或论文缺少这些验证。把结论限定为本次引用能支持的实验范围及其不能证明的推广；不要写成作者未在其他条件验证、论文没有提供或全文不存在。引用中的其他否定句不构成这项缺席判断的依据。"
+        }
+      ]
+    },
+    "repairVerification": {
+      "accepted": [],
+      "rejected": [
+        {
+          "claimId": "c1",
+          "reason": "absence_not_established",
+          "detail": "本条引用没有明确建立作者或论文缺少这些验证。把结论限定为本次引用能支持的实验范围及其不能证明的推广；不要写成作者未在其他条件验证、论文没有提供或全文不存在。引用中的其他否定句不构成这项缺席判断的依据。",
+          "revisionRejection": {
+            "claimId": "c1",
+            "reason": "semantic_unresolved",
+            "detail": "审核说明中的新增事实未绑定本条可见原文，本条尚未核验；不能据此改动具体参数。",
+            "reviewDiagnosticAudit": {
+              "version": 1,
+              "reportedStatus": "passed",
+              "reasonSha256": "50646ffd8fd836c31be97c45241fd6a086cd4c608c3546fdfe089c9b8c409d3a",
+              "bindingCount": 4,
+              "newNumberCount": 2,
+              "unboundNewNumberCount": 1,
+              "errors": [
+                "new_diagnostic_numbers_not_bound"
+              ],
+              "sourceParameterIdentityContractVersion": 5,
+              "reviewTargetStructureContractVersion": 2,
+              "targetStructureReferences": [],
+              "reviewRevisionRowCountVersion": 1
+            },
+            "executionState": "received_invalid"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "goalResponse": 1,
+    "evidenceSupport": 1,
+    "conditions": 1,
+    "synthesis": 1,
+    "actionability": null,
+    "readability": 4
+  },
+  "artifacts": {
+    "tmp/openai-h4-mcmc-versions-first-20261129/intent.json": "33d3a1e3a3a68046b30f2a8c9b0d310ee969e2c15cdd7f424d0d65826be44d9c",
+    "tmp/openai-h4-mcmc-versions-first-20261129/run.json": "5efa8b825eb8a675bacdbe4194ae97250e8cf263ede79fd716e164875b211690",
+    "tmp/openai-h4-mcmc-versions-first-20261129/calls.json": "55eb3ec1933d564da94736e44baaec872068e219a2b55dd90dd6ff1761c19156",
+    "tmp/openai-h4-mcmc-versions-first-20261129/result.json": "12c8e0af5f6b448abb24a79a5168a4b9d74a05ee40c5bfb89ce0db6a88a8089e",
+    "tmp/openai-h4-mcmc-versions-first-20261129/provider.jsonl": "3951356c2e95d8677d8f90449d256243186f44a6f5c334d2d69000ddcce61e22",
+    "tmp/openai-h4-mcmc-versions-first-20261129/independent-source-audit.json": "098c712f0f69dfccfa078134c679ea31084f5a907bc5055cfd70eb0d8a6829b8"
+  },
+  "boundary": "Original published report contains no accepted claims. Independent PDF source anchors and diagnosis are not answer acceptance."
+}

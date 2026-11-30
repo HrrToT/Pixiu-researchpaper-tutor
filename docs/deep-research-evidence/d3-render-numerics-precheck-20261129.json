@@ -1,0 +1,50 @@
+{
+  "archivedRunId": "dr_run_729d4c2d7f645f3095871fc77476c885",
+  "archivedSourceSha256": "bfa71a918b0e627a5089ea42000a362798ebf1a607c9a780616fc33faa6d33ea",
+  "archivedSourceCommit": "c46c661bd1c203724f0a6d22916a8dd3f0202da7",
+  "precheckBeforeCalls": [
+    "numeric_mismatch",
+    "shared_training_recipe_missing"
+  ],
+  "renderParameters": [
+    "pixel_alpha_rule",
+    "sh_rgb_mapping",
+    "render_test_vector"
+  ],
+  "inputBytes": {
+    "archived": 31754,
+    "generation": 31891,
+    "limit": 32000,
+    "scopedCombinedRevision": 8073,
+    "scientificReviewPacketsRequiringAdmission": [
+      14838,
+      34326,
+      33642
+    ]
+  },
+  "scopedEditPaths": [
+    "/sourceFacts/1/text",
+    "/sourceFacts/1/evidenceRefs",
+    "/steps/1/operation/parameters"
+  ],
+  "compatibility": {
+    "preservedArchivedGenerationInputDigest": true,
+    "archivedRevisionRevalidated": true
+  },
+  "result": {
+    "syntheticRevisionPassedLocalPrecheck": true,
+    "newRenderFieldsPresentInReviewPackets": true,
+    "scientificApproval": false,
+    "externalCalls": 0
+  },
+  "focusedTests": {
+    "passed": 282,
+    "artifact": "tmp/renderer-v4-final-focus-junit-20261129.xml",
+    "sha256": "91db8130818a18f3f61c07ec52dc414c9a0c57b53a6e134e7d8493dc186915d4"
+  },
+  "replay": {
+    "script": "tmp/replay-d3-render-details-20261129.py",
+    "sha256": "809515f2819913cf77b390dfa46efaae6179610c389211ec0a8356dfddbb3483"
+  },
+  "boundary": "The old raw response and scoped citation correction were replayed locally. Numerical raster and SH values used to demonstrate the repair path are synthetic proposed values. The local structural check and reviewer packet preview do not establish model acceptance, budget admission, scientific correctness or execution."
+}

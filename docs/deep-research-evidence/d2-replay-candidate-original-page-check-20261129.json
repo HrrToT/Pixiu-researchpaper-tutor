@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "32290ac7a6eabfb1a5a95578386a66b06414fe50",
+  "scope": "Local source check of the six changed or new claims in a replay-assembled D2 development candidate.",
+  "candidateSha256": "64f27efc32013107cce45d7ed8ac7c3dd126a64c9cb94fe8e6995b8f8e9a4402",
+  "sourcePdfSha256": {
+    "original_3dgs_v1": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+    "lightgaussian_v6": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634"
+  },
+  "checks": {
+    "cmp_1_0": {
+      "sourcePages": {
+        "lightgaussian_v6": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "support": "supported",
+      "finding": "Attributes, pruning recovery, teacher/student pixel supervision, sampled cameras and selective nearest-code quantization are supported for this method."
+    },
+    "cmp_2_0": {
+      "sourcePages": {
+        "original_3dgs_v1": [
+          8,
+          11
+        ]
+      },
+      "support": "supported_with_scope",
+      "finding": "The iteration/time pairs are Figure 6 training examples. The point-cloud compression passage is future work and does not quantify extra compression time."
+    },
+    "cmp_3_0": {
+      "sourcePages": {
+        "lightgaussian_v6": [
+          5,
+          6,
+          7
+        ]
+      },
+      "support": "supported_with_scope",
+      "finding": "Co-adaptation steps and fixed-mapping codebook iterations are different operations. These passages do not establish distillation time or total compression time."
+    },
+    "cmp_5_0": {
+      "sourcePages": {
+        "lightgaussian_v6": [
+          6
+        ]
+      },
+      "support": "supported",
+      "finding": "For each of the two Table 1 dataset groups, Ours has smaller size, lower PSNR and SSIM, and higher LPIPS than the explicitly retrained baseline."
+    },
+    "cmp_7_0": {
+      "sourcePages": {
+        "lightgaussian_v6": [
+          6
+        ]
+      },
+      "support": "supported_with_scope",
+      "finding": "Table 1 reports higher FPS for Ours than the retrained baseline within both columns. The relationship is restricted to this table."
+    },
+    "cmp_conclusion_0": {
+      "sourcePages": {
+        "original_3dgs_v1": [
+          8
+        ],
+        "lightgaussian_v6": [
+          6,
+          7
+        ]
+      },
+      "support": "supported_with_scope",
+      "finding": "A6000 and named overlapping scene sets are reported, with the original paper’s method-specific hardware exception. They do not establish aligned FPS timing and settings across papers."
+    }
+  },
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "independentVerificationCompleted": false,
+  "published": false,
+  "boundary": "Project-local fact check using the original PDF pages. No report content, excerpts or proposal files were transmitted. Independent semantic verification and whole-answer release audit are still pending.",
+  "additionalSourceAudit": {
+    "scope": "The five cited claims previously carried over from the historical accepted set were also checked against the exact local PDFs. The earlier six-claim audit remains separate.",
+    "runner": "tmp/verify-d2-replay-matched-numeric-example-20261129.py",
+    "runnerSha256": "b656dffa2b0449161afe943561a3f426b2f3bc22de237dffa723bc4ffe446071",
+    "checks": {
+      "cmp_0_0": {
+        "original3dgsPages": [
+          4,
+          11
+        ],
+        "finding": "Gaussian parameters, view-dependent SH and image projection are described in the method. Applying point-cloud compression is proposed future work."
+      },
+      "cmp_4_0": {
+        "original3dgsPages": [
+          11
+        ],
+        "finding": "The stated memory comparison is against previous point-based and NeRF methods. The coarse Gaussian artifact is from the Train example."
+      },
+      "cmp_6_0": {
+        "original3dgsPages": [
+          1,
+          8
+        ],
+        "finding": "Figure 1 supports the specific displayed rendering-speed comparison, subject to the reported A6000 hardware exception."
+      },
+      "cmp_conclusion_1": {
+        "original3dgsPages": [
+          11
+        ],
+        "lightGaussianPages": [
+          7
+        ],
+        "finding": "The recommendation compares new measurements under matched conditions. It distinguishes disk size from peak memory; rasterizer overhead and the latter paper's additional processing are supported."
+      },
+      "cmp_conclusion_2": {
+        "lightGaussianPages": [
+          6
+        ],
+        "finding": "Table 1 matches all ten bound cells within Mip-NeRF 360. The marked 3D-GS row was retrained on the same platform."
+      }
+    },
+    "numericExample": {
+      "dataset": "Mip-NeRF 360",
+      "table": "LightGaussian v6 Table 1, physical PDF page 6",
+      "metrics": [
+        "FPS",
+        "Size",
+        "PSNR",
+        "SSIM",
+        "LPIPS"
+      ],
+      "retrained3dgs": [
+        "144",
+        "782MB",
+        "27.40",
+        "0.813",
+        "0.217"
+      ],
+      "lightGaussian": [
+        "237",
+        "45MB",
+        "27.13",
+        "0.806",
+        "0.237"
+      ],
+      "exactMatchedBindings": 10
+    },
+    "totalCandidateClaimsCheckedLocallyAcrossBothAudits": 11,
+    "independentVerificationCompleted": false,
+    "published": false,
+    "modelCalls": 0
+  }
+}

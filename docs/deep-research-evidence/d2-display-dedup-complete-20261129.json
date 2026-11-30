@@ -1,0 +1,322 @@
+{
+  "case": "D2",
+  "liveRunId": "dr_run_b2617a3c569256d091b9e476e27c82c4",
+  "codeCommit": "f9000fa039a5aed590f216adb7043c5f806ec83c",
+  "originalLiveEvidence": "d2-per-paper-length-fallback-live-20261129.json",
+  "originalPublication": {
+    "outcome": "partial",
+    "visibleCharacters": 267,
+    "omittedClaimIds": [
+      "cmp_conclusion_0",
+      "cmp_conclusion_1"
+    ],
+    "generations": 13,
+    "providerTokens": 70259,
+    "wallSeconds": 120.01,
+    "externalSearches": 0
+  },
+  "publicationReplay": {
+    "outcome": "complete",
+    "compaction": {
+      "beforeCharacters": 625,
+      "afterCharacters": 491,
+      "limit": 500
+    },
+    "verifiedReportAndCoveragePreserved": true,
+    "keptAllVerifiedClaims": true,
+    "visibleMarkdown": "- LightGaussian论文的Mip-NeRF 360表中，相比3D-GS行，Ours的存储从734降至45MB，速度从134升至237 FPS；PSNR从27.21降至27.13，画质略有损失。它额外降低球谐阶数并量化特征，另微调5000步。 [1](#research-evidence-ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166) [6](#research-evidence-ev_2cc2c943ae8eddcf512f77bd000dff16d3a8da72ccb6328fb12b9f96b3385e2e) [4](#research-evidence-ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d)\n- 推断：已报告设置：LightGaussian（性能评估GPU：A6000）；3D-GS（结果评估GPU：A6000）。当前引用不足以比较LightGaussian与3D-GS的两篇论文评估场景及渲染测速协议的对齐。 [4](#research-evidence-ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d) [5](#research-evidence-ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c) [1](#research-evidence-ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166) [3](#research-evidence-ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255)\n\n- [论文1](#research-evidence-ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166)：Mip-NeRF 360 数据集上，Ours 行的 Size 为45MB；高重要性球谐系数及位置、形状、旋转和不透明度不做向量量化，直接以float16存储。 [1](#research-evidence-ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166) [2](#research-evidence-ev_1de703f01533e81b66543cdf6496643e91a6ce9e3090ec0852e6ddc0c13b3b23)\n- Mip-NeRF 360 数据集上，Ours 行为237 FPS，PSNR为27.13、SSIM为0.806、LPIPS为0.237；性能评估使用A6000 GPU。 [1](#research-evidence-ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166) [4](#research-evidence-ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d)\n\n- [论文2](#research-evidence-ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255)：Mip-NeRF360数据集上，Ours-30K的Mem为734MB。 [3](#research-evidence-ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255)\n- Mip-NeRF360数据集上，Ours-30K为134 FPS，PSNR为27.21；使用A6000 GPU。 [3](#research-evidence-ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255) [5](#research-evidence-ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c)",
+    "originalTableFieldsInSourceDrawer": true,
+    "modelCalls": 0
+  },
+  "scientificReview": {
+    "scope": "Direct review of the fixed development case",
+    "scores": {
+      "taskAdherence": 5,
+      "evidence": 5,
+      "conditions": 4,
+      "synthesis": 4,
+      "actionability": 4,
+      "readability": 4
+    },
+    "hardFailures": [],
+    "claims": [
+      {
+        "claimId": "cmp_0_0",
+        "verdict": "supported",
+        "review": "Supported by LightGaussian page 6 Table 1, Ours Size 45MB, and the same page prose on quantities directly compressed with float16."
+      },
+      {
+        "claimId": "cmp_1_0",
+        "verdict": "supported",
+        "review": "Supported by original 3DGS page 8 Table 1. The quoted Mem is the Ours-30K result for Mip-NeRF360."
+      },
+      {
+        "claimId": "cmp_2_0",
+        "verdict": "supported",
+        "review": "Supported by LightGaussian page 6 Table 1 for all four Ours results and page 7 for the reported A6000."
+      },
+      {
+        "claimId": "cmp_3_0",
+        "verdict": "supported",
+        "review": "Supported by original 3DGS page 8 Table 1 and accompanying A6000 evaluation conditions."
+      },
+      {
+        "claimId": "cmp_conclusion_0",
+        "verdict": "supported",
+        "review": "Supported within LightGaussian page 6 Table 1, using the unstarred 3D-GS and Ours rows. The SH, quantization, and 5000-step details are supported by pages 7–8."
+      },
+      {
+        "claimId": "cmp_conclusion_1",
+        "verdict": "supported",
+        "review": "Supported as a limited inference. Both papers report A6000 for the relevant result contexts. The cited material does not establish matching per-scene or rendering-timing protocols."
+      }
+    ]
+  },
+  "physicalAudit": {
+    "case": "D2",
+    "runId": "dr_run_b2617a3c569256d091b9e476e27c82c4",
+    "runArtifactSha256": "337d3cccf4d590582dc0916c127ee23020e36bedbefc931cdb94c386b1b7afd9",
+    "outcome": "complete",
+    "materials": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634",
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11"
+    },
+    "physicalPageChecks": [
+      {
+        "evidenceId": "ev_1de703f01533e81b66543cdf6496643e91a6ce9e3090ec0852e6ddc0c13b3b23",
+        "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+        "page": 6,
+        "kind": "prose",
+        "checked": true,
+        "tableNumber": null
+      },
+      {
+        "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255",
+        "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+        "page": 8,
+        "kind": "table",
+        "checked": true,
+        "tableNumber": "1"
+      },
+      {
+        "evidenceId": "ev_2cc2c943ae8eddcf512f77bd000dff16d3a8da72ccb6328fb12b9f96b3385e2e",
+        "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+        "page": 8,
+        "kind": "prose",
+        "checked": true,
+        "tableNumber": null
+      },
+      {
+        "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166",
+        "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+        "page": 6,
+        "kind": "table",
+        "checked": true,
+        "tableNumber": "1"
+      },
+      {
+        "evidenceId": "ev_e1f1f56e499fae551482dbfdbdb1b83d68c609825b4c8c8dba38ade4fe5ef57c",
+        "owner": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf",
+        "page": 8,
+        "kind": "prose",
+        "checked": true,
+        "tableNumber": null
+      },
+      {
+        "evidenceId": "ev_f563dcfd586938b737ed47301a2c5e4d9afdbb9d49d0c404db999975c170ba0d",
+        "owner": "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf",
+        "page": 7,
+        "kind": "prose",
+        "checked": true,
+        "tableNumber": null
+      }
+    ],
+    "cellBindings": [
+      {
+        "claimId": "cmp_0_0",
+        "checked": true,
+        "bindings": [
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "Size↓",
+            "value": "45MB",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          }
+        ]
+      },
+      {
+        "claimId": "cmp_1_0",
+        "checked": true,
+        "bindings": [
+          {
+            "group": "Mip-NeRF360",
+            "method": "Ours-30K",
+            "metric": "Mem",
+            "value": "734MB",
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+          }
+        ]
+      },
+      {
+        "claimId": "cmp_2_0",
+        "checked": true,
+        "bindings": [
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "FPS↑",
+            "value": "237",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "PSNR↑",
+            "value": "27.13",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "SSIM↑",
+            "value": "0.806",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "LPIPS↓",
+            "value": "0.237",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          }
+        ]
+      },
+      {
+        "claimId": "cmp_3_0",
+        "checked": true,
+        "bindings": [
+          {
+            "group": "Mip-NeRF360",
+            "method": "Ours-30K",
+            "metric": "FPS",
+            "value": "134",
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+          },
+          {
+            "group": "Mip-NeRF360",
+            "method": "Ours-30K",
+            "metric": "PSNR",
+            "value": "27.21",
+            "evidenceId": "ev_2bab18f88c413d7db9a9a91a1e654af8a4d73962d92ea362a4258e1d87a5f255"
+          }
+        ]
+      },
+      {
+        "claimId": "cmp_conclusion_0",
+        "checked": true,
+        "bindings": [
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "3D-GS [16]",
+            "metric": "Size↓",
+            "value": "734MB",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "Size↓",
+            "value": "45MB",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "3D-GS [16]",
+            "metric": "FPS↑",
+            "value": "134",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "FPS↑",
+            "value": "237",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "3D-GS [16]",
+            "metric": "PSNR↑",
+            "value": "27.21",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          },
+          {
+            "group": "Mip-NeRF 360 Datasets",
+            "method": "Ours",
+            "metric": "PSNR↑",
+            "value": "27.13",
+            "evidenceId": "ev_72f9cd749c796551f2f5515ab61ba506dacc13bbb7f6486bd60e0bc4cab95166"
+          }
+        ]
+      },
+      {
+        "claimId": "cmp_conclusion_1",
+        "checked": true,
+        "bindings": []
+      }
+    ],
+    "claims": 6,
+    "physicalChecked": 6,
+    "unresolvedPhysicalCitations": [],
+    "verificationBoundary": "Read-only quote and numeric locator check. Interpretive support, comparable conditions and content scores require separate direct review."
+  },
+  "isolatedDelivery": {
+    "modelCalls": 0,
+    "productionWrites": 0,
+    "jarSha256": "fe206a3f85ddc3c92c12ae3cd2a5f1b31619732ede1521679ac2654aa0c6169d",
+    "sourceCommit": "5c66a1d106f24ba1295adcfc05a312c029af1979",
+    "verifierSha256": "311854fed1b290f4d410cba8ac0b6a34bf834abfdeec0c0c5df08ffcd95993eb",
+    "workerBoundary": "Actual HTTP routes/repository/publication dispatcher; graph worker replaced by a completed no-op Future",
+    "originalRunId": "dr_run_b2617a3c569256d091b9e476e27c82c4",
+    "replayRunId": "dr_run_407e113b402a5419a142bf108d838d54",
+    "sourceArtifactSha256": "337d3cccf4d590582dc0916c127ee23020e36bedbefc931cdb94c386b1b7afd9",
+    "reportOutcome": "complete",
+    "reportClaims": 6,
+    "sourcePages": {
+      "803219bf205d0142621b1ac5339f8d918d3f883f814559f6336b8bfdec5ca634.pdf": [
+        6,
+        7,
+        8
+      ],
+      "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11.pdf": [
+        8
+      ]
+    },
+    "duplicateDeliverySuppressed": true,
+    "documentsMatchHash": true,
+    "crossTaskFileDenied": true,
+    "restartedAndReadAgain": true,
+    "materialReadinessFixture": true,
+    "exitCode": 0,
+    "javaStopped": true,
+    "pythonHttpStopped": true
+  },
+  "focusedRegression": {
+    "tests": 311,
+    "failures": 0,
+    "junitSha256": "03e35be14e4a5fe8085df22afaa489e7994b28b642aaeb0c0b322f6adfe36c9c"
+  },
+  "priorFullRegression": "research-per-paper-results-full-20261129.json",
+  "artifacts": {
+    "tmp/openai-original-d2-per-paper-results-20261129/run.json": "d71607e01fe20d249770a8ae5c1e4a2fe6742e9e1e1bba0cd3a0d968b48f9fd2",
+    "tmp/openai-original-d2-per-paper-results-20261129/publication-replay-run.json": "337d3cccf4d590582dc0916c127ee23020e36bedbefc931cdb94c386b1b7afd9",
+    "tmp/openai-original-d2-per-paper-results-20261129/publication-replay-physical-audit.json": "ebbc02507e2def5153c9d37e4b7d9ddad03c4080484bfe5900949fe77aea160e",
+    "tmp/openai-original-d2-per-paper-results-20261129/publication-replay-scientific-review.json": "fe6872c3b551bc29005869bd4de2deeb08b7254e752432d011649273e2a0428c",
+    "tmp/publication-integration-d2-display-dedup-complete-20261129/receipt.json": "71bc8edba180e62f14052d0f9c3abf3303906cfa5e3bc5dd86d345d7ddb7ed31",
+    "tmp/d2-publication-display-focused-20261129.xml": "03e35be14e4a5fe8085df22afaa489e7994b28b642aaeb0c0b322f6adfe36c9c",
+    "tmp/replay-d2-publication-display-20261129.py": "b7be1b9fd8261472dabc6eeec1521af1ba9e4642b2fac39c40f0ca2942ce0f20",
+    "tmp/run-d2-original-per-paper-results-delivery-20261129.py": "f28863acfd5faf610a597bdf7cdddfc1bc6b74bac8eb7b23f13d895822a1a28b"
+  },
+  "acceptanceBoundary": "Complete fixed D2 from saved live claims through offline publication replay and isolated HTTP delivery. This adds neither a live run to the original case nor an independent holdout or production release pass."
+}

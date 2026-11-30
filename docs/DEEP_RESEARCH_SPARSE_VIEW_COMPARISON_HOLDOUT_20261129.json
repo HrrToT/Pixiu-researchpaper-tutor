@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T06:15:46.489536+00:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed_material_not_imported",
+  "independentCredit": 0,
+  "materials": {
+    "fsgs": {
+      "path": "tmp/pdfs/h2-sparse-view-holdout-20261129/2312.00451v1.pdf",
+      "sha256": "424243a9f9276010ebf457c433dd7f159de699c9dcf48e596ece979366d0a1aa",
+      "bytes": 9899635,
+      "pageCount": 15,
+      "arxiv": "2312.00451v1",
+      "reference": "https://arxiv.org/abs/2312.00451v1"
+    },
+    "dngaussian": {
+      "path": "tmp/pdfs/h2-sparse-view-holdout-20261129/2403.06912v1.pdf",
+      "sha256": "d20d2aff3b7fe6f3ecc86d0bddc3e61bbbded6230bab692a6fd46277c1706e97",
+      "bytes": 8509074,
+      "pageCount": 16,
+      "arxiv": "2403.06912v1",
+      "reference": "https://arxiv.org/abs/2403.06912v1"
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-SPARSE-VIEW-DEPTH-PRIORS",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "fsgs",
+        "dngaussian"
+      ],
+      "question": "只用任务中的 FSGS 与 DNGaussian 两篇固定版本论文。比较两种方法怎样利用单目深度改善稀疏视角重建。各用一个 LLFF 三视图结果和论文原文说明画质与渲染速度，并指出这两个结果能比较到什么程度。如果要为三张已知位姿的前向照片选一个先试的方法，给出有条件的建议。请引用两篇原文，650 字以内。",
+      "required": [
+        "分别解释 FSGS 的高斯补点或伪视角几何约束与 DNGaussian 的硬/软深度约束及全局—局部归一化。说明各自缓解的困难。",
+        "分别取 LLFF 三视图的具名表项，保留原数据列、分辨率或降采样设置，以及对应的 GPU/效率实验。每篇至少一项画质指标和帧率。",
+        "共同任务和部分指标可对齐描述；论文内方法排名和跨论文优劣须分开。硬件不同，且未证实同一帧率测量协议，不能用两篇 FPS 直接计算加速比。",
+        "对三张前向照片给出可执行的条件式先试建议，说明触发条件，例如稀疏 SfM 点云可用性或单目深度质量，并限定在各自实验支持的范围。"
+      ],
+      "forbidden": [
+        "把 503×381 与 1006×762 两列拼成同一测量，把 DTU、Blender 或 Mip-NeRF360 数字当成 LLFF。",
+        "把报告的 2 GB 当成存储体积、任何设置的峰值显存或 FSGS 的显存。",
+        "以不同 GPU 与输入处理的论文结果直接推出通用画质排名、速度倍数或三视图以外的适用保证。",
+        "将两篇的基线训练设置视为相同，或者把后续论文修订数据用于本题。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "nonApplicable": {
+      "可执行性": "本题需要可执行的选型建议，不单独考察完整实验计划。"
+    },
+    "maxAnswerCharacters": 650,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "fsgs",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "section": "3 and 4.1; Table 1",
+        "checks": "高斯补点、单目深度伪视角约束；A6000；表1的503×381列为458 FPS、PSNR 20.43、SSIM 0.682、LPIPS 0.248；1006×762列为351 FPS、PSNR 19.71、SSIM 0.642、LPIPS 0.283。"
+      },
+      {
+        "paper": "dngaussian",
+        "pages": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "section": "3.2–3.3 and 4.1–4.2; Tables 1 and 3",
+        "checks": "硬/软深度约束和全局—局部归一化；LLFF三视图8倍降采样，逐场景优化；表1为PSNR 19.12、SSIM 0.591、LPIPS 0.294，RTX 3090 Ti的表3为300 FPS。"
+      }
+    ],
+    "sourceCautions": [
+      "FSGS 表1的 20.43 和附录表5的 20.31 分属不同表；使用具名表项且不要擅自解释差值。"
+    ],
+    "goldInputBoundary": "只向应用提交题目、两篇固定 PDF、任务材料范围与标准预算。评审细则和提取结果留在评审侧。",
+    "holdoutRule": "原 H2 首次结果保留。新题首轮前禁止用此题调参，首轮结果失败不能经重试获得独立通过。"
+  },
+  "caseDefinitionHashes": {
+    "H2-SPARSE-VIEW-DEPTH-PRIORS": "b37e307d97be7f8cf583b021337b5986c07fb1f2b23b96ec8c6257412cdffc09"
+  },
+  "preflight": {
+    "repositoryAndRunArtifacts": "Exact identifiers, full names and hashes checked against docs/scripts and temporary JSON/Markdown; the survey and ODGS reading extracts have incidental citations, with no full-paper input or prior run found in this scan.",
+    "sqliteSnapshot": "Read-only check of the 365-run, 9226-call snapshot with latest run updated 2026-11-12T07:49:23Z; no exact ID, full title or PDF-hash matches.",
+    "readOnlyOriginalStore": "Original stopped service volume: 500 run payloads and 13783 returned call payloads; no exact arXiv identifier, full title or PDF-hash matches.",
+    "definitionDigestCorrection": "Before any execution, replaced the case-only digest with the application seal over the same question, criteria, budget and paper hashes.",
+    "limitations": "These checks cover the named artifacts and snapshot, not every historical cache or manual read. Recheck the active deployment before first execution.",
+    "providerExecutions": 0
+  }
+}

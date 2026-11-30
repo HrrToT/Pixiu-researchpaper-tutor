@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "8b9712b0b",
+  "scope": "One new run of the original frozen D3 using only the two public task papers.",
+  "runId": "dr_run_26bc5b90fbd45851a64bd110974faf38",
+  "sourcePolicy": {
+    "mode": "task_only"
+  },
+  "outcome": "inconclusive",
+  "firstStructureValidationPassed": true,
+  "previousEvaluationPreparationIssuesReturned": false,
+  "firstScienceReview": "stopped_design_failure",
+  "firstScienceReviewIssue": "The renderer and SH color decoding did not identify a complete, verifiable implementation.",
+  "repairAttempted": true,
+  "revisedScientificChecksPassed": 17,
+  "revisedScientificChecksTotal": 17,
+  "coherent": true,
+  "remainingUnresolvedItems": 2,
+  "remainingUnresolvedCategories": [
+    "Acquiring and checking execution prerequisites already listed in the plan.",
+    "Paper attribution and the fact that the proposed tests have yet to run."
+  ],
+  "completeScientificAcceptance": false,
+  "completeReportPublished": false,
+  "isolatedInconclusiveResultSaved": true,
+  "modelGenerations": 11,
+  "providerInputCounts": 1,
+  "providerUsageTokens": 74431,
+  "serviceWallSeconds": 182.0,
+  "externalAcademicRequests": 0,
+  "productionWrites": 0,
+  "independentHoldoutCredit": false,
+  "automaticRetry": false,
+  "artifacts": {
+    "tmp/openai-original-d3-evaluation-ready-20261129/intent.json": "3487d33752d2c7b652cde010c396be48cfd906391a06625806639b0ebcb3bc7d",
+    "tmp/openai-original-d3-evaluation-ready-20261129/run.json": "0cdfedffa026ddef52102b8b727cfc70077d7e67d03f673d4a4a3715019d320b",
+    "tmp/openai-original-d3-evaluation-ready-20261129/calls.json": "1337a497d57941e589a8daed76a03bfd2fd398a0de8e48f1d7891663ccadb546",
+    "tmp/openai-original-d3-evaluation-ready-20261129/result.json": "c8a407696834fe9cb14719005aa6b4912f5257490943ac409ce742e1ee1e9f33",
+    "tmp/openai-original-d3-evaluation-ready-20261129/provider.jsonl": "7b80d6852b348796d6088db38c42a126a73453110258e92f5155f83ea02fc044"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "case": "H5-PREACTIVATION-STOCHASTIC-DEPTH-FACTORIAL",
+  "sourceCommit": "61f7fda22",
+  "runId": "dr_run_99c10d604b44550594f3c7fa8adff904",
+  "isolatedContinuation": {
+    "scientificStatus": "stopped_design_failure",
+    "scientificComplete": false,
+    "providerPosts": 2,
+    "additionalTokens": 13186,
+    "cumulativeTokens": 45442,
+    "elapsedNewSeconds": 27.83,
+    "productionWrites": 0,
+    "revisionStatus": null,
+    "reviewStatus": "stopped_design_failure",
+    "completeCertificate": false
+  },
+  "priorCalls": 7,
+  "priorTokens": 32256,
+  "cumulativeCalls": 9,
+  "scientificChecks": [
+    {
+      "checkId": "fact_0",
+      "status": "passed",
+      "reason": "E9 将后激活与预激活的区别归于加法与激活的相对位置；E13 支持预激活权重层的输入已归一化。版本由来源标识支持；摘录未完整展示逐层图。"
+    },
+    {
+      "checkId": "fact_1",
+      "status": "passed",
+      "reason": "E1 支持每个小批次移除选定残差变换并保留恒等快捷连接；E2 给出 Bernoulli 门及 ReLU(bf+id) 更新式。版本由来源标识支持。"
+    },
+    {
+      "checkId": "fact_2",
+      "status": "passed",
+      "reason": "E3 明确指出测试时启用全部残差函数，并以存活概率缩放其输出。"
+    },
+    {
+      "checkId": "fact_3",
+      "status": "passed",
+      "reason": "E10 支持图像尺寸、颜色、类别数以及原始训练集和测试集大小。"
+    },
+    {
+      "checkId": "section_0",
+      "status": "passed",
+      "reason": "Paper facts are attributed to the supplied evidence; the hypothesis, implementation and limitations are identified as proposed or unresolved, without invented results."
+    },
+    {
+      "checkId": "section_1",
+      "status": "passed",
+      "reason": "Inputs have acquisition and verification stops; full official splits are checked for overlap. Test data are used for frozen evaluation, not training or selection."
+    },
+    {
+      "checkId": "section_2",
+      "status": "failed",
+      "reason": "The claimed one-to-one BN slot mapping cannot hold for the specified shapes: each transition block has A0 BN widths 32,32 or 64,64 but A1 widths 16,32 or 32,64. The required same-slot, equal-parameter reversible implementation therefore cannot pass its stated checks. Runtime dependency versions are also deferred."
+    },
+    {
+      "checkId": "section_3",
+      "status": "failed",
+      "reason": "The four arms and gated train/test paths are specified, but A's required shape-matched reversible BN mapping is impossible for the stated transition blocks. Thus the exact A intervention and unchanged-control claims cannot be implemented as written."
+    },
+    {
+      "checkId": "section_4",
+      "status": "failed",
+      "reason": "Cloning and mutable versus shared states are specified, but the subsequent A1 switch requires shape-matched copies of BN slots that differ in transition-block widths. Equal slot identities and parameter counts cannot be maintained as claimed."
+    },
+    {
+      "checkId": "section_5",
+      "status": "passed",
+      "reason": "The continuous shared clock aborts covered work including S_prepare, and cloning requires timely committed verified state. With the kept tail, 391 updates per epoch for 200 epochs gives 78,200 matched updates; evaluation preparation also has its own cap."
+    },
+    {
+      "checkId": "section_6",
+      "status": "passed",
+      "reason": "The requested quality metric is error percentage on the same fixed 10,000-image test set, with frozen inference and explicit prediction and counting rules. Disk, memory and latency are not requested outcomes for this experiment."
+    },
+    {
+      "checkId": "section_7",
+      "status": "passed",
+      "reason": "Weights give the two average main effects and the requested difference-in-differences for lower-is-better loss. Five seed blocks supply paired contrasts; the weakening rule has prespecified effect and confidence-bound thresholds and does not equate failure with no interaction."
+    }
+  ],
+  "uncheckedCheckIds": [
+    "requirement_0_0",
+    "requirement_0_1",
+    "requirement_0_2",
+    "requirement_0_3"
+  ],
+  "issues": [
+    {
+      "reason": "The stated transition-block BN shapes make the required one-to-one shape-matched, reversible BN mapping and equal parameter count impossible. Preparation would fail rather than produce the four specified arms.",
+      "planBindings": [
+        "/steps/0/operation/action",
+        "/factors/0/onOperation/action",
+        "/steps/3/operation/action"
+      ]
+    },
+    {
+      "reason": "The executable environment remains unspecified until preparation, so dependencies are not yet locked for this proposal.",
+      "planBindings": [
+        "/data/inputs/2/preparation",
+        "/unresolved/1"
+      ]
+    }
+  ],
+  "offlineRepairFixture": {
+    "archiveSha256": "aecbf0c02e495741b37aabb51b3c28763678914a78232fcdb7abad5c0d91e59a",
+    "changedPaths": [
+      "/steps/0/operation/action",
+      "/steps/1/operation/action",
+      "/factors/0/onOperation/action",
+      "/steps/6/operation/action",
+      "/pairing/identityChecks",
+      "/steps/3/operation/action"
+    ],
+    "modelPosts": 0,
+    "sourceFactsUnchanged": true,
+    "budgetAndUnresolvedEntriesUnchanged": true,
+    "fixtureStatus": "awaiting_scientific_review",
+    "revisionInputBytes": 31717,
+    "newReviewBatches": [
+      11225,
+      30557,
+      29453
+    ],
+    "shapeChecks": {
+      "16->16": {
+        "commonWeightShapes": {
+          "conv1": [
+            16,
+            16,
+            3,
+            3
+          ],
+          "conv2": [
+            16,
+            16,
+            3,
+            3
+          ]
+        },
+        "postActivationBNWidths": [
+          16,
+          16
+        ],
+        "preactivationBNWidths": [
+          16,
+          16
+        ]
+      },
+      "16->32": {
+        "commonWeightShapes": {
+          "conv1": [
+            32,
+            16,
+            3,
+            3
+          ],
+          "conv2": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "projection": [
+            32,
+            16,
+            1,
+            1
+          ]
+        },
+        "postActivationBNWidths": [
+          32,
+          32
+        ],
+        "preactivationBNWidths": [
+          16,
+          32
+        ]
+      },
+      "32->32": {
+        "commonWeightShapes": {
+          "conv1": [
+            32,
+            32,
+            3,
+            3
+          ],
+          "conv2": [
+            32,
+            32,
+            3,
+            3
+          ]
+        },
+        "postActivationBNWidths": [
+          32,
+          32
+        ],
+        "preactivationBNWidths": [
+          32,
+          32
+        ]
+      },
+      "32->64": {
+        "commonWeightShapes": {
+          "conv1": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "conv2": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "projection": [
+            64,
+            32,
+            1,
+            1
+          ]
+        },
+        "postActivationBNWidths": [
+          64,
+          64
+        ],
+        "preactivationBNWidths": [
+          32,
+          64
+        ]
+      },
+      "64->64": {
+        "commonWeightShapes": {
+          "conv1": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "conv2": [
+            64,
+            64,
+            3,
+            3
+          ]
+        },
+        "postActivationBNWidths": [
+          64,
+          64
+        ],
+        "preactivationBNWidths": [
+          64,
+          64
+        ]
+      }
+    },
+    "scientificApproval": false
+  },
+  "independentCredit": 0,
+  "rawArtifacts": {
+    "tmp/openai-h5-preactivation-stochastic-depth-science-20261130-v2/intent.json": "ecb3014cbcf4c1adc178641b33b1fbfc952a5b72e7af0aefdd6838972b47a7d8",
+    "tmp/openai-h5-preactivation-stochastic-depth-science-20261130-v2/run.json": "aecbf0c02e495741b37aabb51b3c28763678914a78232fcdb7abad5c0d91e59a",
+    "tmp/openai-h5-preactivation-stochastic-depth-science-20261130-v2/calls.json": "99667ddd0d7bbbb63a686063469b01c8c72bc8f3b3a123fdfa803e695fcac5cd",
+    "tmp/openai-h5-preactivation-stochastic-depth-science-20261130-v2/result.json": "2ce98996d94a84a148f21362ac0ff42e883b4030395fe53f31cdd78467608c0e",
+    "tmp/openai-h5-preactivation-stochastic-depth-science-20261130-v2/provider.jsonl": "521fec9870b4e9927ee8173a14cb4508c7950ce8ecf007c4b4d097e62668f728"
+  }
+}

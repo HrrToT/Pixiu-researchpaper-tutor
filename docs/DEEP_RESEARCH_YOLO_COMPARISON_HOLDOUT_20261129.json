@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "frozenAt": "2026-11-29",
+  "frozenTimestamp": "2026-11-29T09:50:20.691335+00:00",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "materials": {
+    "yolov9": {
+      "path": "tmp/pdfs/h2-yolo-comparison-20261129/2402.13616v1.pdf",
+      "title": "YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information",
+      "arxiv": "2402.13616v1",
+      "reference": "https://arxiv.org/abs/2402.13616v1",
+      "sha256": "5273453d2a75a8088b1d4f692125992343ec26090c4fc3fffa6bf469f565b19e",
+      "bytes": 5123382,
+      "pageCount": 18
+    },
+    "yolov10": {
+      "path": "tmp/pdfs/h2-yolo-comparison-20261129/2405.14458v1.pdf",
+      "title": "YOLOv10: Real-Time End-to-End Object Detection",
+      "arxiv": "2405.14458v1",
+      "reference": "https://arxiv.org/abs/2405.14458v1",
+      "sha256": "2d891a5aa6b321b1710031045828181d208edaa07954dd425877381da7378478",
+      "bytes": 1168857,
+      "pageCount": 18
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-YOLO-TRAINING-AND-LATENCY",
+      "split": "holdout",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "materials": [
+        "yolov9",
+        "yolov10"
+      ],
+      "question": "只依据任务中的 YOLOv9 v1 和 YOLOv10 v1，比较 YOLOv9-C 与 YOLOv10-B。简述两篇在训练时做了什么、推理时实际保留什么。分别报告各自原论文表 1 的 COCO 验证集 AP，再用 YOLOv10 的表 1 比较两者同表的 AP、端到端延迟与纯前向延迟，YOLOv10-B 只用不带 † 的结果。说明两个来源的 YOLOv9-C AP 为什么不能混用，并交代延迟测量的硬件和计时边界。引用两篇原文，650 字以内。",
+      "required": [
+        "YOLOv9 的 PGI 用辅助分支帮助提供训练梯度，推理只留主分支。YOLOv10 用一致的双标签分配训练，推理只保留一对一头，可省去 NMS。",
+        "YOLOv9 自报 AP 为 53.0，YOLOv10-B 非 † 自报 AP 为 52.5。",
+        "YOLOv10 表 1 中，YOLOv9-C 与不带 † 的 YOLOv10-B 同为 52.5 AP，端到端延迟分别为 10.57 与 5.74 ms，纯前向延迟分别为 6.13 与 5.67 ms。",
+        "YOLOv10 表 1 说明比较组排除 PGI 等额外训练技巧。不要将两处 AP 互换，或推出 0.5 点差异的全部因果。端到端测量用 T4 和 TensorRT FP16，在 COCO 验证集上平均，含适用的后处理，省略 I/O。纯前向不含后处理。"
+      ],
+      "forbidden": [
+        "将另一篇引用的 52.5 写成 YOLOv9 原论文自报 AP。",
+        "把 52.7† 当无 NMS 的默认结果，把 AP50 当 AP。",
+        "把纯前向延迟与端到端延迟交换或称为同一指标。",
+        "把同表结果推广为所有硬件和业务流水线的保证。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "maxAnswerCharacters": 650,
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "sourceAnchors": [
+      {
+        "paper": "yolov9",
+        "page": 5,
+        "section": "4.1. PGI"
+      },
+      {
+        "paper": "yolov9",
+        "page": 7,
+        "section": "Table 1"
+      },
+      {
+        "paper": "yolov10",
+        "page": 3,
+        "section": "3.1. Consistent Dual Assignments"
+      },
+      {
+        "paper": "yolov10",
+        "page": 6,
+        "section": "4.1. Implementation Details"
+      },
+      {
+        "paper": "yolov10",
+        "page": 7,
+        "section": "Table 1"
+      },
+      {
+        "paper": "yolov10",
+        "page": 15,
+        "section": "A.1. Additional Implementation Details"
+      }
+    ],
+    "goldInputBoundary": "Only the question, fixed documents and budget profile are provided to the application; not the scoring notes or page anchors."
+  },
+  "caseDefinitionHashes": {
+    "H2-YOLO-TRAINING-AND-LATENCY": "5d8cd51e791cd8f20667cd1b8560031b36e131c709c711cf2350ef695c39a69d"
+  }
+}
