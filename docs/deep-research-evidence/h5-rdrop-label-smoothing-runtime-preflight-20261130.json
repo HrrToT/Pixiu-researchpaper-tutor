@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "12092a128dab271677640da63e4351bb0bc8d6b6",
+  "definitionHash": "1ee99ff581b5c2dc3d412a693e92eaadd2707b6c52ecaf471ac77554723e2c60",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "rdrop": {
+      "two forward passes": true,
+      "bidirectional": true
+    },
+    "label_smoothing": {
+      "hard targets": true,
+      "uniform distribution": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1,
+  "strictFormatVersion": 4
+}
