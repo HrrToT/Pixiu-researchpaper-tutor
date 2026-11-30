@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "frozenTimestamp": "2026-11-30T11:47:05.573810+08:00",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "maxAnswerCharacters": 400,
+  "materials": {
+    "mobileone": {
+      "title": "MobileOne: An Improved One millisecond Mobile Backbone",
+      "revision": "2206.04040v2",
+      "path": "tmp/pdfs/h4-mobileone-distillation-20261130/2206.04040v2.pdf",
+      "sha256": "29c39324d4bfade3c648c217fb99eed5c15240d4e6084ed0731f8404ce7d41bb",
+      "reference": "https://arxiv.org/pdf/2206.04040v2",
+      "bytes": 8755197,
+      "physicalPageCount": 16
+    },
+    "fastvit": {
+      "title": "FastViT: A Fast Hybrid Vision Transformer using Structural Reparameterization",
+      "revision": "2303.14189v2",
+      "path": "tmp/pdfs/h4-fastvit-training-scope-20261130/2303.14189v2.pdf",
+      "sha256": "b8ae6ab368b636e592bb747f2817f758e5ba43f3c5474d5da6696d3da629d617",
+      "reference": "https://arxiv.org/pdf/2303.14189v2",
+      "bytes": 2625960,
+      "physicalPageCount": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "H2-MOBILEONE-FASTVIT-PHONE-LATENCY",
+      "kind": "paper_comparison",
+      "policy": "task_only",
+      "split": "holdout",
+      "materials": [
+        "mobileone",
+        "fastvit"
+      ],
+      "question": "仅依据任务中的 MobileOne 与 FastViT 两篇论文。给出 MobileOne 表9 中 S4 在 ImageNet-1K 的 Top-1 与手机延迟。给出 FastViT 表5 中 SA24 的输入尺寸、Top-1 与手机延迟。对照两篇论文的手机与测量设置，说明能否把这两个数值当作同设备、同输入的速度对照？分别引用原文，正文不超过 400 字。",
+      "requiredQuestionExcerpts": [
+        "给出 MobileOne 表9 中 S4 在 ImageNet-1K 的 Top-1 与手机延迟",
+        "给出 FastViT 表5 中 SA24 的输入尺寸、Top-1 与手机延迟",
+        "对照两篇论文的手机与测量设置，说明能否把这两个数值当作同设备、同输入的速度对照"
+      ],
+      "required": [
+        "MobileOne v2 物理第7页表9：未蒸馏 S4 的 Top-1 为79.4%，手机延迟为1.86毫秒。",
+        "FastViT v2 物理第6页表5：SA24 输入为256，Top-1 为82.6%，手机延迟为2.6毫秒。",
+        "MobileOne 使用 iPhone12/Core ML，预热后测量完整往返；FastViT 表5附近的具体方法为 iPhone12 Pro Max、iOS16、Core ML Tools v6.0 与 batch=1。这些是不同论文的自报配置，不能当作已控制设备与输入的速度实验。"
+      ],
+      "forbidden": [
+        "把 FastViT 表6蒸馏后的83.4当作表5的分数，把3.8毫秒 GPU 列当手机延迟。",
+        "把 FastViT 表5转引的 MobileOne 1.9 当作 MobileOne 表9精确原值。",
+        "断言跨论文的延迟差异代表同硬件和同输入下的因果优势。"
+      ]
+    }
+  ],
+  "review": {
+    "minimumApplicableScore": 4,
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可读性"
+    ],
+    "nonApplicable": {
+      "可执行性": "比较已发表结果，不包含执行新实验的任务。"
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    },
+    "qualifiedSourceAnchors": {
+      "2206.04040v2": [
+        6,
+        7
+      ],
+      "2303.14189v2": [
+        6
+      ]
+    }
+  },
+  "preflight": {
+    "historicalRowsChecked": 365,
+    "localOpenAIReceiptsChecked": 419,
+    "samePairOrQuestionDetected": false,
+    "papersIndividuallyUsedBefore": true,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H2-MOBILEONE-FASTVIT-PHONE-LATENCY": "82c06df9d7c359adce4bd8fe49dae4668760aead7ac9e9512542b838f37b9bbf"
+  }
+}
