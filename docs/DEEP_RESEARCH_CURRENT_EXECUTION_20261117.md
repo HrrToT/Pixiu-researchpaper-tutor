@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 随机擦除与标签平滑首轮。** 本地从两篇冻结论文定位了各自方法，真实首轮只使用两篇指定论文，6 次模型调用、30,359 Token、账本墙钟 97 秒。草稿给了四条完全相同的训练步数与停止规则，现有编译器要求一条覆盖四组的预算，原运行因此停在结构检查。新版把这类等价声明编译为每组各用一次的同一预算。不同步数、不同停止规则或不完整的组别仍会被拒绝。25 份请求回放保留原证据及旧请求身份，最大 31,954 字节，221 项定向测试通过。原草稿回放通过结构检查，随后仍卡在随机擦除论文表 4 的数值预检。标签平滑第 1 页的目标定义已被实际读取，但没进入写作候选的 20 条证据。首轮结果保留为失败，后续按开发案例处理。 [冻结题](DEEP_RESEARCH_RANDOM_ERASING_LABEL_SMOOTHING_FACTORIAL_HOLDOUT_20261130.json) · [真实执行与离线回放](deep-research-evidence/h5-random-erasing-label-smoothing-first-and-budget-replay-20261130.json)
+
 - **H4 MobileOne 独立首轮。** 同一冻结题执行一次，13 次 OpenAI 请求消耗 71,826 Token，账本墙钟 121 秒。记录为完整报告，正文计 294 字。两版表 8、9 的未蒸馏 top-1 均为 79.4%，手机延迟均为 1.86 毫秒。v2 表 10 的 MEAL-V2 配方下基线和蒸馏后分别为 79.4% 和 81.4%。回答区分了训练设置，三处引用逐字对应两版 PDF 物理第 8、7 页。正文将百分号留作隐含单位，并把「通常由较大模型指导」简化为通用定义。隔离报告未向生产发布，人工签收待完成。 [取证预检](deep-research-evidence/h4-mobileone-baseline-distillation-current-preflight-20261130.json) · [真实执行和原文核对](deep-research-evidence/h4-mobileone-baseline-distillation-first-live-20261130.json)
 
 - **H5 事实预检。** 共享实验的数值检查将 CIFAR-10 和 CIFAR-100 保留为数据集名称，论文系数和实际测量值仍须在对应引文中成立。事实修订可移除正文中重复显示的自身引文代号，论文里的同名符号保留。用 R-Drop 首轮的原始草稿和修订响应回放，两份都通过事实预检，进入科学审核的输入分别为 31,922 和 31,927 字节。原始修订响应及其摘要一致，恢复读取未重派调用。本次零模型请求，首轮独立结果仍为未定。 [事实预检回放](deep-research-evidence/h5-rdrop-fact-precheck-replay-20261130.json) · [克隆输出的完整回归](deep-research-evidence/research-h5-clone-output-full-20261130.json)

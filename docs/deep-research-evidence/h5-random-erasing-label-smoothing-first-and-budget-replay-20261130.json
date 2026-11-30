@@ -1,0 +1,196 @@
+{
+  "caseId": "H5-RANDOM-ERASING-LABEL-SMOOTHING-FACTORIAL",
+  "definitionHash": "cfa5c0350b67e7cd8436544866f179ad5633c0b5595f4f6a0d3011680fc49548",
+  "runId": "dr_run_ab205837edbe517981e796cb5407bd1f",
+  "sourceCommit": "8fee42c6cf8ddcd4aeca90bac7739a2d9f7ac847",
+  "firstStatus": "failed",
+  "firstOutcome": "none",
+  "firstErrorCode": "invalid_shared_experiment_response",
+  "firstBudget": {
+    "profile": "standard",
+    "modelCalls": 6,
+    "maxModelCalls": 18,
+    "tokens": 30359,
+    "maxTokens": 100000,
+    "externalSearches": 0,
+    "fulltextFetches": 0,
+    "elapsedSeconds": 97.0,
+    "cost": null
+  },
+  "providerCalls": 6,
+  "firstGenerationIssues": [
+    {
+      "code": "plan.unmatched_budget",
+      "path": "/budgets/1/groups"
+    },
+    {
+      "code": "plan.unmatched_budget",
+      "path": "/budgets/2/groups"
+    },
+    {
+      "code": "plan.unmatched_budget",
+      "path": "/budgets/3/groups"
+    },
+    {
+      "code": "plan.unmatched_budget",
+      "path": "/budgets/4/groups"
+    }
+  ],
+  "independentAcceptance": false,
+  "caseDisposition": "retired_to_development",
+  "rawArtifactsSha256": {
+    "run.json": "d8d0bbfdd1791f800172c39ec37076ecbd9243fbbd03901de3d20f074defbc5f",
+    "result.json": "0167179c5c336781460d3a36ed542319f50e26ce77c57e55dee54240f5d887ac",
+    "intent.json": "1b6ac7a9cd274790ab58ca6ec8c2cf3cd45021c158fdf3f5a840d12b61bf43d5",
+    "calls.json": "ccf68708a3e701c0b0ea39fdb15ca8f0b9b81f14b693df835409fb912e2f2d49",
+    "provider.jsonl": "891c79e5ddc33cb72c24a9c694a03473a683c483572e9d2d5330f29ace33acf2",
+    "transport.json": "567d491467797b34ac6ed0a2bb44f81125bb93c3972e564072102905690ec942"
+  },
+  "offlineReplay": {
+    "providerCalls": 0,
+    "productionWrites": 0,
+    "budgetEdits": [
+      {
+        "budgetId": "fit_00",
+        "mergedBudgetIds": [
+          "fit_10",
+          "fit_01",
+          "fit_11"
+        ]
+      }
+    ],
+    "checkedHistoricalRequests": 25,
+    "maxCurrentInputBytes": 31954,
+    "legacyDigestsAndEvidencePreserved": true,
+    "requestChecks": {
+      "openai-h5-cutmix-dropout-first-20261130": {
+        "legacyInputBytes": 31891,
+        "currentInputBytes": 31954
+      },
+      "openai-h5-cutmix-dropout-preparation-budget-generation-recheck-20261130": {
+        "legacyInputBytes": 31891,
+        "currentInputBytes": 31954
+      },
+      "openai-h5-cutout-mixup-first-20261130": {
+        "legacyInputBytes": 30923,
+        "currentInputBytes": 30986
+      },
+      "openai-h5-distillation-temperature-first-20261130": {
+        "legacyInputBytes": 31021,
+        "currentInputBytes": 31085
+      },
+      "openai-h5-loraplus-rslora-first-20261129": {
+        "legacyInputBytes": 31533,
+        "currentInputBytes": 31597
+      },
+      "openai-h5-randaugment-random-erasing-first-20261130": {
+        "legacyInputBytes": 30567,
+        "currentInputBytes": 30630
+      },
+      "openai-h5-random-erasing-label-smoothing-first-20261130": {
+        "legacyInputBytes": 31762,
+        "currentInputBytes": 31825
+      },
+      "openai-h5-rdrop-label-smoothing-first-20261130": {
+        "legacyInputBytes": 31696,
+        "currentInputBytes": 31759
+      },
+      "openai-h5-stochastic-depth-dropblock-first-20261130": {
+        "legacyInputBytes": 30863,
+        "currentInputBytes": 30926
+      },
+      "openai-h5-stochastic-depth-dropblock-split-recheck-20261130": {
+        "legacyInputBytes": 30863,
+        "currentInputBytes": 30926
+      },
+      "openai-h5-swa-sgdr-first-20261130": {
+        "legacyInputBytes": 30841,
+        "currentInputBytes": 30904
+      },
+      "openai-h5-weight-decay-conditional-data-final-audit-20261130": {
+        "legacyInputBytes": 30206,
+        "currentInputBytes": 30269
+      },
+      "openai-h5-weight-decay-label-smoothing-first-20261130": {
+        "legacyInputBytes": 30206,
+        "currentInputBytes": 30269
+      },
+      "openai-h5-weight-decay-memory-report-final-audit-20261130": {
+        "legacyInputBytes": 30206,
+        "currentInputBytes": 30269
+      },
+      "openai-h5-weight-decay-memory-window-real-repair-20261130": {
+        "legacyInputBytes": 30206,
+        "currentInputBytes": 30269
+      },
+      "openai-h5-weight-decay-typed-state-generation-recheck-20261130": {
+        "legacyInputBytes": 30206,
+        "currentInputBytes": 30269
+      },
+      "openai-original-d3-alpha-fixture-20261129": {
+        "legacyInputBytes": 31141,
+        "currentInputBytes": 31205
+      },
+      "openai-original-d3-alpha-scope-20261129": {
+        "legacyInputBytes": 31844,
+        "currentInputBytes": 31908
+      },
+      "openai-original-d3-execution-boundaries-20261129": {
+        "legacyInputBytes": 31118,
+        "currentInputBytes": 31182
+      },
+      "openai-original-d3-recipe-echo-20261129": {
+        "legacyInputBytes": 31243,
+        "currentInputBytes": 31307
+      },
+      "openai-original-d3-render-culling-20261129": {
+        "legacyInputBytes": 31507,
+        "currentInputBytes": 31571
+      },
+      "openai-original-d3-scoped-strict-repair-20261129": {
+        "legacyInputBytes": 31616,
+        "currentInputBytes": 31680
+      },
+      "openai-original-d3-sfm-config-20261129": {
+        "legacyInputBytes": 31670,
+        "currentInputBytes": 31734
+      },
+      "openai-original-d3-sparse-recipe-20261129": {
+        "legacyInputBytes": 31378,
+        "currentInputBytes": 31442
+      },
+      "openai-original-d3-state-source-20261129": {
+        "legacyInputBytes": 31130,
+        "currentInputBytes": 31194
+      }
+    },
+    "passedStructuralChecks": true,
+    "remainingFactIssues": [
+      {
+        "claimId": "shared_fact_3",
+        "reason": "numeric_mismatch",
+        "missingReportedNumbers": [
+          "18e-2%",
+          "3e0",
+          "7e-2%"
+        ],
+        "factId": "F4",
+        "evidenceRefs": [
+          "E11"
+        ]
+      }
+    ],
+    "scientificApproval": false,
+    "focusedTestsPassed": 221
+  },
+  "sourceAllocationGap": {
+    "ownerMaterialId": "isolated-label_smoothing",
+    "physicalPage": 1,
+    "evidenceId": "ev_1e85fbb53cac35f5f6e6ef46d344f1af2fb85a509cda0b5d3707f2e5eafb8183",
+    "literalVerification": "passed",
+    "screenedBySynthesisAllocation": false,
+    "inRequiredBundle": false,
+    "suppliedToGeneration": false,
+    "target": "Weighted mixture of hard targets with uniform distribution"
+  }
+}
