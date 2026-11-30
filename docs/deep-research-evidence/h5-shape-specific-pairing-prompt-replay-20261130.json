@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "runId": "dr_run_99c10d604b44550594f3c7fa8adff904",
+      "archiveSha256": "80b38a39fb103a796f3bb55e0a22255289eb9161ceda64e33c1b6c09ff81659a",
+      "oldGenerationBytes": 31951,
+      "newGenerationBytes": 31952,
+      "reviewBatchBytes": [
+        11225,
+        31496,
+        31486
+      ],
+      "archiveIdentityUnchanged": true,
+      "generationEvidenceUnchanged": true,
+      "reviewEvidenceAndCheckIdsUnchanged": true,
+      "originalProposalUnchanged": true
+    },
+    {
+      "runId": "dr_h5_canonical_material_identity_replay_20261130",
+      "archiveSha256": "01d2960688005a984fce6ef44e8f331c18f5044db62203a329e661b760c7fb21",
+      "oldGenerationBytes": 31999,
+      "newGenerationBytes": 31993,
+      "reviewBatchBytes": [
+        9200,
+        31972,
+        29999
+      ],
+      "archiveIdentityUnchanged": true,
+      "generationEvidenceUnchanged": true,
+      "reviewEvidenceAndCheckIdsUnchanged": true,
+      "originalProposalUnchanged": true
+    }
+  ],
+  "providerPosts": 0,
+  "scientificApproval": false,
+  "sourceCommit": "16fb92236e5b0c37c1854621fdfa74cecc0eaa38",
+  "targetedSuitePassed": 319,
+  "finalWordingFocusedCasesPassed": 4,
+  "scope": "Offline replay of the saved generations and their evidence. No new scientific verdict."
+}
