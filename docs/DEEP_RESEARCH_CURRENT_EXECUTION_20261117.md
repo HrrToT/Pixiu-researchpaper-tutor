@@ -4,6 +4,8 @@
 
 ## 2026-11-30 最近验证
 
+- **H5 测试准备预算直接约束生成。** 新版 OpenAI 格式区分测试准备和评估，测试准备必须有共享预算引用。应用仍核对预算存在、为正的共享壁钟上限及连续准备范围。22 份保存请求以原证据重建，最大 31,928 字节，207 项定向测试通过。原 CutMix 与 Dropout 草稿无预算时被新格式拦截，指向训练步数预算时被业务校验拦截，指向既有共享上限后结构通过。真实复测复用取证，仅新增一次 Terra 生成，11,852 Token、约 44 秒，测试准备已绑定共享上限。当前响应未声明克隆产生的组内状态，后续干预和训练试图更新共享初始状态，因此仍未进入审核。零模型夹具分离共享初始状态与组内副本后通过结构检查。原首轮与本次复测均保留失败结果。 [格式回放](deep-research-evidence/h5-preparation-budget-native-replay-20261130.json) · [真实复测和克隆诊断](deep-research-evidence/h5-cutmix-dropout-preparation-budget-generation-recheck-20261130.json)
+
 - **CutMix 与隐层 Dropout 独立首轮。** 冻结题只提交一次，6 次模型调用、30,234 Token、账本墙钟 98 秒。模型返回符合传输格式，测试状态与训练隔离，但测试准备的 `budgetId` 为空，方案结构检查拒绝，未进入科学审核。零模型诊断只把该步骤关联至已有的连续共享准备预算，原预算上限及其他步骤不改动，结构检查通过并可绑定科学审核。原首轮保持失败，本题已用于故障定位并退出独立验收集。 [首轮与预算诊断](deep-research-evidence/h5-cutmix-dropout-first-live-20261130.json)
 
 - **H5 开发案例收尾与新独立题预检。** 用正式验证入口复用已保存的科学审核和正文审核，零模型调用生成同一报告的发布证书，未写入工作区。另冻结 CutMix 与隐层 Dropout 的独立四组题，应用本地读取确认 CutMix 的掩码与 Beta 分布，以及 Dropout 的伯努利掩码和测试处理。较宽的 Dropout 检索词未取齐正文，用训练与测试口径分别查询后通过，尚未生成方案。 [开发题证书回放](deep-research-evidence/h5-weight-decay-conditional-data-final-audit-recheck-20261130.json) · [新冻结题](DEEP_RESEARCH_CUTMIX_DROPOUT_FACTORIAL_HOLDOUT_20261130.json) · [本地取证预检](deep-research-evidence/h5-cutmix-dropout-runtime-preflight-20261130.json)

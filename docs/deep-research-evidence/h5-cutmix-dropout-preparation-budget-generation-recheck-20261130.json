@@ -1,0 +1,129 @@
+{
+  "candidateCommit": "12092a128dab271677640da63e4351bb0bc8d6b6",
+  "caseId": "H5-CUTMIX-DROPOUT-FACTORIAL",
+  "runId": "dr_h5_cutmix_dropout_preparation_budget_generation_recheck_20261130",
+  "originalRunSha256": "5c2518489e835f051aa0530a0535056e8c65e3673a857df437629788fa0b34ba",
+  "generationInputBytes": 31928,
+  "providerPosts": 1,
+  "newTokens": 11852,
+  "reusedRoutineTokens": 18218,
+  "cumulativeTokens": 30070,
+  "elapsedSeconds": 43.7,
+  "nativeSchema": {
+    "version": 1,
+    "schemaName": "shared_binary_factorial_strict_v4",
+    "schemaDigest": "266914b62f29a6f429b3b50334536c70083a7d7a1c2a57a793a29224005e6d82",
+    "providerSchemaEnforcementVerified": false,
+    "scientificApproval": false,
+    "status": "valid",
+    "issues": [],
+    "issuesTruncated": false
+  },
+  "heldOutPreparationBudget": {
+    "stepId": "prepare_evaluation",
+    "budgetId": "prep_deadline",
+    "capSeconds": 86400,
+    "allocation": "shared_preparation_total",
+    "unit": "wall_seconds"
+  },
+  "generationStatus": "invalid_response",
+  "validationIssues": [
+    {
+      "code": "plan.factor_state",
+      "path": "/factors/0/affectedStateIds"
+    },
+    {
+      "code": "plan.factor_state",
+      "path": "/factors/1/affectedStateIds"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/5/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/5/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/7/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/7/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.fixed_state_update",
+      "path": "/steps/8/updates"
+    },
+    {
+      "code": "plan.pairing_clone",
+      "path": "/pairing/cloneStepIds"
+    },
+    {
+      "code": "plan.unpaired_groups",
+      "path": "/pairing/cloneStepIds"
+    }
+  ],
+  "scienceReviewStarted": false,
+  "offlineCloneDiagnostic": {
+    "providerCalls": 0,
+    "sharedInitialStatesAndArmCopiesSeparated": true,
+    "unchangedFactorAndFitStateReferences": true,
+    "passedStructure": true,
+    "boundForReview": true
+  },
+  "rawArtifactsSha256": {
+    "intent.json": "36a40a12ec782afe6e2bbac223423fa703ac302a703b3e5e0f6c453a9e4797e0",
+    "run.json": "7df9ac0ced1439e029672d549756e287d0c21add6933e8a0a0653a7781af19b7",
+    "calls.json": "12b218d38cb9c919976484fed1041d31536dc095118beacdaa5d799eff090109",
+    "result.json": "a437ee50cf55caf6df1861abc3287ac0c8d2acf0d3e3863006953d2281bb7db7",
+    "provider.jsonl": "232746662d6b263e11aef2ff39726b2a8006a2e3b822106d86debd440fa80096"
+  },
+  "productionWrites": 0,
+  "independentAcceptance": false
+}
