@@ -228,8 +228,10 @@ def _combine_equal_fit_budgets(proposal):
         return []
     by_rule = defaultdict(list)
     for row in budgets:
+        if len(row['groups']) != 1 or type(row['cap']) is not int:
+            continue
         if (row['scope'], row['matching'], row['allocation'], row['unit']) == (
-                'arm', 'equal', 'single', 'optimizer_steps') and len(row['groups']) == 1:
+                'arm', 'equal', 'single', 'optimizer_steps'):
             by_rule[row['cap'], row['stopRule']].append(row)
     uses = defaultdict(list)
     for step in proposal['steps']:

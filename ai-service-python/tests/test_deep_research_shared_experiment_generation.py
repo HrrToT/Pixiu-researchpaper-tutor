@@ -281,7 +281,7 @@ def test_generation_binds_four_identical_arm_caps_without_changing_fit_steps():
     assert prepare(current, data, aliases, invoke=invoke, checkpoint=checkpoint) == saved
     invoke.assert_called_once()
 
-    for changed in ({'cap': 11}, {'stopRule': 'Stop early for this arm.'}, {'groups': [GROUPS[0]]}):
+    for changed in ({'cap': 11}, {'cap': 10.0}, {'stopRule': 'Stop early for this arm.'}, {'groups': [GROUPS[0]]}):
         unequal = deepcopy(draft)
         unequal['budgets'][-1].update(changed)
         edits = []
