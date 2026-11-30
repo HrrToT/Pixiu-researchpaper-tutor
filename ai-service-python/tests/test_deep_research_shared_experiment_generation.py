@@ -44,6 +44,33 @@ def test_fit_budget_prompt_distinguishes_shared_checkpoints_from_arm_fit():
     assert 'selects the correct fixed checkpoint by factor level' not in ordinary
 
 
+def test_generation_accepts_only_a_verified_self_contained_intervention_quote_without_context():
+    from services.deep_research.experiment_protocol_sources import INTERVENTION_MARKER
+    from services.deep_research.verification import make_evidence
+
+    record, data, _ = context()
+    record.update(question='Design an experiment with Label Smoothing.',
+                  materials=[{'materialId': 'owned', 'title': 'When Does Label Smoothing Help?', 'contentHash': 'hash'}])
+    record['state']['plan'][0]['obligations'][0]['question'] = record['question']
+    quote = 'Use soft targets that are a weighted average of the hard targets and the uniform distribution over labels.'
+    location = {'page': 1, 'pageResolution': 'exact'}
+    evidence = make_evidence({'workId': 'owned', 'versionId': 'v1', 'contentHash': 'hash', 'accessLevel': 'fulltext'},
+                             quote, quote + ' More discussion follows.', location=location, obligation_ids=['G1'])
+    evidence['ownerMaterialId'] = 'owned'
+    record['state']['evidence'] = [evidence]
+    data.update(question=record['question'], requirements=synthesis_obligations(record['state']['plan']))
+    data['evidence'][0].update(quote=quote, location={'page': 1}, sourceContext={}, contextOmitted=True)
+    aliases = {'E1': evidence['evidenceId']}
+
+    with pytest.raises(ValueError, match='identity or original content changed'):
+        build(record, data, aliases)
+    active = {**record, INTERVENTION_MARKER: 1}
+    assert build(active, data, aliases)['allowedEvidenceIds'] == ['E1']
+    data['evidence'][0]['quote'] += ' Altered.'
+    with pytest.raises(ValueError, match='identity or original content changed'):
+        build(active, data, aliases)
+
+
 def response(value=None, **kwargs):
     return {'content':json.dumps(proposal() if value is None else value), 'finishReason':'stop', **kwargs}
 

@@ -910,10 +910,17 @@ def build(record, input_data, aliases, *, required_domains=()):
         raise ValueError('Shared proposal input does not match the frozen research context')
     stored = {e['evidenceId']: e for e in record['state'].get('evidence', [])}
     quote_only = set()
-    if protocol.ablation_requested(record):
+    ablation = protocol.ablation_requested(record)
+    interventions = protocol.intervention_owners(record)
+    if ablation or interventions:
         obligations = {o['obligationId']: o for item in record['state'].get('plan', []) for o in item['obligations']}
-        bundles = protocol.ablation_bundles(distinct_evidence_candidates(stored.values()), obligations,
-                                            record.get('materials', []))
+        candidates = distinct_evidence_candidates(stored.values())
+        materials = record.get('materials', [])
+        bundles = []
+        if ablation:
+            bundles.extend(protocol.ablation_bundles(candidates, obligations, materials))
+        if interventions:
+            bundles.extend(protocol.intervention_bundles(candidates, obligations, interventions, materials))
         quote_only = {eid for bundle in bundles for eid in bundle['evidenceIds']}
     supplied = []
     identities = {}
