@@ -5,6 +5,26 @@ from unittest.mock import Mock
 import pytest
 
 
+def test_dataset_name_neither_requires_nor_supplies_a_reported_number():
+    from services.deep_research.verification import make_evidence, precheck_claims
+
+    source = {'workId': 'paper', 'versionId': 'v1', 'contentHash': 'hash', 'accessLevel': 'fulltext'}
+    quote = 'We used alpha = 1.0 on GLUE. CIFAR-10 and CIFAR-100 are dataset names.'
+    evidence = make_evidence(source, quote, quote, location={'page': 17}, obligation_ids=[])
+    claim = {'claimId': 'fact', 'kind': 'reported', 'detailLevel': 'fulltext',
+             'text': '在 GLUE 上 α = 1.0，这不代表 CIFAR-10 上最优。',
+             'evidenceRefs': [evidence['evidenceId']]}
+    narrow_quote = quote.split('. CIFAR')[0] + '.'
+    narrow = make_evidence(source, narrow_quote, quote, location={'page': 17}, obligation_ids=[])
+    narrow_claim = {**claim, 'evidenceRefs': [narrow['evidenceId']]}
+    assert precheck_claims([narrow_claim], [narrow])['rejected'][0]['reason'] == 'numeric_mismatch'
+    assert not precheck_claims([narrow_claim], [narrow], named_dataset_numbers=True)['rejected']
+
+    for text in ('在 CIFAR-10 上 α = 10。', '在 CIFAR-100 上 α = 100。', '在 CIFAR-10.5 上 α = 1.0。'):
+        result = precheck_claims([{**claim, 'text': text}], [evidence], named_dataset_numbers=True)
+        assert result['rejected'][0]['reason'] == 'numeric_mismatch'
+
+
 def test_fact_packet_explains_its_scope_and_binding_limit():
     from services.deep_research.shared_experiment_review import (
         FACT_PACKET_SCOPE_MARKER, REFERENCE_MARKER, SCOPED_PACKET_MARKER, _scoped_packet_policy,

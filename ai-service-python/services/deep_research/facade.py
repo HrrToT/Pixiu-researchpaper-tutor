@@ -431,6 +431,7 @@ class ResearchFacade:
             **({"sharedExperimentCompactReviewVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFactContextVersion": 5} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFactBoundaryVersion": 1} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentNamedDatasetNumbersVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentFitObservationOutputVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentSharedMemoryCaptureVersion": 2} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentDerivedPairingVersion": 1} if shared_experiment_profile == 8 else {}),
@@ -474,6 +475,7 @@ class ResearchFacade:
             **({"sharedExperimentReviewFitCaptureBindingsVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentCompactScienceRevisionVersion": 8} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentRevisionDigestSchemaVersion": 3} if shared_experiment_profile == 8 else {}),
+            **({"sharedExperimentRevisionFactCitationVersion": 1} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentProtocolPrecheckVersion": 7} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentExecutionBoundariesVersion": 6} if shared_experiment_profile == 8 else {}),
             **({"sharedExperimentOpenAIStrictFormatVersion": 5}

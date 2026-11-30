@@ -23,6 +23,7 @@ SCOPED_PATHS_OPTION = '_shared_scoped_repair_paths'
 PATH_MARKER = 'sharedExperimentRevisionPathsVersion'
 COMPACT_SCIENCE_MARKER = 'sharedExperimentCompactScienceRevisionVersion'
 BOUND_DIGEST_MARKER = 'sharedExperimentRevisionDigestSchemaVersion'
+FACT_CITATION_MARKER = 'sharedExperimentRevisionFactCitationVersion'
 REQUIRE_DESIGN_EDIT = 'requireDesignEdit'
 UNRESOLVED_DESIGN_GUIDANCE = (
     'unresolved is only for open decisions that prevent executing the design. Keep acquisition and test prerequisites '
@@ -215,7 +216,8 @@ def _apply_recipe_parameter_patch(original, replacement, allowed_names, *, prese
 
 
 def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, identical_unresolved_echo=False,
-          empty_action_parameters=False, recipe_parameter_patches=None, preserve_alpha_fixture=False):
+          empty_action_parameters=False, recipe_parameter_patches=None, preserve_alpha_fixture=False,
+          fact_quotes=None, citation_edits=None):
     from jsonschema import Draft202012Validator
     from services.deep_research.shared_experiment_review import _pointer
     if (not isinstance(response,dict) or response.get('finishReason',response.get('finish_reason'))!='stop'):
@@ -259,6 +261,17 @@ def apply(base, response, *, allowed_paths=None, evaluation_prepare=False, ident
                 parent[key], replacement, recipe_parameter_patches[edit['path']],
                 preserve_alpha_fixture=preserve_alpha_fixture)
         parent[key]=deepcopy(replacement)
+    if fact_quotes:
+        from services.deep_research.citation_presentation import normalize
+
+        for index, fact in enumerate(result['sourceFacts']):
+            if f'/sourceFacts/{index}/text' not in paths or not isinstance(fact['text'], str):
+                continue
+            claim = {'claimId': fact['id'], 'text': fact['text'], 'evidenceRefs': fact['evidenceRefs']}
+            normalized, audit = normalize(claim, {ref: ref for ref in fact_quotes}, fact_quotes, version=3)
+            if audit and all('kind' not in item for item in audit['removed']):
+                fact['text'] = normalized['text']
+                citation_edits.append(audit)
     # The root unresolved list is an explicit author choice, never silently cleared.
     result['unresolved']=deepcopy(edits['unresolved'])
     bound=base['boundProposal']
@@ -305,6 +318,8 @@ def _input_digest(base, saved):
         scope[EVALUATION_PREPARATION_MARKER] = 1
     if saved.get(BOUND_DIGEST_MARKER) in (2, 3):
         scope[BOUND_DIGEST_MARKER] = saved[BOUND_DIGEST_MARKER]
+    if saved.get(FACT_CITATION_MARKER) == 1:
+        scope[FACT_CITATION_MARKER] = 1
     return digest({'base':base['bindingDigest'], 'request':saved.get('request'), **scope})
 
 
@@ -315,17 +330,19 @@ def view(record):
             or saved.get('inputDigest')!=_input_digest(base,saved)
             or digest(saved.get('response'))!=saved.get('responseDigest')):
         raise DeepResearchError('invalid_shared_experiment_revision','修订未就绪或原始响应已改变。')
-    try: bound=_apply_scoped(base,saved)
+    citation_edits = []
+    try: bound=_apply_scoped(base,saved,record=record,citation_edits=citation_edits)
     except (ValueError,TypeError,KeyError,IndexError,RecursionError) as exc:
         raise DeepResearchError('invalid_shared_experiment_revision','显式修订未通过完整方案检查。') from exc
-    if bound!=saved.get('boundProposal') or not validate_bound(bound,expected_digest=saved.get('bindingDigest')):
+    if (bound!=saved.get('boundProposal') or not validate_bound(bound,expected_digest=saved.get('bindingDigest'))
+            or citation_edits != saved.get('factCitationEdits', [])):
         raise DeepResearchError('invalid_shared_experiment_revision','修订方案或核验绑定已改变。')
     return {'origin':'revision','status':'awaiting_scientific_review','boundProposal':bound,
             'bindingDigest':bound['bindingDigest'],'scientificApproval':False,
             'sourceGenerationBindingDigest':base['bindingDigest'],'revisionResponseDigest':saved['responseDigest']}
 
 
-def _apply_scoped(base, saved):
+def _apply_scoped(base, saved, *, record=None, citation_edits=None):
     omit_fact_evidence = saved.get('omitLockedFactEvidence') is True
     if omit_fact_evidence and saved.get('preserveSourceFacts') is not True:
         raise ValueError('Omitted fact quotations require locked source facts')
@@ -346,12 +363,24 @@ def _apply_scoped(base, saved):
         allowed_paths = [*(allowed_paths or []), *recipe_paths]
         if sparse_recipe:
             parameter_patches = dict.fromkeys(recipe_paths, recipe_names)
+    fact_quotes = None
+    if saved.get(FACT_CITATION_MARKER) == 1:
+        state = record['state']
+        scope = {ref for refs in saved['factRepairEvidenceAliases'].values() for ref in refs}
+        aliases = state['sharedExperimentInput']['aliases']
+        evidence = {item['evidenceId']: item for item in state['evidence']}
+        fact_quotes = {}
+        for ref in scope:
+            item = evidence[aliases[ref]]
+            if item.get('verification', {}).get('literal') == 'passed':
+                fact_quotes[ref] = item['quote'] + '\n' + (item.get('sourceContext') or '')
     bound = apply(base, saved['response'], allowed_paths=allowed_paths,
                   evaluation_prepare=saved.get(EVALUATION_PREPARATION_MARKER) == 1,
                   identical_unresolved_echo=saved.get(BOUND_DIGEST_MARKER) in (2, 3),
                   empty_action_parameters=saved.get(BOUND_DIGEST_MARKER) == 3,
                   recipe_parameter_patches=parameter_patches,
-                  preserve_alpha_fixture=saved.get('preserveValidatedAlphaFixture') is True)
+                  preserve_alpha_fixture=saved.get('preserveValidatedAlphaFixture') is True,
+                  fact_quotes=fact_quotes, citation_edits=citation_edits)
     if (saved.get('preserveSourceFacts') is True
             and bound['proposal']['sourceFacts'] != base['boundProposal']['proposal']['sourceFacts']):
         raise ValueError('A design-only repair cannot change checked source facts')
@@ -799,6 +828,8 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
         req, size = measure(input_data)
     if scoped_fact_edit:
         supply['allowedFactEditPaths'] = [path for fact in paths.values() for path in fact.values()]
+        if 'factRepairEvidenceAliases' in supply and record.get(FACT_CITATION_MARKER) == 1:
+            supply[FACT_CITATION_MARKER] = 1
     built={'request':req,'baseBindingDigest':base['bindingDigest'],
            'inputBytes':size, **supply,
            **({EVALUATION_PREPARATION_MARKER: 1} if evaluation_prepare else {}),
@@ -823,13 +854,17 @@ def prepare(record,input_data,aliases,*,invoke,checkpoint,required_domains=()):
     if saved['status'] not in ('response_received','awaiting_scientific_review','invalid_response','unchanged_design') or digest(saved.get('response'))!=saved.get('responseDigest'):
         raise DeepResearchError('invalid_shared_experiment_revision','修订原始响应或状态已改变。')
     if saved['status'] in ('invalid_response', 'unchanged_design'):return saved
-    try:bound=_apply_scoped(base,saved)
+    citation_edits = []
+    try:bound=_apply_scoped(base,saved,record=record,citation_edits=citation_edits)
     except UnchangedDesign:
         saved.update(status='unchanged_design');checkpoint(deepcopy(saved));return saved
     except (ValueError,TypeError,KeyError,IndexError,RecursionError):
         saved.update(status='invalid_response');checkpoint(deepcopy(saved));return saved
     if saved['status']=='awaiting_scientific_review':
-        if saved.get('boundProposal')!=bound:raise DeepResearchError('invalid_shared_experiment_revision','已保存修订已改变。')
+        if saved.get('boundProposal')!=bound or citation_edits != saved.get('factCitationEdits', []):
+            raise DeepResearchError('invalid_shared_experiment_revision','已保存修订已改变。')
     else:
+        if citation_edits:
+            saved['factCitationEdits'] = citation_edits
         saved.update(status='awaiting_scientific_review',boundProposal=bound,bindingDigest=bound['bindingDigest']);checkpoint(deepcopy(saved))
     return saved

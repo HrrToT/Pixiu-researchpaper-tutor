@@ -663,6 +663,33 @@ def test_fact_only_repair_preserves_other_fields_and_unresolved_items():
         apply(base, reply({**change, 'unresolved': ['New unrelated prerequisite']}), allowed_paths=allowed)
 
 
+def test_fact_repair_only_removes_its_own_display_citation_and_keeps_raw_response():
+    r, _, _ = diagnosed()
+    base = r['state']['sharedExperimentGeneration']
+    proposal = base['boundProposal']['proposal']
+    fact = proposal['sourceFacts'][0]
+    own = fact['evidenceRefs'][0]
+    other = 'E999'
+    path = '/sourceFacts/0/text'
+    for marker, quote, removed in (
+        (f'（{own}）', 'A verified quotation.', True),
+        (f'（{other}）', 'A verified quotation.', False),
+        (f'（{own}）', f'A literal symbol {own} in the source.', False),
+    ):
+        text = f'原文报告了结果{marker}。'
+        response = reply({'baseDigest': base['bindingDigest'], 'edits': [{'path': path, 'value': text}],
+                          'unresolved': proposal['unresolved']})
+        raw = deepcopy(response)
+        audit = []
+        repaired = apply(base, response, allowed_paths=[path],
+                         fact_quotes={own: quote, other: 'Another quotation.'}, citation_edits=audit)
+        revised = repaired['proposal']['sourceFacts'][0]
+        assert revised['text'] == ('原文报告了结果。' if removed else text)
+        assert revised['evidenceRefs'] == fact['evidenceRefs']
+        assert bool(audit) is removed
+        assert response == raw
+
+
 def test_scoped_fact_repair_keeps_uncited_unchanged_facts_and_rejects_cross_fact_citations():
     from unittest.mock import patch
     from services.deep_research.shared_experiment_revision import _apply_scoped
