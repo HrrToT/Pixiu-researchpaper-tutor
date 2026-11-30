@@ -354,7 +354,7 @@ class ResearchFacade:
                 'comparisonCifarErrorTableVersion': 1,
                 'comparisonGlueTableVersion': 1,
                 'comparisonImageNetValidationTableVersion': 1,
-                'comparisonContextPassagesVersion': 3} if self._comparison_cells_version == 1
+                'comparisonContextPassagesVersion': 4} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),
             **({'comparisonThresholdTablePdfFallbackVersion': 1} if self._comparison_cells_version == 1
                 and output_kind == 'paper_comparison' else {}),

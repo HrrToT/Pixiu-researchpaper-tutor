@@ -104,3 +104,26 @@ def test_language_benchmark_context_keeps_formulation_and_submission_from_owned_
     row, = evidence.include([], [{'page': 5, 'text': classifier}], MATERIAL,
                             'GLUE prediction formulation', 2, prediction_protocol=True)
     assert row['text'] == classifier and row['location'][evidence.LOCATION] == evidence.PREDICTION
+
+
+def test_prediction_context_prefers_inputs_and_outputs_from_the_same_owned_passage():
+    generic = 'For GLUE, the classification layer reads the representation of the first token.'
+    binary = ('QNLI is a binary classification task. The positive examples are (question, sentence) pairs '
+              'where the sentence contains the answer, and the negative examples do not contain it.')
+    ranking = ('For QNLI we adopt a pairwise ranking formulation. Candidate answers are compared to one '
+               'another, and a single (question, candidate) pair is classified as positive. '
+               'We adopt the ranking approach for our test submission.')
+    question = '对照 QNLI 预测任务形式'
+    for precise in (binary, ranking):
+        pages = [{'page': 5, 'text': generic}, {'page': 14, 'text': precise}]
+        row, = evidence.include([], pages, MATERIAL, question, 2, prediction_protocol=True, prediction_objects=True)
+        assert row['location']['page'] == 14
+        assert row['location']['comparisonContextRevision'] == 4
+        assert 'classified as positive' in row['text'] or 'negative examples' in row['text']
+        source = {**row, 'workId': 'paper', 'ownerMaterialId': 'paper'}
+        assert evidence.owned_literal(source, row['location'], row['text'], [MATERIAL])
+        assert not evidence.owned_literal({**source, 'ownerMaterialId': 'other'}, row['location'], row['text'], [MATERIAL])
+    legacy, = evidence.include([], [{'page': 5, 'text': generic}, {'page': 14, 'text': binary}],
+                               MATERIAL, question, 2, prediction_protocol=True)
+    assert legacy['text'] == generic
+    assert legacy['location']['comparisonContextRevision'] == 3

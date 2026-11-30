@@ -39,13 +39,15 @@ _LANGUAGE_BENCHMARK = re.compile(r'\b(?:GLUE|QNLI)\b', re.I)
 _FORMULATION = re.compile(r'\b(?:prediction|formulation|ranking|classification)\b|预测|分类|排序', re.I)
 _AGGREGATION = re.compile(r'\bsingle[-\s]*model\b|\bensembl\w*\b|单模型|集成', re.I)
 _REPORTED_FORMULATION = re.compile(r'\b(?:classification (?:loss|layer|approach)|ranking approach)\b', re.I)
+_BINARY_FORMULATION = re.compile(r'\bbinary classification task\b', re.I)
+_RANKING_FORMULATION = re.compile(r'\bpairwise ranking formulation\b', re.I)
 _REPORTED_AGGREGATION = re.compile(
     r'\bsingle[-\s]*model,?\s+single[-\s]*task\b|'
     r'\btest set are ense\s*mbles of single[-\s]*task models\b', re.I)
 
 
 def enabled(record):
-    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3)
+    return type(record.get(MARKER)) is int and record[MARKER] in (1, 2, 3, 4)
 
 
 def requested_roles(query, *, benchmark_conditions=False, prediction_protocol=False):
@@ -64,7 +66,15 @@ def requested_roles(query, *, benchmark_conditions=False, prediction_protocol=Fa
     return roles
 
 
-def _matches(text, role, *, benchmark_conditions=False):
+def _prediction_objects(text):
+    folded = text.casefold()
+    return bool(
+        _BINARY_FORMULATION.search(folded) and 'positive examples' in folded and 'negative examples' in folded
+        or _RANKING_FORMULATION.search(folded) and 'candidate answers' in folded and 'classified as positive' in folded
+    )
+
+
+def _matches(text, role, *, benchmark_conditions=False, prediction_objects=False):
     text = ' '.join(text.split())
     if role in (PREDICTION, SUBMISSION):
         text = normalize('NFKC', text)
@@ -79,7 +89,8 @@ def _matches(text, role, *, benchmark_conditions=False):
         return (benchmark_conditions and (_BATCH.search(text) or _PRECISE_BATCH.search(text))
                 and _matches(text, PLATFORM))
     if role == PREDICTION:
-        return _LANGUAGE_BENCHMARK.search(text) and _REPORTED_FORMULATION.search(text)
+        return _LANGUAGE_BENCHMARK.search(text) and (
+            _REPORTED_FORMULATION.search(text) or prediction_objects and _prediction_objects(text))
     if role == SUBMISSION:
         return (_LANGUAGE_BENCHMARK.search(text) or re.search(r'\btest set\b', text, re.I)) and (
             _REPORTED_AGGREGATION.search(text))
@@ -88,12 +99,12 @@ def _matches(text, role, *, benchmark_conditions=False):
         or benchmark_conditions and _POSTPROCESS_EXCLUSION.search(text) and not _LOCAL_TABLE.search(text))
 
 
-def _literal_candidate(pages, role, *, benchmark_conditions=False):
+def _literal_candidate(pages, role, *, benchmark_conditions=False, prediction_objects=False):
     best = None
     minimum = _minimum_span(role, benchmark_conditions)
     for page in pages:
         text = page.get('text', '')
-        if not _matches(text, role, benchmark_conditions=benchmark_conditions):
+        if not _matches(text, role, benchmark_conditions=benchmark_conditions, prediction_objects=prediction_objects):
             continue
         cuts = sorted({0, *_sentence_cuts(text), len(text)})
         window = 7 if role == PREDICTION else 4
@@ -103,7 +114,7 @@ def _literal_candidate(pages, role, *, benchmark_conditions=False):
                 raw = text[offset:cuts[right]]
                 quote = raw.strip()
                 if not minimum <= len(quote.encode('utf8')) <= 780 or not _matches(
-                        quote, role, benchmark_conditions=benchmark_conditions):
+                        quote, role, benchmark_conditions=benchmark_conditions, prediction_objects=prediction_objects):
                     continue
                 text_window = ' '.join(quote.split())
                 if role == METHOD:
@@ -114,6 +125,10 @@ def _literal_candidate(pages, role, *, benchmark_conditions=False):
                 elif role == PREDICTION:
                     priority = (not re.search(r'\bQNLI\b', text_window, re.I),
                                 bool(re.search(r'\b(?:WNLI|SQuAD)\s*:', text_window, re.I)))
+                    if prediction_objects:
+                        normalized = normalize('NFKC', text_window)
+                        priority = (priority[0], not _prediction_objects(normalized),
+                                    not _REPORTED_FORMULATION.search(normalized), priority[1])
                 else:
                     priority = ()
                 key = priority, len(quote), page['page'], offset
@@ -147,10 +162,12 @@ def reserve(rows, candidates, limit, *, already_read=()):
     return result
 
 
-def include(rows, pages, material, query, limit, *, benchmark_conditions=False, prediction_protocol=False):
+def include(rows, pages, material, query, limit, *, benchmark_conditions=False, prediction_protocol=False,
+            prediction_objects=False):
     candidates = []
     roles = requested_roles(query, benchmark_conditions=benchmark_conditions, prediction_protocol=prediction_protocol)
-    matches = [(role, _literal_candidate(pages, role, benchmark_conditions=benchmark_conditions)) for role in roles]
+    matches = [(role, _literal_candidate(pages, role, benchmark_conditions=benchmark_conditions,
+                                        prediction_objects=prediction_objects)) for role in roles]
     if any(role == BATCH and match for role, match in matches):
         matches = [(role, match) for role, match in matches if role != PLATFORM]
     for role, match in tuple(matches):
@@ -165,6 +182,8 @@ def include(rows, pages, material, query, limit, *, benchmark_conditions=False, 
         content_hash = material['contentHash']
         key = f'{owner}:{content_hash}:{page}:{offset}:{role}'
         revision = 3 if role in (PREDICTION, SUBMISSION) else 2 if benchmark_conditions else None
+        if role == PREDICTION and prediction_objects:
+            revision = 4
         if revision:
             key += f':{len(quote)}:{revision}'
         candidates.append({'sourceId': 'src_' + sha256(key.encode()).hexdigest(),
@@ -181,13 +200,13 @@ def owned_literal(source, location, body, materials):
     revision = location.get('comparisonContextRevision')
     benchmark_conditions = revision == 2
     known_roles = (METHOD, RETAINED_INFERENCE, TIMING, PLATFORM, BATCH)
-    if revision == 3:
+    if revision in (3, 4):
         known_roles += (PREDICTION, SUBMISSION)
     minimum = _minimum_span(role, benchmark_conditions)
     if (role not in known_roles or source.get('accessLevel') != 'fulltext'
             or source.get('tableData') or body != source.get('text')
             or not minimum <= len(body.encode('utf8')) <= 780
-            or not _matches(body, role, benchmark_conditions=benchmark_conditions)):
+            or not _matches(body, role, benchmark_conditions=benchmark_conditions, prediction_objects=revision == 4)):
         return False
     return any(source.get('ownerMaterialId') == source.get('workId') == m['materialId']
                and source.get('contentHash') == m['contentHash']

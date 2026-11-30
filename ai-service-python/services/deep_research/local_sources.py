@@ -208,8 +208,8 @@ class LocalTaskRetriever:
         from services.deep_research import comparison_context_passages as context
 
         record = self.repo.require_run(self.run_id)
-        benchmark_conditions = record.get(context.MARKER) in (2, 3)
-        prediction_protocol = record.get(context.MARKER) == 3
+        benchmark_conditions = record.get(context.MARKER) in (2, 3, 4)
+        prediction_protocol = record.get(context.MARKER) in (3, 4)
         if limit < 2 or not context.enabled(record) or not context.requested_roles(
                 query, benchmark_conditions=benchmark_conditions, prediction_protocol=prediction_protocol):
             return rows
@@ -224,7 +224,7 @@ class LocalTaskRetriever:
             except (requests.RequestException, subprocess.TimeoutExpired):
                 return rows
         return context.include(rows, pages, material, query, limit, benchmark_conditions=benchmark_conditions,
-                               prediction_protocol=prediction_protocol)
+                               prediction_protocol=prediction_protocol, prediction_objects=record.get(context.MARKER) == 4)
 
     def _experiment_protocol_passages(self, rows, query, pdf_id, limit, *, passages=None, pages=None, material=None):
         from services.deep_research import experiment_protocol_sources as protocol
