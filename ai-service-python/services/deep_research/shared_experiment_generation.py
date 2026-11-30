@@ -143,6 +143,11 @@ TYPED_SPLIT_GUIDANCE = (
     'T_ IDs are ordinary states; E_ IDs are evaluation_prepare outputs, including split certificates, counts or hashes. '
     'Only held-out preparation and scoring read E_ states. Check disjointness and stop on failure.'
 )
+EVALUATION_BUDGET_GUIDANCE = (
+    'E_ states, including split certificates, are for held-out preparation or scoring only; ordinary states use T_. '
+    'evaluation_prepare is shared and must reference a positive wall_seconds budget. '
+    'Use the common deadline if this step is part of shared preparation. Stop on split overlap.'
+)
 PREREQUISITE_PLACEMENT_MARKER = 'sharedExperimentPrerequisitePlacementVersion'
 SHARED_PREPARATION_CLOCK_GUIDANCE = (
     '"shared_preparation_total": time continuously from the first covered step through all pre-clone '
@@ -462,8 +467,10 @@ def instructions(record, *, required_domains=()):
                 evaluation_guidance = SPLIT_PREPARATION_GUIDANCE
             elif record.get('sharedExperimentSplitPreparationVersion') == 2:
                 evaluation_guidance = SPLIT_ISOLATION_GUIDANCE
-            if record.get('sharedExperimentOpenAIStrictFormatVersion') == 3:
+            if record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4):
                 evaluation_guidance = TYPED_SPLIT_GUIDANCE
+            if record.get('sharedExperimentOpenAIStrictFormatVersion') == 4:
+                evaluation_guidance = EVALUATION_BUDGET_GUIDANCE
             prompt = prompt.replace(
                 '  For example, declare arm_optimizer once; each arm reads/updates its own arm_optimizer under that same ID.\n',
                 '',
@@ -618,7 +625,7 @@ def instructions(record, *, required_domains=()):
                           'no mutation or refit.\n' + prompt)
             if record[FIT_BUDGET_SCOPE_MARKER] == 2:
                 prompt = FIXED_EPOCH_GUIDANCE + '\n' + prompt
-        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 3:
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') in (3, 4):
             prompt = prompt.replace(
                 'For a required model, tokenizer or dataset, give a specific proposed identity or a reproducible '
                 'selection rule. In shared preparation, verify the selected version, compatibility and hash. '
@@ -692,6 +699,79 @@ def instructions(record, *, required_domains=()):
                 'Distinguish cited scene identity, verified manifests and proposed cadence. Give split index origin, '
                 'matching count and matched controls. Estimate uncertainty across independent paired blocks; '
                 'one block supports descriptive contrasts only.',
+            )
+        if version == 8 and record.get('sharedExperimentOpenAIStrictFormatVersion') == 4:
+            prompt = prompt.replace(
+                FIXED_EPOCH_GUIDANCE,
+                'For full passes with one update per batch, type train_samples, batch_size, epochs and last_batch '
+                '(keep/drop); match the cap to epochs or exact updates.',
+            ).replace(
+                NORMALIZATION_GUIDANCE,
+                'For norm division, give the full numerator, axis and any gradient detach.\n',
+            ).replace(
+                TRAINING_PROTOCOL_GUIDANCE,
+                'Check splits. Specify train templates, targets, masks and scoring, or pin and test a pipeline.\n',
+            ).replace(
+                'Give sourceFacts only directly supported paper claims; each number needs its own evidence. '
+                'No proposed groups in sourceFacts. Never claim missing assets are available.',
+                'sourceFacts only: supported paper claims, evidence for each number, no proposed groups or unverified readiness.',
+            ).replace(
+                'Give sourceFacts only directly supported paper claims; each number needs its own evidence. '
+                'No proposed groups or P/E aliases in sourceFacts.text. Never claim missing assets are available.',
+                'sourceFacts only: supported paper claims, evidence for each number, no group choices, prose aliases or unverified readiness.',
+            ).replace(
+                'Declare missing assets in inputsToPrepare. Acquire them in shared prep; stop on failed acceptance checks. '
+                'Use unresolved only for open design decisions. Do not claim asset readiness.',
+                'Missing assets go in inputsToPrepare with shared acquisition checks and stop rules. '
+                'Use unresolved for open design decisions; never claim readiness.',
+            ).replace(
+                'Use one monotonic shared_preparation_total deadline across covered preparation and pre-clone fit. '
+                'Bind covered prepare steps; null if unbudgeted. Keep the fit update cap. Stop on expiry, including '
+                'checkpoint checks and writes; clone only a complete in-time checkpoint.',
+                'One shared_preparation_total deadline across covered prep and pre-clone fit. Bind covered prep; '
+                'keep the fit cap. Abort expired work or writes; clone only a validated in-time checkpoint.',
+            ).replace(
+                'For every other step, write its operation object and set factor=null. Describe independent arm copies. '
+                'Allocate "single" once per arm or once if shared.',
+                'Other steps need operation and factor=null. Allocate "single" once per arm or shared step.',
+            ).replace(
+                'Bind each metric once via measureOnSteps, after treatment, with creates=[] and updates=[]. '
+                'Shared pretraining: kind=fit with its own single budget. Whole-training peak: bind all shared and arm fits '
+                'as {stepId,recordStateId} in fitMemoryCaptures. List record IDs in stateIds and read per arm. '
+                'Specify device, allocator, full windows, reset, sync and aggregation. Other metrics: [].',
+                'Bind each metric once via read-only measureOnSteps after treatment. Shared pretraining uses kind=fit '
+                'with a single budget. For whole-training peak, fitMemoryCaptures binds all fits as {stepId,recordStateId}; '
+                'list and read those states per arm. Give device, allocator, windows, reset, sync and aggregation. '
+                'Other metrics use [].',
+            ).replace(
+                'Distinguish cited scene identity, verified manifests and proposed cadence. Give split index origin, '
+                'matching count and matched controls. Estimate uncertainty across independent paired blocks; '
+                'one block supports descriptive contrasts only.',
+                'Distinguish cited scenes, verified manifests and proposed cadence. Give split index origin and count, '
+                'matched controls and uncertainty across independent paired blocks. One block is descriptive.',
+            ).replace(
+                'Return one-line JSON with short unique IDs. Map stored and math layouts both ways. '
+                'Give shapes, axes, initial values, controls and prerequisites. No scientific approval or results.',
+                'Return one-line JSON. Give shape, axes, initial values, controls, prerequisites and reversible '
+                'math/storage mapping. No approval or results.',
+            ).replace(
+                'One arm clone for 00,10,01,11. Read shared starting state; declare each parameter, optimizer and '
+                'control ID once with equal initial values in independent arm copies. pairing: identityChecks only.',
+                'Clone once for 00,10,01,11 from shared state. One ID per parameter, optimizer or control, '
+                'with equal values in independent copies. pairing: identityChecks only.',
+            ).replace(
+                'Give four intervene steps (A0,A1,B0,B1): scope="arm", groups=[], operation=null. '
+                'The server fills arms and operations. Read affected states; retain when off and update only mutable state.',
+                'Intervene A0,A1,B0,B1: scope="arm", groups=[], operation=null. Server fills arms and operations. '
+                'Read affected states; retain when off and update mutable state only.',
+            ).replace(
+                'Storage metrics list all persisted state IDs. Use matched arm budgets for training.',
+                'Storage metrics list all persisted states. Match arm fit budgets.',
+            ).replace(
+                'Separate cited scene/cadence from proposed settings and checked manifests. Fix split origin/count and matched controls. '
+                'Use independent blocks for uncertainty; a single block is descriptive.',
+                'Separate cited scenes/cadence, proposed settings and checked manifests. Fix split origin/count and matched controls. '
+                'Use independent blocks for uncertainty; one is descriptive.',
             )
         return prompt
     if version == 4:
@@ -925,10 +1005,11 @@ def _validate_response(response, profile, built, *, discarded_fields=None):
     if not issues and built.get(FIT_BUDGET_SCOPE_MARKER) == 2:
         issues = fixed_epoch_budget_issues(value)
     if not issues:
-        from llm.openai_research import SHARED_EXPERIMENT_STRICT_STATE_FORMAT
+        from llm.openai_research import SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT, SHARED_EXPERIMENT_STRICT_STATE_FORMAT
 
         response_format = built.get('request', {}).get('extra', {}).get('response_format', {})
-        if response_format.get('name') == SHARED_EXPERIMENT_STRICT_STATE_FORMAT:
+        if response_format.get('name') in (SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
+                                           SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT):
             from jsonschema import Draft202012Validator
 
             error = next(Draft202012Validator(response_format['schema']).iter_errors(wire_value), None)

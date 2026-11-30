@@ -15,22 +15,26 @@ logger = logging.getLogger(__name__)
 SHARED_EXPERIMENT_STRICT_FORMAT = "shared_binary_factorial_strict_v1"
 SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT = "shared_binary_factorial_strict_v2"
 SHARED_EXPERIMENT_STRICT_STATE_FORMAT = "shared_binary_factorial_strict_v3"
+SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT = "shared_binary_factorial_strict_v4"
 SHARED_EXPERIMENT_STRICT_REPAIR_FORMAT = "shared_experiment_scoped_replacements_v2"
 
 
-def _shared_experiment_openai_schema(schema):
+def _shared_experiment_openai_schema(schema, *, omit_empty_minimum=False):
     """Project the frozen experiment schema to the OpenAI Responses subset."""
     projected = {}
     for keyword, value in schema.items():
         if keyword in ("if", "then", "else", "uniqueItems"):
             # The unchanged local schema still enforces these constraints.
             continue
+        if omit_empty_minimum and keyword == "minItems" and value == 0:
+            continue
         if keyword in ("properties", "$defs"):
-            value = {name: _shared_experiment_openai_schema(child) for name, child in value.items()}
+            value = {name: _shared_experiment_openai_schema(child, omit_empty_minimum=omit_empty_minimum)
+                     for name, child in value.items()}
         elif keyword == "items":
-            value = _shared_experiment_openai_schema(value)
+            value = _shared_experiment_openai_schema(value, omit_empty_minimum=omit_empty_minimum)
         elif keyword == "anyOf":
-            value = [_shared_experiment_openai_schema(child) for child in value]
+            value = [_shared_experiment_openai_schema(child, omit_empty_minimum=omit_empty_minimum) for child in value]
         elif keyword == "const":
             projected.update(type={str: "string", int: "integer"}[type(value)], enum=[value])
             continue
@@ -58,8 +62,8 @@ def _constrain_shared_preparation_budget(schema):
     ]}
 
 
-def scoped_experiment_schema(schema):
-    projected = _shared_experiment_openai_schema(schema)
+def scoped_experiment_schema(schema, *, omit_empty_minimum=False):
+    projected = _shared_experiment_openai_schema(schema, omit_empty_minimum=omit_empty_minimum)
     _constrain_shared_preparation_budget(projected)
     return projected
 
@@ -153,7 +157,8 @@ class OpenAIResearchLLM(CompletionHTTPClient):
             elif format_name == SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT:
                 format_spec = {**format_spec, "schema": scoped_experiment_schema(format_spec["schema"])}
             strict_plan = format_name in (SHARED_EXPERIMENT_STRICT_FORMAT, SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT,
-                                          SHARED_EXPERIMENT_STRICT_STATE_FORMAT)
+                                          SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
+                                          SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT)
             effort = payload["reasoning"]["effort"]
             return {
                 "model": self.model,

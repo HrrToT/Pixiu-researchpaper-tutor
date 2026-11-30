@@ -1135,6 +1135,22 @@ def test_new_openai_experiment_requires_complete_native_response_and_keeps_local
     assert not steps.is_valid({**training, 'kind': 'fit', 'dataUse': 'evaluation',
                                'reads': ['T_raw', 'E_splitok']})
 
+    budgeted = descriptor_for({**strict_record, 'sharedExperimentOpenAIStrictFormatVersion': 4}, NODE)
+    native_budgeted = request_format(budgeted)
+    assert native_budgeted == {**budgeted, 'strict': True}
+    budgeted_schema = native_budgeted['schema']
+    Draft202012Validator.check_schema(budgeted_schema)
+    budgeted_steps = Draft202012Validator(budgeted_schema).evolve(
+        schema=budgeted_schema['properties']['steps']['items'])
+    assert steps.is_valid({**prepare_row, 'budgetId': None})
+    assert budgeted_steps.is_valid(prepare_row)
+    assert not budgeted_steps.is_valid({**prepare_row, 'budgetId': None})
+    assert not budgeted_steps.is_valid({**prepare_row, 'budgetId': ''})
+    assert not budgeted_steps.is_valid({**prepare_row, 'scope': 'arm'})
+    assert budgeted_steps.is_valid({**training, 'kind': 'measure', 'dataUse': 'evaluation',
+                                    'scope': 'arm', 'groups': ['00'], 'budgetId': None,
+                                    'reads': ['T_raw', 'E_splitok']})
+
 
 def test_call_floor_counts_both_spent_pools_and_stops_without_waiving_reviews():
     r, data, aliases = context(); r['budget'].update(modelCalls=10, reservedModelCalls=3)

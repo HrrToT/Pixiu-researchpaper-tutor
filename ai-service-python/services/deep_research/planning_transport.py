@@ -57,19 +57,22 @@ def descriptor_for(record, node, initialization_target='component', *, metadata_
                                           derive_analysis=record.get(DERIVED_ANALYSIS_MARKER) == 1,
                                           evaluation_prepare=record.get(EVALUATION_PREPARATION_MARKER) == 1)
         strict_version = record.get('sharedExperimentOpenAIStrictFormatVersion')
-        if record['experimentSharedPlanContractVersion'] == 8 and strict_version in (1, 2, 3):
+        if record['experimentSharedPlanContractVersion'] == 8 and strict_version in (1, 2, 3, 4):
             from llm.openai_research import (
                 SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT, SHARED_EXPERIMENT_STRICT_FORMAT,
-                SHARED_EXPERIMENT_STRICT_STATE_FORMAT, scoped_experiment_schema,
+                SHARED_EXPERIMENT_STRICT_STATE_FORMAT, SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT,
+                scoped_experiment_schema,
             )
             shared_format['name'] = {
                 1: SHARED_EXPERIMENT_STRICT_FORMAT, 2: SHARED_EXPERIMENT_STRICT_BUDGET_FORMAT,
                 3: SHARED_EXPERIMENT_STRICT_STATE_FORMAT,
+                4: SHARED_EXPERIMENT_STRICT_PREPARATION_FORMAT,
             }[strict_version]
-            if strict_version == 3:
+            if strict_version in (3, 4):
                 from services.deep_research.shared_experiment_references import partition_state_references
-                partition_state_references(shared_format['schema'])
-                shared_format['schema'] = scoped_experiment_schema(shared_format['schema'])
+                partition_state_references(shared_format['schema'], require_evaluation_budget=strict_version == 4)
+                shared_format['schema'] = scoped_experiment_schema(
+                    shared_format['schema'], omit_empty_minimum=strict_version == 4)
         return shared_format
     if node == 'review_experiment_shared' and shared_enabled(record):
         if metadata_edits or revision_source_refs is not None or fit_edits:

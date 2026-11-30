@@ -64,7 +64,7 @@ def wire_schema(profile=3, *, derive_pairing=False, derive_analysis=False, evalu
     return wire
 
 
-def partition_state_references(wire):
+def partition_state_references(wire, *, require_evaluation_budget=False):
     """Give constrained decoding separate reference types for training and held-out states."""
     defs = wire['$defs']
     defs['trainingStateId'] = {'type': 'string', 'pattern': r'^T_[A-Za-z0-9_-]{1,46}$'}
@@ -96,12 +96,23 @@ def partition_state_references(wire):
     def step(data_use, **fields):
         return _object({'dataUse': {'enum': data_use}, **fields_by_name, **fields})
 
-    root['steps']['items'] = {'anyOf': [
+    variants = [
         step(['training', 'none'], reads=ref('trainingReads'), creates=ref('trainingStates'),
              updates=ref('trainingReads')),
-        step(['evaluation_prepare', 'evaluation'], kind={'enum': ['prepare', 'measure']},
-             reads=ref('allStateReads'), creates=ref('heldOutStates'), updates=empty_states),
-    ]}
+    ]
+    if require_evaluation_budget:
+        defs['emptyStepList'] = empty_states
+        variants.extend([
+            step(['evaluation_prepare'], kind={'enum': ['prepare']}, scope={'enum': ['shared']},
+                 reads=ref('allStateReads'), creates=ref('heldOutStates'), updates=ref('emptyStepList'),
+                 budgetId=ref('id')),
+            step(['evaluation'], kind={'enum': ['measure']}, reads=ref('allStateReads'),
+                 creates=ref('emptyStepList'), updates=ref('emptyStepList')),
+        ])
+    else:
+        variants.append(step(['evaluation_prepare', 'evaluation'], kind={'enum': ['prepare', 'measure']},
+                             reads=ref('allStateReads'), creates=ref('heldOutStates'), updates=empty_states))
+    root['steps']['items'] = {'anyOf': variants}
 
 
 def _expand_asset_catalog(proposal):
