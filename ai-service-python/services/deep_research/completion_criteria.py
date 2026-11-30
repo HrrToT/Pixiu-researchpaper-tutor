@@ -28,8 +28,9 @@ def _identification_objects_present(criterion, obligation, bindings, *, format_l
         from services.deep_research.joint_answer_bindings import without_character_limits
         requested_text=without_character_limits(requested_text);requirement=without_character_limits(requirement)
     if section_locators:
-        from services.deep_research.answer_locators import without_section_locators
-        requested_text=without_section_locators(requested_text);requirement=without_section_locators(requirement)
+        from services.deep_research.answer_locators import without_section_locators, without_table_locators
+        requested_text = without_table_locators(without_section_locators(requested_text))
+        requirement = without_table_locators(without_section_locators(requirement))
     requested = _numeric_identifiers(requested_text)
     objects = requested & _numeric_identifiers(requirement)
     displayed = _numeric_identifiers(' '.join(str(b.get('excerpt', '')) for b in bindings))

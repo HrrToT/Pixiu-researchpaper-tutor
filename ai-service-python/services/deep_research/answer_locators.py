@@ -158,6 +158,20 @@ def without_section_locators(text):
     return re.sub(r'\b(?:section|chapter)\s+'+number+r"(?![\d.])(?:'s|’s)\s*",'',text,flags=re.I)
 
 
+_TABLE_IDENTITY_REQUEST = re.compile(
+    r'表(?:格)?(?:的)?(?:编号|序号|号)|第几(?:张|个)?表|哪(?:一?[张个])?表|'
+    r'\btable\s+(?:number|identifier|id)\b|\bwhich\s+table\b', re.I)
+_TABLE_LOCATIVE = re.compile(
+    r'表[ \t]*[1-9][0-9]*(?=[ \t]*(?:中|内|里|的|所))|'
+    r'\b(?:in|within|from|under|according to)\s+table\s+[1-9][0-9]*(?![\w]|\.\d)|'
+    r"\btable\s+[1-9][0-9]*(?:'s|’s)\s*", re.I)
+
+
+def without_table_locators(text):
+    """Remove a table selector from numeric answer-object checks."""
+    return text if _TABLE_IDENTITY_REQUEST.search(text) else _TABLE_LOCATIVE.sub(' ', text)
+
+
 def changes_pinned_locators(original, edited, evidence, *, qualified_revisions=False):
     """Keep known source coordinates through a prose-only edit."""
     support = [row for row in evidence if row.get('evidenceId') in original.get('evidenceRefs', ())]

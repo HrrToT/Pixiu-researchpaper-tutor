@@ -63,6 +63,22 @@ def test_actual_answer_objects_are_still_required(question,answer):
  assert not _identification_objects_present(c,o,[{'excerpt':answer}],section_locators=True)
 
 
+@pytest.mark.parametrize(('question', 'answer', 'complete'), [
+ ('提取 MobileOne 表9 中 S4 的 Top-1 与手机延迟。', 'MobileOne-S4 的 Top-1 为79.4%，移动端延迟为1.86毫秒。', True),
+ ('Report the top-1 score and mobile latency from Table 9.', 'The top-1 score is 79.4% and latency is 1.86 ms.', True),
+ ('Table 9’s outcome for 256 pixels', 'The outcome at 256 pixels is 82.6%.', True),
+ ('在表9中说明 9 个样本的影响。', 'The change improved stability.', False),
+ ('指出表9中的内容对应的表号。', '延迟为 1.86 毫秒。', False),
+ ('Which table number describes the results in Table 9?', 'The latency is 1.86 ms.', False),
+])
+def test_table_selector_is_not_a_numeric_answer_object(question, answer, complete):
+ _, obligation, claim, _, verdict = items(question, answer)
+ gaps = completion_criteria_gaps(
+     [{'obligations': [obligation]}], [claim], [verdict],
+     display_metadata={'identificationLocatorContractVersion': 1})
+ assert (not gaps) == complete
+
+
 def test_scoped_catalog_excludes_access_field_for_science_but_preserves_explicit_access():
  _,o,claim,ev,_=items();access={'obligationId':'access','question':'标明实际引用的是全文片段还是摘要','purpose':'answer_requirement'}
  plan=[{'obligations':[o,access]}];reqs=contract(plan,'问题',whole_question_id=None,literal_request_dimensions=True)
