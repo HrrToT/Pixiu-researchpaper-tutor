@@ -1,0 +1,73 @@
+{
+  "runId": "dr_run_a099e765f30459e2b53b0d3e019c07d3",
+  "rawRunSha256": "acc98e0216611ff1e4be48e32ad3a95c19a9caa11388929bc89f94749ef66b70",
+  "wholeMethodAcquisitionFromSavedPlan": true,
+  "anchors": {
+    "random_erasing": {
+      "owner": "isolated-random_erasing",
+      "physicalPage": 3,
+      "evidenceId": "ev_95d6be9235e848c97381809f0d94a090a4c18f1ee4a08dd5226f3b6b5524d4a3",
+      "literalSha256": "4d431f6089975929d7c9730bd2541f47745f68886320229c8c8ccce5751259c9",
+      "required": true
+    },
+    "stochastic_depth_training": {
+      "owner": "isolated-stochastic_depth",
+      "physicalPage": 4,
+      "evidenceId": "ev_f47aecd783a2ed974e7dd4a155103930da15ecc120caff3101dde9e5a6647ee0",
+      "literalSha256": "8dd670ed29b69760377ac385251aa78e72e4a675b6958651950bc339194c18cf",
+      "required": true
+    },
+    "stochastic_depth_gate": {
+      "owner": "isolated-stochastic_depth",
+      "physicalPage": 5,
+      "evidenceId": "ev_6681377281a1520c06af8de00c0950fb7282dbfaf6805fc16ad496ef52371ea0",
+      "literalSha256": "09ceb05cd3cb6089659d4b8b8b486f6e26985f0fc8361ad697fe0971878bfbc9",
+      "required": true
+    },
+    "stochastic_depth_inference": {
+      "owner": "isolated-stochastic_depth",
+      "physicalPage": 7,
+      "evidenceId": "ev_6de0188cfc14d744ec155318a4fa57bf5c46620a11666dd7152de421d1d9c70c",
+      "literalSha256": "3472996817c05dd89f2e002bde4c01c95ab28b2ab6f5d45add8582a8033eefd4",
+      "required": true
+    }
+  },
+  "candidateInputBytes": 31991,
+  "inputByteCap": 32000,
+  "previouslyRequiredEvidenceRetained": 10,
+  "previouslyRequiredEvidenceCount": 10,
+  "readResults": 12,
+  "evidenceInPrompt": 15,
+  "savedRevisionHardIssuesBefore": [
+    {
+      "claimId": "shared_fact_2",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "5e-1"
+      ],
+      "factId": "sf_depth",
+      "evidenceRefs": [
+        "E6",
+        "E9",
+        "E4"
+      ]
+    },
+    {
+      "claimId": "shared_fact_3",
+      "reason": "numeric_mismatch",
+      "missingReportedNumbers": [
+        "dimensions:32x32"
+      ],
+      "factId": "sf_cifar",
+      "evidenceRefs": [
+        "E7"
+      ]
+    }
+  ],
+  "savedRevisionHardIssuesAfter": [],
+  "savedRevisionReviewInputBytes": 31772,
+  "providerCalls": 0,
+  "productionWrites": 0,
+  "scientificApproval": false,
+  "independentAcceptance": false
+}
