@@ -382,6 +382,9 @@ class LocalTaskRetriever:
                                  if match_priority(re.sub(r' \(ours\)$', '', row[1], flags=re.I), question)]
                     elif table.get('cifarErrorProjection'):
                         named = _cifar_requested_rows(packet['rows'], question)
+                    elif table.get('classificationDeviceProjection'):
+                        named = [row for row in packet['rows']
+                                 if _device_model_requested(row[1], material.get('title', ''), question)]
                     else:
                         named = [row for row in packet['rows']
                                  if match_priority(row[1].split(' / ', 1)[0].removesuffix(' (Ours)'), question)]
@@ -634,6 +637,18 @@ def _prefer_named_pdf_table(found, passages, record, limit):
         return found
     table, = matching
     return [table, *(row for row in found if row['sourceId'] != table['sourceId'])][:limit]
+
+
+def _device_model_requested(label, title, question):
+    from services.deep_research.requested_table_rows import match_priority
+
+    if match_priority(label, question):
+        return True
+    family, _, variant = label.rpartition('-')
+    if not (re.fullmatch(r'[A-Za-z]+\d+', variant) and match_priority(family, title)):
+        return False
+    clauses = re.split(r'[。！？；\r\n]|(?<=[.?!;])\s+', question)
+    return any(match_priority(family, clause) and match_priority(variant, clause) for clause in clauses)
 
 
 def _cifar_requested_rows(rows, question):

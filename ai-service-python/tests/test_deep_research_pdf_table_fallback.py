@@ -185,6 +185,26 @@ def test_split_classification_header_binds_device_latency_and_resolution(monkeyp
     assert not classification.verified_classification_tables({}, plain)
 
 
+def test_device_table_short_model_name_is_bound_to_requested_paper_family():
+    from services.deep_research.local_sources import LocalTaskRetriever
+
+    packet = {'groups': [['ImageNet-1K', ['Mobile latency (ms)', 'Top-1 (%)']]],
+              'rows': [[2, 'Other-SA24', ['1.0', '72.9']],
+                       [3, 'ExampleNet-SA24', ['2.6', '82.6']]]}
+    pages = [{'page': 6, 'verifiedTables': [{'number': '5', 'caption': 'ImageNet-1K classification',
+              'classificationProjection': True, 'classificationDeviceProjection': True, 'tableData': packet}]}]
+    material = {'contentHash': 'a' * 64, 'title': 'ExampleNet: An efficient classifier'}
+
+    table, = LocalTaskRetriever._pdf_passages('paper.pdf', material, pages,
+        record={'question': '给出 ExampleNet 表5中 SA24 的手机延迟。'})
+    assert table['tableData']['rows'] == packet['rows'][1:]
+    assert table['location']['classificationResultRows'] == [3]
+    assert not LocalTaskRetriever._pdf_passages('paper.pdf', material, pages,
+        record={'question': '介绍 ExampleNet。SA24 的延迟是多少？'})
+    assert not LocalTaskRetriever._pdf_passages('paper.pdf', material, pages,
+        record={'question': '给出 Other 表5中 SA24 的手机延迟。'})
+
+
 def test_cifar_error_table_preserves_model_configuration_and_explicit_metric_unit(monkeypatch):
     from core import pdf_cifar_error_tables as cifar
     from services.deep_research.local_sources import LocalTaskRetriever

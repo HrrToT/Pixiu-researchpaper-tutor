@@ -139,6 +139,7 @@ def _split_device_tables(plain, drawings, rules):
                 continue
             accepted.append({"number": _CAPTION.match(plain[end])[1], "caption": " ".join(plain[end:end + 2]),
                              "classificationProjection": True,
+                             "classificationDeviceProjection": True,
                              "tableData": {"groups": [["ImageNet-1K", [
                                  "Eval image size", "Params (M)", "FLOPs (G)", "GPU latency (ms)",
                                  "Mobile latency (ms)", "Top-1 (%)"]]], "rows": rows}})
