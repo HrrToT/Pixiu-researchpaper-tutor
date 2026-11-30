@@ -1,0 +1,30 @@
+{
+  "runId": "dr_run_501f6fccb5e058a0b8a52201cb4f9747",
+  "prepared": true,
+  "modelCalls": 0,
+  "anchorsVerified": true,
+  "anchors": {
+    "mnasnet": {
+      "5": {
+        "MnasNet-A1 auto 3.9M 312M 75.2 92.5 78ms": true,
+        "big CPU core": true,
+        "Pixel 1 Phone": true,
+        "batch size 1": true
+      }
+    },
+    "fbnet": {
+      "7": {
+        "FBNet-B (ours) gradient layer-wise 216 / 1.0x 4.5M 295M 23.1 ms 74.1": true,
+        "Samsung Galaxy S8": true,
+        "Caffe2 int8": true
+      }
+    }
+  },
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "sourceCommit": "20f4264d6fd85dee0dba6c0a0fafcfe6ca88bb7a",
+  "caseDefinitionHash": "24aa153a1874eec3c2d380e67c760d38f23f4d27c17b57061300f8a9aef88a79"
+}

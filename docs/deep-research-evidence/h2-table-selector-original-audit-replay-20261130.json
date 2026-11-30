@@ -1,0 +1,41 @@
+{
+  "before": {
+    "auditStatus": "checked",
+    "verdicts": {
+      "obl1": "partial",
+      "obl2": "covered",
+      "obl3": "partial",
+      "answer_scope": "partial"
+    },
+    "gapObligations": [
+      "obl1",
+      "obl3",
+      "answer_scope"
+    ],
+    "coherence": "checked"
+  },
+  "after": {
+    "auditStatus": "checked",
+    "verdicts": {
+      "obl1": "covered",
+      "obl2": "covered",
+      "obl3": "partial",
+      "answer_scope": "partial"
+    },
+    "gapObligations": [
+      "obl3",
+      "answer_scope"
+    ],
+    "coherence": "checked"
+  },
+  "providerCalls": 0,
+  "fixedSourceCommit": "20f4264d6fd85dee0dba6c0a0fafcfe6ca88bb7a",
+  "basis": "Frozen plan, accepted claims and exact recorded final-answer reviewer payload.",
+  "case": "H2-MOBILEONE-FASTVIT-PHONE-LATENCY",
+  "targetedTestsPassed": 143,
+  "rawArtifactHashes": {
+    "run.json": "30c2f60b8c7baae2643dc3bcb4d6dc752dbbfbdaec02b7d28d529216f594760a",
+    "calls.json": "2ae5db8817ef683793bfa94acb6a95af83afc4a8ab39900c2e1ba57709157a71"
+  },
+  "boundary": "Local audit replay only. Preserved partial joint and whole-answer verdicts. The prior published result was not modified."
+}
