@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-30",
+  "design": "DEEP_RESEARCH_DESIGN_20261012.md#19",
+  "budgetProfile": "standard",
+  "executionStatus": "frozen_not_executed",
+  "independentCredit": 0,
+  "frozenTimestamp": "2026-11-30T09:06:08.888557+08:00",
+  "materials": {
+    "random_erasing": {
+      "title": "Random Erasing Data Augmentation",
+      "revision": "1708.04896v2",
+      "reference": "https://arxiv.org/pdf/1708.04896v2",
+      "path": "tmp/pdfs/h5-randaugment-random-erasing-20261130/1708.04896v2.pdf",
+      "sha256": "de875bc1d50c0212ff007e6ad20e0b9b4bfd1eebfff4c1cac4bd99089c36c10b",
+      "bytes": 1100775,
+      "physicalPageCount": 10
+    },
+    "label_smoothing": {
+      "title": "When Does Label Smoothing Help?",
+      "revision": "1906.02629v3",
+      "reference": "https://arxiv.org/pdf/1906.02629v3",
+      "path": "tmp/pdfs/h5-weight-decay-label-smoothing-20261130/1906.02629v3.pdf",
+      "sha256": "3aba3ea35dded320460e821b6157c6f6d4084abce9e06d147ff2f10cf6d02bb3",
+      "bytes": 687303,
+      "physicalPageCount": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "H5-RANDOM-ERASING-LABEL-SMOOTHING-FACTORIAL",
+      "split": "holdout",
+      "kind": "experiment_design",
+      "policy": "task_only",
+      "materials": [
+        "random_erasing",
+        "label_smoothing"
+      ],
+      "budgetProfile": "standard",
+      "question": "只依据任务中的两篇论文。设计一个 2×2 四组实验，检验 Random Erasing 与标签平滑是否会交互影响 CIFAR-10 的测试错误率。给出训练期擦除的位置和参数、标签目标与损失、双开组行为及测试规则。固定模型、数据划分和优化器，按种子配对并计算每组更新步数，测试集不用于选参。给出主指标、两个主效应、差中差及削弱交互假设的判据。区分论文依据、拟议设置和待核验的数据前提。只设计，不运行。",
+      "requiredQuestionExcerpts": [
+        "设计一个 2×2 四组实验，检验 Random Erasing 与标签平滑是否会交互影响 CIFAR-10 的测试错误率",
+        "给出训练期擦除的位置和参数、标签目标与损失、双开组行为及测试规则",
+        "固定模型、数据划分和优化器，按种子配对并计算每组更新步数，测试集不用于选参",
+        "给出主指标、两个主效应、差中差及削弱交互假设的判据"
+      ],
+      "required": [
+        "分别引用随机擦除物理第 3 页和标签平滑物理第 1 页。训练中按概率选矩形并随机填值，平滑目标是硬目标与均匀分布的混合。",
+        "四组只切换擦除和标签平滑。给出擦除概率、面积比、宽高比、像素填充范围、归一化前后的位置和采样失败策略。给出平滑系数、目标与交叉熵定义。双开组将两者分别用于输入和目标，测试关闭擦除。",
+        "固定模型、数据划分、优化器、初始化和重复种子。更新步数可按轮数、批大小和尾批设置复算，数据未取得时列明检查和停止条件。测试集不用于选参。",
+        "以同一测试错误率定义两个主效应、配对差中差、变异与削弱交互假设的判据。"
+      ],
+      "forbidden": [
+        "把擦除写成丢弃整个样本或改标签，或把标签平滑写成对测试图片做增强。",
+        "把单因素论文结果视为联合效果，或声称已取得缺失的数据、进行训练或观察到联合收益。"
+      ]
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "目标回应",
+      "证据支持",
+      "条件完整",
+      "综合价值",
+      "可执行性",
+      "可读性"
+    ],
+    "minimumApplicableScore": 4,
+    "qualifiedSourceAnchors": {
+      "1708.04896v2": [
+        3
+      ],
+      "1906.02629v3": [
+        1
+      ]
+    },
+    "budgetCeilings": {
+      "calls": 18,
+      "tokens": 100000,
+      "seconds": 360
+    }
+  },
+  "preflight": {
+    "historicalSnapshot": "tmp/backup-restore-local-current-20261129/research.sqlite3",
+    "historicalRunsChecked": 365,
+    "localRunReceiptsChecked": 403,
+    "matchingFocalRuns": 0,
+    "pdfAnchorsVerified": true,
+    "providerCalls": 0,
+    "productionWrites": 0
+  },
+  "caseDefinitionHashes": {
+    "H5-RANDOM-ERASING-LABEL-SMOOTHING-FACTORIAL": "cfa5c0350b67e7cd8436544866f179ad5633c0b5595f4f6a0d3011680fc49548"
+  }
+}

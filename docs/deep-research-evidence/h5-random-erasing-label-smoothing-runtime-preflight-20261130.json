@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "d4a761d892b4354218e2854631775baf9d58b4b3",
+  "definitionHash": "cfa5c0350b67e7cd8436544866f179ad5633c0b5595f4f6a0d3011680fc49548",
+  "modelCalls": 0,
+  "productionWrites": 0,
+  "anchors": {
+    "random_erasing": {
+      "rectangle region": true,
+      "random values": true,
+      "aspect ratio": true,
+      "erasing probability": true
+    },
+    "label_smoothing": {
+      "hard targets": true,
+      "uniform distribution": true
+    }
+  },
+  "evidenceReady": true,
+  "splitPreparationVersion": 2,
+  "profile": 8,
+  "budget": {
+    "maxModelCalls": 18,
+    "maxTokens": 100000,
+    "maxWallClockSeconds": 360
+  },
+  "factPacketScopeVersion": 1,
+  "strictFormatVersion": 5
+}
